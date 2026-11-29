@@ -1,0 +1,138 @@
+---
+title: "Data Production & Release Pipeline"
+description: "An end-to-end guide to how TianGong LCA datasets move from literature collection, web/CLI/Foundry authoring, Data Check, and multi-role Data Review (0→20→100) through the data_product_manager Data Processing workspace and deterministic Release workflows."
+---
+
+Many practitioners know how to author a single unit process in the web UI, yet remain unsure **which exact gates a draft dataset must pass before it enters Open Data, appears in published LCIA result sets, or ships inside a formal database Release.**
+
+This guide maps the full end-to-end production, review, processing, and release lifecycle in TianGong LCA—along with the exact boundaries of every tool and role.
+
+> **At a Glance**
+>
+> - **Four isolated quality gates**: (1) Personal authoring & self-check (`state_code = 0`) → (2) Multi-role human review (`state_code = 20 → 100`) → (3) `data_product_manager` result-set computation and preview in the **Data Processing** workspace → (4) Offline deterministic **Release workflows** materializing Result Processes (`state_code = 120`), immutable Release Candidates, and independent readback verification.
+> - **Saving is not reviewing, and reviewing is not releasing**: Saving a model or previewing a calculation stays inside your personal workspace; datasets become public only after review or governed release publication.
+> - **Roles are independent dimensions**: Team admin, `review-admin`, `data_product_manager`, and system admin are separate permissions—holding one never grants another automatically.
+
+## 1. The Seven-Stage End-to-End Pipeline
+
+Every dataset published across the TianGong ecosystem follows this progression:
+
+```text
+Stage 1: Data Collection & Normalization (literature / measurements / PCR rules / standard units)
+   ↓
+Stage 2: Authoring & Ingestion (Web "My Data" / tidas CLI / tiangong-lca CLI / Data Foundry)
+   ↓
+Stage 3: Schema Validation & Self-Check (Web Data Check / local tidas validate; draft state_code = 0)
+   ↓
+Stage 4: Multi-Role Data Review (0 -> 20 -> review-admin assignment -> review-member review -> Open Data 100)
+   ↓
+Stage 5: Data Processing Workspace (data_product_manager: closure check -> bundle build -> preview/export -> publish LCIA set)
+   ↓
+Stage 6: Deterministic Database Release (release-workflows: calculation -> materialization -> immutable Candidate -> approval -> readback)
+   ↓
+Stage 7: Multi-Channel Distribution (Open Data / Public Catalog / LCDN ILCD node / Release archive packages)
+```
+
+## 2. Choosing the Right Authoring & Ingestion Path
+
+Match the official toolchain to the scale of your data-production task (see [Data Collection Guidelines](/en/docs/data-collection/data-collection-instructions/) for sourcing rules and [TianGong PCR Documentation](https://pcr.tiangong.earth/en/) for sector boundaries):
+
+| Authoring path | Best suited for | Built-in capabilities & gates | Guide |
+| --- | --- | --- | --- |
+| **Web Workspace** | Authoring individual unit processes, flows, sources, contacts, and Lifecycle Models | Guided forms, canvas modeling, live **Data Check**, one-click team contribution or review submission, and ZIP package import/export | [Create My Data](/en/docs/user-guide/create-my-data/), [TIDAS ZIP Workflows](/en/docs/user-guide/tidas-zip-workflows/) |
+| **Local `tidas` CLI** | Converting external LCA formats and validating packages offline | Converts ILCD/eILCD, EcoSpold 1/2, openLCA JSON-LD/XLSX, and SimaPro CSV to TIDAS JSON and runs deterministic schema/reference validation (exit code `0` required) | [`tidas` CLI Guide](/en/docs/integration/tidas/) |
+| **`tiangong-lca` CLI** | Scripted batch lookups, curation queues, and governed remote writes | OAuth identity receipts, `curation-queue` batch tracking, controlled dataset writes, maintenance, and post-write readback | [CLI User Guide](/en/docs/integration/cli/) |
+| **TianGong Data Foundry** | Whole-library curated migrations (e.g., BAFU, USLCI, worldsteel) or batch literature-evidence authoring | Two structured lanes: (1) **external-dataset-curated-import** (per-process dependency bundles); (2) **source-evidence-dataset-development** (extracting traceable TIDAS rows from PDFs, spreadsheets, and papers). Every remote write is gated offline by schema, QA, curation, cleanup, dry-run, reference closure, commit handoff, and post-write verification | See note below |
+
+> **Data Foundry's anti-fabrication rule**: When source data omits a required field—such as a process's annual supply or production volume (`annualSupplyOrProductionVolume`)—Foundry never invents a placeholder quantity from a reference flow or default unit. Deterministic cleanup records an explicit evidence gap for downstream human review or repair.
+
+## 3. Pre-Submission Self-Check & Multi-Role Review (`0 → 20 → 100`)
+
+Whether authored interactively or imported via CLI/Foundry, records enter **Open Data** only after passing multi-role review (see [Data Review](/en/docs/user-guide/data-review/) for full UI instructions):
+
+### 1. Four Checks Before Clicking Submit
+
+1. **Reuse standard reference objects**: Prefer standard platform Flow Properties, Unit Groups, and Elementary Flows so downstream models link cleanly and LCIA factors match accurately.
+2. **Complete Source, Contact, and licensing metadata**: Attach verifiable bibliographic sources and verify ownership, copyright, and `licenseType` under `publicationAndOwnership` (see [Versions, Licensing & Citation](/en/docs/database/versions-citation/)).
+3. **Run `Data Check` until zero blockers remain**: Validate required fields, reference integrity, and [TIDAS](https://tidas.tiangong.earth/en/) compliance in **My Data**.
+4. **Click `Submit for review`**: Process submissions enter review directly. If blocking issues exist, the UI lists them immediately so you can fix, save, and resubmit without waiting for a separate numerical-stability gate job in Task Center.
+
+### 2. How Multi-Role Review Works
+
+Submission moves the record from Draft (`state_code = 0`) to **Under Review (`state_code = 20`)** and locks it against editing:
+
+- **Review Admin (`review-admin`)**: Uses the avatar menu → **Review Management** (`Unassigned`, `Assigned`, `Rejected`, `Members` tabs) to assign one or more reviewers, set deadlines, monitor **Review Progress**, manage the reviewer roster, and issue the final **Approve** or **Reject** decision for the whole submission.
+- **Review Member (`review-member`)**: Inspects assigned process forms or model graphs in the **Pending** queue, saving intermediate notes with **Temporary Save** and submitting final comments with **Save**.
+- **Outcome**: Final approval publishes the dataset as read-only **Open Data (`state_code = 100`)** and makes it visible in the [Public Data Catalog](https://www.tiangong.earth/en/lca-database). Rejection returns the submission to **My Data** for author revision and resubmission.
+
+## 4. The `data_product_manager` Data Processing Workspace
+
+Open Data review publishes unit processes and models. To compute, inspect, and publish consistent Open Data LCIA result sets—and surface downloadable release artifacts in process detail views—accounts holding the `data_product_manager` role gain access to the dedicated **Data Processing** workspace (hidden from accounts without that role).
+
+Inside Data Processing, each result set moves through four explicit stages:
+
+| Stage | Workspace action & background job | Status & output |
+| --- | --- | --- |
+| **1. Scope Closure Check** | Start check (`lcia.scope_closure_check`) | Audits the selected result set under a frozen `cutoff` boundary, surfacing every missing supplier or broken reference before moving from *Checking* to *Ready to calculate* or *Needs attention* |
+| **2. Calculation Package Build** | Start calculation (`lcia_result.package_build`) | Worker solves full LCI, the 25-method LCIA bundle, and `lca.calculation_evidence.v2` coverage metrics across eligible published inputs, producing a private **Calculation Bundle** |
+| **3. Preview & Bounded Exports** | Preview result / Export Parquet or CSV | Opens exact `(process UUID, version)` LCIA and paginated LCI views without loading whole matrices into the browser; supports on-demand Parquet or bounded gzipped CSV exports (up to 250,000 rows or 64 MiB per file); every download refreshes short-lived signed links and verifies byte size plus SHA-256 before saving |
+| **4. Publish Result Set** | Publish current result set | Promotes the verified LCIA result set so all users see current published results in Open Data process views and [LCIA Calculation & Results](/en/docs/user-guide/lcia/) |
+
+> **Important boundary**: The web frontend (`platform`) is **never** a formal Release publication authority—it cannot approve, overwrite, or repair formal Releases and receives no service-role credentials. Full database Releases run through the deterministic `release-workflows` pipeline below.
+
+## 5. Deterministic Database Releases (`release-workflows`)
+
+For large-scale, reproducible database editions distributed across the public catalog, LCDN, and downloadable archives, TianGong runs a standalone local control plane (**`release-workflows`**) split into five strictly bounded workflows:
+
+```text
+1. Calculation
+   Run ResultSet, Scope Closure, and Worker calculation jobs -> download & SHA-256 verify Calculation Bundle
+        │
+        ▼
+2. Result Materialization
+   Consume only verified Bundle bytes locally to create standard TIDAS R(P) and/or M(P) datasets
+   (never edits source U(P), never re-solves, never resolves mutable "latest")
+        │
+        ▼
+3. Release Candidate
+   Supplement exact LCIA-method Flow dependencies -> full TIDAS/eILCD validation & extraction readback
+   -> freeze immutable Candidate (paired .7z + HDF5, or legacy 4 deterministic ZIPs)
+        │                        │
+        │                        └──▶ Optional: Dataset Transformation (deterministic aggregation)
+        │                             • Unit aggregation -> invalidates prior Result evidence; recalculate at Step 1
+        │                             • Result aggregation -> independent Derived Result -> materialize derived -> new Candidate
+        ▼
+4. Publication
+   Select exact subset -> inspect remote target -> bind exact plan SHA-256 & manager attestation approval
+   -> ordinary datasets publish to state_code = 100; Result Processes write directly to isolated state_code = 120
+        │
+        ▼
+5. Independent Readback
+   Run a fresh readback verifying canonical hash, stored-byte hash, target state_code, and live manager role
+   (optional: Portal LCIA projection package publish -> finalize -> independent public readback verification)
+```
+
+Three strict safeguards govern every formal Release:
+
+- **Building a Candidate never grants publication authority**: Even after all TIDAS/eILCD checks pass, a Release Candidate remains explicitly unauthorized for publication. Any content change requires freezing a brand-new Candidate—never mutating an existing one in place.
+- **Failures stop cleanly and calculate full exclusion impact**: If packaging or validation uncovers bad datasets, the failed build is preserved untouched. Operators run `failure analyze → failure review` (producing a multi-sheet Excel workbook plus SVG previews) `→ failure decide` bound to the exact report SHA-256 before rebuilding a new Candidate.
+- **Transport `OK` never equals publication completion**: Because remote publication spans multiple requests, execution writes an append-only event log for safe recovery, and a Release is complete **only after independent `readback verify` passes and writes an immutable readback receipt**. For deep details on every artifact and trust boundary, see [Generated Data & Release Artifacts](/en/docs/database/generated-data/).
+
+## 6. Role & Responsibility Matrix Across Production
+
+Do not treat platform roles as a single linear hierarchy—one account may hold different combinations across independent dimensions (see [Permissions & Data Spaces](/en/docs/user-guide/permissions-and-data-scopes/) for the complete UI matrix):
+
+| Role dimension | Core focus | What it allows | What it does NOT grant |
+| --- | --- | --- | --- |
+| **Author / Submitter** | Collecting data, building processes/models in My Data, running Data Check, submitting & revising | Edit personal drafts, import/export ZIPs, contribute to Team Data, submit for review | Cannot self-publish drafts directly to Open Data (`100`) |
+| **Team Role (`owner` / `admin` / `member`)** | Coordinating collaborative project data inside a team | Share and reuse Team Data, manage team membership | **Never grants** platform Data Review or Data Processing rights |
+| **Review Role (`review-admin` / `review-member`)** | Assigning review tasks, authoring peer comments, approving or rejecting submissions | Publish compliant submissions from `20` to Open Data (`100`) or return for revision | Does not build Open Data LCIA bundles or approve formal Releases |
+| **Data Product Manager (`data_product_manager`)** | Operating the **Data Processing** workspace and signing Result Release attestations | Run Scope Closure checks, build/preview Calculation Bundles, publish Open Data LCIA result sets, attest `state_code = 120` Result Process releases | Distinct from system `admin`; does not grant Data Review roles |
+| **System Role (`owner` / `admin` / `member`)** | Maintaining platform-wide showcase settings, core unit groups/flow properties, and system roster | Operate System Management workspace and foundational platform configuration | Does not replace expert review approval or Data Product Manager attestation |
+
+## Where to Go Next
+
+- Understand every artifact created along this pipeline—Solver Snapshots, Model Save outputs, Calculation Bundles, `U(P)/R(P)/M(P)`, `.7z`/HDF5 packages, and `state_code = 120` readback: [Generated Data & Release Artifacts](/en/docs/database/generated-data/)
+- Return to the database entry guide covering the six object types, 25 LCIA methods, and practitioner selection workflow: [Database Overview](/en/docs/database/overview/)
+- Check exact version semantics, lifecycle states, licensing rules, and ready-to-copy citation templates: [Versions, Licensing & Citation](/en/docs/database/versions-citation/)
+- Browse or fetch formal ILCD-format database releases for desktop LCA software via the [TianGong Life Cycle Data Network (LCDN)](https://lcdn.tiangong.earth/).

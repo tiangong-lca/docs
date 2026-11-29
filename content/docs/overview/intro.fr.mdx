@@ -42,12 +42,16 @@ Le **Guide de l'utilisateur** est la référence centrale pour le travail quotid
 
 ## Base de données et méthodologie
 
-La rubrique **Base de données et méthodologie** présente la base TianGong LCA elle-même, ses règles de routage d'approvisionnement et ses limites d'utilisation :
+La rubrique **Base de données et méthodologie** présente de façon complète la composition de la base TianGong LCA, son pipeline de production et de publication, ses règles de modélisation et ses limites d'utilisation :
 
-- **[Vue d'ensemble de la base de données](/fr/docs/database/overview/)** : types de données, espaces de données, couverture du catalogue public en direct, limites ouvert/commercial et distribution LCDN.
+- **[Vue d'ensemble de la base de données](/fr/docs/database/overview/)** : six types d'objets, 25 méthodes LCIA intégrées, quatre espaces de données, couverture en direct et qualité des données.
+- **[Production des données et pipeline de publication](/fr/docs/database/production/)** : de la collecte et saisie web/CLI/Foundry au Data Check, à la revue multi-rôles (`0→20→100`), à Traitement des données et aux Releases déterministes.
+- **[Conventions de modélisation et de calcul](/fr/docs/database/modeling/)** : mise à l'échelle linéaire, allocation multi-produits, résolution matricielle `(I − A)x = y` avec boucles et résultats principal / autres produits.
 - **[Liaison d'approvisionnement et mécanisme de marché](/fr/docs/database/supply-markets/)** : pourquoi TianGong n'a pas de jeux `market` à la ecoinvent, comment fonctionne le mix régional implicite et quand modéliser explicitement.
-- **[Versions, licences et citation](/fr/docs/database/versions-citation/)** : sémantique `(UUID, version)`, URI permanents, états de publication, licences et formats de citation.
+- **[Données générées et artefacts de publication](/fr/docs/database/generated-data/)** : distinction entre instantanés du solveur, sorties de modèle, Calculation Bundles, matérialisation `U(P)/R(P)/M(P)`, archives `.7z`/HDF5 et relecture `state_code = 120`.
+- **[Versions, licences et citation](/fr/docs/database/versions-citation/)** : sémantique `(UUID, version)`, URI permanents, cycle de vie, matrice des licences et quatre modèles de citation prêts à l'emploi.
 - **[Comparaison des bases et interopérabilité](/fr/docs/database/comparison/)** : comparaison avec ecoinvent, ILCD/EF, USLCI, BAFU et AGRIBALYSE, ainsi que les limites de conversion et de comparabilité.
+- **[Glossaire et repères terminologiques](/fr/docs/database/glossary/)** : définitions rapides des termes clés TianGong, TIDAS et ACV, codes d'état et diagnostics.
 
 ## Collecte de données
 

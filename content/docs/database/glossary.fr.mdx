@@ -1,0 +1,66 @@
+---
+title: "Glossaire et repères terminologiques"
+description: "Glossaire thématique des termes clés, codes d'état, signaux de diagnostic et référentiels internationaux autour de TianGong LCA, TIDAS et des bases de données d'ACV."
+---
+
+La lecture d'une documentation de base d'ACV, de diagnostics de calcul ou d'une étude comparative mêle souvent des identifiants propres à la plateforme (`state_code = 120`, `split_by_process_volume`) et des notions internationales (flux de référence quantitatif, flux élémentaire, Cut-off). Ce glossaire en cinq rubriques offre des définitions concises reliées aux guides approfondis.
+
+## 1. Objets fondamentaux et identifiants
+
+| Terme / symbole | Définition concise | Guide détaillé |
+| --- | --- | --- |
+| **Processus unitaire `U(P)`** | Fiche brute consignant uniquement les intrants directs et émissions directes d'une seule activité | [Vue d'ensemble de la base de données](/fr/docs/database/overview/) |
+| **Processus de résultat `R(P)`** | Fiche agrégée portant l'inventaire cumulé amont résolu (ICV) et, en option, les impacts (ÉICV) | [Données générées et artefacts de publication](/fr/docs/database/generated-data/) |
+| **Modèle de cycle de vie `M(P)`** | Plan d'assemblage reliant des processus pour délivrer l'unité fonctionnelle ; ne porte jamais de résultats LCIA directs | [Conventions de modélisation et de calcul](/fr/docs/database/modeling/) |
+| **Flux (Flow)** | Dictionnaire commun des objets échangés : Produit et Déchet (technosphère), Élémentaire (biosphère), Autre (descriptif) | [Vue d'ensemble de la base de données](/fr/docs/database/overview/) |
+| **`UUID@version`** | Identifiant exact dans TianGong et [TIDAS](https://tidas.tiangong.earth/fr/) (ex. `<uuid>@01.01.000`) ; deux versions d'un même UUID ne s'équivalent pas automatiquement | [Versions, licences et citation](/fr/docs/database/versions-citation/) |
+| **`common:permanentDataSetURI`** | Adresse pérenne de type LCDN par type d'objet ; TianGong n'attribue pas de DOI automatique par jeu de données | [Versions, licences et citation](/fr/docs/database/versions-citation/) |
+| **`UUIDv5` déterministe** | Identifiant métier stable dérivé de `(UUID processus source, UUID flux de référence)` lors de la matérialisation | [Données générées et artefacts de publication](/fr/docs/database/generated-data/) |
+
+## 2. Modélisation, allocation et calcul matriciel
+
+| Terme / symbole | Définition concise | Guide détaillé |
+| --- | --- | --- |
+| **Référence quantitative** | Produit sortant ou service entrant de traitement fixant l'échelle du processus ; seul port admissible au routage automatique | [Conventions de modélisation et de calcul](/fr/docs/database/modeling/) |
+| **Unité fonctionnelle** | Produit ou service final et quantité cible de l'étude, définissant le vecteur de demande finale `y` | [Conventions de modélisation et de calcul](/fr/docs/database/modeling/) |
+| **Niveau d'activité** | Volume cumulé d'exécution de chaque activité obtenu en résolvant `(I − A)x = y` (boucles comprises) | [Conventions de modélisation et de calcul](/fr/docs/database/modeling/) |
+| **`@multiplicationFactor`** | Facteur d'échelle d'une `processInstance` dans le graphe de calcul standard, égal à `x / q` | [Conventions de modélisation et de calcul](/fr/docs/database/modeling/) |
+| **Allocation** | Répartition des intrants/émissions d'un processus multi-produits via allocation ciblée par échange (somme `100 %`) ou parts uniformes historiques | [Conventions de modélisation et de calcul](/fr/docs/database/modeling/) |
+| **`primary` / `secondary` / `allocated`** | Rôles à l'enregistrement d'un modèle : `primary` (produit principal), `secondary` (autres résultats de produits — non des coproduits physiques), `allocated` (dépendances internes) | [Données générées et artefacts de publication](/fr/docs/database/generated-data/) |
+| **`meanAmount` vs `resultingAmount`** | Les processus sources calculent sur `meanAmount` ; les processus de résultat officiellement publiés exposent leur `resultingAmount` figé | [Conventions de modélisation et de calcul](/fr/docs/database/modeling/) |
+
+## 3. Liaison d'approvisionnement, frontières et diagnostics
+
+| Terme / symbole | Définition concise | Guide détaillé |
+| --- | --- | --- |
+| **Mix régional d'approvisionnement implicite** | Politique de routage au calcul pour les intrants technosphériques non reliés ; jamais persisté comme jeu `market` | [Liaison d'approvisionnement et mécanisme de marché](/fr/docs/database/supply-markets/) |
+| **`split_by_process_volume`** | Règle multi-fournisseurs par défaut : contrôle anti-double comptage → filtre strict `model_id` → ancre géographique → 5 niveaux → pondération par volume annuel | [Liaison d'approvisionnement et mécanisme de marché](/fr/docs/database/supply-markets/) |
+| **Poids de repli `1.0`** | Poids positif fixe appliqué lorsqu'un candidat du niveau géographique retenu n'a pas de volume positif ; ne signifie pas production = 1 et reste comptabilisé | [Liaison d'approvisionnement et mécanisme de marché](/fr/docs/database/supply-markets/) |
+| **`MULTIPLE_PROVIDERS`** | Blocage de l'éditeur lorsqu'un même flux d'entrée est relié manuellement à deux processus amont ou plus | [Liaison d'approvisionnement et mécanisme de marché](/fr/docs/database/supply-markets/) |
+| **`rejected_non_reference_only`** | Diagnostic du solveur : des sorties du même flux existent mais sont toutes des coproduits non-référence | [Liaison d'approvisionnement et mécanisme de marché](/fr/docs/database/supply-markets/) |
+| **`lineage_overlap_requires_binding`** | Diagnostic du solveur bloquant une arête lorsque le résultat et les composants (ou une ancienne version) d'un même modèle se recoupent sans liaison univoque | [Liaison d'approvisionnement et mécanisme de marché](/fr/docs/database/supply-markets/) |
+| **Politiques de frontière (`closed` / `open` / `cutoff`)** | Traitement des arêtes ouvertes : `closed` (par défaut, bloque la disponibilité), `open` (hors frontière), `cutoff` (coupure explicite avec preuve ; figée pour Scope Closure) | [Liaison d'approvisionnement et mécanisme de marché](/fr/docs/database/supply-markets/) |
+
+## 4. Cycle de vie, artefacts et confiance
+
+| Terme / symbole | Définition concise | Guide détaillé |
+| --- | --- | --- |
+| **`state_code`** | État autoritaire en base : `0` Brouillon, `20` En revue, `100` Données ouvertes (seul vivier public de calcul), `120` Processus de résultat archivé isolé, `200` Métadonnées commerciales, `-1` Exemples curés | [Versions, licences et citation](/fr/docs/database/versions-citation/) |
+| **`common:workflowAndPublicationStatus`** | Statut bibliographique ILCD/TIDAS dans le JSON ; distinct des droits d'accès et d'admission (`state_code`) | [Versions, licences et citation](/fr/docs/database/versions-citation/) |
+| **`data_product_manager`** | Rôle dédié opérant **Traitement des données** et signant les attestations de Release ; indépendant des rôles d'équipe, de revue et système | [Production des données et pipeline de publication](/fr/docs/database/production/) |
+| **Calculation Bundle** | Paquet Worker privé (`tiangong.calculation-bundle.v1/v2`) rassemblant ICV complet, 25 méthodes LCIA et `lca.calculation_evidence.v2` | [Données générées et artefacts de publication](/fr/docs/database/generated-data/) |
+| **`resolved-one-hop-aggregated-background.v1`** | Stratégie de matérialisation de `M(P)` reliant `U(P)` aux résultats d'arrière-plan directs `R(Q)` sans développer récursivement `M(Q)` | [Données générées et artefacts de publication](/fr/docs/database/generated-data/) |
+| **Derived Result** | Processus de résultat agrégé autonome issu de plusieurs résultats publiés, préservant le lignage parent sans fabriquer de `M(P)` | [Données générées et artefacts de publication](/fr/docs/database/generated-data/) |
+| **Release Candidate** | Jeu d'archives immuables (`.7z` + HDF5 ou 4 ZIP déterministes) validé TIDAS/eILCD ; sa construction ne vaut pas autorisation de publier | [Production des données et pipeline de publication](/fr/docs/database/production/) |
+| **Double domaine de hachage (`canonicalContentHash` / `contentSha256`)** | Relecture distincte de l'identité JSON canonique et des octets UTF-8 exactement stockés en base | [Données générées et artefacts de publication](/fr/docs/database/generated-data/) |
+| **`managerAttestation`** | Déclaration de périmètre signée par le gestionnaire produit (`lineage: not_machine_verified`), distincte des empreintes binaires et audits ISO/EPD | [Données générées et artefacts de publication](/fr/docs/database/generated-data/) |
+
+## 5. Qualité, évaluation des impacts et écosystème
+
+| Terme / symbole | Définition concise | Guide détaillé |
+| --- | --- | --- |
+| **Paquet statique de 25 méthodes LCIA** | Paquet verrouillé par SHA-256 (`lcia.static_cache_bundle.v1`) partagé entre frontend et Worker en profil global par défaut sur 12 domaines | [Vue d'ensemble de la base de données](/fr/docs/database/overview/), [Calcul LCIA et résultats](/fr/docs/user-guide/lcia/) |
+| **Couverture incomplète** | Signal explicite dès qu'un flux élémentaire `(UUID, version, direction)` ne trouve aucun facteur — jamais converti silencieusement en `0` | [Calcul LCIA et résultats](/fr/docs/user-guide/lcia/) |
+| **Sept indicateurs de qualité TIDAS (DQI)** | Représentativité technologique, temporelle et géographique, exhaustivité, précision, pertinence/cohérence méthodologiques et qualité globale (échelle à 5 niveaux) | [Vue d'ensemble de la base de données](/fr/docs/database/overview/) |
+| **ecoinvent `market activity` et modèles de système** | Jeux de marché préconstruits (importations, fret, pertes) et quatre modèles nommés : Cut-off, Cut-off EN15804, APOS et Consequential | [Comparaison des bases et interopérabilité](/fr/docs/database/comparison/) |
+| **TIDAS / ILCD / LCDN / PCR / Base de connaissances** | [TIDAS](https://tidas.tiangong.earth/fr/) pour les schémas ; [LCDN](https://lcdn.tiangong.earth/) pour ILCD ; [PCR (anglais)](https://pcr.tiangong.earth/en/) pour les filières ; [Base de connaissances (anglais)](https://prism.tiangong.earth/en/docs/book/lca-database-landscape-and-history/) pour la théorie générale | [Comparaison des bases et interopérabilité](/fr/docs/database/comparison/) |

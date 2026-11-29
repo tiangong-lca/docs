@@ -133,13 +133,23 @@ test('Knowledge Base MCP pages, public references and exclusive screenshots stay
   }
 });
 
-test('Database & Methodology P0 section is complete across all four locales with index excluded from AI/search', () => {
+test('Database & Methodology full section (P0+P1+P2) is complete across all four locales with index excluded from AI/search', () => {
   const root = path.resolve(import.meta.dirname, '..');
   const contentRoot = path.join(root, 'content', 'docs');
   const pages = readPublicDocInventory(contentRoot);
   const byUrl = new Map(pages.map((page) => [page.url, page]));
   const read = (relative) => fs.readFileSync(path.join(root, relative), 'utf8');
-  const slugs = ['index', 'overview', 'supply-markets', 'versions-citation', 'comparison'];
+  const slugs = [
+    'index',
+    'overview',
+    'production',
+    'modeling',
+    'supply-markets',
+    'generated-data',
+    'versions-citation',
+    'comparison',
+    'glossary',
+  ];
 
   for (const [locale, suffix] of [['zh', ''], ['en', '.en'], ['de', '.de'], ['fr', '.fr']]) {
     const rootMeta = JSON.parse(read(`content/docs/meta${suffix}.json`));

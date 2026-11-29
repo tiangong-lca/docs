@@ -42,12 +42,16 @@ Das **Benutzerhandbuch** ist die zentrale Referenz für die tägliche Arbeit mit
 
 ## Datenbank & Methodik
 
-Der Abschnitt **Datenbank & Methodik** beschreibt die TianGong-LCA-Datenbank selbst, ihre Versorgungs-Routingregeln und Nutzungsgrenzen:
+Der Abschnitt **Datenbank & Methodik** beschreibt Aufbau, Produktions- und Release-Workflows, Modellierungsregeln und Nutzungsgrenzen der TianGong-LCA-Datenbank an einem Ort:
 
-- **[Datenbanküberblick](/de/docs/database/overview/)**: Datensatztypen, Datenräume, Live-Katalogabdeckung, Grenzen zwischen offenen und kommerziellen Daten sowie LCDN-Verteilung.
+- **[Datenbanküberblick](/de/docs/database/overview/)**: Die sechs Objekttypen, 25 integrierte LCIA-Methoden, vier Datenräume, Live-Katalogabdeckung und Datenqualitätsgrenzen.
+- **[Datenproduktion & Release-Pipeline](/de/docs/database/production/)**: Von der Datenerhebung über Web/CLI/Foundry, Data Check und mehrstufige Prüfung (`0→20→100`) bis zur Datenverarbeitung und deterministischen Releases.
+- **[Modellierungs- und Berechnungskonventionen](/de/docs/database/modeling/)**: Lineare Skalierung, Mehrprodukt-Allokation, Matrixlösung `(I − A)x = y` mit Rückkopplungsschleifen sowie Haupt- und weitere Produktergebnisse.
 - **[Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/)**: Warum TianGong keine ecoinvent-artigen `market`-Datensätze führt, wie der implizite regionale Versorgungsmix routet und wann explizit modelliert werden muss.
-- **[Versionen, Lizenzen & Zitierung](/de/docs/database/versions-citation/)**: `(UUID, version)`-Semantik, permanente URIs, Veröffentlichungsstatus, Lizenzgrenzen und Zitierformate.
+- **[Generierte Daten & Release-Artefakte](/de/docs/database/generated-data/)**: Abgrenzung von Solver-Snapshots, Modellspeicher-Ergebnissen, Calculation Bundles, `U(P)/R(P)/M(P)`, `.7z`/HDF5-Archiven und `state_code = 120`-Readback.
+- **[Versionen, Lizenzen & Zitierung](/de/docs/database/versions-citation/)**: `(UUID, version)`-Semantik, permanente URIs, Lebenszyklusstatus, Lizenzmatrix und vier kopierfertige Zitiervorlagen.
 - **[Datenbankvergleich & Interoperabilität](/de/docs/database/comparison/)**: Vergleich mit ecoinvent, ILCD/EF, USLCI, BAFU und AGRIBALYSE sowie Grenzen von Formatkonvertierung und Vergleichbarkeit.
+- **[Fachglossar & Begriffsübersicht](/de/docs/database/glossary/)**: Kompaktes Nachschlagewerk für TianGong-, TIDAS- und Ökobilanzbegriffe, Statuscodes und Diagnosen.
 
 ## Datensammlung
 

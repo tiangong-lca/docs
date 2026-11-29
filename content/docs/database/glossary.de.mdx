@@ -1,0 +1,66 @@
+---
+title: "Fachglossar & Begriffsübersicht"
+description: "Thematisches Nachschlagewerk für zentrale Begriffe, Statuscodes, Diagnosesignale und Ökosystem-Standards rund um TianGong LCA, TIDAS und internationale Ökobilanzdatenbanken."
+---
+
+Bei der Arbeit mit Ökobilanzdatenbanken, Rechendiagnosen und Datenbankvergleichen treffen plattformspezifische Kennungen (wie `state_code = 120` oder `split_by_process_volume`) auf internationale Fachbegriffe (wie quantitativer Referenzfluss, Elementarfluss oder Cut-off). Dieses fünfgeteilte Glossar liefert präzise Kurzdefinitionen mit direktem Einstieg in die jeweilige Fachseite.
+
+## 1. Kernobjekte & Kennungen
+
+| Begriff / Zeichen | Kurzdefinition | Vertiefung |
+| --- | --- | --- |
+| **Unit-Prozess `U(P)`** | Rohdatensatz mit ausschließlich den direkten Inputs und Emissionen einer einzelnen Aktivität | [Datenbanküberblick](/de/docs/database/overview/) |
+| **Ergebnisprozess `R(P)`** | Aggregierter Prozessdatensatz mit berechneter kumulierter Sachbilanz (LCI) und optionaler Wirkungsabschätzung (LCIA) | [Generierte Daten & Release-Artefakte](/de/docs/database/generated-data/) |
+| **Lebenszyklusmodell `M(P)`** | Bauplan des Produktsystems mit Prozessverbindungen für eine funktionelle Einheit; enthält selbst keine LCIA-Werte | [Modellierungs- und Berechnungskonventionen](/de/docs/database/modeling/) |
+| **Fluss (Flow)** | Einheitliches Stoff- und Produktverzeichnis: Produkt- und Abfallflüsse (Technosphäre), Elementarflüsse (Biosphäre), Sonstige Flüsse (deskriptiv) | [Datenbanküberblick](/de/docs/database/overview/) |
+| **`UUID@version`** | Exaktes Kennungspaar in TianGong und [TIDAS](https://tidas.tiangong.earth/de/) (z. B. `<uuid>@01.01.000`); verschiedene Versionen derselben UUID sind nicht automatisch austauschbar | [Versionen, Lizenzen & Zitierung](/de/docs/database/versions-citation/) |
+| **`common:permanentDataSetURI`** | Dauerhafte Adresse im LCDN-Format je Objekttyp; TianGong vergibt keine automatischen DOIs je Datensatz | [Versionen, Lizenzen & Zitierung](/de/docs/database/versions-citation/) |
+| **Deterministische `UUIDv5`** | Bei der Materialisierung aus `(Quellprozess-UUID, Referenzfluss-UUID)` abgeleitete stabile Geschäftskennung | [Generierte Daten & Release-Artefakte](/de/docs/database/generated-data/) |
+
+## 2. Modellierung, Allokation & Matrixrechnung
+
+| Begriff / Zeichen | Kurzdefinition | Vertiefung |
+| --- | --- | --- |
+| **Quantitativer Referenzfluss** | Produkt-Output oder Behandlungs-Input als Maßstab eines Prozesses; einziger für automatische Anbieterwahl zulässiger Port | [Modellierungs- und Berechnungskonventionen](/de/docs/database/modeling/) |
+| **Funktionelle Einheit** | Zielprodukt oder Dienstleistung samt Zielmenge der Studie; bestimmt den Endnachfragevektor `y` | [Modellierungs- und Berechnungskonventionen](/de/docs/database/modeling/) |
+| **Aktivitätsniveau** | Durch Lösung von `(I − A)x = y` ermittelter skalierter Gesamtumfang jeder Aktivität (inkl. Kreisläufen) | [Modellierungs- und Berechnungskonventionen](/de/docs/database/modeling/) |
+| **`@multiplicationFactor`** | Skalierungsfaktor einer `processInstance` im Rechengraphen, gleich `x / q` | [Modellierungs- und Berechnungskonventionen](/de/docs/database/modeling/) |
+| **Allokation** | Zuordnung von Inputs und Emissionen in Mehrproduktprozessen via austauschspezifischer Zielallokation (Summe `100 %`) oder klassischer einheitlicher Anteile | [Modellierungs- und Berechnungskonventionen](/de/docs/database/modeling/) |
+| **`primary` / `secondary` / `allocated`** | Speicherrollen beim Modellspeichern: `primary` (Hauptprodukt), `secondary` (weitere Produktergebnisse — keine Koppelprodukte), `allocated` (interne Rechenabhängigkeiten) | [Generierte Daten & Release-Artefakte](/de/docs/database/generated-data/) |
+| **`meanAmount` vs. `resultingAmount`** | Reguläre Quellprozesse rechnen mit `meanAmount`; formal veröffentlichte schreibgeschützte Ergebnisprozesse zeigen ihr eingefrorenes `resultingAmount` | [Modellierungs- und Berechnungskonventionen](/de/docs/database/modeling/) |
+
+## 3. Versorgungsverknüpfung, Systemgrenzen & Diagnosesignale
+
+| Begriff / Zeichen | Kurzdefinition | Vertiefung |
+| --- | --- | --- |
+| **Impliziter regionaler Versorgungsmix** | Rechenzeit-Routing für unverknüpfte Technosphären-Inputs; wird niemals als eigener `market`-Datensatz gespeichert | [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/) |
+| **`split_by_process_volume`** | Standard-Routingregel: Doppelzählungsschutz → harter `model_id`-Filter → Regionsanker → 5 Geografie-Ebenen → Gewichtung nach Jahresvolumen | [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/) |
+| **`1.0`-Fallback-Gewicht** | Festes Auffanggewicht bei fehlendem positiven Jahresvolumen in der gewählten Geografie-Ebene; behauptet kein Volumen = 1 und wird gezählt | [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/) |
+| **`MULTIPLE_PROVIDERS`** | Editor-Meldung, wenn ein einzelner Eingabefluss manuell mit zwei oder mehr vorgelagerten Prozessen verbunden wurde | [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/) |
+| **`rejected_non_reference_only`** | Solver-Diagnose: Es existieren Ausgänge gleichen Flusses, aber ausschließlich als nicht-referenzielle Koppelprodukte | [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/) |
+| **`lineage_overlap_requires_binding`** | Solver-Diagnose: Ergebnisprozess und Teilprozesse (oder ältere Versionen) desselben Modells überschneiden sich ohne eindeutige Bindung | [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/) |
+| **Grenzstrategien (`closed` / `open` / `cutoff`)** | Umgang mit ungeschlossenen Kanten: `closed` (Standard, blockiert Bereitschaft), `open` (außerhalb der Grenze), `cutoff` (explizite Abschneidung mit Kantennachweis; fest bei Scope Closure) | [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/) |
+
+## 4. Lebenszyklusstatus, Artefakte & Vertrauensebenen
+
+| Begriff / Zeichen | Kurzdefinition | Vertiefung |
+| --- | --- | --- |
+| **`state_code`** | Maßgeblicher Datenbankstatus: `0` Entwurf, `20` In Prüfung, `100` Offene Daten (einziger öffentlicher Rechenpool), `120` isolierter Release-Ergebnisprozess, `200` Kommerzielle Metadaten, `-1` Kuratierte Beispiele | [Versionen, Lizenzen & Zitierung](/de/docs/database/versions-citation/) |
+| **`common:workflowAndPublicationStatus`** | Bibliografischer ILCD/TIDAS-Status im JSON; getrennt von Laufzeitrechten und Solver-Zulassung (`state_code`) | [Versionen, Lizenzen & Zitierung](/de/docs/database/versions-citation/) |
+| **`data_product_manager`** | Eigene Rolle für den Arbeitsbereich **Datenverarbeitung** und Release-Attestierungen; unabhängig von Team-, Prüf- und Systemrollen | [Datenproduktion & Release-Pipeline](/de/docs/database/production/) |
+| **Calculation Bundle** | Privates Worker-Paket (`tiangong.calculation-bundle.v1/v2`) mit vollständiger LCI, 25-Methoden-LCIA und `lca.calculation_evidence.v2` | [Generierte Daten & Release-Artefakte](/de/docs/database/generated-data/) |
+| **`resolved-one-hop-aggregated-background.v1`** | Materialisierungsregel für `M(P)`: verbindet `U(P)` direkt mit aggregierten Hintergrund-`R(Q)` ohne rekursives `M(Q)` | [Generierte Daten & Release-Artefakte](/de/docs/database/generated-data/) |
+| **Derived Result** | Eigenständiger deterministisch aggregierter Ergebnisprozess aus mehreren veröffentlichten Ergebnissen mit erhaltener Elternherkunft ohne künstliches `M(P)` | [Generierte Daten & Release-Artefakte](/de/docs/database/generated-data/) |
+| **Release Candidate** | Unveränderliches Archivpaket (`.7z` + HDF5 oder 4 deterministische ZIPs) nach voller TIDAS-/eILCD-Prüfung; noch keine Freigabe | [Datenproduktion & Release-Pipeline](/de/docs/database/production/) |
+| **Zwei Hash-Domänen (`canonicalContentHash` / `contentSha256`)** | Getrennte Rückleseprüfung der kanonischen JSON-Identität und der exakt gespeicherten UTF-8-Bytes | [Generierte Daten & Release-Artefakte](/de/docs/database/generated-data/) |
+| **`managerAttestation`** | Umfangsbestätigung des Datenproduktmanagers (ausdrücklich `lineage: not_machine_verified`), getrennt von Byte-Prüfsummen und externen ISO-/EPD-Audits | [Generierte Daten & Release-Artefakte](/de/docs/database/generated-data/) |
+
+## 5. Qualität, Wirkungsabschätzung & Datenbankökosystem
+
+| Begriff / Zeichen | Kurzdefinition | Vertiefung |
+| --- | --- | --- |
+| **Statisches 25-Methoden-LCIA-Paket** | SHA-256-gesichertes Methodenpaket (`lcia.static_cache_bundle.v1`) für Frontend und Worker im nicht-regionalisierten Standardprofil über 12 Wirkungsbereiche | [Datenbanküberblick](/de/docs/database/overview/), [LCIA-Berechnung und Ergebnisse](/de/docs/user-guide/lcia/) |
+| **Unvollständige Abdeckung** | Ausdrücklicher Hinweis, wenn für `(UUID, Version, Richtung)` eines Elementarflusses kein Faktor existiert — niemals still `0` | [LCIA-Berechnung und Ergebnisse](/de/docs/user-guide/lcia/) |
+| **Sieben TIDAS-Datenqualitätsindikatoren (DQI)** | Technologische, zeitliche und geografische Repräsentativität, Vollständigkeit, Genauigkeit, methodische Eignung/Konsistenz und Gesamtqualität (5-stufig) | [Datenbanküberblick](/de/docs/database/overview/) |
+| **ecoinvent `market activity` & Systemmodelle** | Vorab erstellte Marktdatensätze (inkl. Import, Fracht, Verlusten) und vier benannte Systemmodelle: Cut-off, Cut-off EN15804, APOS und Consequential | [Datenbankvergleich & Interoperabilität](/de/docs/database/comparison/) |
+| **TIDAS / ILCD / LCDN / PCR / Wissensbasis** | [TIDAS](https://tidas.tiangong.earth/de/) für Schemas; [LCDN](https://lcdn.tiangong.earth/) für ILCD-Verteilung; [PCR (Englisch)](https://pcr.tiangong.earth/en/) für Branchenregeln; [Wissensbasis (Englisch)](https://prism.tiangong.earth/en/docs/book/lca-database-landscape-and-history/) für allgemeine Methodik | [Datenbankvergleich & Interoperabilität](/de/docs/database/comparison/) |

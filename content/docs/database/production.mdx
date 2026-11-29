@@ -1,0 +1,138 @@
+---
+title: "数据生产与发布流水线"
+description: "全景解析 TianGong LCA 数据从文献调研、单条建模与 Foundry/CLI 批量生产，到 Data Check、多角色审核（0→20→100）、数据处理工作区（data_product_manager）与确定性 Release 发布的完整闭环。"
+---
+
+很多用户熟悉如何在界面上建一条单元过程，却不清楚**“一条草稿数据究竟要经过哪些关卡，才能进入开放数据、生成可下载的结果集，甚至进入正式数据库发行包（Release）”**。
+
+本页把 TianGong LCA 的完整数据生产、审核、加工与发布链路拆解清楚，并标明各个角色与工具的精确边界。
+
+> **30 秒看懂数据生产与发布闭环**
+>
+> - **四段隔离、层层把关**：① 个人草稿与自检（`state_code = 0`）→ ② 多角色人工审核（`state_code = 20 → 100`）→ ③ `data_product_manager` 在**数据处理工作区**生成、预览并发布开放数据 LCIA 结果集 → ④ 离线确定性 **Release 流水线**物化结果过程（`state_code = 120`）、构建不可变候选包并执行独立回读验证。
+> - **保存 ≠ 审核通过 ≠ 正式发行**：在“我的数据”保存模型或跑出结果，只属于个人工作区状态；只有走完审核或受控发布，数据才会对外可见。
+> - **权限互不替代**：团队管理员、审核管理员（`review-admin`）、数据产品经理（`data_product_manager`）与系统管理员是四套独立权限，彼此不能互相越权。
+
+## 一、七阶段端到端流水线全景
+
+一条生命周期数据在 TianGong 生态中的标准流转路径如下：
+
+```text
+第 1 阶段：资料采集与规范整理（文献 / 实测 / PCR / 单位统一）
+   ↓
+第 2 阶段：数据编制与导入（网页端「我的数据」 / tidas CLI / tiangong CLI / Data Foundry）
+   ↓
+第 3 阶段：结构校验与自检（网页 Data Check / 本地 tidas validate，草稿 state_code = 0）
+   ↓
+第 4 阶段：多角色数据审核（提交审核 0 -> 20 -> review-admin 分配 -> review-member 评审 -> 发布开放数据 100）
+   ↓
+第 5 阶段：数据处理工作区（data_product_manager：闭合检查 -> 计算包构建 -> 预览与受控导出 -> 发布开放 LCIA 结果集）
+   ↓
+第 6 阶段：确定性数据库发行（release-workflows：计算 -> 结果物化 -> 不可变 Candidate -> 审批发布 -> 独立回读）
+   ↓
+第 7 阶段：多渠道对外分发（平台开放数据 / 公开数据目录 / LCDN ILCD 节点 / 正式发行归档包）
+```
+
+## 二、四种数据编制与入库途径怎么选
+
+不同规模的数据生产任务，应选用与之匹配的官方入口（资料采集原则见[数据收集说明](/zh/docs/data-collection/data-collection-instructions/)，行业核算边界请参阅[天工 PCR 文档库](https://pcr.tiangong.earth/zh/)）：
+
+| 生产途径 | 适用规模与场景 | 核心能力与门禁要求 | 入口文档 |
+| --- | --- | --- | --- |
+| **网页端工作区** | 单条或少量单元过程、流、来源、联系人和生命周期模型编制 | 表单录入、画布建模、实时 **Data Check** 自检、一键贡献团队或提交审核；支持全局 ZIP 打包导入导出 | [数据新建](/zh/docs/user-guide/create-my-data/)、[TIDAS ZIP 工作流](/zh/docs/user-guide/tidas-zip-workflows/) |
+| **本地 `tidas` CLI** | 外部标准格式转换与离线批量 Schema 校验 | 将 ILCD/eILCD、EcoSpold 1/2、openLCA JSON-LD/XLSX、SimaPro CSV 转为标准 TIDAS 数据，并执行离线结构与引用校验（退出码 `0` 才算通过） | [`tidas` 工具文档](/zh/docs/integration/tidas/) |
+| **`tiangong-lca` CLI** | 脚本化批量查询、整理队列与受控远端写入 | 通过 OAuth 身份回执执行批处理队列（`curation-queue`）、受控写入、维护与写后回读核验 | [CLI 用户指南](/zh/docs/integration/cli/) |
+| **TianGong Data Foundry** | 大规模外部库迁移（如 BAFU、USLCI、worldsteel）或成批文献证据建库 | 提供两条标准生产通道：① **外部数据包策展导入**（逐过程依赖包）；② **源证据数据开发**（从 PDF、表格、论文提取带溯源证据的 TIDAS 记录）。所有远端写入前必须离线通过 Schema、QA、策展清理、试运行与引用闭合门禁 | 详见下文说明 |
+
+> **Data Foundry 的真实性底线**：处理缺失字段时，Foundry 绝不会凭空编造数据。例如，当源数据未提供过程的年供应量/年产量（`annualSupplyOrProductionVolume`）时，清理流程会将其规范化为空并记录为明确的证据缺口，由后续审核或人工补全决定，而不会用参考流量或随意填一个默认数蒙混过关。
+
+## 三、提交前自检与多角色数据审核（`0 → 20 → 100`）
+
+无论数据来自网页录入还是 CLI/Foundry 导入，进入**开放数据**前都必须走完规范的审核流（完整界面操作见[数据审核](/zh/docs/user-guide/data-review/)）：
+
+### 1. 作者提交前的四项检查
+
+1. **优先复用标准基础对象**：尽量复用平台已有的标准流属性、单位组与基本流，避免因自定义单位或非标准基本流导致下游连接失败或 LCIA 漏匹配。
+2. **补全来源、联系人与许可信息**：在关联的**来源（Source）**中写清文献或报告出处，并在 `publicationAndOwnership` 中核实权属方、版权与 `licenseType`（见[版本、许可与引用](/zh/docs/database/versions-citation/)）。
+3. **运行 `Data Check` 并清零阻塞项**：在“我的数据”点击 **Data Check** 检查必填项、引用完整性与 [TIDAS](https://tidas.tiangong.earth/) 规范符合度。
+4. **点击 `Submit for review`**：过程数据会直接触发审核提交；若存在阻塞错误，页面会立即给出问题清单，修复并重新保存后再提交，不再需要去任务中心额外等待数值稳定性门禁任务。
+
+### 2. 多角色审核流转机制
+
+提交审核后，记录从草稿（`state_code = 0`）进入**审核中（`state_code = 20`）**并锁定编辑，进入以下协作分工：
+
+- **审核管理员（`review-admin`）**：在头像菜单 → **审核管理** 中管理**待分配任务**、**已分配任务**、**已驳回任务**与**成员管理**四个标签页；负责批量指派审核成员（可多人并行）、设置截止时间、查看 **Review Progress** 进度，并对整单做出最终**通过**或**驳回**决策。
+- **审核成员（`review-member`）**：在**待审核**队列中逐项核查过程表单或模型结构，可使用 **Temporary Save** 暂存草稿意见，确认后点击 **Save** 正式提交评审意见。
+- **通过与驳回结果**：审核管理员批准整单后，数据发布为只读的**开放数据（`state_code = 100`）**并同步进入[公开数据目录](https://www.tiangong.earth/zh-CN/lca-database)；若整单被驳回，任务退回给作者在“我的数据”修订后重新提交。
+
+## 四、`data_product_manager` 与数据处理工作区
+
+审核发布的开放数据首先是单个单元过程与模型。要让所有用户在开放数据详情页直接看到经统一口径算好的 LCIA 结果集与可核验制品，平台为具备 `data_product_manager` 角色的账号提供了独立的**数据处理（Data Processing）**工作区（未授权账号在导航栏看不到此入口）。
+
+一个开放数据结果集在数据处理工作区中依次经历四个明确阶段：
+
+| 阶段 | 工作区动作与底层任务 | 状态含义与产物 |
+| --- | --- | --- |
+| **1. 边界闭合检查** | 启动检查（`lcia.scope_closure_check`） | 对选定结果集执行冻结的 `cutoff` 完整性审查，列出所有缺失供应方或异常引用，状态从“检查中”转为“可开始计算”或“需关注” |
+| **2. 构建计算包** | 开始计算（`lcia_result.package_build`） | 由 Worker 基于已发布合规输入过程统一计算完整 LCI、25 项内置 LCIA 及 `lca.calculation_evidence.v2` 覆盖率证据，产出私有的 **Calculation Bundle** |
+| **3. 预览与受控导出** | 预览结果 / 导出 Parquet 或 CSV | 按精确 `(过程 UUID, version)` 在抽屉中查看 LCIA 与分页 LCI（不把整包原始矩阵读入浏览器）；可显式触发 Parquet 或受限分片 Gzip CSV（单文件上限 25 万行或 64 MiB）导出；每次下载都先刷新短时效签名链接并在落盘前核验字节数与 SHA-256 |
+| **4. 发布开放结果集** | 发布当前结果集 | 将通过核验的 LCIA 结果集设为开放数据当前可见版本，供所有用户在过程详情页与[LCIA 计算与结果查看](/zh/docs/user-guide/lcia/)中直接查阅 |
+
+> **关键边界**：网页端前端（`platform`）本身**不是**正式发行授权方，也不能直接审批、覆盖或修复底层正式 Release；大批量正式发行包由下文独立的 `release-workflows` 流水线受控编排。
+
+## 五、确定性数据库发行流水线（`release-workflows`）
+
+面向大规模、可复现的数据库版本发行（如向公开目录、LCDN 或离线归档提供完整数据库包），TianGong 采用一套独立的本地确定性工作台 **`release-workflows`**，分为五个顺序衔接、互不越权的子工作流：
+
+```text
+1. Calculation（计算取证）
+   运行 ResultSet、Closure 检查与计算任务 -> 下载并按 SHA-256 核验 Calculation Bundle
+        │
+        ▼
+2. Result Materialization（结果物化）
+   只消费已验证的 Bundle，在本地将数值转化为标准 TIDAS 数据集 R(P) 与 M(P)
+   （不改原始 U(P)、不重新求解、不读可变 latest）
+        │
+        ▼
+3. Release Candidate（不可变候选包）
+   补齐 LCIA 方法引用的精确基本流依赖 -> 全量 TIDAS / eILCD 校验与解压回读
+   -> 冻结不可变 Candidate（配对 .7z + HDF5 或传统四包 ZIP）
+        │                        │
+        │                        └──▶ 可选分支：Dataset Transformation（确定性聚合加工）
+        │                             • 单元过程聚合 -> 旧结果失效，须回第 1 步重算
+        │                             • 结果过程聚合 -> 产出独立 Derived Result -> 经 materialize derived 重新冻结新 Candidate
+        ▼
+4. Publication（计划、审批与受控写入）
+   选择发布子集 -> 检查远端目标 -> 绑定精确计划哈希与 manager 声明审批
+   -> 普通对象写入 state_code = 100；Result Process 经专用命令直接写入隔离态 state_code = 120
+        │
+        ▼
+5. Independent Readback（独立回读验收）
+   发起全新查询核对每条记录的规范哈希、存储字节哈希、状态码与在线 manager 权限
+   （可选：执行 Portal LCIA 投影的发布 -> 定稿 -> 独立公开验证）
+```
+
+其中有三条面向数据质量与安全的硬约束，值得团队重点关注：
+
+- **构建出包 ≠ 批准发布**：`Release Candidate` 成功构建并全部通过 TIDAS/eILCD 校验后，仍明确标记为未授权发布；任何内容修订都必须生成全新 Candidate，严禁原地篡改旧包。
+- **失败绝不静默跳过**：若打包校验发现损坏数据，流水线会完整保留失败现场，并通过 `failure analyze → failure review（生成多表 Excel 与 SVG 预览）→ failure decide` 计算完整的反向依赖影响范围，只有经人工核对并绑定精确报告哈希确认后，才允许排除问题集重建新 Candidate。
+- **传输返回 `OK` ≠ 发布完成**：由于远端发布跨越多个独立请求，工作流记录只追加事件链支持断点续传，**必须等独立的 `readback verify` 全部通过并生成不可变回读回执，才算一次正式发行真正完成**。关于各类生成产物的内部结构与信任边界，详见[生成数据与发布制品](/zh/docs/database/generated-data/)。
+
+## 六、数据生产全链路角色与权限速查
+
+切勿把平台上的各类角色当成一条上下级直线；同一账号可以在不同维度上拥有不同组合（完整空间矩阵见[权限与数据空间矩阵](/zh/docs/user-guide/permissions-and-data-scopes/)）：
+
+| 角色维度 | 典型职责 | 能做什么 | 不能代替什么 |
+| --- | --- | --- | --- |
+| **数据编制者 / 提交者** | 采集数据、在“我的数据”建过程/模型、自检、提交审核与修订 | 编辑个人草稿、导入导出 ZIP、贡献给团队、发起审核 | 不能自行将草稿直接设为开放数据 `100` |
+| **团队角色（`owner` / `admin` / `member`）** | 组织项目协作、管理团队成员与共享团队数据 | 在团队内共享与复用数据、邀请成员 | **不自动具备**平台数据审核权或数据处理权 |
+| **审核角色（`review-admin` / `review-member`）** | 分配审核任务、填写专家意见、决定整单通过或驳回 | 把合规记录从 `20` 放行到开放数据 `100` 或退回修订 | 不负责构建开放 LCIA 计算包或执行 Release 发行 |
+| **数据产品经理（`data_product_manager`）** | 运营**数据处理**工作区与正式结果发布审批 | 执行闭合检查、构建/预览 Calculation Bundle、发布开放 LCIA 结果集、签署 Result Process `120` 发行声明 | 不等同于系统 `admin`，也不自动授予审核员权限 |
+| **系统角色（`owner` / `admin` / `member`）** | 维护平台级展示配置、基础单位组/流属性与系统成员 | 管理系统管理工作区与基础标准配置 | 不替代业务审核决策或数据产品经理签发权 |
+
+## 下一步阅读
+
+- 弄清模型保存、Calculation Bundle、`U(P)/R(P)/M(P)`、`.7z`/HDF5 与 `state_code = 120` 各自是什么、不是什么：[生成数据与发布制品](/zh/docs/database/generated-data/)
+- 回到数据库总览，查看 6 类数据对象、25 项内置 LCIA 方法与 4 步选数路径：[数据库总览](/zh/docs/database/overview/)
+- 查阅版本号规则、生命周期状态码、许可矩阵与标准引用模板：[版本、许可与引用](/zh/docs/database/versions-citation/)
+- 如需通过外部软件拉取正式发行的 ILCD 数据包，可访问[天工生命周期数据网络（LCDN）](https://lcdn.tiangong.earth/)。

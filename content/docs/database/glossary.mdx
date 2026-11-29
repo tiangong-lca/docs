@@ -1,0 +1,66 @@
+---
+title: "核心术语与概念对照"
+description: "按主题速查 TianGong LCA、TIDAS 与主流 LCA 数据库的常用术语、状态码、诊断标识与核心概念，并直达各专题深度页面及外部权威标准。"
+---
+
+阅读生命周期数据库文档、计算诊断或跨库报告时，常会同时遇到平台专属概念（如 `state_code = 120`、`split_by_process_volume`）与国际标准术语（如定量参考、基本流、Cut-off）。本页按五大主题提供一站式速查表，并直连对应深度说明。
+
+## 一、数据对象与唯一标识
+
+| 术语 / 记号 | 含义说明 | 深入阅读 |
+| --- | --- | --- |
+| **单元过程 `U(P)`（Unit Process）** | 仅记录某一道工序自身直接投入与直接排放的原始过程数据集 | [数据库总览](/zh/docs/database/overview/) |
+| **结果过程 `R(P)`（Result Process）** | 将上游供应链一并求解后得到的汇总清单（LCI）及可选环境影响（LCIA）过程 | [生成数据与发布制品](/zh/docs/database/generated-data/) |
+| **生命周期模型 `M(P)`（Lifecycle Model）** | 描述多个过程如何连接起来交付功能单位的产品系统装配图；本身不直接存放 LCIA 指标 | [平台建模与计算约定](/zh/docs/database/modeling/) |
+| **流（Flow）** | 统一标识物料、能源、废物与排放的字典对象，分为产品流、废物流（技术圈）、基本流（生物圈）与其他流（说明性） | [数据库总览](/zh/docs/database/overview/) |
+| **`UUID@version`** | TianGong 与 [TIDAS](https://tidas.tiangong.earth/) 的精确身份标识二元组（如 `<uuid>@01.01.000`）；同名或同 UUID 不同版本不自动等价 | [版本、许可与引用](/zh/docs/database/versions-citation/) |
+| **`common:permanentDataSetURI`** | 按对象类型生成的 LCDN 风格永久数据集标识地址；TianGong 目前不自动为单条数据集铸造 DOI | [版本、许可与引用](/zh/docs/database/versions-citation/) |
+| **确定性 `UUIDv5`** | 发布物化时由 `(源 Process UUID, 参考 Flow UUID)` 派生的稳定业务身份，确保重复物化不换 UUID | [生成数据与发布制品](/zh/docs/database/generated-data/) |
+
+## 二、建模、分配与矩阵计算
+
+| 术语 / 记号 | 含义说明 | 深入阅读 |
+| --- | --- | --- |
+| **定量参考（Quantitative Reference）** | 定义单份过程清单计量基准的产品输出或废物处理输入；自动供应路由只接受定量参考端口 | [平台建模与计算约定](/zh/docs/database/modeling/) |
+| **功能单位（Functional Unit）** | 研究最终要交付的产品或服务及其目标规模，决定模型最终需求向量 `y` | [平台建模与计算约定](/zh/docs/database/modeling/) |
+| **活动量（Activity Level）** | 求解 `(I − A)x = y` 得到的各活动累计运行规模，同时满足内部供应链循环和最终需求 | [平台建模与计算约定](/zh/docs/database/modeling/) |
+| **`@multiplicationFactor`** | 标准计算图中单个 `processInstance` 的整份清单缩放倍率，等于 `x / q` | [平台建模与计算约定](/zh/docs/database/modeling/) |
+| **分配（Allocation）** | 确定多产品过程投入与排放归属的方法，支持标准目标分配（逐交换，总和 `100%`）与旧式统一分配 | [平台建模与计算约定](/zh/docs/database/modeling/) |
+| **`primary` / `secondary` / `allocated`** | 模型保存时的三类过程存储角色：`primary` 为主产品结果、`secondary` 为模型内其他产品结果（非工艺副产品）、`allocated` 为内部计算依赖 | [生成数据与发布制品](/zh/docs/database/generated-data/) |
+| **`meanAmount` vs `resultingAmount`** | 常规源过程统一按 `meanAmount` 参与计算；正式发布归档的只读结果过程展示其冻结的 `resultingAmount` | [平台建模与计算约定](/zh/docs/database/modeling/) |
+
+## 三、供应连接、边界策略与诊断码
+
+| 术语 / 记号 | 含义说明 | 深入阅读 |
+| --- | --- | --- |
+| **隐式区域供应组合** | 计算快照中为未显式连线的技术圈需求自动匹配上游参考过程的路由策略；不持久化为 `market` 数据集 | [供应连接与市场机制](/zh/docs/database/supply-markets/) |
+| **`split_by_process_volume`** | 求解器默认的多供应方加权规则：防重算检查 → 同 `model_id` 硬过滤 → 供应区域锚点 → 5 级地理阶梯 → 层级内按年产量加权 | [供应连接与市场机制](/zh/docs/database/supply-markets/) |
+| **`1.0` 回退权重** | 命中地理层级内某候选缺少有效正值年产量时的兜底正权重；不是产量等于 1 的声明，会在诊断中单独计数 | [供应连接与市场机制](/zh/docs/database/supply-markets/) |
+| **`MULTIPLE_PROVIDERS`** | 模型画布编辑器报错：同一过程的同一输入流手动连向了多个不同上游过程 | [供应连接与市场机制](/zh/docs/database/supply-markets/) |
+| **`rejected_non_reference_only`** | 求解诊断：存在同流输出候选，但全是非参考副产品，没有任何过程将其设为定量参考输出 | [供应连接与市场机制](/zh/docs/database/supply-markets/) |
+| **`lineage_overlap_requires_binding`** | 求解诊断：同一生命周期模型的结果过程与其组成过程（或旧版本）同时命中且缺少精确绑定依据，系统主动中止该边防重算 | [供应连接与市场机制](/zh/docs/database/supply-markets/) |
+| **边界策略（`closed` / `open` / `cutoff`）** | 对找不到合格供应方的未闭合边如何处理：`closed`（默认阻止就绪）、`open`（留在边界外）、`cutoff`（显式截断并输出逐边证据，Scope Closure 固定采用） | [供应连接与市场机制](/zh/docs/database/supply-markets/) |
+
+## 四、生命周期状态、生成制品与信任边界
+
+| 术语 / 记号 | 含义说明 | 深入阅读 |
+| --- | --- | --- |
+| **`state_code` 状态码** | 平台数据库运行权限与准入真相：`0` 草稿、`20` 审核中、`100` 开放数据（公开计算唯一准入态）、`120` 隔离归档结果过程、`200` 商业数据元信息、`-1` 精选示例 | [版本、许可与引用](/zh/docs/database/versions-citation/) |
+| **`common:workflowAndPublicationStatus`** | TIDAS/ILCD JSON 内的书目出版元数据，不等同于平台运行权限状态 `state_code` | [版本、许可与引用](/zh/docs/database/versions-citation/) |
+| **`data_product_manager`** | 拥有**数据处理**工作区操作权与正式结果发布签发权的专门角色，独立于团队管理员、审核员与系统管理员 | [数据生产与发布流水线](/zh/docs/database/production/) |
+| **Calculation Bundle** | Worker 在数据处理工作区生成的私有计算包（`tiangong.calculation-bundle.v1/v2`），含全量 LCI、25 项 LCIA 与覆盖率证据 | [生成数据与发布制品](/zh/docs/database/generated-data/) |
+| **`resolved-one-hop-aggregated-background.v1`** | 正式发布物化 `M(P)` 的生成策略：显式连接 `U(P)` 与直接背景聚合结果 `R(Q)`，不递归展开 `M(Q)` | [生成数据与发布制品](/zh/docs/database/generated-data/) |
+| **Derived Result** | 由多个已发布结果过程经确定性加权聚合得到的独立派生结果，保留父结果血缘且不伪造 `M(P)` | [生成数据与发布制品](/zh/docs/database/generated-data/) |
+| **Release Candidate** | 经全量 TIDAS/eILCD 校验与解压回读的不可变发行候选包（配对 `.7z` + HDF5 或四包 ZIP），构建完成不等于授权发布 | [数据生产与发布流水线](/zh/docs/database/production/) |
+| **双哈希域（`canonicalContentHash` / `contentSha256`）** | 发布回读分别核验规范 JSON 内容哈希与数据库实际存储 UTF-8 字节哈希，两者严格分离 | [生成数据与发布制品](/zh/docs/database/generated-data/) |
+| **`managerAttestation`** | 授权数据产品经理签署的发行范围声明（明确标注 `lineage: not_machine_verified`），区别于机器字节校验与第三方科学认证 | [生成数据与发布制品](/zh/docs/database/generated-data/) |
+
+## 五、质量、环境影响与跨库生态
+
+| 术语 / 记号 | 含义说明 | 深入阅读 |
+| --- | --- | --- |
+| **25 项内置静态 LCIA 方法包** | 平台与 Worker 共享的 SHA-256 锁定方法包（`lcia.static_cache_bundle.v1`），非区域化默认口径，覆盖 12 大影响域 | [数据库总览](/zh/docs/database/overview/)、[LCIA 计算与结果查看](/zh/docs/user-guide/lcia/) |
+| **覆盖不完整（Incomplete Coverage）** | 基本流按精确 `(UUID, version, direction)` 未匹配到表征因子时的显式提示，绝不静默按 `0` 影响计算 | [LCIA 计算与结果查看](/zh/docs/user-guide/lcia/) |
+| **7 项 TIDAS 数据质量指标（DQI）** | 技术、时间、地理代表性、完整性、精确度、方法适宜性与一致性、综合质量（五级定性评定） | [数据库总览](/zh/docs/database/overview/) |
+| **ecoinvent `market activity` 与四大系统模型** | ecoinvent v3 预先编制的显式市场过程（含进口、运输、损耗）与 Cut-off / Cut-off EN15804 / APOS / Consequential 四套命名系统模型 | [跨库比较与格式互通](/zh/docs/database/comparison/) |
+| **TIDAS / ILCD / LCDN / PCR / 知识库** | [TIDAS](https://tidas.tiangong.earth/) 管数据规范；[LCDN](https://lcdn.tiangong.earth/) 管 ILCD 节点分发；[PCR](https://pcr.tiangong.earth/zh/) 管品类规则；[天工 LCA 知识库](https://prism.tiangong.earth/zh/docs/book/lca-database-landscape-and-history/)管一般方法论 | [跨库比较与格式互通](/zh/docs/database/comparison/) |

@@ -42,12 +42,16 @@ The **User Guide** is the core reference for daily work on TianGong LCA. Recomme
 
 ## Database & Methodology
 
-The **Database & Methodology** section documents the TianGong LCA database itself, its calculation-time supply routing conventions, and its usage boundaries:
+The **Database & Methodology** section is a one-stop guide to TianGong LCA database composition, production and release workflows, modeling rules, and usage boundaries:
 
-- **[Database Overview](/en/docs/database/overview/)**: Understand dataset types, data spaces, live public catalog coverage, open vs. commercial boundaries, and LCDN distribution.
+- **[Database Overview](/en/docs/database/overview/)**: Understand the six object types, 25 built-in LCIA methods, four data spaces, live public catalog coverage, and data quality boundaries.
+- **[Data Production & Release Pipeline](/en/docs/database/production/)**: Follow datasets from collection and web/CLI/Foundry authoring through Data Check, multi-role review (`0→20→100`), the Data Processing workspace, and deterministic Releases.
+- **[Platform Modeling & Calculation Conventions](/en/docs/database/modeling/)**: Learn linear scaling, multi-product allocation, `(I − A)x = y` matrix solving with feedback loops, and Primary vs. Other Product Results.
 - **[Supply Linking & Market Mechanism](/en/docs/database/supply-markets/)**: Learn why TianGong has no ecoinvent-style `market` datasets, how the implicit regional supply mix routes unlinked inputs, and when to model explicitly.
-- **[Versions, Licensing & Citation](/en/docs/database/versions-citation/)**: Review `(UUID, version)` semantics, permanent URIs, publication states, licensing boundaries, and citation formats.
+- **[Generated Data & Release Artifacts](/en/docs/database/generated-data/)**: Distinguish Solver Snapshots, Model Save outputs, Calculation Bundles, `U(P)/R(P)/M(P)` materialization, `.7z`/HDF5 archives, and `state_code = 120` readback.
+- **[Versions, Licensing & Citation](/en/docs/database/versions-citation/)**: Review `(UUID, version)` semantics, permanent URIs, lifecycle states, the five-type licensing matrix, and four ready-to-use citation templates.
 - **[Cross-Database Comparison & Interoperability](/en/docs/database/comparison/)**: Compare TianGong with ecoinvent, ILCD/EF, USLCI, BAFU, and AGRIBALYSE, and check format conversion and comparability limits.
+- **[Core Terminology & Glossary](/en/docs/database/glossary/)**: Look up TianGong, TIDAS, and international LCA terms, state codes, and diagnostic signals in one place.
 
 ## Data Collection
 
