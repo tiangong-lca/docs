@@ -1,0 +1,173 @@
+---
+title: "Conventions de modélisation et de calcul"
+description: "Référence complète des règles de calcul de TianGong LCA : huit objets de base, mise à l'échelle linéaire et cumul des demandes, allocation multi-produits avec exemple chiffré, résolution matricielle (I − A)x = y avec boucles de rétroaction, résultats produit principal vs autres produits et trois représentations du modèle."
+---
+
+Lorsque vous placez des processus sur le canevas TianGong LCA, reliez leurs échanges et cliquez sur **Enregistrer**, la plateforme renvoie en quelques secondes un inventaire complet et 25 indicateurs d'impact. **Comment ces calculs fonctionnent-ils exactement ? Comment les processus multi-produits sont-ils alloués ? Comment convergent les boucles de recyclage ? Quelle différence existe-t-il entre le résultat principal et les autres résultats de produits ?**
+
+Cette page expose clairement les conventions de modélisation et les équations de TianGong LCA à l'aide d'exemples chiffrés pas à pas.
+
+> **En un coup d'œil**
+>
+> - **Mise à l'échelle linéaire pilotée par la demande** : chaque processus est défini pour sa quantité de référence quantitative. Le modèle traduit l'unité fonctionnelle en demande finale `y`, résout `(I − A)x = y` (boucles comprises), puis calcule les flux élémentaires `g = Bx` et les impacts `h = Cg`.
+> - **L'allocation précède la résolution des demandes** : un processus multi-produits doit déclarer ses clés d'allocation avant d'entrer dans les équations ; le moteur n'invente jamais de parts pour des coproduits non alloués.
+> - **Règles numériques exactes** : les processus unitaires sources utilisent `meanAmount` ; la LCIA repose sur le paquet statique de 25 méthodes scellé par SHA-256 (profil global par défaut) avec appariement strict `(UUID de flux, version, direction)` — un facteur manquant signale une couverture incomplète tandis qu'un facteur explicite `0` reste un zéro valide.
+
+## 1. Les huit objets fondamentaux d'un modèle
+
+| Objet clé | Signification concrète | Exemple courant |
+| --- | --- | --- |
+| **Flux (Flow)** | Objet échangé doté d'un UUID, d'une version et d'une propriété de mesure | Ammoniac, électricité industrielle, CO₂ émis dans l'air |
+| **Processus (Process)** | Inventaire entrées/sorties mesuré à une échelle de référence fixe | Matières, énergie et émissions pour produire `100 kg` |
+| **Instance de processus** | Une utilisation particulière d'un processus versionné dans un modèle | Deux ateliers du canevas référençant chacun le même procédé électrique |
+| **Échange (Exchange)** | Une ligne d'entrée ou de sortie d'un processus | Entrée `50 kg` matière première ; Sortie `100 kg` produit |
+| **Connexion (Connection)** | Indique quel processus amont fournit une entrée aval | Sortie ammoniac de la synthèse reliée à l'entrée ammoniac d'un engrais |
+| **Référence quantitative** | Produit sortant ou service entrant de traitement qui fixe l'échelle | Sortie `100 kg` produit, ou entrée traitement `1 kg` déchet |
+| **Unité fonctionnelle** | Produit ou service final et quantité cible de l'étude | Fournir `1 tonne` de méthanol conforme |
+| **Niveau d'activité** | Volume cumulé d'exécution d'un processus pour livrer l'unité fonctionnelle | Appeler `100×` un processus de `100 kg` pour obtenir `10 000 kg` |
+
+> Chaque processus, flux et référence porte une version précise ; plusieurs instances d'un même processus sur le canevas participent de manière indépendante au calcul.
+
+## 2. Mise à l'échelle linéaire, cumul des demandes et frontières
+
+### 1. Facteur d'échelle d'un processus
+
+Si un processus a pour référence **`100 kg` de produit** (`50 kg` de matière première, `20 kg` de CO₂) et que l'étude requiert `10 000 kg` :
+
+```text
+Facteur d'échelle = Quantité requise / Quantité de référence
+                  = 10 000 / 100 = 100
+```
+
+Tous les échanges sont multipliés par `100` : `5 000 kg` de matière première et `2 000 kg` de CO₂.
+
+### 2. Multiples consommateurs et règles du canevas
+
+- **Règle de connexion** : sur le canevas, une entrée donnée ne peut être reliée explicitement qu'à **un seul** fournisseur amont (plusieurs déclenchent `MULTIPLE_PROVIDERS` ; voir [Liaison d'approvisionnement et mécanisme de marché](/fr/docs/database/supply-markets/) et [FAQ Modélisation du système](/fr/docs/faq/system-models/)). En revanche, **une même sortie produit peut alimenter plusieurs consommateurs aval**.
+- **Addition des demandes** : lorsqu'un produit sert plusieurs étapes aval et/ou la demande finale :
+
+```text
+Quantité totale à fournir = Demande consommateur A + Demande consommateur B + Demande finale directe
+```
+
+### 3. Demande finale, demande intermédiaire, frontière et traitement de déchets
+
+- **Demande finale vs intermédiaire** : pour une unité fonctionnelle de `500 kg` de produit fini, ces `500 kg` forment la **demande finale** ; l'ammoniac, l'électricité et le transport nécessaires en amont constituent des **demandes intermédiaires**.
+- **Frontière du système** : les livraisons internes reliées s'annulent par paires. Les **échanges technosphériques non reliés** subsistent à la frontière du modèle, et les **flux élémentaires** restent comme prélèvements et émissions.
+- **Processus de traitement à référence en entrée** : un incinérateur ou centre de recyclage définit généralement sa référence quantitative en **entrée** (ex. réception de `1 kg` de déchet). Ses consommations, émissions et matières valorisées se mettent à l'échelle de la masse traitée.
+
+## 3. Processus multi-produits et allocation (exemple chiffré)
+
+Lorsqu'un processus génère plusieurs produits (P et Q), l'allocation répartit les intrants et émissions entre eux. Avec la production de référence `q_p`, la quantité d'échange `b_e` et la part décimale `α_(e,p)` (ex. `80 % = 0,8`) :
+
+```text
+Échange unitaire pour le produit p = b_e × α_(e,p) / q_p
+```
+
+### Deux modes d'allocation pris en charge
+
+1. **Allocation ciblée par échange (recommandée)** :
+   - Pour chaque échange doté d'une allocation, la somme des parts déclarées doit égaler **`100 %`** (`1,0`) ; les produits absents reçoivent `0 %`.
+   - Tout échange sans aucune déclaration d'allocation est affecté à `100 %` au **produit de référence quantitatif** (`0 %` aux autres produits).
+   - Si le processus ne comporte aucune allocation, seul son produit de référence est calculable ; relier un coproduit non-référence exige d'abord d'ajouter l'allocation dans le processus source.
+2. **Allocation uniforme historique (parts déclarées sur les sorties produits)** :
+   - Lorsque les parts déclarées totalisent `100 %`, les coproduits non mentionnés reçoivent `0 %` (leur inventaire unitaire ne conserve que leur propre sortie).
+   - Si des coproduits déclarent des parts alors que la sortie de référence reste vide, renseignez explicitement la part du produit de référence (même `0 %`) afin d'obtenir un total de `100 %`.
+
+### Exemple complet : coproduits P et Q (répartition 80 % / 20 %)
+
+Un processus délivre `100 kg` de P et `20 kg` de Q en consommant `50 kg` de matière première et en émettant `100 kg` de CO₂, alloués à **80 % à P et 20 % à Q** :
+
+| Inventaire mono-produit alloué | Sortie de référence | Matière première (`b × α / q`) | Émission CO₂ (`b × α / q`) |
+| --- | --- | --- | --- |
+| **Inventaire unitaire P** | `1 kg P` | `50 × 0,8 / 100 = 0,4 kg` | `100 × 0,8 / 100 = 0,8 kg` |
+| **Inventaire unitaire Q** | `1 kg Q` | `50 × 0,2 / 20 = 0,5 kg` | `100 × 0,2 / 20 = 1,0 kg` |
+
+Selon la combinaison de demandes aval :
+
+| Demande P | Demande Q | Matière première totale | Émission CO₂ totale |
+| --- | --- | --- | --- |
+| `100 kg` | `10 kg` | `100×0,4 + 10×0,5 = 45 kg` | `100×0,8 + 10×1,0 = 90 kg` |
+| `100 kg` | `20 kg` | `100×0,4 + 20×0,5 = 50 kg` | `100×0,8 + 20×1,0 = 100 kg` |
+| `100 kg` | `30 kg` | `100×0,4 + 30×0,5 = 55 kg` | `100×0,8 + 30×1,0 = 110 kg` |
+
+> La multifonctionnalité peut aussi être traitée par subdivision ou extension de système ; les équations de la plateforme supposent des inventaires mono-produits déjà attribués. Pour l'arrière-plan méthodologique, consultez la [base de connaissances TianGong LCA (anglais)](https://prism.tiangong.earth/en/docs/book/lca-database-landscape-and-history/).
+
+## 4. Calcul matriciel, boucles de rétroaction et LCIA
+
+### 1. Équations matricielles fondamentales
+
+Chaque activité mono-produit étant normalisée à 1 unité de sortie de référence (vecteur d'activité `x`, matrice technologique `A`, demande finale `y`, matrice biosphérique `B`, matrice de caractérisation `C`) :
+
+```text
+1. Résoudre les niveaux d'activité :   (I − A) x = y
+2. Agréger les flux élémentaires :     g = B x
+3. Calculer les impacts :              h = C g
+```
+
+### 2. Exemple de boucle de recyclage interne
+
+Les boucles d'autoconsommation ou d'approvisionnement mutuel sont résolues simultanément. Si produire `1` unité consomme `0,2` unité de ce même produit en interne pour une demande finale `y = 1` :
+
+```text
+x = 0,2 x + 1
+0,8 x = 1
+x = 1,25
+```
+
+L'activité totale vaut **`1,25`** unité : **`0,25`** tourne en boucle interne et **`1,0`** couvre la demande finale. Toute activité non sollicitée par l'unité fonctionnelle reçoit une activité nulle (`0`).
+
+### 3. Base numérique et appariement LCIA
+
+- **Quantité calculée** : les processus unitaires sources calculent à partir de **`meanAmount`** (`resultingAmount` reste conservé comme preuve ; les processus de résultat publiés affichent leur `resultingAmount` figé).
+- **Paquet statique de 25 méthodes et appariement exact** : frontend et Worker partagent le même paquet scellé par SHA-256 (`lcia.static_cache_bundle.v1`, profil global par défaut ; voir [Vue d'ensemble de la base de données](/fr/docs/database/overview/)). Les facteurs s'apparient exactement sur **`(method_id, method_version, flow_uuid, flow_version, direction)`**, sans rapprochement flou ni addition de variantes régionales.
+- **Facteur manquant vs zéro explicite** : un flux non caractérisé apparaît comme **couverture incomplète** (jamais zéro silencieux) ; un facteur explicite fini égal à `0` reste un zéro numérique valide. Valeurs non finies ou écart de hachage bloquent tout affichage numérique non fiable (voir [Calcul LCIA et résultats](/fr/docs/user-guide/lcia/)).
+
+## 5. Résultat du produit principal vs autres résultats de produits
+
+Après enregistrement, l'onglet **Résultats du modèle** distingue deux zones (voir [Données générées et artefacts de publication](/fr/docs/database/generated-data/) et [Enregistrer et réutiliser les résultats de modèle](/fr/docs/overview/data-relationships/)) :
+
+- **Produit principal (`primary`)** : correspond au processus de référence, à l'échange de référence et à la quantité cible du modèle ; il pilote les niveaux d'activité et facteurs d'échelle principaux.
+- **Autres produits (`secondary`)** : couvre chaque autre produit admissible du modèle (intermédiaire, de frontière ou isolé), qu'il soit relié en aval ou non. Chacun est résolu avec son propre vecteur de demande à sa **quantité de référence source** (boucles incluses), sans modifier le modèle principal et **sans normalisation silencieuse à `1`**.
+- **Processus unitaires alloués (`allocated`)** : dépendances de calcul internes issues des nœuds multi-produits, exclues des listes de résultats synthétiques.
+- **Frontières non développées explicites** : les intrants externes non reliés demeurent à la frontière (un résultat ne prétend jamais couvrir automatiquement tout le berceau à la tombe).
+
+## 6. Trois représentations d'un modèle et discipline d'enregistrement
+
+Dans [TIDAS](https://tidas.tiangong.earth/fr/) et sur la plateforme, chaque modèle de cycle de vie articule trois vues liées :
+
+| Représentation | Support | Contenu | Rôle |
+| --- | --- | --- | --- |
+| **Graphe d'édition** | `json_tg.xflow` | Disposition visuelle, références aux versions sources, liens manuels, cible de référence | Modélisation et édition |
+| **Graphe de calcul** | `LifecycleModel` standard | `processInstance` mono-produit, liaisons d'approvisionnement et `@multiplicationFactor = x / q` | Calcul matriciel et échange normalisé |
+| **Inventaire résultat** | `Process` de résultat (`R(P)`) | Entrées, émissions et impacts cumulés pour l'unité fonctionnelle | Consultation, comparaison et réutilisation amont |
+
+> **Exemple `@multiplicationFactor`** : pour fournir `100 kg`, un processus référencé de `q = 1 kg` porte `@multiplicationFactor = 100 / 1 = 100`, tandis qu'un processus de `q = 100 kg` porte `@multiplicationFactor = 100 / 100 = 1` — les flux physiques réels sont identiques.
+
+### Chaîne de calcul et d'enregistrement en dix étapes
+
+```text
+1. Éditer nœuds et connexions sur le canevas
+   → 2. Définir le produit de référence et l'unité fonctionnelle
+   → 3. Charger les versions exactes des processus et flux
+   → 4. Appliquer l'allocation pour obtenir des inventaires mono-produits
+   → 5. Construire la matrice technologique A et la demande finale y
+   → 6. Résoudre les niveaux d'activité x (boucles comprises)
+   → 7. Agréger les flux frontières et élémentaires (g = B x)
+   → 8. Calculer les impacts h = C g sur les 25 méthodes et vérifier la couverture
+   → 9. Générer les processInstance et @multiplicationFactor
+   → 10. Enregistrer le modèle et les résultats principal / autres produits
+```
+
+### Quatre réflexes pratiques au quotidien
+
+1. **Vérifier contrôle uniquement l'état en cours d'édition** : la soumission en revue exige d'abord un **Enregistrement** réussi — elle n'enregistre ni ne recalcule jamais implicitement.
+2. **Corriger les allocations manquantes à la source** : si un coproduit non-référence bloque le calcul, complétez l'allocation dans le processus source, mettez à jour la version référencée dans le modèle et enregistrez à nouveau.
+3. **Un échec de recalcul préserve l'état précédent** : les derniers résultats enregistrés restent intacts tant qu'un nouveau calcul n'a pas réussi.
+4. **Mettre en pratique sur l'étude de cas** : consultez [Modélisation du système partiellement terminé](/fr/docs/data-collection/case-introduction/model-building/) pour un exemple complet.
+
+## Poursuivre la lecture
+
+- Comprendre comment les intrants technosphériques non reliés sont routés dans le solveur : [Liaison d'approvisionnement et mécanisme de marché](/fr/docs/database/supply-markets/)
+- Distinguer sorties de modèle, Calculation Bundles et artefacts de Release : [Données générées et artefacts de publication](/fr/docs/database/generated-data/)
+- Retrouver tous les termes clés TianGong, TIDAS et ACV au même endroit : [Glossaire et repères terminologiques](/fr/docs/database/glossary/)

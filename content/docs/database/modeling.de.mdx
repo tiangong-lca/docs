@@ -1,0 +1,173 @@
+---
+title: "Modellierungs- und Berechnungskonventionen"
+description: "Vollständige Referenz zu den Rechenregeln von TianGong LCA: die acht Grundobjekte, lineare Skalierung und Bedarfsaddition, Mehrprodukt-Allokation mit vollständigem Rechenbeispiel, Matrixlösung (I − A)x = y mit Rückkopplungsschleifen, Haupt- vs. weitere Produktergebnisse und drei Modelldarstellungen."
+---
+
+Wenn Sie auf der TianGong-LCA-Arbeitsfläche Prozesse platzieren, verbinden und auf **Speichern** klicken, liefert die Plattform binnen Sekunden eine vollständige Sachbilanz samt 25 Umweltwirkungsindikatoren. **Wie genau rechnet die Engine dahinter? Wie werden Mehrproduktprozesse allokiert? Wie konvergieren geschlossene Recycling-Kreisläufe? Und worin unterscheiden sich Hauptprodukt- und weitere Produktergebnisse?**
+
+Diese Seite macht die internen Modellierungs- und Berechnungskonventionen von TianGong LCA anhand konkreter Rechenbeispiele transparent.
+
+> **Auf einen Blick**
+>
+> - **Produktnachfragegetriebene lineare Skalierung**: Jeder Prozess ist auf seinen quantitativen Referenzfluss bezogen. Das Modell übersetzt die funktionelle Einheit in den Endnachfragevektor `y`, löst `(I − A)x = y` (einschließlich Rückkopplungsschleifen) und berechnet anschließend Sachbilanz `g = Bx` sowie Wirkungen `h = Cg`.
+> - **Allokation vor Bedarfsrechnung**: Mehrproduktprozesse benötigen eindeutige Allokationsregeln, bevor sie in die Nachfragegleichungen eingehen; fehlende Anteile für nicht-referenzielle Koppelprodukte werden niemals geraten.
+> - **Exakte Rechenregeln**: Reguläre Quellprozesse rechnen mit `meanAmount`; LCIA nutzt das SHA-256-gesicherte statische 25-Methoden-Paket mit nicht-regionalisiertem Standardprofil und exaktem Abgleich `(Fluss-UUID, Version, Richtung)` — fehlende Faktoren gelten als unvollständige Abdeckung, explizite endliche Nullwerte bleiben gültige `0`.
+
+## 1. Acht Grundbegriffe im Modell
+
+| Grundbegriff | Bedeutung in der Praxis | Beispiel |
+| --- | --- | --- |
+| **Fluss (Flow)** | Austauschobjekt mit fester UUID, Version und Flusseigenschaft | Ammoniak, Industriestrom, CO₂-Emission in Luft |
+| **Prozess (Process)** | Input-/Output-Sachbilanz bezogen auf eine feste Referenzmenge | Rohstoffe, Energie und Emissionen für `100 kg` Produkt |
+| **Prozessinstanz** | Konkrete Verwendung einer bestimmten Prozessversion im Modell | Zwei Anlagenknoten nutzen jeweils denselben Stromprozess |
+| **Austausch (Exchange)** | Einzelner Input- oder Output-Eintrag eines Prozesses | Input `50 kg` Rohstoff; Output `100 kg` Produkt |
+| **Verbindung (Connection)** | Legt fest, welcher vorgelagerte Prozess einen Input liefert | Ammoniak-Output der Synthese speist Ammoniak-Input der Düngeranlage |
+| **Quantitativer Referenzfluss** | Produkt-Output oder Behandlungs-Input, der den Maßstab festlegt | Output `100 kg` Produkt oder Behandlungs-Input `1 kg` Abfall |
+| **Funktionelle Einheit** | Endprodukt oder Dienstleistung samt Zielmenge der Studie | Bereitstellung von `1 Tonne` Methanol in Zielspezifikation |
+| **Aktivitätsniveau** | Skalierter Gesamtumfang, in dem ein Prozess benötigt wird | `100`-facher Aufruf eines `100 kg`-Prozesses für `10.000 kg` |
+
+> Jeder Prozess, Fluss und Verweis trägt eine exakte Version; mehrere Instanzen desselben Prozesses auf der Arbeitsfläche rechnen unabhängig voneinander.
+
+## 2. Lineare Skalierung, Bedarfsaddition und Systemgrenzen
+
+### 1. Prozessskalierung
+
+Bezieht sich eine Sachbilanz auf **`100 kg` Produktausstoß** (`50 kg` Rohstoff, `20 kg` CO₂-Emission) und benötigt die Studie `10.000 kg` dieses Produkts, gilt:
+
+```text
+Skalierungsfaktor = Benötigte Produktmenge / Referenzproduktmenge
+                  = 10.000 / 100 = 100
+```
+
+Alle Austausche skalieren einheitlich um Faktor `100`: `5.000 kg` Rohstoff und `2.000 kg` CO₂.
+
+### 2. Mehrere Abnehmer und Verbindungsregeln
+
+- **Regel im Editor**: Jeder Eingabefluss darf auf der Arbeitsfläche nur mit **einem** expliziten vorgelagerten Anbieter verbunden werden (mehrere lösen `MULTIPLE_PROVIDERS` aus; siehe [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/) und [FAQ Systemmodellierung](/de/docs/faq/system-models/)). Umgekehrt kann **ein Produkt-Output beliebig viele nachgelagerte Abnehmer versorgen**.
+- **Additive Nachfrage**: Beliefert ein Produkt mehrere nachgelagerte Stufen und/oder die Endnachfrage:
+
+```text
+Gesamte Liefermenge = Bedarf Abnehmer A + Bedarf Abnehmer B + Direkte Endnachfrage
+```
+
+### 3. Endnachfrage, Zwischenbedarf, Systemgrenze und Entsorgungsprozesse
+
+- **End- vs. Zwischenbedarf**: Bei einer funktionellen Einheit von `500 kg` Endprodukt sind diese `500 kg` die **Endnachfrage**; benötigter Ammoniak, Strom und Transport sind **Zwischenbedarfe**.
+- **Systemgrenze**: Intern verbundene Produktlieferungen heben sich paarweise auf. **Unverknüpfte Technosphären-Austausche** bleiben als Systemgrenzflüsse erhalten; **Elementarflüsse** bleiben als Ressourcenentnahmen und Emissionen stehen.
+- **Entsorgungsprozesse mit Input-Referenz**: Abfallbehandlungs- oder Recyclingprozesse definieren ihren Referenzfluss meist als **Input** (z. B. Annahme von `1 kg` Abfall). Energiebedarf, Emissionen und zurückgewonnene Stoffe skalieren mit der behandelten Menge.
+
+## 3. Mehrproduktprozesse und Allokation (Rechenbeispiel)
+
+Liefert ein Prozess mehrere Produkte (z. B. P und Q), bestimmt die Allokation, welchen Anteil jedes Produkt trägt. Mit Referenzmenge `q_p`, Austauschmenge `b_e` und Dezimalanteil `α_(e,p)` (z. B. `80 % = 0,8`) gilt:
+
+```text
+Austausch je Einheit Produkt p = b_e × α_(e,p) / q_p
+```
+
+### Zwei unterstützte Allokationsformen
+
+1. **Standard-Zielallokation je Austausch (empfohlen)**:
+   - Jeder Austausch mit Allokationsangabe muss über alle genannten Produkte genau **`100 %`** (`1,0`) ergeben; nicht genannte Produkte erhalten `0 %`.
+   - Ein Austausch ganz ohne Allokationsangabe geht zu `100 %` an das **quantitative Referenzprodukt** (`0 %` für übrige Produkte).
+   - Besitzt ein Prozess gar keine Allokationsangaben, unterstützt die Berechnung nur das Referenzprodukt; zum Verknüpfen nicht-referenzieller Koppelprodukte muss die Allokation zuerst im Quellprozess ergänzt werden.
+2. **Klassische einheitliche Allokation (Anteile auf Produktausgängen)**:
+   - Summieren sich die angegebenen Produktanteile auf `100 %`, erhalten nicht aufgeführte Nebenprodukte `0 %` (ihre Einheitsbilanz enthält nur den eigenen Output).
+   - Geben Nebenprodukte Anteile an, während das Referenzprodukt leer bleibt, muss der Anteil des Referenzprodukts explizit eingetragen werden (auch `0 %` zulässig), sodass die Summe `100 %` ergibt.
+
+### Vollständiges Rechenbeispiel: Koppelprodukte P und Q (80 % / 20 %)
+
+Ein Prozess erzeugt `100 kg` Produkt P und `20 kg` Produkt Q bei `50 kg` Rohstoffeinsatz und `100 kg` CO₂-Emission, aufgeteilt **80 % auf P und 20 % auf Q**:
+
+| Allokierte Einzelprodukt-Bilanz | Referenzoutput | Rohstoffeinsatz (`b × α / q`) | CO₂-Emission (`b × α / q`) |
+| --- | --- | --- | --- |
+| **Einheitsbilanz Produkt P** | `1 kg P` | `50 × 0,8 / 100 = 0,4 kg` | `100 × 0,8 / 100 = 0,8 kg` |
+| **Einheitsbilanz Produkt Q** | `1 kg Q` | `50 × 0,2 / 20 = 0,5 kg` | `100 × 0,2 / 20 = 1,0 kg` |
+
+Je nach Nachfragekombination ergeben sich:
+
+| Bedarf P | Bedarf Q | Rohstoffeinsatz gesamt | CO₂-Emission gesamt |
+| --- | --- | --- | --- |
+| `100 kg` | `10 kg` | `100×0,4 + 10×0,5 = 45 kg` | `100×0,8 + 10×1,0 = 90 kg` |
+| `100 kg` | `20 kg` | `100×0,4 + 20×0,5 = 50 kg` | `100×0,8 + 20×1,0 = 100 kg` |
+| `100 kg` | `30 kg` | `100×0,4 + 30×0,5 = 55 kg` | `100×0,8 + 30×1,0 = 110 kg` |
+
+> Multifunktionalität lässt sich auch durch Prozessunterteilung oder Systemerweiterung lösen; die Nachfragegleichungen setzen bereits eindeutig zugeordnete Produktbilanzen voraus. Methodische Hintergründe bietet die [TianGong-LCA-Wissensbasis (Englisch)](https://prism.tiangong.earth/en/docs/book/lca-database-landscape-and-history/).
+
+## 4. Matrixlösung, Rückkopplungsschleifen und LCIA
+
+### 1. Zentrale Matrixgleichungen
+
+Mit auf je 1 Einheit Referenzoutput normierten Einzelprodukt-Aktivitäten (Aktivitätsvektor `x`, Technologiematrix `A`, Endnachfrage `y`, Elementarflussmatrix `B`, Charakterisierungsmatrix `C`):
+
+```text
+1. Aktivitätsniveaus lösen:       (I − A) x = y
+2. Elementarflüsse summieren:     g = B x
+3. Wirkungsindikatoren rechnen:   h = C g
+```
+
+### 2. Rechenbeispiel für eine Rückkopplungsschleife
+
+Kreisläufe mit interner Rückführung oder gegenseitiger Versorgung werden in einem Schritt simultan gelöst. Benötigt `1` Einheit Produkt intern `0,2` Einheiten desselben Produkts bei einer Endnachfrage von `y = 1`:
+
+```text
+x = 0,2 x + 1
+0,8 x = 1
+x = 1,25
+```
+
+Gesamtaktivität ist **`1,25`** Einheiten: **`0,25`** fließen intern zurück, **`1,0`** deckt die Endnachfrage. Nicht angeforderte Knoten erhalten Aktivität `0`.
+
+### 3. Zahlenbasis und LCIA-Zuordnungsregeln
+
+- **Maßgeblicher Mengenwert**: Reguläre Quellprozesse rechnen mit **`meanAmount`** (`resultingAmount` bleibt als Nachweis erhalten; formell veröffentlichte Ergebnisprozesse nutzen ihr eingefrorenes `resultingAmount`).
+- **Statisches 25-Methoden-Paket & exakter Abgleich**: Frontend und Worker teilen dasselbe SHA-256-geprüfte Paket (`lcia.static_cache_bundle.v1`, nicht-regionalisiertes Standardprofil; siehe [Datenbanküberblick](/de/docs/database/overview/)). Faktoren matchen strikt über **`(method_id, method_version, flow_uuid, flow_version, direction)`** — niemals über unscharfe Namen oder Addition regionaler Varianten.
+- **Fehlender Faktor vs. explizite Null**: Ein nicht abgedeckter Fluss wird als **unvollständige Abdeckung** ausgewiesen (nie als stille Null); ein expliziter endlicher Wert `0` bleibt eine gültige `0`. Nicht-endliche Werte oder Hash-Abweichungen blockieren die numerische Anzeige (siehe [LCIA-Berechnung und Ergebnisse](/de/docs/user-guide/lcia/)).
+
+## 5. Hauptprodukt- vs. weitere Produktergebnisse
+
+Nach dem Speichern eines Modells zeigt die Ansicht **Modellergebnisse** zwei Bereiche (Speicherdetails siehe [Generierte Daten & Release-Artefakte](/de/docs/database/generated-data/) und [Modellergebnisse speichern und wiederverwenden](/de/docs/overview/data-relationships/)):
+
+- **Hauptproduktergebnis (`primary`)**: Entspricht Referenzprozess, Referenzaustausch und Zielmenge des Modells und bestimmt dessen Aktivitätsniveaus sowie Skalierungsfaktoren.
+- **Weitere Produktergebnisse (`secondary`)**: Umfassen alle anderen zulässigen Produkte im Modell (Zwischen-, Grenz- und Einzelknoten), unabhängig von nachgelagerten Verbindungen. Jedes wird mit eigenem Bedarfsvektor auf Basis seiner **Quell-Referenzmenge** gelöst — ohne das Hauptmodell zu verändern und **ohne stillschweigende Normierung auf `1`**.
+- **Allokierte Unit-Prozesse (`allocated`)**: Interne Rechenabhängigkeiten aus Mehrproduktknoten, nicht Teil der Ergebnislisten.
+- **Explizite offene Systemgrenzen**: Nicht aufgelöste externe Inputs bleiben an der Grenze stehen (Ergebnisse unterstellen kein vollständiges Cradle-to-Grave).
+
+## 6. Drei Modelldarstellungen und Speicher-/Prüfdisziplin
+
+In [TIDAS](https://tidas.tiangong.earth/de/) und auf der Plattform führt jedes Lebenszyklusmodell drei verbundene Ebenen:
+
+| Darstellung | Datenträger | Inhalt | Zweck |
+| --- | --- | --- | --- |
+| **Bearbeitungsgraph** | `json_tg.xflow` | Knotenlayout, Rohprozess-Versionen, manuelle Verbindungen, Referenzziel | Visuelle Modellierung und Pflege |
+| **Rechengraph** | Standard-`LifecycleModel` | Eindeutige Einzelprodukt-`processInstance`, Lieferkanten und `@multiplicationFactor = x / q` | Matrixberechnung und Standard-Datenaustausch |
+| **Ergebnisbilanz** | Ergebnis-`Process` (`R(P)`) | Summierte Inputs, Emissionen und Wirkungen für die funktionelle Einheit | Auswertung, Vergleich und Weiterverwendung |
+
+> **`@multiplicationFactor`-Beispiel**: Für `100 kg` Bedarf beträgt `@multiplicationFactor` bei `q = 1 kg` genau `100 / 1 = 100` und bei `q = 100 kg` genau `100 / 100 = 1` — beides ergibt identische physische Stoffströme.
+
+### Zehnstufiger Rechen- und Speicherablauf
+
+```text
+1. Knoten und Verbindungen auf der Arbeitsfläche pflegen
+   → 2. Referenzprodukt und funktionelle Einheit festlegen
+   → 3. Exakte Prozess- und Flussversionen laden
+   → 4. Durch Allokation eindeutige Einzelprodukt-Bilanzen bilden
+   → 5. Technologiematrix A und Endnachfragevektor y aufbauen
+   → 6. Aktivitätsniveaus x lösen (inkl. Rückkopplungen)
+   → 7. Grenz- und Elementarflüsse summieren (g = B x)
+   → 8. Wirkungen h = C g über 25 statische Methoden berechnen & Abdeckung prüfen
+   → 9. processInstance-Einträge und @multiplicationFactor erzeugen
+   → 10. Modell sowie Haupt- und weitere Produktergebnisse speichern
+```
+
+### Vier Praxisregeln für den Alltag
+
+1. **Prüfen validiert nur den aktuellen Editorstand**: Vor dem Einreichen zur Prüfung muss zwingend einmal erfolgreich **gespeichert** werden; Einreichen speichert oder rechnet niemals implizit neu.
+2. **Fehlende Koppelprodukt-Allokation an der Quelle beheben**: Meldet die Diagnose ein unallokiertes Nebenprodukt, Allokation im Quellprozess ergänzen, neue Version im Modell referenzieren und erneut speichern.
+3. **Fehlgeschlagene Neuberechnung bewahrt Altstände**: Zuletzt gespeicherte Ergebnisse bleiben erhalten, bis ein neuer Rechenlauf erfolgreich speichert.
+4. **Am Praxisbeispiel üben**: Die [Fallstudie zur teilterminierten Systemmodellierung](/de/docs/data-collection/case-introduction/model-building/) zeigt Verbindungsaufbau und Speichern Schritt für Schritt.
+
+## Weiterführende Seiten
+
+- Wie unverknüpfte Technosphären-Inputs im Solver-Snapshot automatisch geroutet werden: [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/)
+- Unterschied zwischen Modellspeicher-Ergebnissen, Calculation Bundles und offiziellen Releases: [Generierte Daten & Release-Artefakte](/de/docs/database/generated-data/)
+- Kompaktes Nachschlagewerk aller TianGong-, TIDAS- und Ökobilanzbegriffe: [Fachglossar & Begriffsübersicht](/de/docs/database/glossary/)

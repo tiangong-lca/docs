@@ -1,0 +1,122 @@
+---
+title: "Données générées et artefacts de publication"
+description: "Guide complet de chaque artefact produit par TianGong LCA : instantanés du solveur, sorties d'enregistrement de modèle (primary/secondary/allocated), Calculation Bundles, matérialisation U(P)/R(P)/M(P) avec UUIDv5, archives .7z/HDF5, relecture isolée state_code = 120 et trois niveaux de confiance."
+---
+
+Lorsque vous enregistrez un modèle, consultez des résultats LCIA publiés ou téléchargez une édition officielle sur TianGong LCA, vous rencontrez plusieurs artefacts générés par la plateforme : **processus de résultat de modèle, Calculation Bundles, jeux matérialisés `R(P)` / `M(P)` et archives `.7z` ou ZIP.**
+
+Ces artefacts suscitent souvent deux malentendus : croire que la plateforme synthétise dynamiquement de nouveaux jeux de marché à chaque requête, ou confondre une empreinte SHA-256 vérifiée avec une certification scientifique tierce. Cette page clarifie l'origine, la vérification et les limites de chaque artefact — ainsi que ce que TianGong ne génère **pas**.
+
+> **En un coup d'œil**
+>
+> - **Des artefacts de calcul matérialisés, pas une base dynamique à la demande** : TianGong produit des artefacts uniquement lors d'un **enregistrement de modèle, d'un Calculation Bundle, d'une matérialisation de Release ou d'une agrégation explicite** à partir de versions figées — jamais de jeux `market` virtuels ni de processus paramétrés par requête.
+> - **Cinq couches d'artefacts distinctes qui ne se remplacent jamais** : l'instantané du solveur n'est pas persisté ; les sorties de modèle restent dans votre espace ; le Calculation Bundle est un modèle de lecture privé ; les `R(P)` archivés (`state_code = 120`) sont strictement isolés des entrées de modélisation et du vivier automatique de fournisseurs.
+> - **Trois niveaux de confiance indépendants** : intégrité binaire et relecture (SHA-256 / hachage de manifeste) ≠ preuves de calcul et couverture (`lca.calculation_evidence.v2`) ≠ attestation du gestionnaire produit ou certification scientifique ISO/EPD.
+
+## 1. Panorama des cinq couches d'artefacts générés
+
+| Couche d'artefact | Déclencheur | Contenu | Persisté comme jeu de données ? | Consommateur principal |
+| --- | --- | --- | --- | --- |
+| **1. Instantané du solveur** | Résolution matricielle d'arrière-plan | Matrices creuses `A` et `B`, poids de routage et diagnostics de liaison | **Non** (état de calcul ; jamais enregistré comme jeu `market`) | Diagnostics et [Liaison d'approvisionnement et mécanisme de marché](/fr/docs/database/supply-markets/) |
+| **2. Sorties d'enregistrement de modèle** | Clic sur **Enregistrer** dans un modèle | Graphe d'édition `json_tg.xflow`, graphe de calcul avec `@multiplicationFactor`, processus alloués `allocated`, résultats `primary` et `secondary` | **Oui** (conservé avec le modèle dans l'espace actif) | Onglet **Résultats du modèle** et [Enregistrer et réutiliser les résultats de modèle](/fr/docs/overview/data-relationships/) |
+| **3. Calculation Bundle** | Construction par `data_product_manager` dans Traitement des données | Paquet privé (`tiangong.calculation-bundle.v1/v2`) regroupant ICV complet, 25 méthodes LCIA, preuves `lca.calculation_evidence.v2` et manifestes d'audit | **Non** (modèle de lecture sur stockage objet privé, hors tables d'édition courantes) | Aperçu Traitement des données, exports Parquet/CSV et téléchargements signés vérifiés |
+| **4. Jeux matérialisés (`R(P)` / `M(P)` / Derived Result)** | Matérialisation locale ou réception Derived dans `release-workflows` | Processus de résultat [TIDAS](https://tidas.tiangong.earth/fr/) `R(P)`, modèle agrégé à un saut `M(P)` ou Derived Result indépendant | **Oui** (figé localement ; `R(P)` publié directement en `state_code = 120`) | Paquets de Release et voies autorisées de relecture |
+| **5. Archives immuables de Release et matrices de requête** | Gel d'un Release Candidate puis publication officielle | Archives `.7z` appariées (TIDAS + eILCD) + matrices HDF5 (`lci.h5` / `lcia.h5`), ou 4 ZIP déterministes historiques, et vues publiées | **Oui** (archives en lecture seule et projections isolées) | Panneau Release des fiches ouvertes, [Calcul LCIA et résultats](/fr/docs/user-guide/lcia/) et [LCDN](https://lcdn.tiangong.earth/) |
+
+## 2. Sorties d'enregistrement de modèle : `primary`, `secondary` et `allocated`
+
+Cliquer sur **Enregistrer** dans l'éditeur de modèle résout le système sur les versions exactes sélectionnées et persiste trois rôles de processus distincts (équations détaillées dans [Conventions de modélisation et de calcul](/fr/docs/database/modeling/)) :
+
+- **`allocated` (processus unitaires alloués)** : lorsqu'un nœud référence un processus multi-produits, l'allocation sépare des dépendances mono-produit pour le graphe de calcul. Elles restent des dépendances internes et n'apparaissent **pas** dans la liste **Résultats du modèle**.
+- **`primary` (processus de résultat du produit principal)** : correspond à l'unité fonctionnelle, au processus de référence et à la quantité cible du modèle ; il fixe les niveaux d'activité et facteurs de mise à l'échelle du modèle principal.
+- **`secondary` (processus de résultat des autres produits)** : couvre chaque autre produit admissible du modèle (intermédiaire, de frontière ou isolé), résolu avec son propre vecteur de demande à sa quantité de référence sans altérer le modèle principal. Précision importante : **le rôle de stockage `secondary` désigne « autres résultats de produits », et non des coproduits physiques.**
+
+> **Garde-fou** : les recalculs conservent l'ID et la version propres de chaque résultat existant (sans obligation de partager ceux du modèle). Si un recalcul échoue ou si des modifications ne sont pas enregistrées, les résultats précédents demeurent intacts. **Enregistrer ne vaut ni approbation de revue ni publication publique.**
+
+## 3. Calculation Bundles et intégrité des téléchargements
+
+Les résultats par lots calculés par le Worker dans **Traitement des données** forment un **Calculation Bundle (`tiangong.calculation-bundle.v1/v2`)** privé :
+
+1. **Preuves de calcul embarquées** : outre l'ICV complet et les 25 méthodes LCIA, chaque paquet v2 intègre `lca.calculation_evidence.v2`, avec `lcia_factor_coverage` comme source unique de vérité sur les 25 méthodes (paires `échange × méthode`) et les flux non couverts en `lcia-uncharacterized-jsonl:v2`.
+2. **Aperçu par version exacte sans reconstruction navigateur** : l'ouverture d'un processus par `(UUID, version)` exact ne lit que les tranches correspondantes et vérifie taille en octets et SHA-256 avant analyse. Une version absente ne bascule jamais silencieusement sur un autre processus.
+3. **Exports bornés à la demande** : l'export propose Parquet par défaut et, en option, des fichiers CSV compressés Gzip bornés (**250 000 lignes ou 64 Mio** de CSV par fichier). Chaque clic renouvelle un lien signé de courte durée et revérifie type MIME, taille et SHA-256 avant écriture locale.
+4. **Séparation avec les anciens résultats uniquement LCIA** : les anciennes fiches uniquement LCIA restent affichées séparément et ne sont **jamais** assimilées automatiquement à un Calculation Bundle ou à une Release.
+
+## 4. Matérialisation de Release : `U(P)`, `R(P)`, `M(P)`, `UUIDv5` et Derived Results
+
+Dans le pipeline officiel ([Production des données et pipeline de publication](/fr/docs/database/production/)), **Result Materialization** transforme les chiffres vérifiés du Calculation Bundle en jeux TIDAS autonomes.
+
+### 1. Exemple concret des trois objets et deux modes
+
+Supposons que `U(P)` soit le processus unitaire de **1 tonne de produit `P`** avec deux intrants d'arrière-plan directs résolus : **500 kWh d'électricité de `Q1`** et **20 tkm de transport de `Q2`** :
+
+- **Mode `Result Process`** : génère un seul processus de résultat principal **`R(P)`** (LCI seul ou LCI + LCIA), sans créer `R(Q1)` ni `R(Q2)`.
+- **Mode `LifecycleModel`** : génère le modèle principal **`M(P)`**, accompagné du processus de résultat **`R(P)`** et des résultats directs d'arrière-plan **`R(Q1)`** et **`R(Q2)`** :
+
+```text
+R(Q1) (500 kWh électricité agrégés) ──┐
+                                      ├──▶ M(P) : liaison U(P) ↔ arrière-plan direct ──▶ R(P) (résultat final 1 t P)
+R(Q2) (20 tkm transport agrégés)    ──┘
+```
+
+Cette stratégie **`resolved-one-hop-aggregated-background.v1`** (résolu à un saut, arrière-plan agrégé) obéit à quatre invariants :
+
+1. **Un seul saut, sans `M(Q1)` / `M(Q2)` récursifs** : `R(Q1)` et `R(Q2)` portent déjà toute leur chaîne amont agrégée, évitant toute récursion infinie dans les boucles.
+2. **`M(P)` ne porte jamais de champs LCI/LCIA directs** : LCI et LCIA résident toujours dans `R(P)` et `R(Q)` ; `M(P)` consigne uniquement les liaisons physiques et références de version exactes.
+3. **Reconstruction numérique** : à tolérance numérique près, `R(P) ≈ U(P) direct + Σ (R(Q) mis à l'échelle)`. La matérialisation ne modifie jamais `U(P)` et ne relance aucun solveur local.
+4. **Conservation du sens de référence quantitative** : si le processus source utilise une entrée ou un signe négatif en référence (traitement de déchets), `R(P)` et `M(P)` conservent fidèlement ce sens et cette base de normalisation.
+
+### 2. Identité métier `UUIDv5` stable vs version exacte de révision
+
+- **L'`UUIDv5` déterministe répond à « s'agit-il du même objet résultat métier ? »** : dérivé de `(UUID processus source, UUID flux de référence)`, il reste stable d'une génération à l'autre.
+- **La `version` répond à « de quelle révision source exacte provient-il ? »** : la version exacte du processus source alimente la version du jeu et sa traçabilité. Toutes les références pointent vers des couples `(UUID, version)` précis, jamais vers un `latest` mutable.
+
+### 3. Derived Results indépendants (`materialize derived`)
+
+Lorsque **Dataset Transformation** agrège de manière déterministe plusieurs processus de résultat publiés par poids ou volume annuel, `materialize derived` préserve ses octets finaux, sa version figée et son ensemble de parents comme **Derived Result** autonome — sans jamais le rattacher en résultat direct d'un processus unitaire unique ni fabriquer de `M(P)` artificiel.
+
+## 5. Archives immuables de Release et relecture isolée `state_code = 120`
+
+### 1. Deux formats d'archive déterministes
+
+Après validation complète TIDAS/eILCD et relecture après décompression, un **Release Candidate** immuable produit l'un de ces deux formats :
+
+- **Release de résultats appariée (Candidate v3, voie principale actuelle)** :
+  - Deux véritables archives **`.7z`** (TIDAS et eILCD, 7-Zip LZMA2 niveau 9, dictionnaire 256 Mio) contenant la clôture complète des `result_process` sélectionnés ;
+  - Matrices de requête **HDF5 natives** (`tiangong.query-artifact.v2` : matrice creuse CSR `lci.h5` et blocs par lignes `lcia.h5`), contrôlées ligne par ligne face aux documents TIDAS extraits (`final-result-parity`).
+- **Release historique à 4 ZIP (Candidate v2)** :
+  - `TiangongLCA-<version>-UnitProcessDatabase.{tidas,ilcd}.zip` (processus unitaires sans résultat, prêts à être modélisés) ;
+  - `TiangongLCA-<version>-ResultDatabase.{tidas,ilcd}.zip` (modèles de cycle de vie et processus de résultat LCI/LCIA autonomes).
+
+### 2. Publication isolée en `state_code = 120` et double domaine de hachage
+
+Lors de la publication officielle, les processus unitaires, flux, modèles et objets supports entrent dans les Données ouvertes (**`state_code = 100`**). Les processus de résultat archivés `R(P)` sont créés directement à l'état isolé **`state_code = 120`** via une commande base de données attestée par le manager (sans ligne intermédiaire `0` ou `100`) :
+
+- **Isolation stricte** : les lignes `state_code = 120` n'apparaissent ni dans les listes publiques ordinaires, ni dans les exports courants, ni dans le mix implicite de fournisseurs (voir [Versions, licences et citation](/fr/docs/database/versions-citation/) et [Liaison d'approvisionnement et mécanisme de marché](/fr/docs/database/supply-markets/)).
+- **Relecture indépendante sur deux domaines de hachage distincts** : la clôture exige les trois confirmations serveur (`rowMatchesReceipt`, `receiptMatchesRequest`, `liveManager`) ainsi que la séparation stricte de deux hachages :
+  - **`canonicalContentHash`** : identité JSON canonique issue du Candidate figé ;
+  - **`contentSha256` (`result-process-content.v1`)** : SHA-256 exact des octets UTF-8 stockés renvoyé par le reçu base de données.
+
+## 6. Trois couches de confiance et ce que TianGong ne génère pas
+
+Dans vos publications, rapports clients ou audits, distinguez impérativement ces trois niveaux de garantie :
+
+| Couche de confiance | Support de preuve | Ce qu'elle prouve | Ce qu'elle NE prouve PAS |
+| --- | --- | --- | --- |
+| **Niveau 1 : Intégrité binaire et relecture** | Sommes SHA-256, hachages de manifeste, parité `.7z`/HDF5, reçu `readback verify` | Les octets stockés et téléchargés correspondent exactement aux sources figées sans altération | Ne prouve ni l'absence d'erreur dans les données sources ni l'adéquation à votre étude |
+| **Niveau 2 : Preuves de calcul et couverture** | `lca.calculation_evidence.v2`, hachage du paquet de méthodes, matrice de couverture des 25 méthodes, diagnostics | Versions exactes en entrée, paquet LCIA statique utilisé, flux non couverts et replis géographiques | Ne supprime ni les écarts temporels ni l'incertitude liée aux facteurs manquants |
+| **Niveau 3 : Attestation humaine et certification tierce** | `managerAttestation` (marquée `lineage: not_machine_verified`), dossiers de revue, vérification tierce ISO 14040/14044 ou EPD | Le gestionnaire produit autorisé atteste le périmètre publié ; un tiers évalue la conformité scientifique | Les reçus machine ne remplacent jamais l'approbation humaine ni une certification tierce |
+
+### Ce que TianGong ne génère jamais
+
+- **Aucun jeu de données `market` virtuel ni processus paramétré à la demande** ;
+- **Aucune promotion silencieuse d'anciens résultats uniquement LCIA en Calculation Bundles ou Releases** ;
+- **Aucune conversion silencieuse d'un facteur manquant ou d'un fournisseur absent en impact nul** ;
+- **Aucune déduction de lignage structuré depuis des commentaires libres ni contournement des portes Candidate par renommage de fichiers**.
+
+## Poursuivre la lecture
+
+- Découvrir le pipeline amont et les rôles qui produisent ces artefacts : [Production des données et pipeline de publication](/fr/docs/database/production/)
+- Maîtriser la mise à l'échelle, l'allocation et le calcul matriciel derrière l'enregistrement des modèles : [Conventions de modélisation et de calcul](/fr/docs/database/modeling/)
+- Consulter les résultats LCIA, avis de couverture et téléchargements vérifiés dans l'interface : [Calcul LCIA et résultats](/fr/docs/user-guide/lcia/) et [Espace d'analyse de processus](/fr/docs/user-guide/process-analysis/)
+- Revenir à la présentation générale de la base : [Vue d'ensemble de la base de données](/fr/docs/database/overview/)

@@ -3,8 +3,12 @@
   "pages": [
     "index",
     "overview",
+    "production",
+    "modeling",
     "supply-markets",
+    "generated-data",
     "versions-citation",
-    "comparison"
+    "comparison",
+    "glossary"
   ]
 }

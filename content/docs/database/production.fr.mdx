@@ -1,0 +1,138 @@
+---
+title: "Production des données et pipeline de publication"
+description: "Guide complet du cycle de vie des données TianGong LCA : collecte, saisie web/CLI/Foundry, Data Check, revue multi-rôles (0→20→100), espace Traitement des données (data_product_manager) et pipeline déterministe de Release."
+---
+
+De nombreux praticiens savent créer un processus unitaire dans l'interface web, mais ignorent encore **quelles portes de contrôle un brouillon doit franchir avant d'entrer dans les Données ouvertes, d'alimenter les jeux de résultats LCIA publiés ou d'intégrer une édition officielle (Release).**
+
+Cette page présente l'ensemble de la chaîne de production, de revue, de traitement et de publication de TianGong LCA, avec la frontière précise de chaque outil et de chaque rôle.
+
+> **En un coup d'œil**
+>
+> - **Quatre étapes isolées et contrôlées** : (1) Rédaction personnelle et autocontrôle (`state_code = 0`) → (2) Revue humaine multi-rôles (`state_code = 20 → 100`) → (3) Calcul, prévisualisation et publication d'ensembles LCIA par `data_product_manager` dans **Traitement des données** → (4) Pipeline hors ligne déterministe **`release-workflows`** matérialisant les processus de résultat (`state_code = 120`), les Release Candidates immuables et la vérification par relecture indépendante.
+> - **Enregistrer ≠ approuver ≠ publier une Release** : enregistrer un modèle ou prévisualiser un calcul reste confiné à votre espace personnel ; les données ne deviennent publiques qu'après revue ou publication gouvernée.
+> - **Des rôles indépendants** : administrateur d'équipe, `review-admin`, `data_product_manager` et administrateur système constituent des permissions séparées qui ne se substituent jamais les unes aux autres.
+
+## 1. Vue d'ensemble en sept étapes
+
+Chaque jeu de données de l'écosystème TianGong suit ce parcours normalisé :
+
+```text
+Étape 1 : Collecte et normalisation (littérature / mesures / règles PCR / unités standard)
+   ↓
+Étape 2 : Saisie et ingestion (Web « Mes données » / CLI tidas / CLI tiangong-lca / Data Foundry)
+   ↓
+Étape 3 : Validation de schéma et autocontrôle (Web Data Check / tidas validate local ; brouillon state_code = 0)
+   ↓
+Étape 4 : Revue multi-rôles (0 -> 20 -> affectation review-admin -> examen review-member -> Données ouvertes 100)
+   ↓
+Étape 5 : Espace Traitement des données (data_product_manager : contrôle de fermeture -> calcul du paquet -> aperçu/export -> publication LCIA)
+   ↓
+Étape 6 : Publication déterministe de Release (release-workflows : calcul -> matérialisation -> Candidate immuable -> approbation -> relecture)
+   ↓
+Étape 7 : Distribution multi-canal (Données ouvertes / Catalogue public / nœud ILCD LCDN / archives officielles de Release)
+```
+
+## 2. Choisir la bonne voie de saisie ou d'import
+
+Adaptez l'outil officiel à l'échelle de votre production de données (principes de collecte dans [Instructions de collecte de données](/fr/docs/data-collection/data-collection-instructions/), règles sectorielles dans la [documentation PCR TianGong (anglais)](https://pcr.tiangong.earth/en/)) :
+
+| Voie de production | Usage recommandé | Capacités intégrées et garde-fous | Guide |
+| --- | --- | --- | --- |
+| **Interface web** | Saisie unitaire ou par petits lots de processus, flux, sources, contacts et modèles de cycle de vie | Formulaires guidés, canevas de modélisation, **Data Check** en direct, partage d'équipe ou soumission en revue, import/export ZIP | [Créer mes données](/fr/docs/user-guide/create-my-data/), [Workflows ZIP TIDAS](/fr/docs/user-guide/tidas-zip-workflows/) |
+| **CLI locale `tidas`** | Conversion de formats externes et validation hors ligne | Convertit ILCD/eILCD, EcoSpold 1/2, openLCA JSON-LD/XLSX et SimaPro CSV vers TIDAS JSON et vérifie schémas et références hors ligne (code retour `0` exigé) | [Guide CLI `tidas`](/fr/docs/integration/tidas/) |
+| **CLI `tiangong-lca`** | Requêtes scriptées, files de curation et écritures distantes encadrées | Reçus d'identité OAuth, suivi de lots `curation-queue`, écritures contrôlées, maintenance et relecture post-écriture | [Guide utilisateur CLI](/fr/docs/integration/cli/) |
+| **TianGong Data Foundry** | Migrations de bibliothèques entières (BAFU, USLCI, worldsteel, etc.) ou production en série à partir de littérature | Deux voies structurées : (1) **external-dataset-curated-import** (paquets de dépendances par processus) ; (2) **source-evidence-dataset-development** (extraction de fiches TIDAS traçables depuis PDF, tableurs et articles). Chaque écriture distante passe au préalable des contrôles hors ligne de schéma, QA, curation, nettoyage, simulation (`dry-run`), fermeture des références et vérification post-écriture | Voir note ci-dessous |
+
+> **Règle d'intégrité de Data Foundry** : lorsqu'une source ne fournit pas un champ requis — comme le volume annuel de production ou d'approvisionnement (`annualSupplyOrProductionVolume`) —, Foundry n'invente jamais une quantité à partir du flux de référence ou d'une unité par défaut. Le nettoyage consigne explicitement cette lacune pour revue humaine ou complétion ultérieure.
+
+## 3. Autocontrôle avant soumission et revue multi-rôles (`0 → 20 → 100`)
+
+Quelle que soit la voie de saisie, l'entrée dans les **Données ouvertes** passe par la revue multi-rôles (interface détaillée dans [Revue de données](/fr/docs/user-guide/data-review/)) :
+
+### 1. Quatre vérifications avant de soumettre
+
+1. **Réutiliser les objets standard** : privilégiez les propriétés de flux, groupes d'unités et flux élémentaires standard de la plateforme pour garantir des liaisons exactes et un appariement complet des facteurs LCIA.
+2. **Compléter sources, contacts et licences** : rattachez les sources documentaires et vérifiez le titulaire des droits, le copyright et `licenseType` dans `publicationAndOwnership` (voir [Versions, licences et citation](/fr/docs/database/versions-citation/)).
+3. **Exécuter `Data Check` jusqu'à zéro blocage** : contrôlez les champs obligatoires, l'intégrité des références et la conformité [TIDAS](https://tidas.tiangong.earth/fr/) depuis **Mes données**.
+4. **Cliquer sur `Submit for review`** : la soumission d'un processus s'enclenche directement. En cas d'erreur bloquante, l'interface liste les points à corriger immédiatement sans attendre de tâche distincte de stabilité numérique dans le centre de tâches.
+
+### 2. Fonctionnement de la revue à rôles séparés
+
+La soumission fait passer la fiche de Brouillon (`state_code = 0`) à **En revue (`state_code = 20`)** et verrouille toute modification :
+
+- **Administrateur de revue (`review-admin`)** : accède via le menu profil → **Gestion de la revue** aux onglets *Non affectées*, *Affectées*, *Rejetées* et *Membres* ; affecte un ou plusieurs relecteurs, fixe les échéances, suit **Review Progress** et prononce l'approbation ou le rejet final de l'ensemble du dossier.
+- **Membre relecteur (`review-member`)** : examine les formulaires de processus ou les schémas de modèles dans *En attente*, enregistre un brouillon d'avis avec **Temporary Save** puis soumet son évaluation finale via **Save**.
+- **Issue** : l'approbation publie le jeu en lecture seule dans les **Données ouvertes (`state_code = 100`)** et le rend visible sur le [catalogue public de données](https://www.tiangong.earth/fr/lca-database) ; un rejet renvoie le dossier dans **Mes données** pour correction et nouvelle soumission.
+
+## 4. L'espace Traitement des données (`data_product_manager`)
+
+La revue publie les processus unitaires et les modèles. Pour calculer, prévisualiser et publier des ensembles de résultats LCIA cohérents pour les Données ouvertes — et exposer des artefacts téléchargeables vérifiés —, les comptes disposant du rôle `data_product_manager` accèdent à l'espace dédié **Traitement des données** (masqué aux autres comptes).
+
+Chaque ensemble de résultats y franchit quatre étapes explicites :
+
+| Étape | Action et tâche d'arrière-plan | État et livrable |
+| --- | --- | --- |
+| **1. Contrôle de fermeture (Scope Closure)** | Lancer le contrôle (`lcia.scope_closure_check`) | Audite le périmètre retenu selon une frontière `cutoff` figée et met en évidence chaque fournisseur manquant ou référence cassée avant de passer à *Prêt pour le calcul* ou *Attention requise* |
+| **2. Construction du paquet de calcul** | Lancer le calcul (`lcia_result.package_build`) | Le Worker résout l'ICV complet, le paquet statique de 25 méthodes LCIA et les preuves de couverture `lca.calculation_evidence.v2` sur les entrées publiées éligibles, produisant un **Calculation Bundle** privé |
+| **3. Aperçu et exports bornés** | Prévisualiser / Exporter en Parquet ou CSV | Affiche l'ÉICV et l'ICV paginé par `(UUID de processus, version)` exact sans reconstruire les matrices dans le navigateur ; autorise des exports Parquet ou CSV compressé Gzip bornés (max. 250 000 lignes ou 64 Mio par fichier) ; chaque téléchargement renouvelle un lien signé court et vérifie taille en octets et SHA-256 avant enregistrement |
+| **4. Publication en Données ouvertes** | Publier l'ensemble courant | Rend les résultats LCIA vérifiés visibles sur les fiches ouvertes et dans [Calcul LCIA et résultats](/fr/docs/user-guide/lcia/) |
+
+> **Frontière essentielle** : l'interface web (`platform`) n'est **jamais** une autorité de publication officielle de Release — elle ne peut ni approuver, ni remplacer, ni réparer une Release et ne détient aucune clé `service-role`. Les éditions officielles passent par le pipeline déterministe `release-workflows` ci-dessous.
+
+## 5. Pipeline déterministe de Release (`release-workflows`)
+
+Pour produire des éditions complètes et reproductibles (catalogue public, LCDN et archives officielles), TianGong s'appuie sur le poste de pilotage local **`release-workflows`**, découpé en cinq workflows strictement cloisonnés :
+
+```text
+1. Calculation (Calcul et preuves)
+   Exécuter ResultSet, Scope Closure et tâches Worker -> télécharger et vérifier le Calculation Bundle par SHA-256
+        │
+        ▼
+2. Result Materialization (Matérialisation des résultats)
+   Convertit localement les octets vérifiés du Bundle en jeux TIDAS standard R(P) et/ou M(P)
+   (ne modifie jamais U(P), ne recalcule jamais, ne résout jamais de version « latest » mutable)
+        │
+        ▼
+3. Release Candidate (Candidat immuable)
+   Complète les flux élémentaires exacts requis par les méthodes LCIA -> validation TIDAS/eILCD et relecture après extraction
+   -> fige un Candidate immuable (.7z appariés + HDF5 ou 4 ZIP déterministes historiques)
+        │                        │
+        │                        └──▶ Optionnel : Dataset Transformation (agrégation déterministe)
+        │                             • Agrégation de processus unitaires -> invalide les anciens résultats ; recalcul à l'étape 1
+        │                             • Agrégation de résultats -> Derived Result autonome -> materialize derived -> nouveau Candidate
+        ▼
+4. Publication (Planification, approbation et écriture encadrée)
+   Sélectionner un sous-ensemble exact -> inspecter la cible -> approuver par SHA-256 exact du plan et attestation manager
+   -> jeux ordinaires écrits en state_code = 100 ; processus de résultat écrits directement en state_code = 120 isolé
+        │
+        ▼
+5. Independent Readback (Relecture indépendante)
+   Nouvelle requête vérifiant hachage canonique, hachage d'octets stockés, état cible et rôle manager actif
+   (optionnel : projection LCIA du portail — publication -> finalisation -> vérification publique indépendante)
+```
+
+Trois garde-fous non négociables s'appliquent à toute Release :
+
+- **Construire un Candidate n'autorise pas la publication** : même une fois toutes les validations TIDAS/eILCD réussies, un Release Candidate demeure explicitement non autorisé à la publication. Toute modification exige de figer un nouveau Candidate.
+- **Aucun échec n'est ignoré silencieusement** : si une erreur survient lors de la mise en paquet, le build en échec est préservé tel quel. L'opérateur exécute `failure analyze → failure review` (classeur Excel multi-onglets + aperçus SVG) `→ failure decide` lié au SHA-256 exact du rapport avant de reconstruire un nouveau Candidate.
+- **Une réponse transport `OK` ne vaut pas fin de publication** : la publication couvrant plusieurs requêtes, un journal d'événements en ajout seul autorise une reprise sûre, et une Release n'est achevée **qu'après réussite complète de `readback verify` avec reçu immuable**. Pour le détail de chaque artefact et des niveaux de confiance, consultez [Données générées et artefacts de publication](/fr/docs/database/generated-data/).
+
+## 6. Matrice des rôles et responsabilités sur toute la chaîne
+
+Ne confondez pas les rôles de la plateforme avec une hiérarchie linéaire unique — un même compte peut cumuler des rôles sur des axes indépendants (matrice complète dans [Autorisations et espaces de données](/fr/docs/user-guide/permissions-and-data-scopes/)) :
+
+| Axe de rôle | Responsabilité principale | Ce qui est autorisé | Ce qui n'est PAS accordé |
+| --- | --- | --- | --- |
+| **Auteur / Soumetteur** | Collecter, saisir processus et modèles dans Mes données, exécuter Data Check, soumettre et corriger | Éditer ses brouillons, importer/exporter des ZIP, contribuer à l'équipe, soumettre en revue | Ne peut pas publier lui-même un brouillon directement en Données ouvertes (`100`) |
+| **Rôle d'équipe (`owner` / `admin` / `member`)** | Coordonner les projets partagés au sein d'une équipe | Partager et réutiliser les Données d'équipe, gérer les membres | **N'accorde jamais automatiquement** les droits de revue ou de Traitement des données |
+| **Rôle de revue (`review-admin` / `review-member`)** | Affecter les tâches de revue, rédiger les avis experts, approuver ou rejeter les dossiers | Publier les dossiers conformes de `20` vers Données ouvertes (`100`) ou renvoyer pour révision | Ne construit pas les paquets LCIA ouverts et ne signe pas les Releases officielles |
+| **Gestionnaire produit données (`data_product_manager`)** | Piloter **Traitement des données** et signer les attestations de Release de résultats | Lancer Scope Closure, construire/prévisualiser les Calculation Bundles, publier les résultats LCIA ouverts, attester les processus de résultat `state_code = 120` | Distinct de l'administrateur système ; ne donne pas de rôle de revue |
+| **Rôle système (`owner` / `admin` / `member`)** | Administrer la vitrine plateforme, les groupes d'unités/propriétés de flux de référence et les membres système | Gérer l'espace d'administration système et le socle de configuration | Ne remplace ni la revue experte ni l'attestation `data_product_manager` |
+
+## Poursuivre la lecture
+
+- Explorer en détail chaque artefact créé le long de cette chaîne — instantané du solveur, sorties de modèle, Calculation Bundles, `U(P)/R(P)/M(P)`, paquets `.7z`/HDF5 et relecture `state_code = 120` : [Données générées et artefacts de publication](/fr/docs/database/generated-data/)
+- Revenir à la présentation générale des six types d'objets, des 25 méthodes LCIA et du parcours en 4 étapes : [Vue d'ensemble de la base de données](/fr/docs/database/overview/)
+- Consulter les règles de versionnage, les états du cycle de vie, la matrice des licences et les modèles de citation : [Versions, licences et citation](/fr/docs/database/versions-citation/)
+- Accéder aux éditions ILCD officielles pour logiciels d'ACV de bureau via le [TianGong Life Cycle Data Network (LCDN)](https://lcdn.tiangong.earth/).
