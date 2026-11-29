@@ -91,7 +91,7 @@ export async function generateMetadata(
     },
     openGraph: {
       type: 'article',
-      siteName: 'TianGong LCA Docs',
+      siteName: content.title,
       title: page.data.title,
       ...descriptionFields,
       url: canonical,

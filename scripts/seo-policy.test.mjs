@@ -4,6 +4,7 @@ import path from 'node:path';
 import test from 'node:test';
 
 import {
+  applicableDeviceMetadata,
   breadcrumbJsonLd,
   breadcrumbTrail,
   classifyPageDescription,
@@ -11,7 +12,9 @@ import {
   languageAlternates,
   localeMetadata,
   maximumPageDescriptionLength,
+  organizationEntityId,
   pageDescription,
+  siblingSites,
   siteDescription,
   siteOrigin,
   siteVerificationMetadata,
@@ -179,13 +182,98 @@ test('breadcrumb JSON-LD lists absolute items in position order', () => {
   assert.equal(breadcrumbJsonLd([]), null);
 });
 
-test('the WebSite entity carries only the site name and origin, never author or date', () => {
+test('the WebSite entity carries locale brand name, canonical home URL, language, and shared organization publisher', () => {
+  assert.equal(organizationEntityId, 'https://www.tiangong.earth/#organization');
   assert.deepEqual(websiteJsonLd(), {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'TianGong LCA Docs',
+    name: '天工 LCA 文档',
     url: `${siteOrigin}/`,
+    inLanguage: 'zh-CN',
+    publisher: {
+      '@id': 'https://www.tiangong.earth/#organization',
+    },
   });
+  assert.deepEqual(websiteJsonLd('zh'), websiteJsonLd());
+  for (const lang of ['en', 'de', 'fr']) {
+    assert.deepEqual(websiteJsonLd(lang), {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'TianGong LCA Docs',
+      url: `${siteOrigin}/${lang}/`,
+      inLanguage: lang,
+      publisher: {
+        '@id': 'https://www.tiangong.earth/#organization',
+      },
+    });
+  }
+});
+
+test('brand naming, mobile adaptation metadata, and sibling site URLs match the shared SEO contract', () => {
+  assert.equal(localeMetadata.zh.title, '天工 LCA 文档');
+  assert.equal(localeMetadata.en.title, 'TianGong LCA Docs');
+  assert.equal(localeMetadata.de.title, 'TianGong LCA Docs');
+  assert.equal(localeMetadata.fr.title, 'TianGong LCA Docs');
+  assert.deepEqual(applicableDeviceMetadata, { 'applicable-device': 'pc,mobile' });
+
+  const zhTrail = breadcrumbTrail('zh', ['user-guide'], (ancestors) =>
+    ancestors.length === 1 ? { title: '使用指南', url: '/zh/docs/user-guide' } : undefined,
+  );
+  assert.deepEqual(zhTrail, [
+    { name: '天工 LCA 文档', url: '/' },
+    { name: '使用指南', url: '/zh/docs/user-guide/' },
+  ]);
+
+  assert.deepEqual(
+    siblingSites('zh').map((site) => site.href),
+    [
+      'https://www.tiangong.earth/zh-CN/lca-database',
+      'https://prism.tiangong.earth/',
+      'https://tidas.tiangong.earth/',
+      'https://pcr.tiangong.earth/',
+      'https://lcdn.tiangong.earth/',
+    ],
+  );
+  assert.deepEqual(
+    siblingSites('en').map((site) => site.href),
+    [
+      'https://www.tiangong.earth/en/lca-database',
+      'https://prism.tiangong.earth/en/',
+      'https://tidas.tiangong.earth/en/',
+      'https://pcr.tiangong.earth/en/',
+      'https://lcdn.tiangong.earth/',
+    ],
+  );
+  assert.deepEqual(
+    siblingSites('de').map((site) => site.href),
+    [
+      'https://www.tiangong.earth/de/lca-database',
+      'https://prism.tiangong.earth/en/',
+      'https://tidas.tiangong.earth/de/',
+      'https://pcr.tiangong.earth/en/',
+      'https://lcdn.tiangong.earth/',
+    ],
+  );
+  assert.deepEqual(
+    siblingSites('fr').map((site) => site.href),
+    [
+      'https://www.tiangong.earth/fr/lca-database',
+      'https://prism.tiangong.earth/en/',
+      'https://tidas.tiangong.earth/fr/',
+      'https://pcr.tiangong.earth/en/',
+      'https://lcdn.tiangong.earth/',
+    ],
+  );
+
+  for (const lang of ['zh', 'en', 'de', 'fr']) {
+    for (const site of siblingSites(lang)) {
+      assert.equal(site.href.endsWith('/zh/'), false, `${lang}/${site.id} must never point to a /zh/ alias`);
+    }
+  }
+
+  const sharedLayout = read('lib/layout.shared.tsx');
+  assert.equal(sharedLayout.includes('https://pcr.tiangong.earth/zh/'), false);
+  assert.equal(sharedLayout.includes('https://pcr.tiangong.earth/'), true);
 });
 
 test('provider verification metadata is exact when configured and absent when not', () => {
