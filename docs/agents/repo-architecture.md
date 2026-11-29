@@ -36,7 +36,7 @@ checkPaths:
   - context7.json
   - .github/workflows/**
 lastReviewedAt: 2026-11-29
-lastReviewedCommit: 6269393575203cfb69bc5ff690c10ffe5965366c
+lastReviewedCommit: e12aae6252828122f80ae9eb815f3a2fa4458de3
 lastReviewedNote: "Docs #240: reviewed Next 16.4.6 framework/env/SWC patch qualification with the existing Fumadocs, React, TypeScript 7, Node 24 and pnpm contracts. Full static export, 86 consumer/contract tests, 26 output checks and 16832 local links passed. Public locale, route, publication and ownership contracts retain their existing requirements."
 related:
   - AGENTS.md
