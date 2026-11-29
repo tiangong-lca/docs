@@ -36,7 +36,7 @@ checkPaths:
   - context7.json
   - .github/workflows/**
 lastReviewedAt: 2026-11-29
-lastReviewedCommit: 6269393575203cfb69bc5ff690c10ffe5965366c
+lastReviewedCommit: e12aae6252828122f80ae9eb815f3a2fa4458de3
 lastReviewedNote: "Docs #240: reviewed Next 16.4.6 framework/env/SWC patch qualification with the existing Fumadocs, React, TypeScript 7, Node 24 and pnpm contracts. Full static export, 86 consumer/contract tests, 26 output checks and 16832 local links passed. Public locale, route, publication and ownership contracts retain their existing requirements."
 related:
   - AGENTS.md
@@ -54,7 +54,7 @@ The site uses Next.js App Router with Fumadocs and exports static files to `out/
 - `app/(locale)/[lang]/**` owns explicit `/{lang}/` and `/{lang}/docs/**` for `zh`, `en`, `de`, and `fr`. `/zh/` renders Chinese and shares canonical `/`; no explicit locale is negotiated or redirected.
 - `lib/source.ts` loads dot-locale MDX from `content/docs/**` with no locale fallback.
 - `app/llms.txt`, `app/search-records.json`, `app/api/search`, `app/robots.ts`, `app/sitemap.ts`, and `app/og/**` are generated public endpoints.
-- Canonical URLs, language alternatives, `x-default`, and Open Graph images are produced by the layouts, document metadata, and `lib/seo-policy.mjs` (re-exported for application code by `lib/metadata.ts`).
+- Canonical URLs, language alternatives, `x-default`, `<meta name="applicable-device" content="pc,mobile">`, locale-aligned brand naming (`天工 LCA 文档` / `TianGong LCA Docs`), Open Graph images, and structured data are produced by the layouts, document metadata, `DocsHome`, and `lib/seo-policy.mjs` (re-exported for application code by `lib/metadata.ts`). All locale homepages (`/`, `/zh/`, `/en/`, `/de/`, `/fr/`) emit `WebSite` JSON-LD referencing `"publisher": { "@id": "https://www.tiangong.earth/#organization" }`, while inner documentation pages emit `BreadcrumbList` JSON-LD.
 - `app/sitemap.ts` lists each canonical page URL once with reciprocal alternates and the default-language counterpart as `x-default`. It deliberately omits `lastmod`: the static build exposes one source epoch, so per-URL timestamps would claim unrelated pages changed at the same time.
 - Provider ownership verification is optional and environment-driven: `BAIDU_SITE_VERIFICATION` (supplied by the deployment, never committed) publishes `<meta name="baidu-site-verification">` from both the entry and locale layouts. An unset or blank value publishes no marker at all, and `verify:out` fails a build that emits one it was not configured with.
 - The required-check CI job runs the generated local checker in `scripts/vendor/workspace-seo/`: it first verifies `check.py` against the `manifest.json` SHA-256 and identity fields with the Python standard library, then runs that same snapshot over the already-built `out/` with `artifact-indexing disabled`. The workspace source repository is private, so CI fetches no external action and needs no token; the snapshot is the whole distribution surface and is replaced only by the workspace-side export, never edited here. `.gitattributes` pins its line endings so the verified bytes are portable. The JSON report is uploaded with `if: always()` so a failing check still leaves evidence.
@@ -64,7 +64,7 @@ Retired paths are intentionally absent and keep their 404s. Hosting has no local
 
 ## Presentation
 
-`components/SiteBrand`, `components/DocsHome`, and `components/DocsPortal` are the shared shell and entry-point components. `lib/layout.shared.tsx` supplies the same brand, search, theme, language, documentation, and repository controls to `HomeLayout` and `DocsLayout`. Home-only navigation actions are appended by `DocsHome`; they do not belong in `baseOptions`, because `DocsLayout` renders shared links in the documentation sidebar. Landing and documentation hubs reuse Fumadocs `buttonVariants`, `Card`, and `Cards`; they do not maintain parallel button or card primitives.
+`components/SiteBrand`, `components/DocsHome`, `components/SiblingSitesFooter`, and `components/DocsPortal` are the shared shell and entry-point components. `lib/layout.shared.tsx` supplies the same brand, search, theme, language, documentation, and repository controls to `HomeLayout` and `DocsLayout`. Home-only navigation actions and the static SSR sibling-sites footer (`data-home-siblings="true"`, linking to Portal, Prism, TIDAS, PCR, and LCDN via canonical locale URLs from `lib/seo-policy.mjs`) belong to `DocsHome`; they do not belong in `baseOptions`, because `DocsLayout` renders shared links in the documentation sidebar. Landing and documentation hubs reuse Fumadocs `buttonVariants`, `Card`, and `Cards`; they do not maintain parallel button or card primitives.
 
 `app/global.css` owns the shared contract:
 

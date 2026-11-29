@@ -9,7 +9,12 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { publicLocales, readPublicDocInventory, toolGuideRoutes, normalizeRoute, assertStaticSearchPageCoverage } from '../lib/public-doc-inventory.mjs';
 import { categoryBases } from '../lib/ia.ts';
-import { classifyPageDescription } from '../lib/seo-policy.mjs';
+import {
+  classifyPageDescription,
+  localeMetadata,
+  organizationEntityId,
+  siblingSites,
+} from '../lib/seo-policy.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const outRoot = path.join(ROOT, 'out');
@@ -359,6 +364,108 @@ for (const landing of landingOutputs) {
 }
 if (landingActionCount === landingOutputs.length) {
   passed.push(`${landingActionCount} landing pages with technical guides and safe platform actions`);
+}
+
+// 15. Shared site-group SEO contract: WebSite JSON-LD with canonical Organization publisher @id,
+// Baidu mobile adaptation meta, static SSR sibling-site links, and preserved BreadcrumbList on inner docs.
+function extractJsonLdObjects(html) {
+  const objects = [];
+  for (const match of html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/giu)) {
+    const parsed = JSON.parse(match[1]);
+    if (Array.isArray(parsed)) objects.push(...parsed);
+    else objects.push(parsed);
+  }
+  return objects;
+}
+
+const applicableDevicePattern =
+  /<meta\b(?=[^>]*\bname="applicable-device")(?=[^>]*\bcontent="pc,mobile")[^>]*>/u;
+let landingSeoCount = 0;
+for (const landing of landingOutputs) {
+  const html = read(landing.path);
+  let ok = true;
+
+  if (!applicableDevicePattern.test(html)) {
+    errors.push(`${landing.label} landing omits <meta name="applicable-device" content="pc,mobile">`);
+    ok = false;
+  }
+
+  try {
+    const schemas = extractJsonLdObjects(html);
+    const website = schemas.find((item) => item?.['@type'] === 'WebSite');
+    const expectedName = (localeMetadata[landing.lang] ?? localeMetadata.en).title;
+    const expectedLanguage = landing.lang === 'zh' ? 'zh-CN' : landing.lang;
+    if (!website) {
+      errors.push(`${landing.label} landing omits WebSite JSON-LD`);
+      ok = false;
+    } else {
+      if (website.publisher?.['@id'] !== organizationEntityId) {
+        errors.push(`${landing.label} WebSite publisher @id = ${website.publisher?.['@id'] ?? '<missing>'}`);
+        ok = false;
+      }
+      if (website.name !== expectedName) {
+        errors.push(`${landing.label} WebSite name = ${website.name}, expected ${expectedName}`);
+        ok = false;
+      }
+      if (website.inLanguage !== expectedLanguage) {
+        errors.push(`${landing.label} WebSite inLanguage = ${website.inLanguage}, expected ${expectedLanguage}`);
+        ok = false;
+      }
+    }
+  } catch (error) {
+    errors.push(`${landing.label} JSON-LD parse error: ${error.message}`);
+    ok = false;
+  }
+
+  if (!html.includes('data-home-siblings="true"')) {
+    errors.push(`${landing.label} landing omits static SSR sibling-sites footer`);
+    ok = false;
+  }
+  if (html.includes('https://pcr.tiangong.earth/zh/')) {
+    errors.push(`${landing.label} landing still links to non-canonical https://pcr.tiangong.earth/zh/`);
+    ok = false;
+  }
+  for (const sibling of siblingSites(landing.lang)) {
+    const escapedHref = sibling.href.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
+    const anchorPattern = new RegExp(`<a\\b[^>]*href="${escapedHref}"[^>]*>`, 'u');
+    if (!anchorPattern.test(html)) {
+      errors.push(`${landing.label} landing missing static SSR sibling link ${sibling.href}`);
+      ok = false;
+    }
+  }
+  if (ok) landingSeoCount += 1;
+}
+if (landingSeoCount === landingOutputs.length) {
+  passed.push(`${landingSeoCount} landing pages with WebSite publisher JSON-LD, mobile meta, and 5 canonical sibling links`);
+}
+
+let innerSeoCount = 0;
+for (const lang of publicLocales) {
+  const rel = `${lang}/docs/quick-start/first-login/index.html`;
+  const html = read(rel);
+  let ok = true;
+  if (!applicableDevicePattern.test(html)) {
+    errors.push(`${rel} omits <meta name="applicable-device" content="pc,mobile">`);
+    ok = false;
+  }
+  try {
+    const schemas = extractJsonLdObjects(html);
+    if (!schemas.some((item) => item?.['@type'] === 'BreadcrumbList')) {
+      errors.push(`${rel} omits BreadcrumbList JSON-LD`);
+      ok = false;
+    }
+  } catch (error) {
+    errors.push(`${rel} JSON-LD parse error: ${error.message}`);
+    ok = false;
+  }
+  if (html.includes('https://pcr.tiangong.earth/zh/')) {
+    errors.push(`${rel} still links to non-canonical https://pcr.tiangong.earth/zh/`);
+    ok = false;
+  }
+  if (ok) innerSeoCount += 1;
+}
+if (innerSeoCount === publicLocales.length) {
+  passed.push(`${innerSeoCount} sampled inner doc pages preserve BreadcrumbList and mobile meta`);
 }
 
 // --- description content debt (advisory, never a gate) ---
