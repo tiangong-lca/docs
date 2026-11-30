@@ -37,7 +37,7 @@ checkPaths:
   - .github/workflows/**
   - .githooks/**
 lastReviewedAt: 2026-11-30
-lastReviewedCommit: f6b591a353cf73e4c06a37e259cdbdfef604254e
+lastReviewedCommit: f71d3c06d59482a83b162d5ec8ec9603b7d2372d
 lastReviewedNote: "Docs #240: reviewed Next 16.4.6 framework/env/SWC patch qualification with the existing Fumadocs, React, TypeScript 7, Node 24 and pnpm contracts. Full static export, 86 consumer/contract tests, 26 output checks and 16832 local links passed. Public locale, route, publication and ownership contracts retain their existing requirements."
 related:
   - .docpact/config.yaml
@@ -68,7 +68,7 @@ This repository owns:
 - `content/docs/**` as public content using dot-locale files: Chinese `page.mdx`, then `page.en.mdx`, `page.de.mdx`, and `page.fr.mdx`;
 - `app/**`, `components/**`, `lib/**`, and `app/global.css` for routing, metadata, the shared documentation presentation, search, and MDX rendering;
 - `public/**` for public media and brand assets;
-- `scripts/build.mjs`, `scripts/verify-out.mjs`, `scripts/check-links.mjs`, and `scripts/check-screenshots.mjs` for static output, link, and screenshot-evidence contracts;
+- `scripts/build.mjs`, `scripts/verify-out.mjs`, `scripts/check-links.mjs`, `scripts/check-editorial.mjs`, `scripts/check-ui-labels.mjs`, `scripts/sync-ui-labels.mjs`, and `scripts/check-screenshots.mjs` for static output, link, editorial/UI-label, and screenshot-evidence contracts;
 - `TODO.docs-system-gaps.md` for durable product/documentation drift.
 
 This repository does not own shipped product behavior, route truth, API semantics, or root integration state. Verify ambiguous behavior in `../platform`; integrate the resulting child commit in `lca-workspace` separately.
@@ -106,11 +106,13 @@ pnpm install --frozen-lockfile
 pnpm lint
 pnpm typecheck
 pnpm test
+pnpm check:editorial
+pnpm check:ui-labels
 pnpm check:links
 DEPLOY_ENV=ci CANONICAL_ORIGIN=http://localhost:3000 NEXT_PUBLIC_SEARCH_MODE=static pnpm build
 ```
 
-`pnpm build` runs bounded Node 24 plus exact package-tool environment validation, the general Node contract/link tests, static export, output-contract verification, and source/generated link validation. Screenshot-validator tests intentionally remain outside `pnpm test`, `pnpm build`, pull-request CI, and release CI; only the docs-impact mapped/replay worker runs `pnpm test:screenshots` before validating a visual manifest. For visual changes, also inspect light and dark themes at 390px, 1440px, the 1633px large-desktop regression width, and an ultra-wide viewport using a real browser.
+`pnpm build` runs bounded Node 24 plus exact package-tool environment validation, the general Node contract/link/editorial/UI-label tests, editorial and UI-label gates (`check:editorial`, `check:ui-labels`), static export, output-contract verification, and source/generated link validation. Editorial conventions, controlled terminology, UI-label binding syntax (`**Label**{/*ui:key*/}`), and the per-page technical-reference appendix rule live in `docs/agents/editorial-style.md` and `docs/agents/terminology.json`. Screenshot-validator tests intentionally remain outside `pnpm test`, `pnpm build`, pull-request CI, and release CI; only the docs-impact mapped/replay worker runs `pnpm test:screenshots` before validating a visual manifest. For visual changes, also inspect light and dark themes at 390px, 1440px, the 1633px large-desktop regression width, and an ultra-wide viewport using a real browser.
 
 ## Hard boundaries
 

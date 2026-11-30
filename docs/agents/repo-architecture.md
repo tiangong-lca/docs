@@ -36,7 +36,7 @@ checkPaths:
   - context7.json
   - .github/workflows/**
 lastReviewedAt: 2026-11-30
-lastReviewedCommit: f6b591a353cf73e4c06a37e259cdbdfef604254e
+lastReviewedCommit: f71d3c06d59482a83b162d5ec8ec9603b7d2372d
 lastReviewedNote: "Docs #240: reviewed Next 16.4.6 framework/env/SWC patch qualification with the existing Fumadocs, React, TypeScript 7, Node 24 and pnpm contracts. Full static export, 86 consumer/contract tests, 26 output checks and 16832 local links passed. Public locale, route, publication and ownership contracts retain their existing requirements."
 related:
   - AGENTS.md
@@ -126,10 +126,11 @@ All 19 logical guide pages have complete zh/en/de/fr siblings and ordered locale
 `scripts/build.mjs` performs this fail-closed sequence:
 
 1. validate bounded Node 24, exact pnpm and TypeScript, deployment environment, and source identity;
-2. run every Node environment/toolchain/link contract test;
-3. run `next build` static export;
-4. validate deterministic routes, endpoints, search records, AI index, SEO files, and greenfield deny paths;
-5. validate source-locale link topology and every generated local page, fragment, and asset reference with browser URL semantics.
+2. run every Node environment/toolchain/link/editorial/UI-label contract test;
+3. run editorial lint (`scripts/check-editorial.mjs`) and platform UI-label verification (`scripts/check-ui-labels.mjs`);
+4. run `next build` static export;
+5. validate deterministic routes, endpoints, search records, AI index, SEO files, and greenfield deny paths;
+6. validate source-locale link topology and every generated local page, fragment, and asset reference with browser URL semantics.
 
 The package graph contains exact local markdownlint rather than dynamic npx installation. GitHub workflows retain reviewed Node `24.19.0`, exact pnpm `11.24.0`, and immutable executable action commits; local Node major `24`, EdgeOne `24.18.0`, and CI `24.19.0` all satisfy the same `>=24.18.0 <25` runtime contract.
 
