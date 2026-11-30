@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "sourceRepo": "tiangong-lca/platform",
+  "sourceRef": "origin/main",
+  "sourceCommit": "d0473dec5d4f4d54157afc9375741908e42ed3aa",
+  "labels": {
+    "pages.button.save": {
+      "zh": "保存",
+      "en": "Save",
+      "de": "Speichern",
+      "fr": "Enregistrer"
+    }
+  }
+}

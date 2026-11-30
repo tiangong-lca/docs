@@ -52,7 +52,12 @@ pnpm test
 DEPLOY_ENV=ci CANONICAL_ORIGIN=http://localhost:3000 NEXT_PUBLIC_SEARCH_MODE=static pnpm build
 ```
 
-`pnpm build` includes fail-closed bounded Node 24 and exact package-tool/environment validation, the general Node contract/link tests, static export, `verify:out`, and `check:links`. Screenshot-validator tests intentionally remain outside `pnpm test`, `pnpm build`, pull-request CI, and release CI. Use `pnpm test:env`, `pnpm test:toolchain`, or `pnpm test:links` for regular focused diagnosis; the docs-impact mapped/replay worker owns `pnpm test:screenshots` when visual evidence is present.
+`pnpm build` includes fail-closed bounded Node 24 and exact package-tool/environment validation, the general Node contract/link/editorial/UI-label tests, `check:editorial`, `check:ui-labels`, static export, `verify:out`, and `check:links`. Screenshot-validator tests intentionally remain outside `pnpm test`, `pnpm build`, pull-request CI, and release CI. Use `pnpm test:env`, `pnpm test:toolchain`, `pnpm test:links`, `pnpm check:editorial`, or `pnpm check:ui-labels` for regular focused diagnosis; the docs-impact mapped/replay worker owns `pnpm test:screenshots` when visual evidence is present.
+
+## Editorial and UI-label gates
+
+- `pnpm check:editorial` (`scripts/check-editorial.mjs`, tested by `scripts/check-editorial.test.mjs`) enforces `docs/agents/editorial-style.md` and `docs/agents/terminology.json` across `content/docs/**/*.mdx`: banned filler phrases, internal identifiers outside the final locale appendix heading (`## 技术参考` / `## Technical reference` / `## Technische Referenz` / `## Référence technique`), forbidden terminology variants, empty image alt text (`![](`), and manual heading numbering. `scripts/editorial-baseline.json` temporarily allows pre-existing legacy violations while failing on new violations or stale entries for cleaned files.
+- `pnpm check:ui-labels` (`scripts/check-ui-labels.mjs`, tested by `scripts/check-ui-labels.test.mjs`) verifies every `**Label**{/*ui:key*/}` UI control binding against `manifests/ui-labels/platform-labels.json` for the page's locale and rejects orphan markers. Refresh the snapshot from `platform` via `node scripts/sync-ui-labels.mjs --platform ../platform` (which reads `git show <ref>:src/locales/<loc>/*.ts` and records `sourceCommit`).
 
 ## Dependency consumer checks
 

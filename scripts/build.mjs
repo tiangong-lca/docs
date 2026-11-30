@@ -48,6 +48,8 @@ for (const name of ['DEPLOY_ENV', 'CANONICAL_ORIGIN', 'NEXT_PUBLIC_SEARCH_MODE']
 const steps = [
   ['check-env', ['node', 'scripts/check-env.mjs']],
   ['tests', ['pnpm', 'test']],
+  ['check-editorial', ['node', 'scripts/check-editorial.mjs']],
+  ['check-ui-labels', ['node', 'scripts/check-ui-labels.mjs']],
   ['build', ['next', 'build']],
   ['verify-out', ['node', 'scripts/verify-out.mjs']],
   ['check-links', ['node', 'scripts/check-links.mjs']],

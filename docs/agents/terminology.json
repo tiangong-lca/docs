@@ -1,0 +1,618 @@
+{
+  "schemaVersion": 1,
+  "description": "Canonical four-locale LCA and TianGong platform terminology catalog used by authors and scripts/check-editorial.mjs.",
+  "terms": [
+    {
+      "id": "lca",
+      "zh": "生命周期评价",
+      "en": "life cycle assessment",
+      "de": "Ökobilanz",
+      "fr": "analyse du cycle de vie",
+      "forbidden": { "zh": ["生命周期评估法"], "en": [], "de": [], "fr": [] },
+      "definition": "Compilation and evaluation of inputs, outputs, and potential environmental impacts of a product system throughout its life cycle (ISO 14040/14044)."
+    },
+    {
+      "id": "lci",
+      "zh": "生命周期清单",
+      "en": "life cycle inventory",
+      "de": "Sachbilanz",
+      "fr": "inventaire du cycle de vie",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Phase of LCA involving compilation and quantification of inputs and outputs for a product throughout its life cycle."
+    },
+    {
+      "id": "lcia",
+      "zh": "生命周期影响评价",
+      "en": "life cycle impact assessment",
+      "de": "Wirkungsabschätzung",
+      "fr": "évaluation de l'impact du cycle de vie",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Phase of LCA aimed at understanding and evaluating the magnitude and significance of potential environmental impacts."
+    },
+    {
+      "id": "unit-process",
+      "zh": "单元过程",
+      "en": "unit process",
+      "de": "Einheitsprozess",
+      "fr": "processus élémentaire",
+      "forbidden": { "zh": ["单位过程"], "en": [], "de": [], "fr": [] },
+      "definition": "Smallest element considered in the life cycle inventory analysis for which input and output data are quantified."
+    },
+    {
+      "id": "result-process",
+      "zh": "结果过程",
+      "en": "result process",
+      "de": "Ergebnisprozess",
+      "fr": "processus de résultat",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Aggregated process dataset containing solved upstream inventory totals (and optionally LCIA indicators) for a defined boundary."
+    },
+    {
+      "id": "lifecycle-model",
+      "zh": "生命周期模型",
+      "en": "lifecycle model",
+      "de": "Lebenszyklusmodell",
+      "fr": "modèle de cycle de vie",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Product-system graph connecting process instances and exchanges to deliver a functional unit."
+    },
+    {
+      "id": "product-system",
+      "zh": "产品系统",
+      "en": "product system",
+      "de": "Produktsystem",
+      "fr": "système de produits",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Collection of unit processes with elementary and product flows performing one or more defined functions."
+    },
+    {
+      "id": "system-boundary",
+      "zh": "系统边界",
+      "en": "system boundary",
+      "de": "Systemgrenze",
+      "fr": "frontière du système",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Set of criteria specifying which unit processes are part of a product system."
+    },
+    {
+      "id": "functional-unit",
+      "zh": "功能单位",
+      "en": "functional unit",
+      "de": "funktionelle Einheit",
+      "fr": "unité fonctionnelle",
+      "forbidden": { "zh": ["功能单元"], "en": [], "de": [], "fr": [] },
+      "definition": "Quantified performance of a product system for use as a reference unit."
+    },
+    {
+      "id": "reference-flow",
+      "zh": "参考流",
+      "en": "reference flow",
+      "de": "Referenzfluss",
+      "fr": "flux de référence",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Measure of the outputs from processes in a given product system required to fulfil the function expressed by the functional unit."
+    },
+    {
+      "id": "quantitative-reference",
+      "zh": "定量参考",
+      "en": "quantitative reference",
+      "de": "quantitativer Bezug",
+      "fr": "référence quantitative",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Reference product output or waste-treatment input setting the scaling basis of a process dataset."
+    },
+    {
+      "id": "elementary-flow",
+      "zh": "基本流",
+      "en": "elementary flow",
+      "de": "Elementarfluss",
+      "fr": "flux élémentaire",
+      "forbidden": { "zh": ["基础流"], "en": [], "de": [], "fr": [] },
+      "definition": "Material or energy entering the system drawn from the environment without previous human transformation, or leaving to the environment without subsequent human transformation."
+    },
+    {
+      "id": "product-flow",
+      "zh": "产品流",
+      "en": "product flow",
+      "de": "Produktfluss",
+      "fr": "flux de produit",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Technosphere flow representing a good or service exchanged between processes."
+    },
+    {
+      "id": "waste-flow",
+      "zh": "废物流",
+      "en": "waste flow",
+      "de": "Abfallfluss",
+      "fr": "flux de déchets",
+      "forbidden": { "zh": ["废弃物流"], "en": [], "de": [], "fr": [] },
+      "definition": "Technosphere flow representing substances or objects that the holder intends or is required to dispose of or treat."
+    },
+    {
+      "id": "other-flow",
+      "zh": "其他流",
+      "en": "other flow",
+      "de": "sonstiger Fluss",
+      "fr": "autre flux",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Descriptive or auxiliary flow outside product, waste, and elementary flows in TIDAS/ILCD classification."
+    },
+    {
+      "id": "flow-property",
+      "zh": "流属性",
+      "en": "flow property",
+      "de": "Flusseigenschaft",
+      "fr": "propriété de flux",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Physical, chemical, or economic quantity (such as mass, energy, or volume) used to measure a flow."
+    },
+    {
+      "id": "unit-group",
+      "zh": "单位组",
+      "en": "unit group",
+      "de": "Einheitengruppe",
+      "fr": "groupe d'unités",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Collection of convertible measurement units linked to a single reference unit."
+    },
+    {
+      "id": "technosphere",
+      "zh": "技术圈",
+      "en": "technosphere",
+      "de": "Technosphäre",
+      "fr": "technosphère",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Domain of human-managed economic activities and intermediate product or waste exchanges."
+    },
+    {
+      "id": "biosphere",
+      "zh": "生物圈",
+      "en": "biosphere",
+      "de": "Biosphäre",
+      "fr": "biosphère",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Natural environment from which elementary resources are extracted and into which emissions are released."
+    },
+    {
+      "id": "allocation",
+      "zh": "分配",
+      "en": "allocation",
+      "de": "Allokation",
+      "fr": "allocation",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Partitioning the input or output flows of a multifunctional process or product system between the studied system and other product systems."
+    },
+    {
+      "id": "co-product",
+      "zh": "副产品",
+      "en": "co-product",
+      "de": "Kopplungsprodukt",
+      "fr": "coproduit",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Any of two or more products coming from the same unit process or product system."
+    },
+    {
+      "id": "system-expansion",
+      "zh": "系统扩展",
+      "en": "system expansion",
+      "de": "Systemerweiterung",
+      "fr": "extension du système",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Expanding the product system to include additional functions related to co-products rather than partitioning flows."
+    },
+    {
+      "id": "attributional-lca",
+      "zh": "归因型 LCA",
+      "en": "attributional LCA",
+      "de": "attributionale Ökobilanz",
+      "fr": "ACV attributionnelle",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Modeling approach estimating the share of global environmental burdens attributable to a product using average supply chains."
+    },
+    {
+      "id": "consequential-lca",
+      "zh": "后果型 LCA",
+      "en": "consequential LCA",
+      "de": "konsequenzielle Ökobilanz",
+      "fr": "ACV conséquentielle",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Modeling approach estimating how physical flows change in response to a decision using marginal suppliers and market constraints."
+    },
+    {
+      "id": "cut-off",
+      "zh": "截断法",
+      "en": "cut-off",
+      "de": "Cut-off",
+      "fr": "coupure",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Rule specifying omission of minor flows or allocation of recycling burdens at the point of substitution or boundary termination."
+    },
+    {
+      "id": "system-model",
+      "zh": "系统模型",
+      "en": "system model",
+      "de": "Systemmodell",
+      "fr": "modèle de système",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Named set of linking, allocation, and treatment rules turning unlinked unit processes into linked background inventories."
+    },
+    {
+      "id": "implicit-regional-supply-mix",
+      "zh": "隐式区域供应组合",
+      "en": "implicit regional supply mix",
+      "de": "impliziter regionaler Versorgungsmix",
+      "fr": "mix d'approvisionnement régional implicite",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Solver-time linking of unlinked technosphere inputs to eligible upstream reference processes weighted by annual production volume without persisting market datasets."
+    },
+    {
+      "id": "annual-production-volume",
+      "zh": "年产量",
+      "en": "annual production volume",
+      "de": "jährliches Produktionsvolumen",
+      "fr": "volume de production annuel",
+      "forbidden": { "zh": ["年供应量"], "en": [], "de": [], "fr": [] },
+      "definition": "Positive annual output quantity used to weight multiple eligible suppliers inside the matched geography tier."
+    },
+    {
+      "id": "provider",
+      "zh": "供应过程",
+      "en": "provider",
+      "de": "Anbieterprozess",
+      "fr": "fournisseur",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Upstream process supplying a product flow or downstream process treating a waste flow."
+    },
+    {
+      "id": "explicit-linking",
+      "zh": "显式连接",
+      "en": "explicit linking",
+      "de": "explizite Verknüpfung",
+      "fr": "liaison explicite",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Manually specifying the exact upstream supplier or downstream treatment process on a model edge."
+    },
+    {
+      "id": "fallback-weight",
+      "zh": "回退权重",
+      "en": "fallback weight",
+      "de": "Ausweichgewicht",
+      "fr": "poids de repli",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Positive default weight (1.0) applied inside a matched geography tier when an eligible supplier lacks a valid positive annual production volume."
+    },
+    {
+      "id": "geography-tier",
+      "zh": "地理层级",
+      "en": "geography tier",
+      "de": "Geografieebene",
+      "fr": "niveau géographique",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Ordered spatial resolution step (sub-national, national, regional, rest-of-world, global) used when resolving upstream suppliers."
+    },
+    {
+      "id": "boundary-policy",
+      "zh": "边界策略",
+      "en": "boundary policy",
+      "de": "Systemgrenzenrichtlinie",
+      "fr": "politique de frontière",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Solver policy (closed, open, or cutoff) controlling how unresolved technosphere exchanges are handled."
+    },
+    {
+      "id": "activity-level",
+      "zh": "活动量",
+      "en": "activity level",
+      "de": "Aktivitätsniveau",
+      "fr": "niveau d'activité",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Solved scaling magnitude of each process required to satisfy final demand and internal supply-chain loops."
+    },
+    {
+      "id": "scaling-factor",
+      "zh": "缩放倍率",
+      "en": "scaling factor",
+      "de": "Skalierungsfaktor",
+      "fr": "facteur d'échelle",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Ratio multiplying a process instance's unit inventory to match its solved activity level."
+    },
+    {
+      "id": "characterization-factor",
+      "zh": "表征因子",
+      "en": "characterization factor",
+      "de": "Charakterisierungsfaktor",
+      "fr": "facteur de caractérisation",
+      "forbidden": { "zh": ["特征化因子"], "en": [], "de": [], "fr": [] },
+      "definition": "Factor derived from an impact model converting an elementary flow quantity into the common unit of an impact category indicator."
+    },
+    {
+      "id": "impact-category",
+      "zh": "影响类别",
+      "en": "impact category",
+      "de": "Wirkungskategorie",
+      "fr": "catégorie d'impact",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Class representing environmental issues of concern to which life cycle inventory analysis results may be assigned."
+    },
+    {
+      "id": "lcia-method",
+      "zh": "LCIA 评价方法",
+      "en": "LCIA method",
+      "de": "LCIA-Methode",
+      "fr": "méthode ÉICV",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Defined set of characterization models and factors translating elementary flows into impact indicator scores."
+    },
+    {
+      "id": "incomplete-coverage",
+      "zh": "覆盖不完整",
+      "en": "incomplete coverage",
+      "de": "unvollständige Abdeckung",
+      "fr": "couverture incomplète",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Explicit warning indicating one or more elementary flows did not match a characterization factor rather than silently counting as zero."
+    },
+    {
+      "id": "non-regionalized-profile",
+      "zh": "非区域化默认口径",
+      "en": "non-regionalized default profile",
+      "de": "nicht-regionalisiertes Standardprofil",
+      "fr": "profil par défaut non régionalisé",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Default LCIA matching rule applying generic non-regional characterization factors without summing regional variants."
+    },
+    {
+      "id": "data-quality-indicator",
+      "zh": "数据质量指标",
+      "en": "data quality indicator",
+      "de": "Datenqualitätsindikator",
+      "fr": "indicateur de qualité des données",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Qualitative or semi-quantitative score describing representativeness, completeness, precision, or methodological consistency."
+    },
+    {
+      "id": "uncertainty",
+      "zh": "不确定性",
+      "en": "uncertainty",
+      "de": "Unsicherheit",
+      "fr": "incertitude",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Parameter or model variability describing the dispersion around reported inventory values."
+    },
+    {
+      "id": "pedigree-matrix",
+      "zh": "谱系矩阵",
+      "en": "pedigree matrix",
+      "de": "Pedigree-Matrix",
+      "fr": "matrice pedigree",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Scoring table mapping qualitative data-quality ratings to additional geometric variance estimates."
+    },
+    {
+      "id": "dataset-version",
+      "zh": "数据集版本",
+      "en": "dataset version",
+      "de": "Datensatzversion",
+      "fr": "version du jeu de données",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Three-segment version string (XX.XX.XXX) paired with a UUID to identify an immutable dataset revision."
+    },
+    {
+      "id": "permanent-uri",
+      "zh": "永久数据集标识地址",
+      "en": "permanent dataset URI",
+      "de": "permanente Datensatz-URI",
+      "fr": "URI permanente du jeu de données",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Stable LCDN-style identifier URL assigned to a dataset record; distinct from an externally minted DOI."
+    },
+    {
+      "id": "open-data",
+      "zh": "开放数据",
+      "en": "Open Data",
+      "de": "Offene Daten",
+      "fr": "Données ouvertes",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Published public datasets admitted to the shared platform catalog and eligible for automatic background supply linking."
+    },
+    {
+      "id": "my-data",
+      "zh": "我的数据",
+      "en": "My Data",
+      "de": "Meine Daten",
+      "fr": "Mes données",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Private personal workspace where users draft, edit, validate, and submit datasets for review."
+    },
+    {
+      "id": "team-data",
+      "zh": "团队数据",
+      "en": "Team Data",
+      "de": "Teamdaten",
+      "fr": "Données d'équipe",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Shared workspace scoped to members of a single TianGong team."
+    },
+    {
+      "id": "commercial-data",
+      "zh": "商业数据",
+      "en": "Commercial Data",
+      "de": "Kommerzielle Daten",
+      "fr": "Données commerciales",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Metadata catalog entries for licensed third-party databases whose full inventories are obtained from the respective provider."
+    },
+    {
+      "id": "isolated-release-result",
+      "zh": "隔离归档结果过程",
+      "en": "isolated archived result process",
+      "de": "isolierter archivierter Ergebnisprozess",
+      "fr": "processus de résultat archivé isolé",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Formally archived result process stored separately from regular open process lists and excluded from automatic supplier linking."
+    },
+    {
+      "id": "data-processing-workspace",
+      "zh": "数据处理工作区",
+      "en": "Data Processing workspace",
+      "de": "Arbeitsbereich Datenverarbeitung",
+      "fr": "espace Traitement des données",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Specialized platform workspace where authorized Data Product Managers build, inspect, and publish calculation bundles and release artifacts."
+    },
+    {
+      "id": "data-product-manager",
+      "zh": "数据产品经理",
+      "en": "Data Product Manager",
+      "de": "Datenproduktmanager",
+      "fr": "gestionnaire de produits de données",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Authorized operational role permitted to run Data Processing builds and sign release scope attestations."
+    },
+    {
+      "id": "calculation-bundle",
+      "zh": "计算包",
+      "en": "Calculation Bundle",
+      "de": "Calculation Bundle",
+      "fr": "paquet de calcul",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Private worker-generated calculation package containing solved LCI matrices, 25-method LCIA results, and coverage evidence."
+    },
+    {
+      "id": "solver-snapshot",
+      "zh": "求解快照",
+      "en": "solver snapshot",
+      "de": "Solver-Snapshot",
+      "fr": "instantané du solveur",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Consistent point-in-time read view of eligible open processes and flows assembled by the worker to solve a calculation."
+    },
+    {
+      "id": "result-materialization",
+      "zh": "结果物化",
+      "en": "result materialization",
+      "de": "Ergebnismaterialisierung",
+      "fr": "matérialisation des résultats",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Deterministic generation of stored TIDAS result processes and release models from a verified calculation bundle."
+    },
+    {
+      "id": "derived-result",
+      "zh": "派生结果",
+      "en": "derived result",
+      "de": "abgeleitetes Ergebnis",
+      "fr": "résultat dérivé",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Aggregated result process computed deterministically from multiple published result processes while preserving parent lineage."
+    },
+    {
+      "id": "release-candidate",
+      "zh": "发行候选包",
+      "en": "Release Candidate",
+      "de": "Release Candidate",
+      "fr": "candidat à la publication",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Immutable pre-release archive passing schema validation and extraction readback prior to authorized publication."
+    },
+    {
+      "id": "readback-verification",
+      "zh": "回读校验",
+      "en": "readback verification",
+      "de": "Rückleseprüfung",
+      "fr": "vérification par relecture",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Post-write integrity check reading back persisted database bytes or extracted archives against expected content and byte hashes."
+    },
+    {
+      "id": "numerical-stability-gate",
+      "zh": "数值稳定性门禁",
+      "en": "numerical stability gate",
+      "de": "numerische Stabilitätsprüfung",
+      "fr": "contrôle de stabilité numérique",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Automated pre-review check verifying that submitted process exchanges do not introduce severe matrix ill-conditioning or invalid numeric values."
+    },
+    {
+      "id": "data-review",
+      "zh": "数据审核",
+      "en": "data review",
+      "de": "Datenprüfung",
+      "fr": "revue des données",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Structured multi-role review workflow checking completeness, traceability, and methodological compliance before open publication."
+    },
+    {
+      "id": "tidas",
+      "zh": "TIDAS 数据规范",
+      "en": "TIDAS specification",
+      "de": "TIDAS-Spezifikation",
+      "fr": "spécification TIDAS",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Public TianGong data structure, vocabulary, and validation specification compatible with eILCD/ILCD exchange."
+    },
+    {
+      "id": "pcr",
+      "zh": "产品种类规则（PCR）",
+      "en": "Product Category Rules (PCR)",
+      "de": "Produktkategorieregeln (PCR)",
+      "fr": "règles de catégorie de produit (PCR)",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Sector-specific rules and requirements governing data collection, modeling boundaries, and reporting for a product category."
+    },
+    {
+      "id": "lcdn",
+      "zh": "LCDN 节点",
+      "en": "LCDN node",
+      "de": "LCDN-Knoten",
+      "fr": "nœud LCDN",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Life Cycle Data Network distribution endpoint publishing ILCD-compliant public datasets."
+    },
+    {
+      "id": "flow-mapping",
+      "zh": "流映射",
+      "en": "flow mapping",
+      "de": "Flusszuordnung",
+      "fr": "correspondance de flux",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Crosswalk aligning elementary or product flows, compartments, and units between different LCA formats or databases."
+    },
+    {
+      "id": "cradle-to-gate",
+      "zh": "从摇篮到大门",
+      "en": "cradle-to-gate",
+      "de": "Cradle-to-Gate",
+      "fr": "du berceau à la porte",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Partial product life cycle boundary from resource extraction through factory gate before transport to the consumer."
+    },
+    {
+      "id": "cradle-to-grave",
+      "zh": "从摇篮到坟墓",
+      "en": "cradle-to-grave",
+      "de": "Cradle-to-Grave",
+      "fr": "du berceau à la tombe",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Full product life cycle boundary covering resource extraction, manufacturing, use, and end-of-life treatment."
+    },
+    {
+      "id": "double-counting",
+      "zh": "重复计算",
+      "en": "double counting",
+      "de": "Doppelzählung",
+      "fr": "double comptage",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Erroneously counting both an aggregated result process and its underlying component unit processes in the same calculation."
+    },
+    {
+      "id": "lineage",
+      "zh": "血缘关系",
+      "en": "lineage",
+      "de": "Abstammung",
+      "fr": "lignée",
+      "forbidden": { "zh": [], "en": [], "de": [], "fr": [] },
+      "definition": "Recorded provenance connecting derived or materialized result processes back to their source models, processes, or parent results."
+    }
+  ]
+}

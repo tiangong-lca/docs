@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "appendixHeadings": {
+    "zh": "技术参考",
+    "en": "Technical reference",
+    "de": "Technische Referenz",
+    "fr": "Référence technique"
+  },
+  "bannedPhrases": {
+    "zh": [
+      "一次讲透",
+      "讲透",
+      "一目了然",
+      "请牢记",
+      "全面解析",
+      "众所周知",
+      "毫无疑问"
+    ],
+    "en": [
+      "once and for all",
+      "crystal clear",
+      "rest assured",
+      "seamless",
+      "seamlessly",
+      "cutting-edge",
+      "world-class"
+    ],
+    "de": [
+      "ein für alle Mal",
+      "glasklar",
+      "nahtlos"
+    ],
+    "fr": [
+      "une bonne fois pour toutes",
+      "limpide",
+      "sans couture"
+    ]
+  },
+  "internalIdentifiers": [
+    "\\bstate_code\\b",
+    "\\bsplit_by_process_volume\\b",
+    "\\brejected_non_reference_only\\b",
+    "\\blineage_overlap_requires_binding\\b",
+    "\\bdata_product_manager\\b",
+    "\\blcia\\.static_cache_bundle\\.v\\d+\\b",
+    "\\btiangong\\.calculation-bundle\\.v\\d+(?:/v\\d+)?\\b",
+    "\\blca\\.calculation_evidence\\.v\\d+\\b",
+    "\\bresolved-one-hop-aggregated-background\\.v\\d+\\b",
+    "\\bcanonicalContentHash\\b",
+    "\\bcontentSha256\\b",
+    "\\bmanagerAttestation\\b",
+    "\\bnot_machine_verified\\b",
+    "\\bmeanAmount\\b",
+    "\\bresultingAmount\\b",
+    "@multiplicationFactor\\b",
+    "\\bprocessInstance\\b",
+    "\\bMULTIPLE_PROVIDERS\\b",
+    "\\bcommon:workflowAndPublicationStatus\\b",
+    "\\bcommon:permanentDataSetURI\\b",
+    "\\bmodel_id\\b",
+    "\\bflow_id\\b",
+    "\\bprocess_id\\b",
+    "\\breview-admin\\b",
+    "\\breview-member\\b"
+  ]
+}

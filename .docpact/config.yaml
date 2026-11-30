@@ -15,6 +15,7 @@ catalog:
         - docs/agents/repo-validation.md
         - docs/agents/repo-architecture.md
         - docs/agents/dependency-updates.md
+        - docs/agents/editorial-style.md
       workspaceIntegrationRequired: true
 
 ownership:
@@ -58,10 +59,16 @@ ownership:
           - manifests/p0b/categories.json
           - manifests/p0b/site-routes.json
           - manifests/p0b/greenfield-deny.json
+          - manifests/ui-labels/**
           - scripts/build.mjs
           - scripts/check-env.mjs
           - scripts/verify-out.mjs
           - scripts/check-links.mjs
+          - scripts/check-editorial.mjs
+          - scripts/check-ui-labels.mjs
+          - scripts/sync-ui-labels.mjs
+          - scripts/editorial-terms.json
+          - scripts/editorial-baseline.json
           - scripts/check-screenshots.mjs
           - scripts/*.test.mjs
           - scripts/search-sync.mjs
@@ -102,6 +109,11 @@ coverage:
     - scripts/check-env.mjs
     - scripts/verify-out.mjs
     - scripts/check-links.mjs
+    - scripts/check-editorial.mjs
+    - scripts/check-ui-labels.mjs
+    - scripts/sync-ui-labels.mjs
+    - scripts/editorial-terms.json
+    - scripts/editorial-baseline.json
     - scripts/check-screenshots.mjs
     - scripts/*.test.mjs
     - scripts/search-sync.mjs
@@ -119,6 +131,7 @@ coverage:
     - manifests/p0b/categories.json
     - manifests/p0b/site-routes.json
     - manifests/p0b/greenfield-deny.json
+    - manifests/ui-labels/**
   exclude:
     - .git/**
     - .github/scripts/**
@@ -169,12 +182,18 @@ routing:
         - scripts/check-env.mjs
         - scripts/verify-out.mjs
         - scripts/check-links.mjs
+        - scripts/check-editorial.mjs
+        - scripts/check-ui-labels.mjs
+        - scripts/sync-ui-labels.mjs
+        - scripts/editorial-terms.json
+        - scripts/editorial-baseline.json
         - scripts/check-screenshots.mjs
         - scripts/*.test.mjs
         - scripts/search-sync.mjs
         - manifests/p0b/categories.json
         - manifests/p0b/site-routes.json
         - manifests/p0b/greenfield-deny.json
+        - manifests/ui-labels/**
         - .github/workflows/publish-docs.yml
         - .github/workflows/reconcile-docs.yml
     drift-backlog:
@@ -208,6 +227,7 @@ docInventory:
     - docs/agents/repo-validation.md
     - docs/agents/repo-architecture.md
     - docs/agents/dependency-updates.md
+    - docs/agents/editorial-style.md
 
 repo:
   id: next-docs
@@ -336,6 +356,12 @@ rules:
         kind: site-contract
       - path: manifests/p0b/greenfield-deny.json
         kind: site-contract
+      - path: manifests/ui-labels/**
+        kind: site-contract
+      - path: docs/agents/editorial-style.md
+        kind: editorial-contract
+      - path: docs/agents/terminology.json
+        kind: editorial-contract
       - path: scripts/build.mjs
         kind: build-automation
       - path: scripts/check-env.mjs
@@ -344,6 +370,16 @@ rules:
         kind: build-automation
       - path: scripts/check-links.mjs
         kind: build-automation
+      - path: scripts/check-editorial.mjs
+        kind: build-automation
+      - path: scripts/check-ui-labels.mjs
+        kind: build-automation
+      - path: scripts/sync-ui-labels.mjs
+        kind: build-automation
+      - path: scripts/editorial-terms.json
+        kind: site-contract
+      - path: scripts/editorial-baseline.json
+        kind: site-contract
       - path: scripts/check-screenshots.mjs
         kind: build-automation
       - path: scripts/*.test.mjs
