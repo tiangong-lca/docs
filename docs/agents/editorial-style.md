@@ -21,7 +21,7 @@ checkPaths:
   - scripts/sync-ui-labels.mjs
   - manifests/ui-labels/**
 lastReviewedAt: 2026-11-30
-lastReviewedCommit: 8a7cc12232107f0c10b3cb7669d486be5298944b
+lastReviewedCommit: f71d3c06d59482a83b162d5ec8ec9603b7d2372d
 lastReviewedNote: "Docs #261: initial authoritative editorial style guide for four-locale public TianGong LCA documentation."
 related:
   - AGENTS.md

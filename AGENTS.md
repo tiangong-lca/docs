@@ -37,7 +37,7 @@ checkPaths:
   - .github/workflows/**
   - .githooks/**
 lastReviewedAt: 2026-11-30
-lastReviewedCommit: f6b591a353cf73e4c06a37e259cdbdfef604254e
+lastReviewedCommit: f71d3c06d59482a83b162d5ec8ec9603b7d2372d
 lastReviewedNote: "Docs #240: reviewed Next 16.4.6 framework/env/SWC patch qualification with the existing Fumadocs, React, TypeScript 7, Node 24 and pnpm contracts. Full static export, 86 consumer/contract tests, 26 output checks and 16832 local links passed. Public locale, route, publication and ownership contracts retain their existing requirements."
 related:
   - .docpact/config.yaml
