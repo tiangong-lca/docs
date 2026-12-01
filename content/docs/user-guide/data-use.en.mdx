@@ -1,51 +1,53 @@
 ---
 title: "Data Usage Guide"
+description: "Browse public datasets without signing in, and view, cite, copy, and manage historical versions inside the TianGong LCA platform."
 ---
 
 ## Reading public data without signing in
 
-Browse process and flow records in the [TianGong LCA public data catalog](https://www.tiangong.earth/en/lca-database) without an account, or find records by geography and source. Open an exact version to check its description, scope, sources and licence. Process exchanges and LCIA results are shown only where that version makes them public.
+Browse process and flow records in the [TianGong LCA public data catalog](https://www.tiangong.earth/en/lca-database) without an account, or find records by geography and source. Open an exact version to check its description, scope, sources, and license. Process exchanges and LCIA results are shown only where that version makes them public.
 
-The [TianGong Life Cycle Data Network (LCDN)](https://lcdn.tiangong.earth/) is a publication and distribution point for databases in ILCD format. Check the node for available datasets, versions and access conditions, and follow the applicable licence when obtaining or using data.
+The [TianGong Life Cycle Data Network (LCDN)](https://lcdn.tiangong.earth/) is a publication and distribution point for databases in ILCD format. Check the node for available datasets, versions, and access conditions, and follow the applicable license when obtaining or using data.
 
 The operations below take place on the TianGong LCA platform and require signing in.
 
-## Viewing Data
+## Viewing data
 
-1. Open Data Panel: Locate the left navigation bar and click "Open Data" or "Commercial Data" to activate the data management interface.
-2. Navigate Process Directory: Select target entries in the hierarchical list to jump to the corresponding data space.
-3. View Data Details: Data lists and search results show the latest visible version for each dataset ID by default. Click the "View" button on the right side of the data list to see comprehensive information including:
+1. In the left navigation bar, select **Open Data**{/*ui:menu.tgdata*/} or **Commercial Data**{/*ui:menu.codata*/}.
+2. Select the target dataset category in the hierarchical list to open that data space.
+3. Data lists and search results show the latest visible version for each dataset ID by default (the latest published version in **Open Data**{/*ui:menu.tgdata*/}). Select **View**{/*ui:pages.button.view*/} on the right side of a row to open the record details, including:
    - Geographic coordinates
    - Timestamp ranges
    - System boundaries
    - Input/output inventories
    - Industry and product classifications
    - [Reference: CIFA Guidelines Chapter 6 Appendix](https://www.carbonfootprint.network/docs/cifa-guidelines/lca-database-guideline/chapter-6-appendix#product-classification)
-4. View Version History: Click "All Versions" in the dataset list to access every historical version for that dataset.
-5. View Historical Data: Click "View" next to specific versions to see detailed historical data. When a page supports version selection, choose the target historical version and submit it.
-6. Inspect foundational configuration in **My Data**: Unit groups and flow properties support search, filters, Reference Lookup, All Versions, and export so you can confirm existing records. Ordinary users will not see maintenance actions such as **Create Version** there.
-7. Continue the same dataset ID: To create a new version from a historical version, select the source version in **All Versions** and click **Create Version**. The form shows “The new version will be generated automatically,” and the system assigns the next version when you save. If you need an independently editable copy instead, use **Copy Data**. Contact a system administrator for unit group and flow property new-version, copy, or other maintenance work.
+4. Select **All Versions**{/*ui:pages.button.allVersion*/} on a row to inspect every historical version of that dataset.
+5. Select **View**{/*ui:pages.button.view*/} next to a historical version to open its details. When a page supports version selection, choose the target historical version and submit it.
+6. To inspect foundational configuration in **My Data**{/*ui:menu.mydata*/}, use search, filters, **Reference Lookup**{/*ui:pages.search.referenceLookup*/}, **All Versions**{/*ui:pages.button.allVersion*/}, and export on unit groups and flow properties. Ordinary users do not see maintenance actions such as **Create Version**{/*ui:pages.button.createVersion*/} there.
+7. To continue maintaining the same dataset ID from a historical version, select the source version in **All Versions**{/*ui:pages.button.allVersion*/} and click **Create Version**{/*ui:pages.button.createVersion*/}. The form shows “The new version will be generated automatically,” and the system assigns the next version when you save. If you need an independently editable copy instead, click **Copy**{/*ui:pages.button.copy*/}. Contact a system administrator for unit group and flow property new-version, copy, or other maintenance work.
 
-![](/assets/docs/bc7c31a8/open1.png)
+![Viewing a process record and opening the All Versions drawer from the Open Data Processes list](/assets/docs/bc7c31a8/open1.png)
 
-## Citing Data
+## Citing data
 
-1. Open Selection Panel: Click the "Select" button next to the content you wish to cite to open the information panel.
-2. Switch Categories: Use the top navigation bar to select different data categories.
-3. Select Data: Check the boxes for target information (selected rows will highlight in purple). To cite a historical version, open "All Versions" first and select the target version. Unit groups and flow properties in **My Data** also support Reference Lookup for finding relationships, subject to the same data-space, team, and permission limits.
-4. Save Changes: Click "Save" at the bottom of the edit page to return to the previous panel.
+1. Next to the field where you want to cite a dataset, click **Select**{/*ui:pages.button.select*/} to open the selection drawer.
+2. Use the top tabs to switch data categories.
+3. Tick the target row (selected rows highlight in purple). To cite a historical version, open **All Versions**{/*ui:pages.button.allVersion*/} first and select the target version. Unit groups and flow properties in **My Data**{/*ui:menu.mydata*/} also support **Reference Lookup**{/*ui:pages.search.referenceLookup*/} for finding relationships, subject to the same data-space, team, and permission limits.
+4. Click **Save**{/*ui:pages.button.save*/} at the bottom of the drawer to confirm and return to the parent form.
 
-> Important: **Commercial data cannot be cited**
+> **Note**: Commercial data cannot be cited.
 
-![](/assets/docs/7cfea29e/choose.png)
+![Data selection drawer opened from the Select button showing catalog tabs, a highlighted selected row, and the submit button](/assets/docs/7cfea29e/choose.png)
 
-## Copying Data
+## Copying data
 
-1. Open Data Panel: Locate the left navigation bar and click "Open Data" or "Commercial Data".
-2. Navigate Process Directory: Select target entries in the hierarchical list.
-3. Open Copy Interface: Click "Copy Data" to open the data copying page.
-4. Save Changes: Click "Save" to confirm the copy operation.
-5. Access Copied Data: Navigate to "My Data" in the left sidebar, select the target entry to view your copied data (which can be modified—see [My Data Guide](/en/docs/user-guide/create-my-data/)).
+1. In the left navigation bar, select **Open Data**{/*ui:menu.tgdata*/} or **Commercial Data**{/*ui:menu.codata*/}.
+2. Select the target dataset category in the hierarchical list.
+3. Click **Copy**{/*ui:pages.button.copy*/} on the target row to open the copy form.
+4. Click **Save**{/*ui:pages.button.save*/} at the bottom of the form to create the copy.
+5. Open **My Data**{/*ui:menu.mydata*/} in the left navigation bar and select the matching category to view and edit your copied record (see [Create My Data](/en/docs/user-guide/create-my-data/)).
 
-![](/assets/docs/fa42abab/open2.png)
-![](/assets/docs/561b27b2/open3.png)
+![Clicking Copy on a process row in Open Data to open the Copy drawer and saving the copy](/assets/docs/fa42abab/open2.png)
+
+![Viewing the newly copied process record and its edit actions inside the My Data Processes list](/assets/docs/561b27b2/open3.png)

@@ -11,8 +11,8 @@ Use this page to understand the scope, permissions, and typical usage of each da
 
 - **Model**: References and connects processes into a product system; its calculated results can be saved as processes for reuse.
 - **Process**: An input/output inventory at a reference scale, representing either a unit process or an aggregated result calculated from a model.
-- **Flow**: Defines an exchanged substance, product, energy carrier or waste and its measurement properties, referenced by process inputs and outputs.
-- **Unit group**: A set of related units with defined conversion factors.  
+- **Flow**: Defines an exchanged substance, product, energy carrier, or waste and its flow properties, referenced by process inputs and outputs.
+- **Unit group**: A set of related units with defined conversion factors.
 - **Sources / Contacts**: Reference documents and responsible people attached to datasets.
 
 These elements appear in every module, but permissions differ.
@@ -23,60 +23,55 @@ See the [TIDAS relationship diagram](https://tidas.tiangong.earth/en/docs/core-m
 
 | Module | Primary audience | Main purpose | Permissions | Typical actions |
 | --- | --- | --- | --- | --- |
-| **Open Data** | All platform users | Browse and reference audited datasets | Read-only | Search, filter, copy, export |
-| **Commercial Data** | Users needing third-party datasets | Discover metadata and contact providers | Read metadata | Browse, copy contact info |
-| **My Data** | Authors and maintainers | Create, edit, import, and version datasets | Read/write; unit groups and flow properties are read-only foundational configuration | Create, import, edit, contribute, submit for review; view, search, and export unit groups and flow properties |
-| **Team Data** | Team members | Share and reuse collaborative assets | Read-only | Discover, reference, copy to My Data |
+| **Open Data**{/*ui:menu.tgdata*/} | All platform users | Browse and reference platform-reviewed datasets | Read-only | Search, filter, copy, export |
+| **Commercial Data**{/*ui:menu.codata*/} | Users needing third-party datasets | Discover metadata and contact providers | Read metadata | Browse, copy contact info |
+| **My Data**{/*ui:menu.mydata*/} | Authors and maintainers | Create, edit, import, and version datasets | Read/write; unit groups and flow properties are read-only foundational configuration | Create, import, edit, contribute, submit for review; view, search, and export unit groups and flow properties |
+| **Team Data**{/*ui:menu.tedata*/} | Team members | Share and reuse collaborative assets | Read-only | Discover, reference, copy to My Data |
 
-> Open Data and Commercial Data cannot be edited directly. Copy them to [My Data](/en/docs/user-guide/create-my-data/) before making changes.
+> **Open Data**{/*ui:menu.tgdata*/} and **Commercial Data**{/*ui:menu.codata*/} cannot be edited directly. Copy them to [My Data](/en/docs/user-guide/create-my-data/) before making changes.
 >
-> Data lists and search results show the **latest visible version** for each dataset ID by default.
-> Use **View versions** on a row when you need to inspect history.
+> Data lists and search results show the **latest visible version** for each dataset ID based on the current account's permissions: in **Open Data**{/*ui:menu.tgdata*/}, this is the **latest published version**, whereas in **My Data**{/*ui:menu.mydata*/} and **Team Data**{/*ui:menu.tedata*/} it may include visible drafts or team versions. Open **All Versions**{/*ui:pages.button.allVersion*/} on a row to inspect version history.
 >
-> If you have copied a dataset ID, enable **Reference Lookup** on Contacts, Sources, Unit groups,
-> Flow properties, Flows, Processes, or Models lists, then search with the complete dataset UUID.
-> This shows records in the current data space that reference that ID, subject to the same source,
-> team, and permission limits, with up to the first 50 reference lookup results shown.
+> If you have copied a dataset ID, enable **Reference Lookup**{/*ui:pages.search.referenceLookup*/} on Contacts, Sources, Unit groups, Flow properties, Flows, Processes, or Models lists, then search with the complete dataset UUID. This shows records in the current data space that reference that ID, subject to the same source, team, and permission limits, with up to the first 50 reference lookup results shown.
 
 ## Module details
 
 ### Open Data
 
-- Audited, standardised lifecycle datasets curated by the TianGong team.  
-- Ideal for research, referencing, and comparison.  
-- Supports search, filtering, copy, and export; list results show the latest published version for each dataset.
+- Platform-reviewed, standardized lifecycle datasets published in the shared catalog.
+- Supports full-text search, filtering, citation, copy, and export; list results show the **latest published version** for each dataset, suited to research and analysis.
+- Users are encouraged to submit mature datasets for review so they can be published in this module.
 
 ### Commercial Data
 
-- Presents descriptive metadata for commercial datasets.  
-- Use the listed contacts to obtain full datasets from providers.  
-- Suits organisations needing licensed or premium content.
+- Presents descriptive metadata for commercial datasets (description, scope, and provider contact details).
+- Contains descriptive metadata only and no core modeling data; contact the listed providers to obtain full datasets.
+- Suits organizations needing licensed commercial databases or consulting services.
 
 ### My Data
 
-- Your main authoring workspace for models, processes, flows, sources, contacts, and related records. Unit groups and flow properties are foundational configuration: ordinary users can view, search, use Reference Lookup, inspect all versions, and export them in **My Data**. Creation, import, copy, create-version, edit, delete, and contribution actions are normally handled by system administrators. Contact an administrator when you need those records added or supplemented.
-- Supports drafts, imports/exports, versioning, and team contributions; ordinary lists prefer the latest visible version. When you create a new version from **All Versions**, the platform keeps the same dataset ID and generates the next version number automatically.  
-- See [Create My Data](/en/docs/user-guide/create-my-data/) and [Data Use](/en/docs/user-guide/data-use/) for detailed workflows.  
+- Your main authoring workspace for models, processes, flows, sources, contacts, and related records. Unit groups and flow properties are foundational configuration: ordinary users can view, search, use **Reference Lookup**{/*ui:pages.search.referenceLookup*/}, inspect **All Versions**{/*ui:pages.button.allVersion*/}, and export them in **My Data**{/*ui:menu.mydata*/}. Creation, import, copy, create-version, edit, delete, and contribution actions are restricted to system administrators; contact an administrator when those records need to be added or supplemented.
+- Supports drafts, imports/exports, versioning, and team contributions; standard lists show the **latest visible version** for the current account and serve as the starting point for review submission. When you create a new version from **All Versions**{/*ui:pages.button.allVersion*/}, the platform keeps the same dataset ID and generates the next version number automatically.
+- See [Create My Data](/en/docs/user-guide/create-my-data/) and [Data Use](/en/docs/user-guide/data-use/) for detailed workflows.
 - ⚠️ Prefer the platform’s standard unit groups and flow properties to avoid LCIA compatibility issues.
 
 ### Team Data
 
-- Shows datasets shared within your teams.  
-- Copy items into “My Data” if you need to edit them, then share updates back to the team.  
-- Works hand-in-hand with role management described in [Team Functions](/en/docs/user-guide/team-function/).
+- Shares dataset drafts and review results with team members.
+- Allows copying items into **My Data**{/*ui:menu.mydata*/} to continue editing, supporting cross-project collaboration.
+- Data maintenance remains in **My Data**{/*ui:menu.mydata*/}; the team space is for display and reference.
 
 ## Permission matrix
 
 | Module | View full data | View metadata | Create | Edit | Delete | Copy |
 | --- | --- | --- | --- | --- | --- | --- |
-| Open Data | ✅ | | | | | ✅ |
+| Open Data | ✅ | ✅ | | | | ✅ |
 | Commercial Data | | ✅ | | | | ✅ |
 | My Data | ✅ | ✅ | ✅* | ✅ | ✅ | ✅* |
-| Team Data | ✅ | | | | | ✅ |
+| Team Data | ✅ | ✅ | | | | ✅ |
 
-`*` In **My Data**, ordinary users can view, search, use Reference Lookup, inspect all versions, and export unit groups and flow properties. Creation, import, copy, create-version, edit, delete, contribution, and similar maintenance entry points are available only to system administrators. If the page says “Need to add or supplement unit groups? Contact an administrator.” or “Need to add or supplement flow properties? Contact an administrator.”, ask an administrator to maintain the foundational configuration first.
+`*` In **My Data**{/*ui:menu.mydata*/}, ordinary users can view, search, use **Reference Lookup**{/*ui:pages.search.referenceLookup*/}, inspect **All Versions**{/*ui:pages.button.allVersion*/}, and export unit groups and flow properties. Creation, import, copy, create-version, edit, delete, contribution, and similar maintenance entry points are available only to system administrators. If the page says “Need to add or supplement unit groups? Contact an administrator.” or “Need to add or supplement flow properties? Contact an administrator.”, ask an administrator to maintain the foundational configuration first.
 
 Next steps: proceed to [Create My Data](/en/docs/user-guide/create-my-data/) to build content, or jump to [Team Functions](/en/docs/user-guide/team-function/) for collaboration guidance.
 
-For a consolidated view of data spaces, team roles, review roles, and system roles, continue with
-[Permissions & Data Spaces](/en/docs/user-guide/permissions-and-data-scopes/). For TianGong database composition, live coverage lookup, versioning, and licensing boundaries, see [Database Overview](/en/docs/database/overview/) and [Versions, Licensing & Citation](/en/docs/database/versions-citation/).
+For a consolidated view of data spaces, team roles, review roles, and system roles, continue with [Permissions & Data Spaces](/en/docs/user-guide/permissions-and-data-scopes/). For TianGong database composition, live coverage lookup, versioning, and licensing boundaries, see [Database Overview](/en/docs/database/overview/) and [Versions, Licensing & Citation](/en/docs/database/versions-citation/).

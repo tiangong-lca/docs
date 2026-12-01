@@ -1,90 +1,69 @@
 ---
 title: "Vue d'ensemble des fonctions clés"
+description: "Regroupe les principaux contrôles de TianGong LCA par scénario : barre supérieure globale, tableau de bord carbone national, menu du profil, tableaux de données et collaboration d'équipe."
 ---
 
-Ce guide regroupe les principaux contrôles de l'interface par scénario. Si vous cherchez
-précisément le workflow de packages ZIP, poursuivez avec
-[Import/export TIDAS ZIP et centre de tâches](/fr/docs/user-guide/tidas-zip-workflows/).
+Ce guide regroupe les principaux contrôles de l'interface par scénario. Si vous cherchez précisément le parcours des paquets ZIP, poursuivez avec [Import/export TIDAS ZIP et centre de tâches](/fr/docs/user-guide/tidas-zip-workflows/).
 
 ## Vue publique du tableau de bord carbone national
 
-Si vous recevez ou devez présenter un lien `/dashboard/national-carbon`, vous pouvez ouvrir
-directement le tableau de bord carbone national. Il n'apparaît pas dans le menu normal, et la route
-actuelle n'est visible que des comptes administrateur système ; les comptes sans accès voient l'état
-403 d'accès restreint.
+L'accès direct au tableau de bord carbone national via `/dashboard/national-carbon` est réservé aux comptes administrateur système ou propriétaire système. Cette page n'apparaît pas dans le menu principal, et les comptes non autorisés reçoivent un message d'accès restreint (403). Si vous disposez des droits requis et devez présenter ce lien, vous pouvez l'ouvrir directement.
 
-Le tableau de bord présente l'avancement de la plateforme nationale de données carbone à travers cinq
-vues : **Vue d'ensemble**, **Statut**, **Résultats**, **Calculable** et **Topologie des flux de
-processus**. La vue topologique montre les connexions entre processus et flux, permet de basculer
-entre les dispositions 3D sphérique, 2D étendue et carte géographique, et utilise la recherche de
-nœuds, la sélection rapide et l'état des tâches de cache pour indiquer si le graphe est prêt. Pendant
-le chargement des données du cache du graphe, la page reste en attente et n'affiche que des messages
-tels que « Aucune donnée disponible » lorsque le cache est indisponible. Utilisez le tableau de bord
-pour des scénarios de présentation, de tableau de bord public ou de démonstration hors ligne,
-et non pour modifier des données.
+Le tableau de bord présente l'avancement de la plateforme nationale de données carbone à travers cinq vues : **Vue d'ensemble**, **Statut**, **Résultats**, **Calculable** et **Topologie des flux de processus**. La vue topologique affiche les connexions entre processus et flux, permet de basculer entre les dispositions 3D sphérique, 2D étendue et carte géographique, et s'appuie sur la recherche de nœuds, la sélection rapide et l'état des tâches de cache pour indiquer si le graphe est prêt. Pendant le chargement du cache, la page reste en état d'attente ; elle n'affiche un message tel que « Aucune donnée disponible » que lorsque le cache est indisponible. Utilisez ce tableau de bord pour les présentations, les écrans publics ou les démonstrations hors ligne, et non pour modifier des données.
 
 ## Contrôles de la barre supérieure globale
 
-Après connexion, la zone supérieure droite de la disposition principale affiche un ensemble de
-contrôles globaux. Ce sont des actions de niveau espace de travail plutôt que des boutons propres à
-une page.
+Après connexion, la zone supérieure droite de la disposition principale affiche un ensemble de contrôles globaux. Ce sont des actions de niveau espace de travail plutôt que des boutons propres à une page.
 
 ### Ordre habituel
 
-De gauche à droite, l'en-tête comprend généralement :
+De gauche à droite, l'en-tête comprend :
 
-1. **Importer un package TIDAS ZIP**
-2. **Exporter un package TIDAS ZIP**
-3. **Traitement des données** (visible uniquement pour les utilisateurs `data_product_manager`)
+1. **Importer un paquet ZIP TIDAS**{/*ui:component.tidasPackage.import.tooltip*/}
+2. **Exporter un paquet ZIP TIDAS**{/*ui:component.tidasPackage.export.tooltip*/}
+3. **Traitement des données**{/*ui:menu.dataProcessing*/} (visible uniquement pour les gestionnaires de produits de données)
 4. **Centre de tâches**
 5. **Notifications**
 6. **Mode clair / sombre**
 7. **Sélecteur de langue**
 8. **Lien vers la documentation**
 
-## Rôle de chaque contrôle
+### Rôle de chaque contrôle
 
 | Contrôle | Objectif | Remarques |
 | --- | --- | --- |
-| Importer un package TIDAS ZIP | Importer une archive ZIP conforme à la structure de package TIDAS | Accepte uniquement `.zip` |
-| Exporter un package TIDAS ZIP | Exporter les données accessibles sous forme de package ZIP | S'exécute en asynchrone et se termine dans le centre de tâches |
-| Traitement des données | Générer, prévisualiser et publier des ensembles de résultats LCIA et des ZIPs Model / Result Release | Visible uniquement pour les comptes avec accès `data_product_manager` |
-| Centre de tâches | Suivre les travaux en arrière-plan | Regroupe l'analyse ACV, l'import/export TIDAS et les tâches d'envoi en revue |
-| Notifications | Suivre les mises à jour de collaboration et de revue | Comprend les onglets Équipe, Données et Tickets ; voir [Centre de notifications](/fr/docs/user-guide/notifications/) |
+| **Importer un paquet ZIP TIDAS**{/*ui:component.tidasPackage.import.tooltip*/} | Importer une archive ZIP conforme à la structure TIDAS | Accepte uniquement `.zip` ; voir [Import/export TIDAS ZIP et centre de tâches](/fr/docs/user-guide/tidas-zip-workflows/) |
+| **Exporter un paquet ZIP TIDAS**{/*ui:component.tidasPackage.export.tooltip*/} | Exporter les données accessibles sous forme de paquet ZIP | S'exécute en asynchrone et se termine dans le centre de tâches |
+| **Traitement des données**{/*ui:menu.dataProcessing*/} | Générer, prévisualiser et publier des ensembles de résultats d'ÉICV et des archives ZIP de publication modèle/résultat | Visible uniquement pour les comptes dotés du rôle gestionnaire de produits de données |
+| Centre de tâches | Suivre les travaux en arrière-plan | Regroupe les tâches **LCA**{/*ui:component.tidasPackage.taskCenter.kind.lca*/}, **Exportation TIDAS**{/*ui:component.tidasPackage.taskCenter.kind.packageExport*/}, **Importation TIDAS**{/*ui:component.tidasPackage.taskCenter.kind.packageImport*/} et **Produit de données**{/*ui:pages.dataProcessing.taskCenter.kind*/} |
+| Notifications | Suivre les mises à jour de collaboration et de revue | Comprend les onglets Équipe, Données et Problèmes ; voir [Centre de notifications](/fr/docs/user-guide/notifications/) |
 | Mode clair / sombre | Changer de thème | Utile selon l'environnement de travail |
-| Sélecteur de langue | Changer l'interface entre chinois, anglais et allemand | Détermine aussi la langue de documentation ouverte |
-| Lien vers la documentation | Ouvrir le site de documentation TianGong | L'interface chinoise ouvre la doc chinoise ; les interfaces anglaise et allemande ouvrent la doc anglaise |
+| Sélecteur de langue | Changer l'interface entre chinois, anglais, allemand et français | Détermine aussi la langue de documentation ouverte par le lien d'aide |
+| Lien vers la documentation | Ouvrir le site de documentation TianGong | L'interface chinoise ouvre la documentation chinoise ; les interfaces anglaise, allemande et française ouvrent actuellement par défaut la documentation anglaise |
 
 ![Carte des contrôles de la barre supérieure](/assets/docs/5cda6150/top-bar-controls-current.png)
 
-Les repères numérotés suivent l'ordre actuel de gauche à droite : `1` Importer un package TIDAS ZIP,
-`2` Exporter un package TIDAS ZIP, `3` Centre de tâches, `4` Notifications, `5` Mode clair / sombre,
-`6` Sélecteur de langue, `7` Lien vers la documentation.
-Les comptes avec accès `data_product_manager` voient également **Traitement des données** avant le
-centre de tâches ; les comptes sans ce rôle ne voient pas ce contrôle.
+Les repères `1-7` identifient les sept contrôles visibles par tous les comptes connectés, de gauche à droite : `1` **Importer un paquet ZIP TIDAS**{/*ui:component.tidasPackage.import.tooltip*/}, `2` **Exporter un paquet ZIP TIDAS**{/*ui:component.tidasPackage.export.tooltip*/}, `3` Centre de tâches, `4` Notifications, `5` Mode clair / sombre, `6` Sélecteur de langue, `7` Lien vers la documentation. L'élément 3 de la liste précédente, **Traitement des données**{/*ui:menu.dataProcessing*/}, apparaît avant le centre de tâches uniquement pour les comptes autorisés en tant que gestionnaires de produits de données et n'est donc pas présent sur cette capture standard.
 
 ### Centre de notifications
 
-Le centre de notifications contient actuellement trois onglets :
+Le centre de notifications contient trois onglets :
 
-- **Notifications d'équipe**
-- **Notifications de données**
-- **Notifications de tickets**
+- **Notifications d’équipe**{/*ui:notification.tabs.team*/}
+- **Notifications de données**{/*ui:notification.tabs.data*/}
+- **Notifications de problèmes**{/*ui:notification.tabs.issue*/}
 
-Vous pouvez aussi filtrer le flux sur les 3 derniers jours, 7 jours, 30 jours ou tout l'historique.
-Ouvrir un onglet met à jour son horodatage de consultation — il est utile de le vérifier
-régulièrement. Voir [Centre de notifications](/fr/docs/user-guide/notifications/) pour le workflow détaillé.
+Vous pouvez aussi filtrer le flux sur les 3 derniers jours, 7 jours, 30 jours ou tout l'historique. Ouvrir un onglet met à jour son horodatage de consultation ; une consultation régulière évite de manquer des retours. Voir [Centre de notifications](/fr/docs/user-guide/notifications/) pour la procédure détaillée.
 
 ## Entrées du menu du profil
 
-La sélection de l'avatar ou du nom de compte ouvre un menu dépendant du rôle. Les entrées courantes
-sont :
+La sélection de l'avatar ou du nom de compte ouvre un menu dépendant du rôle. Les entrées courantes sont :
 
-- **Profil du compte**
-- **Mon équipe**
-- **Gestion des revues** : visible uniquement pour les rôles de revue
-- **Administration système** : visible uniquement pour les rôles système
-- **Déconnexion**
+- **Profil du compte**{/*ui:menu.account.profile*/}
+- **Mon équipe**{/*ui:menu.account.team*/}
+- **Gestion des revues**{/*ui:menu.account.review*/} : visible uniquement pour les rôles de revue
+- **Gestion du système**{/*ui:menu.manageSystem*/} : visible uniquement pour les rôles système
+- **Déconnexion**{/*ui:menu.account.logout*/}
 
 Guides associés :
 
@@ -94,17 +73,16 @@ Guides associés :
 
 ## Contrôles des tableaux de données
 
-La plupart des pages de liste proposent également un groupe standard de contrôles de tableau :
+La plupart des pages de liste proposent également un groupe standard d'outils de tableau :
 
-- **Actualiser** : charger l'état le plus récent
-- **Densité d'affichage** : basculer entre Confortable / Moyen / Compact
-- **Paramètres de colonnes** : afficher, masquer ou réinitialiser les colonnes
-- **Plein écran** : masquer l'interface environnante et se concentrer sur le tableau
+- Actualiser : charger l'état le plus récent
+- Densité d'affichage : basculer entre confortable, moyen et compact
+- Paramètres de colonnes : afficher, masquer ou réinitialiser les colonnes
+- Plein écran : masquer l'interface environnante et se concentrer sur le tableau
 
 ![Contrôles de tableau](/assets/docs/83e564da/page-button-1.png)
 
-Vous pouvez combiner le plein écran avec les paramètres de colonnes pour adapter la vue à une tâche
-précise :
+Vous pouvez combiner le plein écran avec les paramètres de colonnes pour adapter la vue à une tâche précise :
 
 ![Exemple de configuration des colonnes](/assets/docs/a635edd1/filter-column-data.png)
 
@@ -114,10 +92,10 @@ précise :
 
 Les actions courantes dans les tableaux de jeux de données sont :
 
-- **Voir les versions** : inspecter l'historique des révisions et les changements de publication
-- **Voir les détails** : ouvrir l'enregistrement complet en lecture seule
-- **Copier** : dupliquer le jeu de données dans **Mes données**
-- **Exporter en JSON** : télécharger un fichier `.json` compatible TIDAS
+- **Toutes les versions**{/*ui:pages.button.allVersion*/} : inspecter l'historique des révisions et suivre la publication avec [Revue de données](/fr/docs/user-guide/data-review/)
+- **Afficher**{/*ui:pages.button.view*/} : ouvrir l'enregistrement complet en lecture seule
+- **Copier**{/*ui:pages.button.copy*/} : dupliquer le jeu de données dans **Mes données**{/*ui:menu.mydata*/}
+- Exporter en JSON : télécharger un fichier `.json` compatible TIDAS
 
 > Assurez-vous que le système destinataire comprend le schéma TIDAS avant d'importer du JSON exporté.
 
@@ -125,14 +103,12 @@ Les actions courantes dans les tableaux de jeux de données sont :
 
 ### Actions de « Mes données »
 
-L'espace de travail **Mes données** ajoute généralement :
+L'espace de travail **Mes données**{/*ui:menu.mydata*/} ajoute généralement :
 
-- **Ajouter un nouvel élément**
-- **Importer**
-- **Modifier**
-- **Contribuer à l'équipe**
-
-Voir [Créer mes données](/fr/docs/user-guide/create-my-data/) pour le workflow de création complet.
+- Ajouter un nouvel élément : créer processus, modèles, flux et données de référence (voir [Créer mes données](/fr/docs/user-guide/create-my-data/))
+- Importer : importer des fichiers `.json` conformes au schéma TIDAS
+- **Modifier**{/*ui:pages.button.edit*/} : ouvrir l'éditeur du jeu de données
+- **Ajouter les données à l'équipe**{/*ui:pages.button.contribute*/} : partager le jeu de données dans l'espace d'équipe
 
 ![Actions de Mes données](/assets/docs/67b11bbe/page-button-3.png)
 
@@ -142,14 +118,18 @@ Voir [Créer mes données](/fr/docs/user-guide/create-my-data/) pour le workflow
 
 ### Actions de gestion d'équipe
 
-Dans **Mon équipe**, les utilisateurs autorisés peuvent :
+Dans **Mon équipe**{/*ui:menu.account.team*/}, les utilisateurs autorisés peuvent :
 
-- **Inviter un membre / Renvoyer une invitation**
-- **Définir comme admin / Définir comme membre**
-- **Retirer un membre**
+- Inviter un membre / Renvoyer une invitation
+- Définir comme administrateur / Définir comme membre
+- Retirer un membre
 
 ![Actions sur les membres](/assets/docs/ea9a9ce7/members-message-actions.png)
 
-Pour les limites de rôles et les règles d'accès aux données associées, voir
-[Fonctions d'équipe](/fr/docs/user-guide/team-function/#matrice-dautorisations-et-actions-courantes) et
-[Autorisations et espaces de données](/fr/docs/user-guide/permissions-and-data-scopes/).
+Pour les limites de rôles et les règles d'accès aux données associées, voir [Fonctions d'équipe](/fr/docs/user-guide/team-function/#matrice-dautorisations-et-actions-courantes) et [Autorisations et espaces de données](/fr/docs/user-guide/permissions-and-data-scopes/).
+
+## Référence technique
+
+| Identifiant | Signification | Où l’utilisateur peut le rencontrer |
+| --- | --- | --- |
+| `data_product_manager` | Identifiant de rôle des gestionnaires de produits de données contrôlant la visibilité de **Traitement des données** dans la barre supérieure et les droits de génération/publication des paquets de calcul | Réponses API de rôle, configuration des autorisations et journaux d’audit du traitement des données |

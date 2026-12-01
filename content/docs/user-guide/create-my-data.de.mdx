@@ -1,26 +1,30 @@
 ---
 title: "Meine Daten erstellen"
-description: "Folgen Sie dem Ablauf Vorbereiten → Aufbauen → Datenvalidierung, um in «Meine Daten» Prozesse, Modelle, Flüsse und zugehörige Referenzen zu erstellen."
+description: "Folgen Sie dem Ablauf Vorbereitung → Datensätze aufbauen → Datenvalidierung und Einreichung, um in Meine Daten Prozesse, Modelle, Flüsse und zugehörige Referenzen zu erstellen."
 ---
 
-In „Meine Daten" steuern Sie den gesamten Lebenszyklus von TianGong-LCA-Datensätzen. Dieser Leitfaden
-gliedert die Arbeit in drei Phasen — **Vorbereitung → Datensätze aufbauen → Datenvalidierung und
-Veröffentlichen** —, um Nacharbeit zu minimieren und Referenzen konsistent zu halten.
+In **Meine Daten**{/*ui:menu.mydata*/} steuern Sie den gesamten Lebenszyklus von TianGong-LCA-Datensätzen. Dieser Leitfaden gliedert die Arbeit in drei Phasen — **Vorbereitung → Datensätze aufbauen → Datenvalidierung und Einreichung** —, um Nacharbeit zu minimieren und Referenzen konsistent zu halten.
 
-## Bevor Sie beginnen
+## Vorbereitung
 
 ### Allgemeine Regeln
 
-1. **Sprachfelder**: Bietet ein Feld mehrere Sprachen an, ist die englische Eingabe Pflicht. Stimmen Sie die Sprachauswahl auf den eingegebenen Inhalt ab.
-   ![](/assets/docs/3e94be89/language.png)
-2. **Auswahlfelder**: Für Felder wie „Datensatzformat" oder „Name des Konformitätssystems":
-   - Klicken Sie neben dem Feld auf „Auswählen".
+1. **Sprachfelder**: Bietet ein Feld mehrere Sprachen an, ist die englische Eingabe Pflicht; weitere Sprachen füllen Sie entsprechend dem tatsächlichen Inhalt aus.
+
+   ![Mehrsprachige Eingabefelder im Prozessformular mit Sprachauswahl und hervorgehobenen englischen Pflichtzeilen](/assets/docs/3e94be89/language.png)
+
+2. **Auswahlfelder**: Für Felder wie „Datensatzformat“ oder „Name des Konformitätssystems“:
+   - Klicken Sie neben dem Feld auf **Auswählen**{/*ui:pages.button.select*/}.
    - Nutzen Sie die Reiter zum Wechseln der Kategorien.
    - Aktivieren Sie die gewünschte Zeile (lila hervorgehoben).
-   - Um eine historische Version zu referenzieren, öffnen Sie für diese Zeile **Alle Versionen**, wählen die Version aus und speichern.
-   - Klicken Sie auf **Speichern**{/*ui:pages.button.save*/}, um das Feld zu bestätigen und zu verlassen.
-   ![](/assets/docs/7cfea29e/choose.png)
-3. **Versionierung**: Bei einem neuen Datensatz füllen Sie das Versionsfeld gemäß den Anforderungen der Seite aus bzw. bestätigen es und speichern häufig, um Datenverlust zu vermeiden. Beim Öffnen von **Version erstellen** aus **Alle Versionen** zeigt das Versionsfeld „Die neue Version wird automatisch generiert." Das System erzeugt die nächste Version aus der gewählten Quellversion — die Versionsnummer also nicht manuell ändern.
+   - Um eine historische Version zu referenzieren, öffnen Sie für diese Zeile **Alle Versionen**{/*ui:pages.button.allVersion*/}, wählen die Version aus und speichern.
+   - Klicken Sie auf **Speichern**{/*ui:pages.button.save*/}, um die Auswahl zu bestätigen und das Panel zu schließen.
+
+   ![Über die Schaltfläche Auswählen geöffnetes Auswahlpanel mit Katalogreitern, lila hervorgehobener Zeile und Bestätigungsschaltfläche](/assets/docs/7cfea29e/choose.png)
+
+3. **Erstversion und Speichern**: Füllen Sie bei einem neuen Datensatz das Versionsfeld gemäß den Anforderungen der Seite aus bzw. bestätigen Sie es, und klicken Sie regelmäßig auf **Speichern**{/*ui:pages.button.save*/}, um das Risiko von Datenverlust zu verringern.
+
+> **Versionierung**: Wenn Sie aus **Alle Versionen**{/*ui:pages.button.allVersion*/} die Aktion **Neue Version erstellen**{/*ui:pages.button.createVersion*/} öffnen, zeigt das Versionsfeld „Die neue Version wird automatisch generiert.“ Das System erzeugt die nächste Version aus der gewählten Quellversion; ändern Sie die Versionsnummer daher nicht manuell.
 
 ### Empfohlene Vorbereitungsreihenfolge
 
@@ -37,88 +41,97 @@ Ist das Fundament gelegt, geht es an Prozesse und Modelle.
 
 ### Prozess erstellen
 
-1. Öffnen Sie **Meine Daten → Prozesse** und klicken Sie auf `+`.
-2. Vervollständigen Sie die Abschnitte „Prozessinformationen", „Modellierungsinformationen" und „Verwaltungsinformationen".
-   ![](/assets/docs/abca08fc/process1.png) ![](/assets/docs/f775f0d7/process2.png)
+1. Öffnen Sie **Meine Daten**{/*ui:menu.mydata*/} → **Prozesse**{/*ui:menu.mydata.processes*/} und klicken Sie auf `+`.
+2. Vervollständigen Sie die Abschnitte „Prozessinformationen“, „Modellierungsinformationen“ und „Verwaltungsinformationen“ und nutzen Sie bei Bedarf **Auswählen**{/*ui:pages.button.select*/} für bestehende Datensätze.
+
+   ![Öffnen des Formulars zum Erstellen eines Prozesses über die Plus-Schaltfläche in der Prozessliste unter Meine Daten](/assets/docs/abca08fc/process1.png) ![Reiter für Prozess-, Modellierungs- und Verwaltungsinformationen sowie Eingabefelder für den Prozessnamen](/assets/docs/f775f0d7/process2.png)
+
 3. Wechseln Sie zu **Eingaben & Ausgaben**, um Flüsse hinzuzufügen:
    - Klicken Sie auf `+`, um einen bestehenden Fluss zu referenzieren oder einen neuen anzulegen (siehe [Fluss erstellen](#fluss-erstellen)).
    - Geben Sie Menge und Einheit ein; rechnen Sie bei Bedarf um.
-   - Speichern und wiederholen, bis alle Flüsse erfasst sind.
-   ![](/assets/docs/44d54db6/process3.png)
+   - Klicken Sie auf **Speichern**{/*ui:pages.button.save*/} und wiederholen Sie den Schritt, bis alle Flüsse erfasst sind.
+
+   ![Dialog zum Anlegen eines Austauschs samt Einheitenumrechnung im Reiter Eingaben und Ausgaben eines Prozesses](/assets/docs/44d54db6/process3.png)
+
 4. Legen Sie die Hauptausgabe als **Referenzfluss** fest und speichern Sie.
-5. Klicken Sie unten auf **Speichern**, um die Prozesskonfiguration abzulegen.
-   ![](/assets/docs/f717d2e3/process4.png)
+5. Klicken Sie unten auf **Speichern**{/*ui:pages.button.save*/}, um die Prozesskonfiguration abzulegen.
+
+   ![Aktivieren des Schalters Referenzfluss bei einem Ausgangsaustausch und Speichern der Prozesskonfiguration](/assets/docs/f717d2e3/process4.png)
 
 ### Modell erstellen
 
-1. Öffnen Sie **Meine Daten → Modelle** und klicken Sie auf `+`.
+1. Öffnen Sie **Meine Daten**{/*ui:menu.mydata*/} → **Lebenszyklusmodelle**{/*ui:menu.mydata.models*/} und klicken Sie auf `+`.
 2. Nutzen Sie die Knotenauswahl, um die zum Modell gehörenden Prozesse hinzuzufügen.
-   ![](/assets/docs/1a0fa84e/model1.png) ![](/assets/docs/54940bbf/model2.png)
+
+   ![Öffnen einer leeren Modellierungsfläche über die Plus-Schaltfläche in der Modellliste unter Meine Daten](/assets/docs/1a0fa84e/model1.png) ![Dialog zum Hinzufügen von Prozessen im Modelleditor mit Katalogreitern, ausgewählten Prozesszeilen und Bestätigung](/assets/docs/54940bbf/model2.png)
+
 3. Öffnen Sie für jeden Knoten **Eingaben/Ausgaben** und verbinden Sie die benötigten Flüsse.
 4. Ordnen Sie die Knoten an, legen Sie den Referenzprozess fest und geben Sie die Referenzflussmenge an.
-   ![](/assets/docs/be449243/model3.png) ![](/assets/docs/1ee3fed5/model4.png)
-5. Vervollständigen Sie „Modellinformationen", „Modellierung & Validierung" und „Verwaltungsinformationen".
-   ![](/assets/docs/5a3e95af/model5.png)
-6. Klicken Sie auf **Speichern**, um die Berechnung auszuführen und das Modell zusammen mit den erzeugten Ergebnisprozessen zu speichern. Öffnen Sie nach erfolgreichem Speichern **Modellergebnisse**, um die gespeicherten Ergebnisse zu prüfen.
-   ![](/assets/docs/1c8d0410/model6.png)
 
-> Das Modell bewahrt die Prozessstruktur und ihre Verbindungen; die erzeugten Ergebnisprozesse
-> enthalten die aggregierten Input-/Output-Bilanzen und können in weiteren Modellen referenziert werden.
-> Bis Sie Änderungen erneut erfolgreich speichern, zeigen die Ergebnisse weiterhin die zuletzt
-> gespeicherte Berechnung. Den Ablauf beschreibt [Modellergebnisse auf der Plattform speichern und wiederverwenden](/de/docs/overview/data-relationships/); die allgemeinen Beziehungen zeigt das [TIDAS-Beziehungsdiagramm](https://tidas.tiangong.earth/de/docs/core-modules/data-relationships/).
+   ![Auswählen eines Flussanschlusses an einem Prozessknoten und Verbinden vor- und nachgelagerter Knoten auf der Modellfläche](/assets/docs/be449243/model3.png) ![Festlegen des Referenzprozesses auf der Modellfläche und Konfigurieren von Zielmenge und Referenzfluss](/assets/docs/1ee3fed5/model4.png)
+
+5. Vervollständigen Sie „Modellinformationen“, „Modellierung & Validierung“ und „Verwaltungsinformationen“.
+
+   ![Panel für Modellgrundinformationen mit den Reitern Modellinformationen, Modellierung und Validierung sowie Verwaltungsinformationen](/assets/docs/5a3e95af/model5.png)
+
+6. Klicken Sie auf **Speichern**{/*ui:pages.button.save*/}, um die Berechnung auszuführen und das Modell zusammen mit den erzeugten Ergebnisprozessen zu speichern. Öffnen Sie nach erfolgreichem Speichern **Modellergebnisse**{/*ui:pages.button.model.result*/}, um die gespeicherten Ergebnisse zu prüfen.
+
+   ![Öffnen der Modellergebnisse über die Werkzeugleiste zur Prüfung der erzeugten Ergebnisprozess-Bilanzen](/assets/docs/1c8d0410/model6.png)
+
+> Das Modell bewahrt die Prozessstruktur und ihre Verbindungen; die erzeugten Ergebnisprozesse enthalten die aggregierten Input-/Output-Bilanzen und können in weiteren Modellen referenziert werden. Bis Sie Änderungen erneut erfolgreich speichern, zeigen die **Modellergebnisse**{/*ui:pages.button.model.result*/} weiterhin die zuletzt gespeicherte Berechnung. Den Ablauf beschreibt [Modellergebnisse auf der Plattform speichern und wiederverwenden](/de/docs/overview/data-relationships/); die allgemeinen Beziehungen zeigt das [TIDAS-Beziehungsdiagramm](https://tidas.tiangong.earth/de/docs/core-modules/data-relationships/).
 
 ### Fluss erstellen
 
-1. Öffnen Sie **Meine Daten → Flüsse** und klicken Sie auf `+`.
-   ![](/assets/docs/59d3cb52/flow1.png)
-2. Füllen Sie „Flussinformationen", „Modellierung & Validierung" und „Verwaltungsinformationen" aus.
-   ![](/assets/docs/e84f59e6/flow2.png)
+1. Öffnen Sie **Meine Daten**{/*ui:menu.mydata*/} → **Flüsse**{/*ui:menu.mydata.flows*/} und klicken Sie auf `+`.
+
+   ![Öffnen des Formulars zum Erstellen eines Flusses über die Plus-Schaltfläche in der Flussliste unter Meine Daten](/assets/docs/59d3cb52/flow1.png)
+
+2. Füllen Sie „Flussinformationen“, „Modellierung & Validierung“ und „Verwaltungsinformationen“ aus.
+
+   ![Reiter für Flussinformationen, Modellierung und Validierung sowie Verwaltungsinformationen mit mehrsprachigen Namensfeldern](/assets/docs/e84f59e6/flow2.png)
+
 3. Klicken Sie unter **Flusseigenschaften** auf `+`, um bestehende Eigenschaften auszuwählen, und geben Sie Werte und Mengeneinstellungen an. Wenden Sie sich an einen Systemadministrator, wenn weitere Flusseigenschaften benötigt werden.
-4. Speichern Sie den Fluss.
-   ![](/assets/docs/616b3af6/flow3.png)
+4. Klicken Sie auf **Speichern**{/*ui:pages.button.save*/}, um den Fluss abzulegen.
+
+   ![Hinzufügen einer Flusseigenschaft im Reiter Flusseigenschaft mit Mittelwert, Schalter für quantitativen Bezug und Speichern](/assets/docs/616b3af6/flow3.png)
 
 ### Kontakt erstellen
 
-1. Öffnen Sie **Meine Daten → Kontakte** und klicken Sie auf `+`.
+1. Öffnen Sie **Meine Daten**{/*ui:menu.mydata*/} → **Kontakte**{/*ui:menu.mydata.contacts*/} und klicken Sie auf `+`.
 2. Geben Sie Namen, E-Mails und optional Organisationsdetails an (bei Bedarf mit einem bestehenden Team verknüpfen).
 3. Speichern Sie, damit der Kontakt anderweitig referenzierbar ist.
 
 ### Quelle erstellen
 
-1. Öffnen Sie **Meine Daten → Quellen** und klicken Sie auf `+`.
+1. Öffnen Sie **Meine Daten**{/*ui:menu.mydata*/} → **Quelldatensätze**{/*ui:menu.mydata.sources*/} und klicken Sie auf `+`.
 2. Tragen Sie Autoren, Titel, Publikationsangaben, Jahr sowie DOI/URL ein.
-3. Laden Sie unter „Link zum elektronischen Dokument" bei Bedarf Anhänge hoch und speichern Sie.
+3. Laden Sie unter **Link zur digitalen Datei**{/*ui:pages.source.view.sourceInformation.referenceToDigitalFile*/} bei Bedarf Anhänge hoch und speichern Sie.
 
-> Zitierungen sollten akademischen Standardformaten folgen. Beispiel:
+> Zitierungen sollten akademischen Standardformaten folgen. Beispiel:  
 > `Liu J., Zhao J., Wei H., et al., Comparative environmental assessment of methanol production technologies: A cradle-to-gate life cycle analysis. Energy Conversion and Management, 2024, 302:118128.`
 
 ## Einheitengruppen und Flusseigenschaften (fortgeschritten)
 
-Eigene Einheitengruppen oder Flusseigenschaften können Umrechnungsprobleme oder LCIA-Fehler
-verursachen. Verwenden Sie sie nur, wenn es zwingend nötig ist. In **Meine Daten** können normale
-Nutzer bestehende Einheitengruppen und Flusseigenschaften durchsuchen, ansehen, in allen Versionen
-prüfen und exportieren, um die verfügbare Basiskonfiguration zu kontrollieren. Erstellen, Import,
-Kopie, Version-Anlegen, Bearbeiten, Löschen, Beitrag und ähnliche Pflege-Einstiegspunkte stehen nur
-Systemadministratoren zur Verfügung; zeigt die Seite, dass Datensätze ergänzt werden müssen, wenden
-Sie sich an einen Administrator.
+Eigene Einheitengruppen oder Flusseigenschaften können Umrechnungsprobleme oder LCIA-Fehler verursachen; verwenden Sie nach Möglichkeit Standarddefinitionen. In **Meine Daten**{/*ui:menu.mydata*/} sind Einheitengruppen und Flusseigenschaften für normale Nutzer eine schreibgeschützte Basiskonfiguration. Erstellen, Importieren, Kopieren, Anlegen einer neuen Version, Bearbeiten, Löschen, Beitragen und ähnliche Pflegeaktionen stehen ausschließlich Systemadministratoren zur Verfügung. Die vollständige Berechtigungsmatrix finden Sie unter [Überblick Datenplattform](/de/docs/user-guide/data/); wenden Sie sich für Ergänzungen an einen Administrator.
 
 ### Einheitengruppe erstellen
 
-1. Als Systemadministrator öffnen Sie **Meine Daten → Einheitengruppen** und klicken auf `+`. Andere Nutzer kontaktieren einen Administrator, wenn Einheitengruppen ergänzt werden sollen.
-2. Füllen Sie „Einheitengruppen-Informationen", „Modellierung & Validierung" und „Verwaltungsinformationen" aus.
+1. Als Systemadministrator öffnen Sie **Meine Daten**{/*ui:menu.mydata*/} → **Einheitengruppen**{/*ui:menu.mydata.unitgroups*/} und klicken auf `+`.
+2. Füllen Sie „Einheitengruppen-Informationen“, „Modellierung & Validierung“ und „Verwaltungsinformationen“ aus.
 3. Fügen Sie unter **Einheiten** jede Einheit hinzu, definieren Sie Umrechnungsfaktoren und markieren Sie die Referenzeinheit (z. B. `kg` in einer Massengruppe).
-   ![](/assets/docs/d2c9a40a/unitgroup.png)
+
+   ![Dialog Einheit erstellen im Reiter Einheiten einer Einheitengruppe mit Einheitenname, Umrechnungswert, Bezugsschalter und Speichern](/assets/docs/d2c9a40a/unitgroup.png)
 
 ### Flusseigenschaft erstellen
 
-1. Als Systemadministrator öffnen Sie **Meine Daten → Flusseigenschaften** und klicken auf `+`. Andere Nutzer kontaktieren einen Administrator, wenn Flusseigenschaften ergänzt werden sollen.
-2. Vervollständigen Sie „Flusseigenschafts-Informationen", „Modellierung & Validierung" und „Verwaltungsinformationen".
+1. Als Systemadministrator öffnen Sie **Meine Daten**{/*ui:menu.mydata*/} → **Flusseigenschaften**{/*ui:menu.mydata.flowproperties*/} und klicken auf `+`.
+2. Vervollständigen Sie „Flusseigenschafts-Informationen“, „Modellierung & Validierung“ und „Verwaltungsinformationen“.
 3. Ordnen Sie die Eigenschaftskategorie (technisch / chemisch / ökonomisch / sonstige) einer kompatiblen Einheitengruppe zu.
-4. Verknüpfen Sie bei aktualisierten Datensätzen die Vorgängerversion in den „Verwaltungsinformationen".
+4. Verknüpfen Sie bei aktualisierten Datensätzen die Vorgängerversion in den „Verwaltungsinformationen“.
 
-## Datenvalidierung und Veröffentlichen
+## Datenvalidierung und Einreichung
 
-1. **Entwürfe speichern** Sie häufig, um Fortschritte nicht zu verlieren.
-2. **Führen Sie `Datenprüfung`** im Prozess- oder Modell-Editor aus, um Pflichtfelder und Referenzen zu validieren. Die aktuellen Formulare platzieren SDK-Validierungsprobleme möglichst am betroffenen Reiter und Feld. Referenz-IDs oder -Versionen, Klassifikationsfelder, mehrsprachige Kommentare zu Prozess-Austauschvorgängen, Notizen zur funktionalen Einheit und überlange Texte zeigen nun Reparaturhinweise neben dem betroffenen Reiter bzw. Feld — einschließlich aktueller und erlaubter Zeichenzahlen, soweit verfügbar.
-3. **Reichen Sie die Daten zur Prüfung ein** und verfolgen Sie den Status über das Benachrichtigungszentrum oder die Filter aus [Datenprüfung](/de/docs/user-guide/data-review/). Bei Prozessdatensätzen kann das System zunächst ein **Numerisches Stabilitätsgate** ausführen. Sehen Sie „Prüfeinreichung ist in der Warteschlange", „Numerisches Stabilitätsgate läuft" oder „Die Prüfeinreichung wird noch im Hintergrund verarbeitet", vergewissern Sie sich, dass die Daten gespeichert sind, und klicken Sie später erneut auf **Zur Prüfung einreichen**, um den neuesten Status zu laden.
-4. **Arbeiten Sie zusammen**, indem Sie den Datensatz an Ihr Team beitragen, wenn andere die Arbeit fortführen sollen, und nutzen Sie anschließend die [Teamfunktionen](/de/docs/user-guide/team-function/) für Zugriff und weitere Zusammenarbeit.
+1. **Entwürfe speichern**: Klicken Sie regelmäßig auf **Speichern**{/*ui:pages.button.save*/}, um keinen Bearbeitungsstand zu verlieren.
+2. **Selbstprüfung ausführen**: Klicken Sie im Prozess- oder Modelleditor auf **Daten prüfen**{/*ui:pages.button.check*/}, um Pflichtfelder und Referenzen zu validieren. Der Editor markiert Validierungsprobleme möglichst direkt am betroffenen Reiter und Feld. Korrekturhinweise erscheinen für Referenz-IDs und -Versionen, Klassifikationsfelder, mehrsprachige Austauschkommentare, Angaben zur funktionellen Einheit sowie überlange Texte samt aktueller und zulässiger Zeichenzahl.
+3. **Zur Prüfung einreichen**: Klicken Sie auf **Zur Prüfung einreichen**{/*ui:pages.button.review*/}. Der Datensatz wird direkt eingereicht, ohne bei der Einreichung eine numerische Stabilitätsprüfung abzuwarten. Verfolgen Sie den Status im Benachrichtigungszentrum oder über die Ansichten unter [Datenprüfung](/de/docs/user-guide/data-review/); meldet die Seite blockierende Eingabefehler, beheben und speichern Sie diese vor einer erneuten Einreichung. Zur gemeinsamen Prüfung von Vollständigkeit und Matrixstabilität aller ausstehenden Prozesse starten Prüfadministratoren bei Bedarf manuell die nicht blockierende **Qualitätsdiagnose für ausstehende Prüfungen**{/*ui:pages.review.qualityDiagnostic.title*/} (siehe [Datenprüfung](/de/docs/user-guide/data-review/)).
+4. **Zusammenarbeit im Team**: Wenn andere Personen mit dem Datensatz weiterarbeiten sollen, geben Sie ihn über **Dem Team Daten zur Verfügung stellen**{/*ui:pages.button.contribute*/} für Ihr Team frei. Nutzen Sie anschließend die [Teamfunktionen](/de/docs/user-guide/team-function/) für Zugriffsverwaltung und Zusammenarbeit.

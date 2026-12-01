@@ -1,37 +1,27 @@
 ---
 title: "Key Functions Overview"
+description: "Groups key TianGong LCA interface controls by scenario, covering global top-bar controls, the national carbon dashboard, avatar menu entries, table actions, and team collaboration."
 ---
 
-This guide groups the most important interface controls by scenario. If you are looking for the ZIP
-package workflow specifically, continue with
-[TIDAS ZIP Import, Export, and Task Center](/en/docs/user-guide/tidas-zip-workflows/).
+This guide groups the most important interface controls by scenario. If you are looking for the ZIP package workflow specifically, continue with [TIDAS ZIP Import, Export, and Task Center](/en/docs/user-guide/tidas-zip-workflows/).
 
 ## National carbon dashboard public view
 
-If you receive or need to present a `/dashboard/national-carbon` link, you can open the national
-carbon dashboard directly. It is not shown in the normal menu, but the current route is visible only
-to system administrator accounts; accounts without access see the 403 access-restricted state.
+If you receive or need to present a `/dashboard/national-carbon` link, you can open the national carbon dashboard directly. It is not shown in the normal menu, and the route is currently accessible only to system administrator and system owner accounts; accounts without access see the 403 access-restricted state.
 
-The dashboard presents national carbon data platform progress across five views: **Overview**,
-**Status**, **Outcomes**, **Computable**, and **Process Flow Topology**. The topology view shows
-process and flow connections, lets you switch between sphere 3D, expanded 2D, and geographic map
-layouts, and uses node search, quick selection, and cache job status to show whether the graph is
-ready. While graph cache data is loading, the page stays in a waiting state and only shows messages
-such as “No data available” when the cache is unavailable. Use the dashboard for presentation,
-public dashboard, or offline demo scenarios, not for editing data.
+The dashboard presents national carbon data platform progress across five views: **Overview**, **Status**, **Outcomes**, **Computable**, and **Process Flow Topology**. The topology view shows process and flow connections, lets you switch between sphere 3D, expanded 2D, and geographic map layouts, and uses node search, quick selection, and cache job status to show whether the graph is ready. While graph cache data is loading, the page stays in a waiting state; it shows messages such as “No data available” only when the cache is unavailable. Use the dashboard for presentation, public dashboard, or offline demo scenarios, not for editing data.
 
 ## Global top-bar controls
 
-After sign-in, the top-right area of the main layout shows a set of global controls. These are
-workspace-level actions rather than page-specific buttons.
+After sign-in, the top-right area of the main layout shows a set of global controls. These are workspace-level actions rather than page-specific buttons.
 
 ### Typical order
 
-From left to right, the current header usually includes:
+From left to right, the header includes:
 
-1. **Import TIDAS ZIP Package**
-2. **Export TIDAS ZIP Package**
-3. **Data Processing** (visible only to `data_product_manager` users)
+1. **Import TIDAS ZIP Package**{/*ui:component.tidasPackage.import.tooltip*/}
+2. **Export TIDAS ZIP Package**{/*ui:component.tidasPackage.export.tooltip*/}
+3. **Data Processing**{/*ui:menu.dataProcessing*/} (visible only to Data Product Manager accounts)
 4. **Task Center**
 5. **Notifications**
 6. **Light / Dark mode**
@@ -42,44 +32,38 @@ From left to right, the current header usually includes:
 
 | Control | Purpose | Notes |
 | --- | --- | --- |
-| Import TIDAS ZIP Package | Import a ZIP archive that follows the TIDAS package structure | Accepts `.zip` only |
-| Export TIDAS ZIP Package | Export accessible data as a ZIP package | Runs asynchronously and finishes in Task Center |
-| Data Processing | Generate, preview, and publish LCIA result sets and Model / Result Release ZIPs | Visible only to accounts with `data_product_manager` access |
-| Task Center | Monitor background work | Combines LCA analysis, TIDAS import/export, and review-submit background jobs |
+| **Import TIDAS ZIP Package**{/*ui:component.tidasPackage.import.tooltip*/} | Import a ZIP archive that follows the TIDAS package structure | Accepts `.zip` only; see [TIDAS ZIP Import, Export, and Task Center](/en/docs/user-guide/tidas-zip-workflows/) |
+| **Export TIDAS ZIP Package**{/*ui:component.tidasPackage.export.tooltip*/} | Export accessible data as a ZIP package | Runs asynchronously and finishes in Task Center |
+| **Data Processing**{/*ui:menu.dataProcessing*/} | Generate, preview, and publish LCIA result sets and Model / Result Release ZIPs | Visible only to accounts with Data Product Manager access |
+| Task Center | Monitor background work | Combines **LCA**{/*ui:component.tidasPackage.taskCenter.kind.lca*/}, **TIDAS Export**{/*ui:component.tidasPackage.taskCenter.kind.packageExport*/}, **TIDAS Import**{/*ui:component.tidasPackage.taskCenter.kind.packageImport*/}, and **Data Product**{/*ui:pages.dataProcessing.taskCenter.kind*/} jobs |
 | Notifications | Review collaboration and review updates | Includes Team, Data, and Issue tabs; see [Notification Center](/en/docs/user-guide/notifications/) |
 | Light / Dark mode | Switch theme | Useful for different work environments |
-| Language switcher | Switch the Chinese / English / German UI locale | Also affects which docs locale opens |
-| Documentation link | Open the TianGong docs site | Chinese UI opens Chinese docs; English and German UI open English docs |
+| Language switcher | Switch between Chinese, English, German, and French UI locales | Also determines which docs locale the header help link opens |
+| Documentation link | Open the TianGong docs site | Chinese UI opens Chinese docs; English, German, and French UIs currently default to English docs |
 
 ![Global top-bar control map](/assets/docs/5cda6150/top-bar-controls-current.png)
 
-The numbered markers follow the current left-to-right order: `1` Import TIDAS ZIP Package,
-`2` Export TIDAS ZIP Package, `3` Task Center, `4` Notifications, `5` Light / Dark mode,
-`6` Language switcher, `7` Documentation link.
-Accounts with `data_product_manager` access also see **Data Processing** before Task Center; accounts
-without that role do not see the control.
+The numbered markers `1-7` label the seven controls visible to all signed-in accounts, from left to right: `1` **Import TIDAS ZIP Package**{/*ui:component.tidasPackage.import.tooltip*/}, `2` **Export TIDAS ZIP Package**{/*ui:component.tidasPackage.export.tooltip*/}, `3` Task Center, `4` Notifications, `5` Light / Dark mode, `6` Language switcher, `7` Documentation link. Item 3 in the list above, **Data Processing**{/*ui:menu.dataProcessing*/}, appears before Task Center only for authorized Data Product Manager accounts and is absent from this standard-account screenshot.
 
-### Notification centre
+### Notification center
 
-The notification centre currently contains three tabs:
+The notification center contains three tabs:
 
-- **Team Notifications**
-- **Data Notifications**
-- **Issue Notifications**
+- **Team Notifications**{/*ui:notification.tabs.team*/}
+- **Data Notifications**{/*ui:notification.tabs.data*/}
+- **Issue Notifications**{/*ui:notification.tabs.issue*/}
 
-You can also filter the feed by the last 3 days, 7 days, 30 days, or all time. Opening a tab
-updates its viewed timestamp, so it is worth checking regularly. See [Notification Center](/en/docs/user-guide/notifications/)
-for the detailed workflow.
+You can also filter the feed by the last 3 days, 7 days, 30 days, or all time. Opening a tab updates its viewed timestamp, so checking regularly helps prevent missed updates. See [Notification Center](/en/docs/user-guide/notifications/) for the detailed workflow.
 
 ## Avatar menu entries
 
 Selecting the avatar or account name opens a role-aware menu. Common entries include:
 
-- **Account Profile**
-- **My Team**
-- **Review Management**: visible only to review roles
-- **System Management**: visible only to system roles
-- **Logout**
+- **Account Profile**{/*ui:menu.account.profile*/}
+- **My Team**{/*ui:menu.account.team*/}
+- **Review Management**{/*ui:menu.account.review*/}: visible only to review roles
+- **System Management**{/*ui:menu.manageSystem*/}: visible only to system roles
+- **Logout**{/*ui:menu.account.logout*/}
 
 Related guides:
 
@@ -89,12 +73,12 @@ Related guides:
 
 ## Data table controls
 
-Most list pages also expose a standard group of table controls:
+Most list pages also provide a standard set of table toolbar controls:
 
-- **Refresh**: Load the latest state
-- **Display density**: Switch between Comfortable / Medium / Compact
-- **Column settings**: Show, hide, or reset columns
-- **Fullscreen**: Hide surrounding UI and focus on the table
+- Refresh: load the latest state
+- Display density: switch between comfortable, medium, and compact row spacing
+- Column settings: show, hide, or reset columns
+- Fullscreen: hide surrounding navigation and focus on the table
 
 ![Table controls](/assets/docs/83e564da/page-button-1.png)
 
@@ -108,10 +92,10 @@ You can combine fullscreen with column settings to tailor the view to a specific
 
 Common actions in dataset tables include:
 
-- **View versions**: Inspect revision history and publication changes
-- **View details**: Open the full record in read-only mode
-- **Copy**: Duplicate the dataset into **My Data**
-- **Export JSON**: Download a TIDAS-compatible `.json` file
+- **All Versions**{/*ui:pages.button.allVersion*/}: inspect revision history and check publication history alongside [Data Review](/en/docs/user-guide/data-review/)
+- **View**{/*ui:pages.button.view*/}: open the full record in read-only mode
+- **Copy**{/*ui:pages.button.copy*/}: duplicate the dataset into **My Data**{/*ui:menu.mydata*/}
+- Export JSON: download a TIDAS-compatible `.json` file
 
 > Confirm that the receiving system understands the TIDAS schema before importing exported JSON.
 
@@ -119,14 +103,12 @@ Common actions in dataset tables include:
 
 ### “My Data” actions
 
-The **My Data** workspace usually adds:
+The **My Data**{/*ui:menu.mydata*/} workspace adds authoring actions:
 
-- **Add new item**
-- **Import**
-- **Edit**
-- **Contribute to team**
-
-See [Create My Data](/en/docs/user-guide/create-my-data/) for the full authoring workflow.
+- Add new item: create processes, models, flows, and supporting datasets (see [Create My Data](/en/docs/user-guide/create-my-data/))
+- Import: import TIDAS-compatible `.json` files
+- **Edit**{/*ui:pages.button.edit*/}: open the dataset editor
+- **Contribute to team**{/*ui:pages.button.contribute*/}: share the dataset to your team workspace
 
 ![My Data actions](/assets/docs/67b11bbe/page-button-3.png)
 
@@ -136,14 +118,18 @@ See [Create My Data](/en/docs/user-guide/create-my-data/) for the full authoring
 
 ### Team management actions
 
-Inside **My Team**, authorised users can:
+Inside **My Team**{/*ui:menu.account.team*/}, authorized users can:
 
-- **Invite member / Resend invite**
-- **Set as admin / Set as member**
-- **Remove member**
+- Invite member / Resend invite
+- Set as admin / Set as member
+- Remove member
 
 ![Team member actions](/assets/docs/ea9a9ce7/members-message-actions.png)
 
-For role boundaries and related data access rules, see
-[Team Functions](/en/docs/user-guide/team-function/#permission-matrix--common-actions) and
-[Permissions & Data Spaces](/en/docs/user-guide/permissions-and-data-scopes/).
+For role boundaries and related data access rules, see [Team Functions](/en/docs/user-guide/team-function/#permission-matrix--common-actions) and [Permissions & Data Spaces](/en/docs/user-guide/permissions-and-data-scopes/).
+
+## Technical reference
+
+| Identifier | Plain meaning | Where you can encounter it |
+| --- | --- | --- |
+| `data_product_manager` | Role identifier for Data Product Manager accounts controlling visibility of the header **Data Processing** entry and calculation-bundle build/publication permissions | Role API payloads, access-control configuration, and Data Processing audit logs |

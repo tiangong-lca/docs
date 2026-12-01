@@ -1,53 +1,47 @@
 ---
 title: "System Management Workspace"
-description: "Explain the system-role workspace for homepage team display management and system member management."
+description: "Explain the system-role workspace for Homepage Display Management and Member Management."
 ---
 
-The System Management workspace is intended for platform-level roles. It is used to maintain
-homepage team display settings and system-member permissions. Regular end users usually do not need
-this page.
+The System Management workspace is intended for platform-level system roles. It is used to maintain homepage team display settings and system-member permissions. Regular end users usually do not need this page.
 
 ## Intended audience
 
-This workspace is primarily for the following system roles:
+This workspace is primarily for the following platform-level system roles:
 
-- **owner**
-- **admin**
-- **member**
+- **System owner**
+- **System admin**
+- **System member**
 
 These are platform-level system roles, not the same thing as team roles or review roles.
 
 ## How to open it
 
-If your account has a system role, the avatar menu in the top-right corner shows a
-**System Management** entry.
+If your account has a system role, the avatar menu in the top-right corner shows a **System Management**{/*ui:menu.manageSystem*/} entry.
 
-This is a hidden workspace and does not stay visible in the left navigation for everyone.
+This is a permission-gated workspace and does not stay visible in the left navigation for every user.
 
 ![System management tabs](/assets/docs/7764be16/system-management-tabs.png)
 
-The marked area `1` shows the workspace's main tab zone, which currently contains **Show
-Management** and **Member Management**.
+The marked area `1` shows the workspace's main tab zone, which contains **Homepage Display Management**{/*ui:pages.manageSystem.tabs.teams*/} and **Member Management**{/*ui:pages.manageSystem.tabs.members*/}.
 
-## Tab 1: Show Management
+## Homepage Display Management
 
-The first tab currently manages which teams appear on the homepage, which is why the UI label is
-currently **Show Management**.
+**Homepage Display Management**{/*ui:pages.manageSystem.tabs.teams*/} manages which teams appear on the platform homepage and in what order.
 
 It is mainly used to:
 
-- Review teams that are included in the homepage display set
+- Review teams included in the homepage display set
 - Change display order
 - Edit display information
 - Remove a team from homepage display
 - Select which teams should be shown
 
-If your responsibility is “which teams should appear on the homepage, and in what order,” this is
-the relevant entry point.
+System owners and system admins can perform these edits; system members are read-only on this tab. If your responsibility is deciding which teams appear on the homepage and in what order, this is the relevant entry point.
 
-## Tab 2: Member Management
+## Member Management
 
-**Member Management** is where system-level account roles are maintained.
+**Member Management**{/*ui:pages.manageSystem.tabs.members*/} is where platform-level system account roles are maintained.
 
 The table typically lists:
 
@@ -59,11 +53,11 @@ The table typically lists:
 
 Available actions depend on the current system role:
 
-- **owner** can promote `member` to `admin`
-- **owner** can demote `admin` back to `member`
-- **owner / admin** can remove non-`owner` members
-- **owner / admin** can add system members
-- **member** is generally read-only here
+- **System owner** can promote a system member to system admin
+- **System owner** can demote a system admin back to system member
+- **System owner / System admin** can remove non-owner system members
+- **System owner / System admin** can add system members
+- **System member** is read-only here and cannot make privileged changes
 
 ## Usage notes
 
@@ -72,7 +66,7 @@ Available actions depend on the current system role:
 This page manages **platform-level system roles**. Do not confuse them with:
 
 - Team owner / admin / member roles
-- Review-admin / review-member roles
+- Review Admin / Review Member roles in the review workspace
 
 ### Check the impact before changing high-level access
 
@@ -87,3 +81,11 @@ Before adding, removing, or changing a system role, confirm:
 - For ordinary team collaboration, see [Team Functions](/en/docs/user-guide/team-function/)
 - For review-specific roles, see [Data Review](/en/docs/user-guide/data-review/)
 - For a consolidated access summary, see [Permissions & Data Spaces](/en/docs/user-guide/permissions-and-data-scopes/)
+
+## Technical reference
+
+| Identifier | Plain meaning | Where you can encounter it |
+| --- | --- | --- |
+| `owner` / `admin` / `member` | Platform-level system role codes (System owner, System admin, System member) | System Management member API responses and backend role configuration |
+| `review-admin` | Review Admin role slug responsible for assigning review tasks, checking progress, and final review decisions | Review role configuration, API responses, and permission troubleshooting logs |
+| `review-member` | Review Member role slug responsible for writing and submitting review opinions | Review role configuration, API responses, and permission troubleshooting logs |

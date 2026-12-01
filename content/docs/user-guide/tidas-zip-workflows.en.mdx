@@ -1,30 +1,23 @@
 ---
 title: "TIDAS ZIP Import, Export, and Task Center"
-description: "Explain the top-bar TIDAS ZIP workflows and how asynchronous jobs appear in the shared task center."
+description: "Explain the top-bar TIDAS ZIP workflows and how asynchronous jobs appear in the shared Task Center."
 ---
 
-The product now includes a user-facing TIDAS ZIP package workflow. These entries live in the global
-top bar rather than inside a single data page.
+The platform provides a user-facing TIDAS ZIP package workflow. These entries live in the global top bar rather than inside a single data page.
 
-If you only need the API flow, use [TIDAS Package Import API](/en/docs/openapi/tidas-package-import/).
-This page focuses on the web UI workflow.
+If you only need the API flow, use [TIDAS Package Import API](/en/docs/openapi/tidas-package-import/). This page focuses on the web UI workflow.
 
-Use the released Rust
-[`tidas` 0.2.1 CLI](/en/docs/integration/tidas/installation/) when you need to
-prepare and validate a TIDAS package from EcoSpold, openLCA, SimaPro, or
-ILCD/eILCD before upload. It is an independent local package tool, not an alias
-for the web UI or the `tiangong-lca` platform client.
+Use the released Rust [`tidas` 0.2.1 CLI](/en/docs/integration/tidas/installation/) when you need to prepare and validate a TIDAS package from EcoSpold, openLCA, SimaPro, or ILCD/eILCD before upload. It is an independent local package tool, not an alias for the web UI or the `tiangong-lca` platform client.
 
 ## Where to find the entries
 
 The relevant top-bar controls are:
 
-- **Import TIDAS ZIP Package**
-- **Export TIDAS ZIP Package**
-- **Task Center**
+- **Import TIDAS ZIP Package**{/*ui:component.tidasPackage.import.tooltip*/}
+- **Export TIDAS ZIP Package**{/*ui:component.tidasPackage.export.tooltip*/}
+- **Task Center**{/*ui:pages.process.lca.taskCenter.title*/}
 
-If you need the broader control map first, start with
-[Key Functions Overview](/en/docs/user-guide/key-functions-introduction/).
+If you need the broader control map first, start with [Key Functions Overview](/en/docs/user-guide/key-functions-introduction/).
 
 ## Import TIDAS ZIP Package
 
@@ -39,22 +32,19 @@ If you need the broader control map first, start with
 - The UI accepts **one `.zip` file**
 - Non-ZIP files are rejected immediately
 - The system validates structure, references, and conflicts before import
-- Validation covers TIDAS JSON; when the package contains eILCD/ILCD XML, the XML is checked
-  against the packaged schemas
-- Flow records with CAS numbers also validate the CAS check digit, so a structurally valid CAS
-  number with the wrong check digit is still reported as a validation issue
+- Validation covers TIDAS JSON; when the package contains eILCD/ILCD XML, the XML is checked against the packaged schemas
+- Flow records with CAS numbers also validate the CAS check digit, so a structurally valid CAS number with the wrong check digit is still reported as a validation issue
 
 ### Import steps
 
-1. Click **Import TIDAS ZIP Package** in the top bar.
+1. Click **Import TIDAS ZIP Package**{/*ui:component.tidasPackage.import.tooltip*/} in the top bar.
 2. Drag or select a single `.zip` file.
-3. Click **Import**.
+3. Click **Import**{/*ui:component.tidasPackage.import.confirm*/}.
 4. Review the result returned by the modal.
 
 ![Import TIDAS ZIP modal](/assets/docs/7a1e01b2/tidas-zip-import-modal.png)
 
-In the screenshot, `1` marks the ZIP upload zone, `2` marks the API-import documentation link, and
-`3` marks the button that submits the import.
+In the screenshot, `1` marks the ZIP upload zone, `2` marks the API-import documentation link, and `3` marks the button that submits the import.
 
 ### Possible outcomes
 
@@ -64,25 +54,19 @@ The platform confirms that the package has been imported successfully.
 
 #### Success with skipped open data
 
-If the ZIP contains open datasets that should not be duplicated, the system reports that some open
-datasets were skipped.
+If the ZIP contains open datasets that should not be duplicated, the system reports that some open datasets were skipped.
 
 #### Validation blocked
 
-If required fields, references, or package structure fail validation, the import is blocked and the
-modal explains the issues.
-Common causes include schema mismatches, missing references, eILCD/ILCD XML that does not match the
-packaged schemas, or an invalid CAS number check digit.
+If required fields, references, or package structure fail validation, the import is blocked and the modal explains the issues. Common causes include schema mismatches, missing references, eILCD/ILCD XML that does not match the packaged schemas, or an invalid CAS number check digit.
 
 #### Conflict rejection
 
-If the package conflicts with objects already present in the environment, the import is rejected
-until those conflicts are resolved.
+If the package conflicts with objects already present in the environment, the import is rejected until those conflicts are resolved.
 
 ### How to troubleshoot
 
-The import modal can provide a downloadable JSON report. Treat that file as the primary
-troubleshooting artifact. It helps answer:
+The import modal can provide a downloadable JSON report. Treat that file as the primary troubleshooting artifact. It helps answer:
 
 - Which objects failed validation
 - Which references could not be resolved
@@ -92,9 +76,7 @@ troubleshooting artifact. It helps answer:
 
 ### Prepare a ZIP from an external format with `tidas`
 
-`tidas import` supports EcoSpold1, EcoSpold2, SimaPro CSV, openLCA JSON-LD,
-openLCA process XLSX, and ILCD/eILCD inputs. This sequence creates a TIDAS
-package directory and validates it natively:
+`tidas import` supports EcoSpold1, EcoSpold2, SimaPro CSV, openLCA JSON-LD, openLCA process XLSX, and ILCD/eILCD inputs. This sequence creates a TIDAS package directory and validates it natively:
 
 ```bash
 tidas import ./source-package.zip \
@@ -109,9 +91,7 @@ tidas validate ./prepared/tidas \
   --format json
 ```
 
-The import command detects supported source formats. Use `--from-format` when
-the input is ambiguous. `.zolca` files are rejected; export a supported
-exchange format from openLCA first.
+The import command detects supported source formats. Use `--from-format` when the input is ambiguous. `.zolca` files are rejected; export a supported exchange format from openLCA first.
 
 Place the TIDAS package contents at the ZIP root for web upload. Linux/macOS:
 
@@ -125,30 +105,26 @@ Windows PowerShell:
 Compress-Archive -Path .\prepared\tidas\* -DestinationPath .\prepared-tidas.zip
 ```
 
-Then select `prepared-tidas.zip` in the web UI. Before archiving, confirm that
-`tidas validate` returns exit code `0`. Exit code `2` means the command
-completed with data issues and must not be ignored.
+Then select `prepared-tidas.zip` in the web UI. Before archiving, confirm that `tidas validate` returns exit code `0`. If `tidas validate` returns exit code `2`, the command finished with data issues: inspect `validation-issues.jsonl` and `issues.jsonl`, fix the reported fields or references, and re-run `tidas validate` until it exits with `0`.
 
 Review the reports and audit artifacts before importing:
 
 - EcoSpold1 / EcoSpold2 conversion preserves source processes, flows, exchange identifiers, classifications, locations, CAS numbers, and numeric text where possible. Source details that cannot safely fit formal fields are kept in the TIDAS import trace.
 - openLCA JSON-LD conversion turns resolvable `defaultProvider` relationships into candidate lifecycle models and keeps unmapped source metadata as trace for manual review.
-- For openLCA / USLCI land-use flows named `Occupation, ...` or `Transformation, from|to ...`, `tidas import` writes elementary flows under `Land use` instead of product-flow placeholder categories; the original source type and category remain in trace for review.
+- For openLCA / USLCI land-use flows named `Occupation, ...` or `Transformation, from|to ...`, `tidas import` writes elementary flows under `Land use` instead of product-flow placeholder categories. The original source type and category remain in trace for review.
 - openLCA JSON-LD exchange amounts are converted to each flow's reference flow-property unit. The original amount and unit remain in the source metadata. If `import-report.json` or `issues.jsonl` reports unresolved exchange normalization, review the source unit groups, flow properties, and reference units before importing.
 - The importer writes `process-bundles/<process_uuid>/` folders by default so downstream tools can handle dependencies one process at a time. Add `--no-process-bundles` when those bundles are not needed.
 - The expert mapping CSV is not generated by default. Add `--write-mapping` when you need field-level review; `mapping.csv.gz` lists formal fields, trace-only fields, placeholders, and generated fields.
 - `import-report.json` is the operation report and `issues.jsonl` is the complete issue stream. Inspect them with the optional `mapping.csv.gz` instead of relying only on the terminal summary.
 - If the report flags schema, reference, CAS, or classification issues, fix the source data or conversion configuration and regenerate the ZIP before retrying.
 
-For repeatable automation or deeper control over error handling, use
-[TIDAS Package Import API](/en/docs/openapi/tidas-package-import/).
+For repeatable automation or deeper control over error handling, use [TIDAS Package Import API](/en/docs/openapi/tidas-package-import/).
 
 ## Export TIDAS ZIP Package
 
-### Core behaviour
+### Core behavior
 
-Export is asynchronous. The system first creates an export job, then you return to **Task Center**
-to download the final ZIP file.
+Export is asynchronous. The system first creates an export job, then you return to **Task Center**{/*ui:pages.process.lca.taskCenter.title*/} to download the final ZIP file.
 
 ### Available scopes
 
@@ -156,59 +132,58 @@ The visible export scope depends on your role:
 
 | Role scope | Available options |
 | --- | --- |
-| Standard user | Current user data |
-| System admin / owner | Current user data, Open data, Current user data + open data |
+| Standard user | **Current user data**{/*ui:component.tidasPackage.scope.currentUser*/} |
+| System admin / owner | **Current user data**{/*ui:component.tidasPackage.scope.currentUser*/}, **Open data**{/*ui:component.tidasPackage.scope.openData*/}, **Current user data + open data**{/*ui:component.tidasPackage.scope.currentUserAndOpenData*/} |
 
 ### Export steps
 
-1. Click **Export TIDAS ZIP Package** in the top bar.
+1. Click **Export TIDAS ZIP Package**{/*ui:component.tidasPackage.export.tooltip*/} in the top bar.
 2. Choose the export scope.
-3. Click **Export**.
-4. Open **Task Center** and wait for the job to finish.
+3. Click **Export**{/*ui:component.tidasPackage.export.confirm*/}.
+4. Open **Task Center**{/*ui:pages.process.lca.taskCenter.title*/} and wait for the job to finish.
 
 ![Export TIDAS ZIP modal](/assets/docs/37198c14/tidas-zip-export-modal.png)
 
-In the screenshot, `1` marks the export-scope selector and `2` marks the button that submits the
-export task. The exact scope options depend on your role.
+In the screenshot, `1` marks the export-scope selector and `2` marks the button that submits the export task. The exact scope options depend on your role.
 
-### Do not wait inside the modal
+### When to go to Task Center
 
-After submission, the modal only confirms that the task was created. The actual downloadable file is
-handled by the task center rather than the export dialog itself.
+After you submit an export, the platform does not immediately return a ZIP file. Instead, it prompts you to check progress and download the finished package in **Task Center**{/*ui:pages.process.lca.taskCenter.title*/}. Do not resubmit repeatedly in the export dialog.
 
 ## Task Center
 
 ### What it shows
 
-Task Center is the shared background-job panel in the top bar. It now combines several task types:
+**Task Center**{/*ui:pages.process.lca.taskCenter.title*/} is the shared background-job panel in the top bar. It combines four task types:
 
-- **LCA** tasks
-- **TIDAS Export** tasks
-- **TIDAS Import** tasks
-- **Review Submit** tasks
+- **LCA**{/*ui:component.tidasPackage.taskCenter.kind.lca*/} tasks
+- **TIDAS Export**{/*ui:component.tidasPackage.taskCenter.kind.packageExport*/} tasks
+- **TIDAS Import**{/*ui:component.tidasPackage.taskCenter.kind.packageImport*/} tasks
+- **Data Product**{/*ui:pages.dataProcessing.taskCenter.kind*/} tasks
 
-The import modal still returns the current operation result. When import work enters the background
-task flow, Task Center shows the validation, import, and report stages.
+The import modal still returns the current operation result. When import work enters the background task flow, Task Center shows the validation, import, and report stages.
 
 ### Common actions
 
-Inside Task Center you can usually:
+Inside **Task Center**{/*ui:pages.process.lca.taskCenter.title*/} you can usually:
 
-- **Clear finished**
-- **Download**: available only for completed TIDAS export jobs
-- **Details**: inspect IDs, timestamps, filenames, and other metadata
-- **Diagnostics**: inspect failure reasons, backend task IDs, or request context
-- **View**: open task details and confirm progress, stages, and available actions
+- **Clear finished**{/*ui:pages.process.lca.taskCenter.clearFinished*/}
+- **Download**{/*ui:component.tidasPackage.taskCenter.download*/}: available only for completed TIDAS export jobs
+- **Details**{/*ui:pages.process.lca.taskCenter.details*/}: inspect IDs, timestamps, filenames, and other metadata
+- **Diagnostics**{/*ui:pages.process.lca.taskCenter.diagnostics*/}: inspect failure reasons, backend task IDs, or request context
+- **View**{/*ui:pages.process.lca.taskCenter.view*/}: open task details and confirm progress, stages, and available actions
 
 ### A common export failure
 
-One common failure is an export package that exceeds the environment's large-file upload limit.
+If an export fails, check the task details and error message first. One common failure is:
+
+- The generated export ZIP exceeds the environment's object-storage upload limit, causing the backend upload to object storage to fail with HTTP 413. Task Center displays: “Export package is too large for the current storage upload limit. Try exporting a smaller scope, or ask an administrator to enable large-file upload support.”
 
 Try the following first:
 
 - Export a smaller scope
 - Split the export into multiple runs
-- Ask a system administrator whether large-file uploads can be enabled
+- Ask a system administrator whether large-file upload support can be enabled
 
 ## When to use the UI vs the API
 

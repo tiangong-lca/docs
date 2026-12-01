@@ -1,26 +1,30 @@
 ---
 title: "Créer mes données"
-description: "Suivez le flux Préparer → Construire → Validation des données pour créer processus, modèles, flux et références associées dans « Mes données »."
+description: "Suivez les étapes Préparation → Construction des jeux de données → Validation et soumission pour créer des processus, modèles, flux et références associées dans Mes données."
 ---
 
-Dans « Mes données », vous contrôlez tout le cycle de vie des jeux de données TianGong LCA. Ce guide
-découpe le travail en trois étapes — **Préparation → Construction des jeux de données → Validation
-et publication** — afin de limiter les reprises et de garder des références cohérentes.
+Dans **Mes données**{/*ui:menu.mydata*/}, vous contrôlez tout le cycle de vie des jeux de données TianGong LCA. Ce guide découpe le travail en trois étapes — **Préparation → Construction des jeux de données → Validation et soumission** — afin de limiter les reprises et de garder des références cohérentes.
 
-## Avant de commencer
+## Préparation
 
 ### Règles générales
 
-1. **Champs linguistiques** : lorsqu'un champ offre plusieurs langues, la saisie en anglais est obligatoire. Adaptez le sélecteur de langue au contenu saisi.
-   ![](/assets/docs/3e94be89/language.png)
+1. **Champs linguistiques** : lorsqu'un champ offre plusieurs langues, la saisie en anglais est obligatoire ; complétez les autres langues selon le contenu réel du jeu de données.
+
+   ![Champs multilingues du formulaire de processus avec sélecteurs de langue et lignes anglaises obligatoires mises en évidence](/assets/docs/3e94be89/language.png)
+
 2. **Panneaux de sélection** : pour les champs tels que « Format du jeu de données » ou « Nom du système de conformité » :
-   - Cliquez sur le bouton « Sélectionner » à côté du champ.
+   - Cliquez sur **Sélectionner**{/*ui:pages.button.select*/} à côté du champ.
    - Utilisez les onglets pour changer de catégorie.
    - Cochez la ligne souhaitée (surlignée en violet).
-   - Pour référencer une version historique, ouvrez **Toutes les versions** de la ligne, sélectionnez la version, puis enregistrez.
+   - Pour référencer une version historique, ouvrez **Toutes les versions**{/*ui:pages.button.allVersion*/} de la ligne, sélectionnez la version, puis enregistrez.
    - Cliquez sur **Enregistrer**{/*ui:pages.button.save*/} pour valider et quitter le panneau.
-   ![](/assets/docs/7cfea29e/choose.png)
-3. **Versionnage** : pour un premier jeu de données, renseignez ou confirmez le champ version selon les exigences de la page, puis enregistrez souvent pour éviter toute perte. En ouvrant **Créer une version** depuis **Toutes les versions**, le champ version affiche « La nouvelle version sera générée automatiquement ». Le système crée la version suivante à partir de la version source choisie — ne modifiez donc pas le numéro de version manuellement.
+
+   ![Panneau de sélection ouvert depuis le bouton Sélectionner, affichant les onglets de catalogue, une ligne sélectionnée surlignée et le bouton de validation](/assets/docs/7cfea29e/choose.png)
+
+3. **Version initiale et enregistrement** : pour un premier jeu de données, renseignez ou confirmez le champ de version selon les exigences de la page, puis cliquez régulièrement sur **Enregistrer**{/*ui:pages.button.save*/} afin de réduire le risque de perte de modifications non enregistrées.
+
+> **Versionnage** : lorsque vous ouvrez **Créer une version**{/*ui:pages.button.createVersion*/} depuis **Toutes les versions**{/*ui:pages.button.allVersion*/}, le champ version affiche « La nouvelle version sera générée automatiquement ». Le système génère la version suivante à partir de la version source choisie ; ne modifiez donc pas le numéro de version manuellement.
 
 ### Ordre de préparation recommandé
 
@@ -33,93 +37,101 @@ Pour que chaque référence existe dès la modélisation, préparez d'abord :
 
 Une fois ces bases posées, passez aux processus et modèles.
 
-## Construire les jeux de données
+## Construction des jeux de données
 
 ### Créer un processus
 
-1. Ouvrez **Mes données → Processus** et cliquez sur `+`.
-2. Complétez les sections « Informations du processus », « Informations de modélisation » et « Informations de gestion ».
-   ![](/assets/docs/abca08fc/process1.png) ![](/assets/docs/f775f0d7/process2.png)
+1. Ouvrez **Mes données**{/*ui:menu.mydata*/} → **Processus**{/*ui:menu.mydata.processes*/} et cliquez sur `+`.
+2. Complétez les sections « Informations du processus », « Informations de modélisation » et « Informations de gestion », en utilisant **Sélectionner**{/*ui:pages.button.select*/} pour référencer des jeux existants.
+
+   ![Ouverture du formulaire de création de processus via le bouton plus dans la liste Processus de Mes données](/assets/docs/abca08fc/process1.png) ![Onglets d'informations du processus, de modélisation et d'administration avec les champs de nom de base](/assets/docs/f775f0d7/process2.png)
+
 3. Passez à **Entrées & Sorties** pour ajouter des flux :
    - Cliquez sur `+` pour référencer un flux existant ou en créer un nouveau (voir [Créer un flux](#créer-un-flux)).
    - Saisissez la quantité et l'unité ; effectuez les conversions nécessaires.
-   - Enregistrez et répétez jusqu'à ce que tous les flux soient listés.
-   ![](/assets/docs/44d54db6/process3.png)
+   - Cliquez sur **Enregistrer**{/*ui:pages.button.save*/} et répétez jusqu'à ce que tous les flux soient listés.
+
+   ![Fenêtre de création d'échange et boîte de conversion d'unités dans l'onglet Entrées et sorties d'un processus](/assets/docs/44d54db6/process3.png)
+
 4. Désignez la sortie principale comme **Flux de référence** et enregistrez.
-5. Cliquez sur **Enregistrer** en bas pour stocker la configuration du processus.
-   ![](/assets/docs/f717d2e3/process4.png)
+5. Cliquez sur **Enregistrer**{/*ui:pages.button.save*/} en bas pour stocker la configuration du processus.
+
+   ![Activation de l'interrupteur Flux de référence sur un échange de sortie et enregistrement du processus](/assets/docs/f717d2e3/process4.png)
 
 ### Créer un modèle
 
-1. Ouvrez **Mes données → Modèles** et cliquez sur `+`.
+1. Ouvrez **Mes données**{/*ui:menu.mydata*/} → **Modèles**{/*ui:menu.mydata.models*/} et cliquez sur `+`.
 2. Utilisez le sélecteur de nœuds pour ajouter les processus appartenant au modèle.
-   ![](/assets/docs/1a0fa84e/model1.png) ![](/assets/docs/54940bbf/model2.png)
+
+   ![Ouverture d'un canevas de modèle vierge via le bouton plus dans la liste Modèles de Mes données](/assets/docs/1a0fa84e/model1.png) ![Panneau d'ajout de processus dans l'éditeur de modèle affichant les onglets, les processus cochés et la validation](/assets/docs/54940bbf/model2.png)
+
 3. Pour chaque nœud, ouvrez **Entrées/Sorties** et connectez les flux requis.
 4. Disposez les nœuds, définissez le processus de référence et précisez la quantité du flux de référence.
-   ![](/assets/docs/be449243/model3.png) ![](/assets/docs/1ee3fed5/model4.png)
-5. Complétez « Informations du modèle », « Modélisation & validation » et « Informations de gestion ».
-   ![](/assets/docs/5a3e95af/model5.png)
-6. Cliquez sur **Enregistrer** pour lancer le calcul et enregistrer le modèle avec les processus de résultat générés. Après un enregistrement réussi, ouvrez **Résultats du modèle** pour vérifier les résultats enregistrés.
-   ![](/assets/docs/1c8d0410/model6.png)
 
-> Le modèle conserve la structure des processus et leurs connexions ; les processus de résultat
-> générés contiennent les inventaires agrégés d’entrées et de sorties et peuvent être référencés dans
-> d’autres modèles. Tant que les modifications n’ont pas été enregistrées à nouveau avec succès,
-> les résultats correspondent au dernier calcul enregistré. Voir [Enregistrer et réutiliser les résultats de modèle sur la plateforme](/fr/docs/overview/data-relationships/) pour le déroulement et le [schéma des relations TIDAS](https://tidas.tiangong.earth/fr/docs/core-modules/data-relationships/) pour les relations générales.
+   ![Sélection d'un port de flux sur un nœud de processus et connexion des nœuds amont et aval sur le canevas du modèle](/assets/docs/be449243/model3.png) ![Définition du processus de référence sur le canevas du modèle et configuration de la quantité cible et du flux de référence](/assets/docs/1ee3fed5/model4.png)
+
+5. Complétez « Informations du modèle », « Modélisation & validation » et « Informations de gestion ».
+
+   ![Panneau d'informations de base du modèle affichant les onglets d'information, de modélisation et d'administration avec le bouton Enregistrer](/assets/docs/5a3e95af/model5.png)
+
+6. Cliquez sur **Enregistrer**{/*ui:pages.button.save*/} pour lancer le calcul et enregistrer le modèle avec les processus de résultat générés. Après un enregistrement réussi, ouvrez **Résultats du modèle**{/*ui:pages.button.model.result*/} pour vérifier les résultats enregistrés.
+
+   ![Ouverture des résultats du modèle depuis la barre d'outils du canevas pour inspecter les entrées et sorties du processus de résultat généré](/assets/docs/1c8d0410/model6.png)
+
+> Le modèle conserve la structure des processus et leurs connexions ; les processus de résultat générés contiennent les inventaires agrégés d’entrées et de sorties et peuvent être référencés dans d’autres modèles. Tant que les modifications n’ont pas été enregistrées à nouveau avec succès, **Résultats du modèle**{/*ui:pages.button.model.result*/} affiche toujours le dernier calcul enregistré. Voir [Enregistrer et réutiliser les résultats de modèle sur la plateforme](/fr/docs/overview/data-relationships/) pour le déroulement et le [schéma des relations TIDAS](https://tidas.tiangong.earth/fr/docs/core-modules/data-relationships/) pour les relations générales.
 
 ### Créer un flux
 
-1. Ouvrez **Mes données → Flux** et cliquez sur `+`.
-   ![](/assets/docs/59d3cb52/flow1.png)
+1. Ouvrez **Mes données**{/*ui:menu.mydata*/} → **Flux**{/*ui:menu.mydata.flows*/} et cliquez sur `+`.
+
+   ![Ouverture du formulaire de création de flux via le bouton plus dans la liste Flux de Mes données](/assets/docs/59d3cb52/flow1.png)
+
 2. Renseignez « Informations du flux », « Modélisation & validation » et « Informations de gestion ».
-   ![](/assets/docs/e84f59e6/flow2.png)
+
+   ![Onglets d'informations du flux, de modélisation et validation et d'administration avec champs de nom multilingues](/assets/docs/e84f59e6/flow2.png)
+
 3. Sous **Propriétés de flux**, cliquez sur `+` pour sélectionner des propriétés existantes, puis indiquez les valeurs et réglages de quantité. Contactez un administrateur système si des propriétés de flux supplémentaires sont nécessaires.
-4. Enregistrez le flux.
-   ![](/assets/docs/616b3af6/flow3.png)
+4. Cliquez sur **Enregistrer**{/*ui:pages.button.save*/} pour enregistrer le flux.
+
+   ![Ajout d'une propriété de flux dans l'onglet Propriété de flux, saisie de la valeur moyenne, activation de la référence quantitative et enregistrement](/assets/docs/616b3af6/flow3.png)
 
 ### Créer un contact
 
-1. Ouvrez **Mes données → Contacts** et cliquez sur `+`.
+1. Ouvrez **Mes données**{/*ui:menu.mydata*/} → **Contacts**{/*ui:menu.mydata.contacts*/} et cliquez sur `+`.
 2. Indiquez noms, e-mails et, si besoin, détails d'organisation (liaison à une équipe existante possible).
 3. Enregistrez afin que le contact puisse être référencé ailleurs.
 
 ### Créer une source
 
-1. Ouvrez **Mes données → Sources** et cliquez sur `+`.
+1. Ouvrez **Mes données**{/*ui:menu.mydata*/} → **Sources**{/*ui:menu.mydata.sources*/} et cliquez sur `+`.
 2. Renseignez auteurs, titre, informations de publication, année et DOI/URL.
-3. Téléversez des pièces jointes sous « Lien du document électronique » le cas échéant, puis enregistrez.
+3. Téléversez des pièces jointes sous **Lien vers le fichier numérique**{/*ui:pages.source.view.sourceInformation.referenceToDigitalFile*/} le cas échéant, puis enregistrez.
 
-> Les citations devraient suivre des formats académiques standard. Exemple :
+> Les citations devraient suivre des formats académiques standard. Exemple :  
 > `Liu J., Zhao J., Wei H., et al., Comparative environmental assessment of methanol production technologies: A cradle-to-gate life cycle analysis. Energy Conversion and Management, 2024, 302:118128.`
 
 ## Groupes d'unités et propriétés de flux (avancé)
 
-Des groupes d'unités ou propriétés de flux personnalisés peuvent introduire des problèmes de
-conversion ou des échecs LCIA. Ne les utilisez que si nécessaire. Dans **Mes données**, les
-utilisateurs ordinaires peuvent rechercher, consulter, inspecter toutes les versions et exporter les
-groupes d'unités et propriétés de flux existants pour vérifier la configuration de base disponible.
-La création, l'import, la copie, la création de version, la modification, la suppression, la
-contribution et les points d'entrée de maintenance similaires sont réservés aux administrateurs
-système ; si la page indique que des enregistrements doivent être ajoutés ou complétés, contactez un
-administrateur.
+Des groupes d'unités ou propriétés de flux personnalisés peuvent introduire des problèmes de conversion ou des échecs d'ÉICV (LCIA) ; privilégiez les définitions standard. Dans **Mes données**{/*ui:menu.mydata*/}, les groupes d'unités et propriétés de flux constituent une configuration de base en lecture seule pour les utilisateurs ordinaires, tandis que les actions de maintenance (création, import, copie, création de version, modification, suppression et contribution) sont réservées aux administrateurs système. Consultez la matrice complète dans [Vue d'ensemble de la plateforme de données](/fr/docs/user-guide/data/) et contactez un administrateur si des ajouts sont nécessaires.
 
 ### Créer un groupe d'unités
 
-1. Si vous êtes administrateur système, ouvrez **Mes données → Groupes d'unités** et cliquez sur `+`. Les autres utilisateurs contactent un administrateur lorsque des groupes d'unités doivent être ajoutés ou complétés.
+1. En tant qu'administrateur système, ouvrez **Mes données**{/*ui:menu.mydata*/} → **Groupes d’unités**{/*ui:menu.mydata.unitgroups*/} et cliquez sur `+`.
 2. Renseignez « Informations du groupe d'unités », « Modélisation & validation » et « Informations de gestion ».
 3. Sous **Unités**, ajoutez chaque unité, définissez les facteurs de conversion et marquez l'unité de référence (p. ex. `kg` dans un groupe de masse).
-   ![](/assets/docs/d2c9a40a/unitgroup.png)
+
+   ![Fenêtre de création d'unité dans l'onglet Unités d'un groupe d'unités affichant le nom, le facteur de conversion, la référence quantitative et le bouton Enregistrer](/assets/docs/d2c9a40a/unitgroup.png)
 
 ### Créer une propriété de flux
 
-1. Si vous êtes administrateur système, ouvrez **Mes données → Propriétés de flux** et cliquez sur `+`. Les autres utilisateurs contactent un administrateur lorsque des propriétés de flux doivent être ajoutées ou complétées.
+1. En tant qu'administrateur système, ouvrez **Mes données**{/*ui:menu.mydata*/} → **Propriétés de flux**{/*ui:menu.mydata.flowproperties*/} et cliquez sur `+`.
 2. Complétez « Informations de la propriété de flux », « Modélisation & validation » et « Informations de gestion ».
 3. Alignez la catégorie de la propriété (technique / chimique / économique / autre) sur un groupe d'unités compatible.
 4. Pour les jeux de données mis à jour, liez la version précédente dans « Informations de gestion ».
 
-## Validation et publication des données
+## Validation et soumission
 
-1. **Enregistrez souvent les brouillons** pour ne pas perdre votre progression.
-2. **Exécutez `Contrôle des données`** dans l'éditeur de processus ou de modèle pour valider les champs obligatoires et les références. Les formulaires actuels s'efforcent de placer les problèmes de validation du SDK sur l'onglet et le champ concernés. Les identifiants ou versions de référence, champs de classification, commentaires multilingues des échanges de processus, notes d'unité fonctionnelle et textes trop longs affichent désormais des indications de correction à côté de l'onglet ou du champ affecté — y compris les compteurs de caractères actuels et autorisés lorsque disponible.
-3. **Soumettez pour revue** et suivez le statut via le centre de notifications ou les filtres décrits dans [Revue de données](/fr/docs/user-guide/data-review/). Pour les jeux de processus, le système peut d'abord exécuter un **Contrôle de stabilité numérique**. Si vous voyez « La soumission en revue est en file », « Le contrôle de stabilité numérique est en cours » ou « La soumission en revue se poursuit en arrière-plan », assurez-vous que les données sont enregistrées et cliquez à nouveau plus tard sur **Soumettre pour revue** pour actualiser le dernier statut.
-4. **Collaborez** en contribuant le jeu de données à votre équipe si d'autres doivent poursuivre le travail, puis utilisez les [Fonctions d'équipe](/fr/docs/user-guide/team-function/) pour gérer l'accès et la suite de la collaboration.
+1. **Enregistrez souvent les brouillons** : cliquez régulièrement sur **Enregistrer**{/*ui:pages.button.save*/} pour ne pas perdre votre progression.
+2. **Lancez l'autovérification** : cliquez sur **Vérifier les données**{/*ui:pages.button.check*/} dans l'éditeur de processus ou de modèle pour contrôler les champs obligatoires et les références. L'éditeur signale les anomalies directement sur l'onglet et le champ concernés. Des indications de correction s'affichent pour les identifiants ou versions de référence, les champs de classification, les commentaires multilingues des échanges, les notes d'unité fonctionnelle et les textes trop longs (avec le nombre de caractères actuel et autorisé lorsque disponible).
+3. **Soumettez pour revue** : cliquez sur **Soumettre pour revue**{/*ui:pages.button.review*/} pour envoyer directement le jeu de données sans attendre de contrôle de stabilité numérique lors de la soumission. Suivez l'avancement dans le centre de notifications ou dans [Revue des données](/fr/docs/user-guide/data-review/) ; si la page signale des blocages de saisie, corrigez-les et enregistrez avant de soumettre à nouveau. Pour contrôler la complétude et la stabilité matricielle de l'ensemble des processus en attente, un administrateur de revue lance manuellement le **Diagnostic qualité des revues en attente**{/*ui:pages.review.qualityDiagnostic.title*/} non bloquant décrit dans [Revue des données](/fr/docs/user-guide/data-review/).
+4. **Collaborez en équipe** : si d'autres membres doivent poursuivre le travail, cliquez sur **Ajouter les données à l'équipe**{/*ui:pages.button.contribute*/} pour partager le jeu de données dans l'espace d'équipe, puis utilisez les [Fonctions d'équipe](/fr/docs/user-guide/team-function/) pour gérer les accès et le suivi.

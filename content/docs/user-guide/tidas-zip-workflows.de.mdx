@@ -1,30 +1,23 @@
 ---
 title: "TIDAS-ZIP-Import, -Export und Aufgabenzentrum"
-description: "Erklärt die TIDAS-ZIP-Workflows der Kopfleiste und wie asynchrone Aufgaben im gemeinsamen Aufgabenzentrum erscheinen."
+description: "Erklärt die TIDAS-ZIP-Abläufe in der Kopfleiste und die Anzeige asynchroner Aufträge in der gemeinsamen Aufgabenübersicht."
 ---
 
-Das Produkt enthält jetzt einen nutzerseitigen TIDAS-ZIP-Paket-Workflow. Diese Einstiegspunkte
-liegen in der globalen Kopfleiste, nicht in einer einzelnen Datenseite.
+Die Plattform bietet einen benutzerseitigen Ablauf für TIDAS-ZIP-Pakete. Die Einstiegspunkte liegen in der globalen Kopfleiste, nicht innerhalb einer einzelnen Datenseite.
 
-Benötigen Sie nur den API-Ablauf, nutzen Sie die [TIDAS-Paketimport-API](/de/docs/openapi/tidas-package-import/).
-Diese Seite konzentriert sich auf den Web-UI-Workflow.
+Benötigen Sie nur den API-Ablauf, nutzen Sie die [TIDAS-Paketimport-API](/de/docs/openapi/tidas-package-import/). Diese Seite konzentriert sich auf den Ablauf in der Web-Oberfläche.
 
-Nutzen Sie das freigegebene Rust-CLI-Tool
-[`tidas` 0.2.1](/de/docs/integration/tidas/installation/), wenn Sie ein TIDAS-Paket aus
-EcoSpold, openLCA, SimaPro oder ILCD/eILCD vorbereiten und validieren möchten, bevor Sie es
-hochladen. Es ist ein eigenständiges lokales Paketwerkzeug, kein Alias für die Web-UI oder den
-`tiangong-lca`-Plattformclient.
+Nutzen Sie das freigegebene Rust-CLI-Tool [`tidas` 0.2.1](/de/docs/integration/tidas/installation/), wenn Sie ein TIDAS-Paket aus EcoSpold, openLCA, SimaPro oder ILCD/eILCD vorbereiten und validieren möchten, bevor Sie es hochladen. Es ist ein eigenständiges lokales Paketwerkzeug, kein Alias für die Web-Oberfläche oder den `tiangong-lca`-Plattformclient.
 
 ## Wo Sie die Einstiegspunkte finden
 
 Die relevanten Kopfleisten-Steuerelemente sind:
 
-- **TIDAS-ZIP-Paket importieren**
-- **TIDAS-ZIP-Paket exportieren**
-- **Aufgabenzentrum**
+- **TIDAS-ZIP-Paket importieren**{/*ui:component.tidasPackage.import.tooltip*/}
+- **TIDAS-ZIP-Paket exportieren**{/*ui:component.tidasPackage.export.tooltip*/}
+- **Aufgabenübersicht**{/*ui:pages.process.lca.taskCenter.title*/}
 
-Für die umfassende Steuerungskarte beginnen Sie mit der
-[Übersicht der Kernfunktionen](/de/docs/user-guide/key-functions-introduction/).
+Für die vollständige Übersicht aller Kopfleisten-Steuerelemente beginnen Sie mit der [Übersicht der Kernfunktionen](/de/docs/user-guide/key-functions-introduction/).
 
 ## TIDAS-ZIP-Paket importieren
 
@@ -36,7 +29,7 @@ Für die umfassende Steuerungskarte beginnen Sie mit der
 
 ### Regeln
 
-- Die UI akzeptiert **eine `.zip`-Datei**
+- Die Oberfläche akzeptiert **eine `.zip`-Datei**
 - Nicht-ZIP-Dateien werden sofort abgelehnt
 - Das System validiert Struktur, Referenzen und Konflikte vor dem Import
 - Die Validierung deckt TIDAS-JSON ab; enthält das Paket eILCD/ILCD-XML, wird das XML gegen die mitgelieferten Schemas geprüft
@@ -44,15 +37,14 @@ Für die umfassende Steuerungskarte beginnen Sie mit der
 
 ### Importschritte
 
-1. Klicken Sie in der Kopfleiste auf **TIDAS-ZIP-Paket importieren**.
+1. Klicken Sie in der Kopfleiste auf **TIDAS-ZIP-Paket importieren**{/*ui:component.tidasPackage.import.tooltip*/}.
 2. Ziehen Sie eine einzelne `.zip`-Datei hinein oder wählen Sie sie aus.
-3. Klicken Sie auf **Importieren**.
+3. Klicken Sie auf **Importieren**{/*ui:component.tidasPackage.import.confirm*/}.
 4. Prüfen Sie das vom Dialogfeld gemeldete Ergebnis.
 
 ![Dialogfeld des TIDAS-ZIP-Imports](/assets/docs/7a1e01b2/tidas-zip-import-modal.png)
 
-Im Screenshot markiert `1` die ZIP-Upload-Zone, `2` den Link zur API-Import-Dokumentation und `3`
-die Schaltfläche, die den Import absendet.
+Im Screenshot markiert `1` die ZIP-Upload-Zone, `2` den Link zur API-Import-Dokumentation und `3` die Schaltfläche, die den Import absendet.
 
 ### Mögliche Ergebnisse
 
@@ -62,25 +54,19 @@ Die Plattform bestätigt, dass das Paket erfolgreich importiert wurde.
 
 #### Erfolg mit übersprungenen offenen Daten
 
-Enthält das ZIP offene Datensätze, die nicht dupliziert werden sollen, meldet das System, dass
-einige offene Datensätze übersprungen wurden.
+Enthält das ZIP offene Datensätze, die nicht dupliziert werden sollen, meldet das System, dass einige offene Datensätze übersprungen wurden.
 
 #### Validierung blockiert
 
-Schlagen Pflichtfelder, Referenzen oder die Paketstruktur bei der Validierung fehl, wird der Import
-blockiert und das Dialogfeld erläutert die Probleme.
-Häufige Ursachen: Schema-Abweichungen, fehlende Referenzen, eILCD/ILCD-XML, das nicht zu den
-mitgelieferten Schemas passt, oder eine ungültige CAS-Prüfziffer.
+Schlagen Pflichtfelder, Referenzen oder die Paketstruktur bei der Validierung fehl, wird der Import blockiert und das Dialogfeld erläutert die Probleme. Häufige Ursachen sind Schema-Abweichungen, fehlende Referenzen, eILCD/ILCD-XML, das nicht zu den mitgelieferten Schemas passt, oder eine ungültige CAS-Prüfziffer.
 
 #### Konfliktablehnung
 
-Steht das Paket in Konflikt mit bereits vorhandenen Objekten der Umgebung, wird der Import
-abgelehnt, bis die Konflikte gelöst sind.
+Steht das Paket in Konflikt mit bereits vorhandenen Objekten der Umgebung, wird der Import abgelehnt, bis die Konflikte gelöst sind.
 
 ### Fehlerbehebung
 
-Der Import-Dialog kann einen herunterladbaren JSON-Bericht bereitstellen. Betrachten Sie diese
-Datei als primäres Fehlerbehebungsartefakt. Sie beantwortet:
+Der Importdialog kann einen herunterladbaren JSON-Bericht bereitstellen. Betrachten Sie diese Datei als primäres Fehlerbehebungsartefakt. Sie beantwortet:
 
 - Welche Objekte die Validierung nicht bestanden haben
 - Welche Referenzen nicht auflösbar waren
@@ -90,8 +76,7 @@ Datei als primäres Fehlerbehebungsartefakt. Sie beantwortet:
 
 ### ZIP aus einem externen Format mit `tidas` vorbereiten
 
-`tidas import` unterstützt EcoSpold1, EcoSpold2, SimaPro CSV, openLCA JSON-LD, openLCA-Prozess-XLSX
-sowie ILCD/eILCD-Eingaben. Diese Sequenz erzeugt ein TIDAS-Paketverzeichnis und validiert es nativ:
+`tidas import` unterstützt EcoSpold1, EcoSpold2, SimaPro CSV, openLCA JSON-LD, openLCA-Prozess-XLSX sowie ILCD/eILCD-Eingaben. Diese Sequenz erzeugt ein TIDAS-Paketverzeichnis und validiert es nativ:
 
 ```bash
 tidas import ./source-package.zip \
@@ -106,9 +91,7 @@ tidas validate ./prepared/tidas \
   --format json
 ```
 
-Der Importbefehl erkennt unterstützte Quellformate. Nutzen Sie `--from-format`, wenn die Eingabe
-mehrdeutig ist. `.zolca`-Dateien werden abgelehnt; exportieren Sie zuerst ein unterstütztes
-Austauschformat aus openLCA.
+Der Importbefehl erkennt unterstützte Quellformate. Nutzen Sie `--from-format`, wenn die Eingabe mehrdeutig ist. `.zolca`-Dateien werden abgelehnt; exportieren Sie zuerst ein unterstütztes Austauschformat aus openLCA.
 
 Legen Sie die TIDAS-Paketinhalte für den Web-Upload ins ZIP-Wurzelverzeichnis. Linux/macOS:
 
@@ -122,30 +105,26 @@ Windows PowerShell:
 Compress-Archive -Path .\prepared\tidas\* -DestinationPath .\prepared-tidas.zip
 ```
 
-Wählen Sie danach `prepared-tidas.zip` in der Web-UI. Bestätigen Sie vor dem Archivieren, dass
-`tidas validate` den Exit-Code `0` liefert. Exit-Code `2` bedeutet, dass der Befehl mit
-Datenproblemen abgeschlossen wurde und nicht ignoriert werden darf.
+Wählen Sie danach `prepared-tidas.zip` in der Web-Oberfläche. Bestätigen Sie vor dem Archivieren, dass `tidas validate` den Exit-Code `0` liefert. Liefert `tidas validate` den Exit-Code `2`, wurde der Befehl mit Datenproblemen abgeschlossen: Prüfen Sie `validation-issues.jsonl` und `issues.jsonl`, beheben Sie die gemeldeten Felder oder Referenzen und führen Sie `tidas validate` erneut aus, bis der Exit-Code `0` erreicht ist.
 
 Prüfen Sie vor dem Import die Berichte und Audit-Artefakte:
 
 - Die EcoSpold1-/EcoSpold2-Konvertierung bewahrt nach Möglichkeit Quellprozesse, Flüsse, Austausch-IDs, Klassifikationen, Standorte, CAS-Nummern und numerische Texte. Quelldetails, die nicht sicher in formale Felder passen, verbleiben im TIDAS-Import-Trace.
 - Die openLCA-JSON-LD-Konvertierung wandelt auflösbare `defaultProvider`-Beziehungen in Kandidaten-Lebenszyklusmodelle und behält nicht abgebildete Quellmetadaten als Trace zur manuellen Prüfung.
-- Für openLCA-/USLCI-Landnutzungsflüsse namens `Occupation, ...` oder `Transformation, from|to ...` schreibt `tidas import` Elementarflüsse unter `Land use` statt in Platzhalter-Kategorien für Produktflüsse; ursprünglicher Quelltyp und -kategorie verbleiben zur Prüfung im Trace.
+- Für openLCA-/USLCI-Landnutzungsflüsse namens `Occupation, ...` oder `Transformation, from|to ...` schreibt `tidas import` Elementarflüsse unter `Land use` statt in Platzhalter-Kategorien für Produktflüsse. Ursprünglicher Quelltyp und ursprüngliche Kategorie verbleiben zur Prüfung im Trace.
 - Austauschmengen aus openLCA JSON-LD werden auf die Referenz-Flusseigenschaftseinheit jedes Flusses umgerechnet. Ursprüngliche Menge und Einheit bleiben in den Quellmetadaten. Melden `import-report.json` oder `issues.jsonl` ungelöste Mengen-Normalisierung, prüfen Sie vor dem Import die Quell-Einheitengruppen, Flusseigenschaften und Referenzeinheiten.
 - Der Importer legt standardmäßig Ordner `process-bundles/<process_uuid>/` an, damit nachgelagerte Werkzeuge Abhängigkeiten Prozess für Prozess behandeln können. Fügen Sie `--no-process-bundles` hinzu, wenn diese Bundles nicht benötigt werden.
 - Die Experten-Mapping-CSV wird nicht standardmäßig erzeugt. Fügen Sie `--write-mapping` hinzu, wenn Sie eine Feldprüfung benötigen; `mapping.csv.gz` listet formale Felder, reine Trace-Felder, Platzhalter und generierte Felder.
-- `import-report.json` ist der Vorgangsbericht, `issues.jsonl` der vollständige Issue-Strom. Insizizieren Sie beide zusammen mit der optionalen `mapping.csv.gz`, statt sich nur auf die Terminal-Zusammenfassung zu verlassen.
+- `import-report.json` ist der Vorgangsbericht, `issues.jsonl` der vollständige Issue-Strom. Prüfen Sie beide zusammen mit der optionalen `mapping.csv.gz`, statt sich nur auf die Terminal-Zusammenfassung zu verlassen.
 - Meldet der Bericht Schema-, Referenz-, CAS- oder Klassifikationsprobleme, korrigieren Sie die Quelldaten oder die Konvertierungskonfiguration und erzeugen Sie das ZIP neu, bevor Sie es erneut versuchen.
 
-Für wiederholbare Automatisierung oder tiefergehende Fehlerbehandlung nutzen Sie die
-[TIDAS-Paketimport-API](/de/docs/openapi/tidas-package-import/).
+Für wiederholbare Automatisierung oder tiefergehende Fehlerbehandlung nutzen Sie die [TIDAS-Paketimport-API](/de/docs/openapi/tidas-package-import/).
 
 ## TIDAS-ZIP-Paket exportieren
 
 ### Grundverhalten
 
-Der Export läuft asynchron. Das System legt zunächst einen Exportauftrag an; anschließend kehren Sie
-zum **Aufgabenzentrum** zurück, um die fertige ZIP-Datei herunterzuladen.
+Der Export läuft asynchron. Das System legt zunächst einen Exportauftrag an; anschließend kehren Sie zur **Aufgabenübersicht**{/*ui:pages.process.lca.taskCenter.title*/} zurück, um die fertige ZIP-Datei herunterzuladen.
 
 ### Verfügbare Bereiche
 
@@ -153,56 +132,52 @@ Der sichtbare Exportbereich hängt von Ihrer Rolle ab:
 
 | Rollenbereich | Verfügbare Optionen |
 | --- | --- |
-| Standardnutzer | Daten des aktuellen Nutzers |
-| Systemadministrator / -eigentümer | Daten des aktuellen Nutzers, Offene Daten, Daten des aktuellen Nutzers + offene Daten |
+| Standardnutzer | **Eigene Daten**{/*ui:component.tidasPackage.scope.currentUser*/} |
+| Systemadministrator / -eigentümer | **Eigene Daten**{/*ui:component.tidasPackage.scope.currentUser*/}, **Open Data**{/*ui:component.tidasPackage.scope.openData*/}, **Eigene Daten + Open Data**{/*ui:component.tidasPackage.scope.currentUserAndOpenData*/} |
 
 ### Exportschritte
 
-1. Klicken Sie in der Kopfleiste auf **TIDAS-ZIP-Paket exportieren**.
+1. Klicken Sie in der Kopfleiste auf **TIDAS-ZIP-Paket exportieren**{/*ui:component.tidasPackage.export.tooltip*/}.
 2. Wählen Sie den Exportbereich.
-3. Klicken Sie auf **Exportieren**.
-4. Öffnen Sie das **Aufgabenzentrum** und warten Sie auf den Abschluss des Auftrags.
+3. Klicken Sie auf **Exportieren**{/*ui:component.tidasPackage.export.confirm*/}.
+4. Öffnen Sie die **Aufgabenübersicht**{/*ui:pages.process.lca.taskCenter.title*/} und warten Sie auf den Abschluss des Auftrags.
 
 ![Dialogfeld des TIDAS-ZIP-Exports](/assets/docs/37198c14/tidas-zip-export-modal.png)
 
-Im Screenshot markiert `1` die Bereichsauswahl und `2` die Schaltfläche, die den Exportauftrag
-absendet. Die genauen Bereichsoptionen hängen von Ihrer Rolle ab.
+Im Screenshot markiert `1` die Bereichsauswahl und `2` die Schaltfläche, die den Exportauftrag absendet. Die genauen Bereichsoptionen hängen von Ihrer Rolle ab.
 
-### Warten Sie nicht im Dialogfeld
+### Wann Sie zur Aufgabenübersicht wechseln
 
-Nach dem Absenden bestätigt das Dialogfeld nur die Auftragsanlage. Die tatsächlich herunterladbare
-Datei verwaltet das Aufgabenzentrum, nicht der Exportdialog selbst.
+Nach dem Absenden eines Exports gibt die Plattform nicht sofort eine ZIP-Datei zurück, sondern verweist Sie zum Verfolgen des Fortschritts und zum Herunterladen auf die **Aufgabenübersicht**{/*ui:pages.process.lca.taskCenter.title*/}. Senden Sie denselben Export im Exportdialog nicht wiederholt ab.
 
-## Aufgabenzentrum
+## Aufgabenübersicht
 
-### Was es zeigt
+### Was sie anzeigt
 
-Das Aufgabenzentrum ist das gemeinsame Hintergrund-Aufgabenpanel in der Kopfleiste. Es vereint jetzt
-mehrere Aufgabentypen:
+Die **Aufgabenübersicht**{/*ui:pages.process.lca.taskCenter.title*/} ist das gemeinsame Hintergrund-Aufgabenpanel in der Kopfleiste. Sie bündelt vier Aufgabentypen:
 
-- **LCA**-Aufgaben
-- **TIDAS-Export**-Aufgaben
-- **TIDAS-Import**-Aufgaben
-- **Prüfeinreichungs**-Aufgaben
+- **LCA-Berechnung**{/*ui:component.tidasPackage.taskCenter.kind.lca*/}
+- **TIDAS-Export**{/*ui:component.tidasPackage.taskCenter.kind.packageExport*/}
+- **TIDAS-Import**{/*ui:component.tidasPackage.taskCenter.kind.packageImport*/}
+- **Datenprodukt**{/*ui:pages.dataProcessing.taskCenter.kind*/}
 
-Der Import-Dialog liefert weiterhin das aktuelle Ergebnis der Operation. Gelangt die Importarbeit
-in den Hintergrund-Aufgabenfluss, zeigt das Aufgabenzentrum die Phasen Validierung, Import und
-Bericht.
+Der Importdialog liefert weiterhin das aktuelle Ergebnis der Operation. Gelangt die Importarbeit in die Hintergrundverarbeitung, zeigt die Aufgabenübersicht die Phasen Validierung, Import und Bericht.
 
 ### Häufige Aktionen
 
-Im Aufgabenzentrum können Sie üblicherweise:
+In der **Aufgabenübersicht**{/*ui:pages.process.lca.taskCenter.title*/} können Sie üblicherweise:
 
-- **Abgeschlossene entfernen**
-- **Herunterladen**: nur für abgeschlossene TIDAS-Exportaufträge verfügbar
-- **Details**: IDs, Zeitstempel, Dateinamen und weitere Metadaten einsehen
-- **Diagnose**: Fehlerursachen, Backend-Aufgaben-IDs oder Anfragekontext einsehen
-- **Ansehen**: Aufgabendetails öffnen und Fortschritt, Phasen und verfügbare Aktionen bestätigen
+- **Abgeschlossene entfernen**{/*ui:pages.process.lca.taskCenter.clearFinished*/}
+- **Herunterladen**{/*ui:component.tidasPackage.taskCenter.download*/}: nur für abgeschlossene TIDAS-Exportaufträge verfügbar
+- **Aufgabendetails**{/*ui:pages.process.lca.taskCenter.details*/}: IDs, Zeitstempel, Dateinamen und weitere Metadaten einsehen
+- **Diagnose**{/*ui:pages.process.lca.taskCenter.diagnostics*/}: Fehlerursachen, serverseitige Aufgaben-IDs oder Anfragekontext einsehen
+- **Anzeigen**{/*ui:pages.process.lca.taskCenter.view*/}: Aufgabendetails öffnen und Fortschritt, Phasen sowie verfügbare Aktionen prüfen
 
 ### Ein häufiger Exportfehler
 
-Ein häufiger Fehler ist ein Exportpaket, das die Umgebungsgrenze für große Dateiuploads
-überschreitet.
+Schlägt ein Export fehl, prüfen Sie zuerst die Aufgabendetails und Fehlermeldung. Eine häufige Ursache ist:
+
+- Das erzeugte Export-ZIP überschreitet das Upload-Limit des Objektspeichers, sodass der serverseitige Upload in den Objektspeicher mit HTTP 413 fehlschlägt. Die Aufgabenübersicht meldet: „Das Exportpaket überschreitet das aktuelle Upload-Limit des Speicherdienstes. Exportieren Sie einen kleineren Datenumfang oder bitten Sie die Administration, Uploads großer Dateien zu aktivieren.“
 
 Versuchen Sie zuerst:
 
@@ -210,13 +185,13 @@ Versuchen Sie zuerst:
 - Den Export in mehrere Durchläufe aufteilen
 - Einen Systemadministrator fragen, ob Uploads großer Dateien aktiviert werden können
 
-## Wann UI, wann API
+## Wann Web-UI, wann API
 
-Nutzen Sie die Web-UI, wenn:
+Nutzen Sie die Web-Oberfläche, wenn:
 
 - Sie einmalige manuelle Import- oder Exportarbeit erledigen
 - Sie Validierungsergebnisse interaktiv prüfen möchten
-- Der Workflow von einem normalen Plattformnutzer ausgeführt wird
+- Der Ablauf von einem regulären Plattformbenutzer ausgeführt wird
 
 Nutzen Sie die API, wenn:
 

@@ -1,22 +1,21 @@
 ---
-title: "Prozessanalyse-Arbeitsbereich"
-description: "Erklärt den LCA-Analyse-Arbeitsbereich unter Meine Daten → Prozesse, einschließlich Profil, Vergleich, gruppierten Ergebnissen und Beitragspfad-Analyse."
+title: "Arbeitsbereich Prozessanalyse"
+description: "Erklärt den Arbeitsbereich LCA-Analyse unter Meine Daten → Prozesse, einschließlich Datenbereichen, Prozessprofil, Wirkungsvergleich, gruppierten Ergebnissen und Beitragspfadanalyse."
 ---
 
-TianGong LCA enthält jetzt einen eigenen **Prozessanalyse-Arbeitsbereich** für fortgeschrittene,
-LCIA-orientierte Analysen über mehrere Prozesse hinweg.
+TianGong LCA bietet einen eigenen **Arbeitsbereich Prozessanalyse** (über **LCA-Analyse**{/*ui:pages.process.lca.page.title*/}) für fortgeschrittene, LCIA-orientierte Analysen über mehrere Prozesse hinweg.
 
-Er unterscheidet sich von der üblichen [LCIA-Berechnung und Ergebnissen](/de/docs/user-guide/lcia/):
+Er unterscheidet sich von der regulären Seite [LCIA-Berechnung und Ergebnisse](/de/docs/user-guide/lcia/):
 
-- Die Seite `LCIA` dient dem Auslesen von Ergebnissen eines Prozesses oder Modells
-- Dieser Arbeitsbereich dient Vergleich, Gruppierung und Beitragspfad-Exploration über Prozesse hinweg
+- Die Seite `LCIA` dient dem Auslesen von Ergebnissen eines einzelnen Prozesses oder Modells
+- Dieser Arbeitsbereich dient dem Vergleich, der Gruppierung und der Beitragspfad-Exploration über Prozesse hinweg
 
 ## Einstieg
 
 Der aktuelle Einstiegspunkt ist:
 
-1. Öffnen Sie **Meine Daten → Prozesse**
-2. Klicken Sie in der Prozesslisten-Symbolleiste auf **LCA-Analyse**
+1. Öffnen Sie **Meine Daten**{/*ui:menu.mydata*/} → **Prozesse**{/*ui:menu.mydata.processes*/}
+2. Klicken Sie in der Prozesslisten-Symbolleiste auf **LCA-Analyse**{/*ui:pages.process.lca.page.title*/}
 
 Dies ist ein fortgeschrittener Arbeitsbereich und erscheint möglicherweise nicht direkt im linken Navigationsmenü.
 
@@ -24,81 +23,70 @@ Dies ist ein fortgeschrittener Arbeitsbereich und erscheint möglicherweise nich
 
 Oben auf der Seite nutzen alle Reiter dieselben Analyse-Eingaben:
 
-- **Datenbereich**
+- **Datenbereich**{/*ui:pages.process.lca.page.dataScope.label*/}
 - **Prozesssuche**
 
 ### Datenbereich
 
-Die aktuellen Optionen sind:
+Die Oberfläche stellt vier Optionen für den Datenbereich bereit:
 
-- **Daten des aktuellen Nutzers**
-- **Offene Daten**
-- **Alle Daten**
+- **Öffentliche Daten + meine Entwürfe**{/*ui:pages.process.lca.page.dataScope.option.publicPlusOwnerDraft*/}
+- **Daten des aktuellen Benutzers**{/*ui:pages.process.lca.page.dataScope.option.currentUser*/}
+- **Open Data**{/*ui:pages.process.lca.page.dataScope.option.openData*/}
+- **Alle Daten**{/*ui:pages.process.lca.page.dataScope.option.allData*/}
 
-Wählen Sie passend zum Ziel:
+Wählen Sie den Bereich passend zu Ihrem Ziel:
 
-- Nutzen Sie **Daten des aktuellen Nutzers**, wenn Sie eigene Entwürfe prüfen. Dieser Bereich
-  kombiniert die für das aktuelle Konto sichtbaren Entwürfe mit veröffentlichten Referenzdaten in
-  einem geschützten privaten Entwurfsbereich; das Backend friert den beteiligten Prozess-/Flussumfang,
-  das LCIA-Methodenpaket und die Solver-Snapshot-Nachweise ein. Stimmen Nachweise nicht überein oder
-  ist die Faktorabdeckung unvollständig, zeigt der Ergebnisbereich einen nicht vertrauenswürdigen
-  Zustand, eine Quellenabweichung oder unvollständige Abdeckung, statt die Lücke als Nullwirkung zu
-  behandeln.
-- Nutzen Sie **Offene Daten** für den Vergleich veröffentlichter Datensätze. Prozessprofile und
-  LCIA-Detailzeilen in Offenen Daten bevorzugen veröffentlichte LCIA-Ergebnismengen. Diese
-  Ergebnismengen werden im Arbeitsbereich **Datenverarbeitung** von Konten mit
-  `data_product_manager`-Zugriff erzeugt und veröffentlicht und enthalten nur Eingaben, die die
-  Veröffentlichungs-Zulassungsregeln erfüllen. Ist keine veröffentlichte Ergebnismenge verfügbar,
-  zeigt die Seite einen leeren bzw. nicht verfügbaren Zustand, statt Ergebnisse temporär neu zu
-  berechnen und zu veröffentlichen. Die Datenverarbeitungs-Vorschau zeigt außerdem den
-  Calculation-Bundle-Vertrag, Abdeckung, Snapshot-/Methoden-/Faktor-Hashes und herunterladbare
-  Artefakte; Downloads aktualisieren sichere Links und prüfen Byte-Größe sowie SHA-256 vor dem
-  Speichern. Wenn Links ablaufen, Artefaktmetadaten sich ändern oder diese Evidenz unvollständig bzw.
-  blockiert ist, behandelt die Offene-Daten-Analyse sie nicht als veröffentlichbares Ergebnis.
-- Nutzen Sie **Alle Daten**, wenn Sie die breiteste verfügbare Kandidatenmenge benötigen
+- **Öffentliche Daten + meine Entwürfe**{/*ui:pages.process.lca.page.dataScope.option.publicPlusOwnerDraft*/}: kombiniert veröffentlichte Offene Daten mit den privaten Entwürfen des angemeldeten Kontos in einem geschützten privaten Entwurfsbereich. Der Berechnungsdienst friert den beteiligten Prozess- und Flussumfang, das LCIA-Methodenpaket sowie die Solver-Snapshot-Nachweise ein.
+  - Fehlende Charakterisierungsfaktoren werden niemals als Nullwirkung behandelt, sondern in den Berechnungsnachweisen des Berechnungsdienstes protokolliert.
+  - Bei fehlgeschlagener Nachweisprüfung oder abweichender Methodenquelle zeigt die Web-Oberfläche lokalisierte Fehlermeldungen oder Quellenhinweise an; sie zeigt im Ergebnisbereich jedoch kein Banner für unvollständige Abdeckung, keinen Lückenzähler und keine Ersetzungswarnung an.
+- **Daten des aktuellen Benutzers**{/*ui:pages.process.lca.page.dataScope.option.currentUser*/}: begrenzt die Kandidatenmenge auf die eigenen Datensätze des angemeldeten Kontos.
+- **Open Data**{/*ui:pages.process.lca.page.dataScope.option.openData*/}: dient dem Vergleich veröffentlichter Datensätze.
+  - Prozessprofile und LCIA-Detailzeilen in Offenen Daten bevorzugen veröffentlichte LCIA-Ergebnismengen, die von autorisierten Datenproduktmanagern im Arbeitsbereich **Datenverarbeitung**{/*ui:menu.dataProcessing*/} erzeugt und veröffentlicht werden und nur Eingaben enthalten, die die Zulassungsregeln für veröffentlichte Daten erfüllen.
+  - Ist keine veröffentlichte Ergebnismenge verfügbar, zeigt die Seite einen leeren oder nicht verfügbaren Zustand, statt Ergebnisse temporär neu zu berechnen und zu veröffentlichen.
+  - In der Vorschau von **Datenverarbeitung**{/*ui:menu.dataProcessing*/} können autorisierte Verantwortliche den Calculation-Bundle-Vertrag, Abdeckungsdaten, Snapshot-, Methoden- und Faktor-Hashes sowie herunterladbare Artefakte prüfen. Downloads aktualisieren kurzlebige sichere Links und prüfen vor dem Speichern Byte-Größe sowie SHA-256. Laufen Links ab, ändern sich Artefaktmetadaten oder sind Nachweise unvollständig bzw. blockiert, nutzt die Analyse für Offene Daten das Artefakt nicht als veröffentlichbares Ergebnis.
+- **Alle Daten**{/*ui:pages.process.lca.page.dataScope.option.allData*/}: erweitert die Kandidatenmenge auf alle für das aktuelle Konto sichtbaren Datensätze über die Bereiche hinweg.
 
 ### Prozesssuche
 
 Die Prozesssuche verengt die Liste verfügbarer Kandidaten für alle folgenden Reiter.
 
-![Prozessanalyse-Arbeitsbereich](/assets/docs/6d05761e/process-analysis-workspace.png)
+![Arbeitsbereich Prozessanalyse](/assets/docs/6d05761e/process-analysis-workspace.png)
 
-Im Screenshot markiert `1` den gemeinsamen Eingabebereich aller Analyse-Reiter, `2` die vier
-Analyse-Reiter. Legen Sie zuerst Bereich und Kandidatenprozesse fest und wechseln Sie dann in den
-gewünschten Analysemodus.
+Im Screenshot markiert `1` den gemeinsamen Eingabebereich aller Analyse-Reiter, `2` die vier Analyse-Reiter. Legen Sie zuerst Bereich und Kandidatenprozesse fest und wechseln Sie dann in den gewünschten Analysemodus.
 
-## Reiter 1: Prozessprofil
+## Prozessprofil
 
-Das **Prozessprofil** dient der Betrachtung des LCIA-Profils eines Prozesses.
+Der Reiter **Prozessprofil**{/*ui:pages.process.lca.page.tab.profile*/} dient der Betrachtung des LCIA-Profils eines einzelnen Prozesses.
 
 ### Profilschritte
 
 1. Wählen Sie einen Prozess
-2. Klicken Sie auf **Profil laden**
+2. Klicken Sie auf **LCIA-Profil laden**{/*ui:pages.process.lca.page.profile.action.run*/}
 
 ### Inhalte des Profilergebnisses
 
 Der Ergebnisbereich enthält typischerweise:
 
-- Abfragemetadaten wie `snapshot_id`, `result_id`, Quelle und Berechnungszeitpunkt
+- Abfragemetadaten wie Snapshot-ID, Ergebnis-ID, Quelle und Berechnungszeitpunkt
 - Eine Zusammenfassung des gewählten Prozesses
-- Eine Anzahl **Nicht-null-Kategorien**
-- Ein **Normalisiertes Profildiagramm**
+- Eine Anzahl **Kategorien ungleich null**{/*ui:pages.process.view.lciaresults.profile.nonZeroCount*/}
+- Ein **Diagramm des normierten Profils**{/*ui:pages.process.lca.page.profile.chart.title*/}
 - Eine detaillierte Wirkungskategorien-Tabelle
 
-Nutzen Sie dies für einen schnellen Blick auf das relative Wirkungsmuster eines einzelnen Prozesses.
+Nutzen Sie diesen Reiter für einen schnellen Überblick über das relative Wirkungsmuster eines einzelnen Prozesses.
 
-## Reiter 2: Wirkungsvergleich
+## Wirkungsvergleich
 
-Der **Wirkungsvergleich** vergleicht mehrere Prozesse unter einer Wirkungskategorie.
+Der Reiter **Wirkungsvergleich**{/*ui:pages.process.lca.page.tab.compare*/} vergleicht mehrere Prozesse innerhalb einer Wirkungskategorie.
 
 ### Vergleichsschritte
 
-1. Wählen Sie eine **Wirkungskategorie**
-2. Wählen Sie in der Auswahltabelle mehrere Prozesse
-3. Klicken Sie auf **Analyse ausführen**
+1. Wählen Sie eine **Wirkungskategorie**{/*ui:pages.process.lca.analysis.field.impact*/}
+2. Wählen Sie in der Auswahltabelle mehrere Prozesse aus
+3. Klicken Sie auf **Analyse starten**{/*ui:pages.process.lca.analysis.action.run*/}
 
-Nutzen Sie **Auswahl löschen**, um die Vergleichsmenge zurückzusetzen.
+Nutzen Sie **Auswahl aufheben**{/*ui:pages.process.lca.analysis.action.clearSelection*/}, um die Vergleichsmenge zurückzusetzen.
 
 ### Inhalte des Vergleichsergebnisses
 
@@ -110,28 +98,27 @@ Der Reiter liefert typischerweise:
 - Ein Vergleichsdiagramm
 - Eine detaillierte Vergleichstabelle
 
-Nutzen Sie ihn, wenn Sie wissen möchten, welcher Kandidatenprozess unter derselben
-Wirkungskategorie mehr beiträgt.
+Nutzen Sie ihn, wenn Sie wissen möchten, welcher Kandidatenprozess unter derselben Wirkungskategorie mehr beiträgt.
 
-## Reiter 3: Gruppierte Ergebnisse
+## Gruppierte Ergebnisse
 
-**Gruppierte Ergebnisse** aggregieren mehrere Prozesse nach einer gewählten Dimension, bevor verglichen wird.
+Der Reiter **Gruppierte Ergebnisse**{/*ui:pages.process.lca.page.tab.grouped*/} aggregiert mehrere Prozesse nach einer gewählten Dimension vor dem Vergleich.
 
 ### Verfügbare Gruppierungsdimensionen
 
 Die aktuelle Oberfläche unterstützt:
 
-- **Standort**
-- **Klassifikation**
-- **Datensatztyp**
-- **Team**
+- **Standort**{/*ui:pages.process.lca.page.grouped.groupBy.option.location*/}
+- **Klassifikation**{/*ui:pages.process.lca.page.grouped.groupBy.option.classification*/}
+- **Datensatztyp**{/*ui:pages.process.lca.page.grouped.groupBy.option.typeOfDataSet*/}
+- **Teamzuordnung**{/*ui:pages.process.lca.page.grouped.groupBy.option.team*/}
 
 ### Schritte der Gruppenanalyse
 
-1. Wählen Sie eine **Wirkungskategorie**
-2. Wählen Sie eine **Gruppieren nach**-Regel
-3. Wählen Sie mehrere Prozesse
-4. Klicken Sie auf **Gruppierte Analyse ausführen**
+1. Wählen Sie eine **Wirkungskategorie**{/*ui:pages.process.lca.analysis.field.impact*/}
+2. Wählen Sie eine Regel unter **Gruppieren nach**{/*ui:pages.process.lca.page.grouped.groupBy.label*/}
+3. Wählen Sie mehrere Prozesse aus
+4. Klicken Sie auf **Gruppenanalyse starten**{/*ui:pages.process.lca.page.grouped.action.run*/}
 
 ### Inhalte der Gruppenanalyse
 
@@ -141,33 +128,31 @@ Der Ergebnisbereich enthält üblicherweise:
 - Anzahl der gewählten Prozesse
 - Top-Gruppe
 - Absolute Summe
-- Ein **Gruppiertes Rangdiagramm**
+- Ein **Diagramm der Gruppenrangfolge**{/*ui:pages.process.lca.page.grouped.chart.title*/}
 - Eine gruppierte Detailtabelle
 
-Nutzen Sie diesen Reiter, wenn die eigentliche Frage lautet: „Welche Kategorie oder welches Cluster
-trägt insgesamt am meisten bei?"
+Nutzen Sie diesen Reiter für Fragestellungen wie „Welche Kategorie oder Gruppe trägt insgesamt am meisten bei?“.
 
-## Reiter 4: Beitragspfad
+## Beitragspfad
 
-Der **Beitragspfad** startet bei einem Wurzelprozess und untersucht, wie sich Wirkungen durch das
-Prozessnetzwerk bewegen.
+Der Reiter **Beitragspfad**{/*ui:pages.process.lca.page.tab.path*/} startet bei einem Startprozess und untersucht, wie sich Wirkungen über das vorgelagerte Prozessnetzwerk fortpflanzen.
 
 ### Eingaben
 
-Neben Wirkungskategorie und Wurzelprozess lassen sich einstellen:
+Neben Wirkungskategorie und Startprozess lassen sich folgende Parameter einstellen:
 
-- **Menge**
-- **Maximale Tiefe**
-- **Top-k-Kinder**
-- **Abschneideanteil**
-- **Maximale Knotenzahl**
+- **Bedarfsmenge**{/*ui:pages.process.lca.page.path.field.amount*/}
+- **Maximale Tiefe**{/*ui:pages.process.lca.page.path.field.maxDepth*/}
+- **Top-K-Kindknoten**{/*ui:pages.process.lca.page.path.field.topKChildren*/}
+- **Abschneideanteil**{/*ui:pages.process.lca.page.path.field.cutoffShare*/}
+- **Maximale Knotenzahl**{/*ui:pages.process.lca.page.path.field.maxNodes*/}
 
 ### Beitragspfad-Schritte
 
-1. Wählen Sie eine **Wirkungskategorie**
-2. Wählen Sie einen **Wurzelprozess**
+1. Wählen Sie eine **Wirkungskategorie**{/*ui:pages.process.lca.analysis.field.impact*/}
+2. Wählen Sie einen **Startprozess**{/*ui:pages.process.lca.page.path.field.process*/}
 3. Passen Sie bei Bedarf die numerischen Parameter an
-4. Klicken Sie auf **Beitragspfad ausführen**
+4. Klicken Sie auf **Beitragspfadanalyse starten**{/*ui:pages.process.lca.page.path.action.run*/}
 
 ### Inhalte des Beitragspfad-Ergebnisses
 
@@ -177,46 +162,31 @@ Der Ergebnisbereich enthält typischerweise:
 - Abdeckung
 - Expandierte Knoten
 - Abgeschnittene Knoten
-- Angezeigte Wurzelprozess- und Parametereinstellungen
+- Angezeigte Startprozess- und Parametereinstellungen
 - Ein Direkt-Beiträger-Diagramm
-- Ein **Beitragspfad-Sankey**
+- Ein **Sankey-Diagramm des Beitragspfads**{/*ui:pages.process.lca.page.path.sankey.title*/}
 - Weitere Verzweigungs-, Knoten- oder Verknüpfungstabellen
 
 Nutzen Sie diesen Reiter, um zu verstehen, welche vorgelagerten Pfade die Wirkung dominieren.
 
-Beitragspfade expandieren die Anbieter-Verknüpfungsergebnisse im aktuellen Solver-Snapshot. Bei
-Produkteingabe-Austauschvorgängen kann `exchange.location` die Versorgungsregion festlegen. Liegt
-kein expliziter Standort vor, dient der Standort des Verbraucherprozesses als
-Standardversorgungsanker. Stehen mehrere Anbieter bereit, grenzt das System die Kandidaten zuerst
-auf Referenzausgangs-Anbieter mit gleichem `model_id` ein, wenn der Verbraucherprozess solche
-Anbieter für denselben Produktfluss besitzt. Existiert kein Anbieter mit gleichem Modell, greift der
-breitere regionale Versorgungsmix. Das System wählt danach die Geografie-Ebene und gewichtet die
-Anbieter innerhalb dieser Ebene nach jährlichem Versorgungs- oder Produktionsvolumen. Fehlende oder
-ungültige Jahresvolumen nutzen ein positives Standardgewicht. Nur ein quantitativer
-Referenzausgangs-Austausch gilt als zulässiger Anbieter für diesen Produktfluss;
-Nicht-Referenzausgänge mit gleichem `flow_id` werden nur als Diagnosekandidaten erfasst. Diese
-Aufteilung verändert den vorgelagerten Anbietermix; sie verändert nicht die Gesamtnachfrage des
-Eingabe-Austauschs.
+Beitragspfade expandieren die Ergebnisse der Anbieterverknüpfung im aktuellen Solver-Snapshot. Bei Produkteingängen kann ein expliziter Standort am Austausch die Versorgungsregion festlegen; fehlt ein expliziter Standort, dient der Standort des Verbraucherprozesses als Standardanker. Stehen für denselben Produktfluss (und dieselbe Flussversion) mehrere zulässige Anbieterprozesse bereit, wählt die Standardstrategie die engste nicht-leere Geografieebene (subnational, national, regional, global oder sonstige) und gewichtet die Anbieter innerhalb dieser Ebene nach ihrem jährlichen Produktionsvolumen. Fehlende oder ungültige Jahresvolumina erhalten das Ausweichgewicht 1,0. Alle zulässigen Anbieter konkurrieren nach denselben Regeln, ohne vorher auf Kandidaten desselben Modells einzugrenzen. Nur ein quantitativer Bezugsausgang gilt als zulässiger Anbieterprozess für diesen Produktfluss; nicht-referenzielle Kopplungsprodukte desselben Flusses werden von der Anbieterauswahl ausgeschlossen und ausschließlich in den serverseitigen Worker-Diagnosen protokolliert (nicht in der Web-Oberfläche angezeigt). Diese Aufteilung verändert den vorgelagerten Anbietermix, nicht aber die Gesamtnachfrage des Eingabe-Austauschs.
 
-## Bezug zum Aufgabenzentrum
+## Bezug zur Aufgabenübersicht
 
-Manche Analysen können Hintergrund-Berechnungen auslösen. Dauert die Verarbeitung länger, behalten
-Sie das **Aufgabenzentrum** in der Kopfleiste im Blick:
+Manche Analysen lösen Hintergrund-Berechnungen aus. Dauert die Verarbeitung länger, behalten Sie die **Aufgabenübersicht**{/*ui:pages.process.lca.taskCenter.title*/} in der Kopfleiste im Blick:
 
-- Das Aufgabenzentrum vereint **LCA-Berechnung**, TIDAS-Import/-export und Prüf-Einreichungsaufgaben in einem Panel.
-- Sie können nach Aufgabentyp wechseln; das Panel zeigt den Fortschritt über Fortschrittsbalken, Status-Tags und Phasen-Labels. Prüfeinreichungs-Aufgaben können die Phasen „in Warteschlange", „Gate läuft", „wartet auf Gate", „Prüfung wird eingereicht", „eingereicht", „blockiert", „veraltet", „abgebrochen" oder „Fehler" durchlaufen.
-- Nutzen Sie **Ansehen** oder **Details**, um Ergebnis-IDs, Snapshot-IDs, Aufgaben-IDs, Fehlerursachen und Diagnosen einzusehen. Scheitert eine Prüfeinreichung, öffnen Sie die Gate-Begründung, die `review_submit_job_id` und die Worker-Job-Diagnosen, bevor Sie einen erneuten Versuch erwägen.
-- Läuft bereits ein Prüfeinreichungs-Gate für dieselbe Prozessversion, fordert die Seite zu einem späteren Versuch auf, statt eine doppelte Hintergrundaufgabe anzulegen.
-- Abgeschlossene Aufgaben lassen sich entfernen; fehlgeschlagene oder abgebrochene Aufgaben sollten Sie zuerst öffnen, um zu entscheiden, ob die zugehörige Analyse oder Prüfeinreichung erneut laufen soll.
+- Die **Aufgabenübersicht**{/*ui:pages.process.lca.taskCenter.title*/} bündelt vier Hintergrund-Aufgabentypen in einem Panel: **LCA-Berechnung**{/*ui:pages.process.lca.taskCenter.type.lca*/}, **TIDAS-Export**{/*ui:component.tidasPackage.taskCenter.kind.packageExport*/}, **TIDAS-Import**{/*ui:component.tidasPackage.taskCenter.kind.packageImport*/} und **Datenprodukt**{/*ui:pages.dataProcessing.taskCenter.kind*/}.
+- Sie können nach Aufgabentyp filtern; Fortschrittsbalken, Status-Tags und Phasenangaben zeigen den aktuellen Stand.
+- Nutzen Sie **Anzeigen**{/*ui:pages.process.lca.taskCenter.view*/} oder **Aufgabendetails**{/*ui:pages.process.lca.taskCenter.details*/}, um Ergebnis-IDs, Snapshot-IDs, Aufgaben-IDs, Fehlerursachen und Diagnosen zu prüfen.
+- Über **Abgeschlossene entfernen**{/*ui:pages.process.lca.taskCenter.clearFinished*/} lassen sich fertige Einträge löschen; fehlgeschlagene Aufgaben sollten Sie zuerst prüfen, bevor Sie die Analyse erneut starten.
 
-Arbeiten Sie mit TIDAS-Paketen, beachten Sie auch die Aufgabenzentrum-Hinweise unter
-[TIDAS-ZIP-Import, -Export und Aufgabenzentrum](/de/docs/user-guide/tidas-zip-workflows/).
+Arbeiten Sie mit TIDAS-Paketen, beachten Sie auch die Hinweise unter [TIDAS-ZIP-Import, -Export und Aufgabenzentrum](/de/docs/user-guide/tidas-zip-workflows/).
 
 ## Wann dieser Arbeitsbereich nicht nötig ist
 
 Sie brauchen diesen Arbeitsbereich in der Regel nicht, wenn:
 
-- Sie nur LCIA-Ergebnisse für einen Prozess oder ein Modell benötigen
+- Sie nur LCIA-Ergebnisse für einen einzelnen Prozess oder ein einzelnes Modell benötigen
 - Sie nur den Standard-JSON-Export benötigen
 - Sie nur Prüf- oder Berechtigungsverwaltung benötigen
 
@@ -225,3 +195,16 @@ Diese Fälle passen besser zu:
 - [LCIA-Berechnung und Ergebnisse](/de/docs/user-guide/lcia/)
 - [Datenprüfung](/de/docs/user-guide/data-review/)
 - [Berechtigungen und Datenräume](/de/docs/user-guide/permissions-and-data-scopes/)
+
+## Technische Referenz
+
+| Bezeichner | Bedeutung | Wo der Bezeichner auftritt |
+| --- | --- | --- |
+| `public_plus_owner_draft` | Privater Entwurfs-Datenbereich aus allen veröffentlichten Offenen Daten plus den eigenen Entwürfen des angemeldeten Kontos | API-Anfrageparameter der Prozessanalyse und serverseitige Berechnungsnachweise |
+| `current_user` / `open_data` / `all_data` | Die übrigen drei Enum-Werte für den Datenbereich der Prozessanalyse | API-Anfrageparameter der Prozessanalyse und Solver-Kontext |
+| `data_product_manager` | Betriebsrolle mit Berechtigung zum Erstellen und Veröffentlichen von Calculation Bundles und Ergebnismengen in der Datenverarbeitung | Rollenkonfiguration, Prüfprotokolle der Datenverarbeitung und serverseitige Autorisierung |
+| `snapshot_id` / `result_id` | Eindeutige Kennungen für einen Solver-Snapshot und ein Berechnungsergebnis | Metadatenbereich der Analyseergebnisse und Detailansicht der Aufgabenübersicht |
+| `exchange.location` | Explizites Versorgungsregionsfeld an einem Produkteingangs-Austausch | Exportiertes Prozess-TIDAS-JSON und serverseitige Anbieterverknüpfungs-Diagnosen |
+| `flow_id` | Flusskennung zur versionsgenauen Zuordnung zulässiger Anbieterprozesse | Build-Protokolle des Solver-Snapshots und serverseitige Anbieterentscheidungs-Diagnosen |
+| `model_id` | Kennung des Lebenszyklusmodells zur serverseitigen Herkunftsnachverfolgung (wird in der volumenbasierten Standardstrategie nicht vor Geografieebenen priorisiert) | Serverseitige Worker-Diagnosen zur Anbieterauswahl und Herkunftsfelder der Kandidaten |
+| `rejected_non_reference_only` | Serverseitiger Worker-Diagnosecode dafür, dass passende Kandidaten den Fluss nur als nicht-referenzielles Kopplungsprodukt statt als quantitativen Bezug führen | Serverseitige Worker-Diagnosen und Matrix-Bereitschaftsberichte (nicht in der Web-Oberfläche angezeigt) |

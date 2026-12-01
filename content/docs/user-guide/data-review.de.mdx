@@ -1,186 +1,186 @@
 ---
 title: "Datenprüfung"
+description: "Erläutert den Datenprüfprozess in TianGong LCA, Prüfungen vor der Einreichung, Reiter für Prüfadministratoren und Prüfer, manuelle Qualitätsdiagnosen sowie Statusfilter."
 ---
 
-Die Datenprüfung ist heute nicht mehr bloßes „Einreichen und Warten". Sie umfasst getrennte
-Arbeitsbereiche und Verantwortlichkeiten für Autoren, Prüfer und Prüfadministratoren. Diese Seite ist
-gliededert in **Schritte vor der Einreichung → Rollen → Prüf-Arbeitsbereich → FAQ**.
+Die Datenprüfung in TianGong LCA verteilt getrennte Arbeitsbereiche und Verantwortlichkeiten auf Autoren, Prüfer und Prüfadministratoren. Diese Seite ist gegliedert in **Schritte vor der Einreichung → Rollen → Prüf-Arbeitsbereich → FAQ**.
 
 ## Vor der Einreichung
 
-Bevor Sie Daten aus **Meine Daten** in die Prüfung geben, schließen Sie zuerst zwei Schritte ab:
+Bevor Sie Daten aus **Meine Daten**{/*ui:menu.mydata*/} zur Prüfung einreichen, schließen Sie zuerst zwei Schritte ab:
 
-1. Führen Sie die **Datenprüfung** aus
-2. Klicken Sie auf **Zur Prüfung einreichen**
+1. Führen Sie **Daten prüfen**{/*ui:pages.button.check*/} aus
+2. Klicken Sie auf **Zur Prüfung einreichen**{/*ui:pages.button.review*/}
 
-![Schaltfläche Datenprüfung](/assets/docs/0a311ce8/data-check.png)
+![Schaltfläche Daten prüfen](/assets/docs/0a311ce8/data-check.png)
 
-Findet die Plattform bei der Einreichung blockierende Probleme, öffnet sie eine Problemliste.
-Beheben Sie diese Probleme zuerst und reichen Sie erneut ein.
+Findet die Plattform bei der Einreichung blockierende Probleme, öffnet sie eine Problemliste. Beheben Sie diese Probleme zuerst und reichen Sie erneut ein.
 
 ![Validierungshinweis bei der Einreichung](/assets/docs/956dc785/data-problem.png)
 
-Bei Prozessdatensätzen ruft **Zur Prüfung einreichen** die Prüfeinreichung inzwischen direkt auf.
-Lehnt das System die Einreichung ab, beheben Sie die auf der Seite angezeigten Probleme, speichern
-Sie erneut und reichen Sie wieder ein. Ein gesonderter Aufgabe zur numerischen Stabilitätsprüfung im
-Aufgabenzentrum ist nicht mehr abzuwarten.
+Bei Prozessdatensätzen startet **Zur Prüfung einreichen**{/*ui:pages.button.review*/} die Prüfeinreichung direkt, ohne eine automatische numerische Stabilitätsprüfung im Aufgabenzentrum auszulösen. Lehnt das System die Einreichung ab, beheben Sie die auf der Seite angezeigten Probleme, speichern Sie erneut und reichen Sie wieder ein. Eine gesonderte Aufgabe zur numerischen Stabilitätsprüfung im Aufgabenzentrum muss nicht abgewartet werden.
+
+Um die Vollständigkeit und die numerische Stabilität der Gesamtmatrix aller ausstehenden Prozessprüfungen zu prüfen, können Prüfadministratoren in den Reitern **Nicht zugewiesene Aufgaben**{/*ui:pages.review.tabs.unassigned*/} oder **Prüfaufgaben in Bearbeitung**{/*ui:pages.review.tabs.inProgress*/} manuell auf **Qualitätsdiagnose ausführen**{/*ui:pages.review.qualityDiagnostic.run*/} klicken und die **Qualitätsdiagnose für ausstehende Prüfungen**{/*ui:pages.review.qualityDiagnostic.title*/} öffnen. Diese Diagnose ist rein informativ: Sie ändert keinen Prüfstatus und blockiert weder Zuweisung noch Genehmigung oder Ablehnung.
 
 ## Wer macht was
 
 | Rolle | Hauptverantwortung | Haupteinstieg |
 | --- | --- | --- |
-| Autor | Modelldaten pflegen, Selbstprüfung, Prüfeinreichung, Überarbeitung nach Feedback | Meine Daten |
-| Prüfer (`review-member`) | Zugewiesene Aufgaben prüfen und Prüfkommmentare einreichen | Profilmenü → Prüfverwaltung |
-| Prüfadministrator (`review-admin`) | Arbeit zuweisen, Fortschritt verfolgen, Prüfer verwalten, die gesamte Prüfung genehmigen oder ablehnen | Profilmenü → Prüfverwaltung |
+| Autor | Datensätze modellieren, Selbstprüfung, zur Prüfung einreichen, nach Rückmeldung überarbeiten | **Meine Daten**{/*ui:menu.mydata*/} |
+| Prüfer | Prüfprofil pflegen, zugewiesene Aufgaben prüfen und Prüfkommentare einreichen | Profilmenü → **Prüfverwaltung**{/*ui:pages.review.title*/} |
+| Prüfadministrator | Aufgaben zuweisen, Fortschritt verfolgen, Qualitätsdiagnose ausführen, Prüfer verwalten, gesamte Prüfung genehmigen oder ablehnen | Profilmenü → **Prüfverwaltung**{/*ui:pages.review.title*/} |
 | Team-Administrator | Mit Autoren koordinieren und den Projektfortschritt begleiten | Mein Team, [Benachrichtigungszentrum](/de/docs/user-guide/notifications/) |
 
-> Prüfrollen und Teamrollen sind unterschiedliche Berechtigungssysteme. Eine Person kann beide,
-> nur eine oder keine davon haben.
+> Prüfrollen und Teamrollen sind getrennte Berechtigungssysteme. Eine Person kann beide, nur eine oder keine davon besitzen.
 
 ## So öffnen Sie den Prüf-Arbeitsbereich
 
-Nutzer mit Prüfrolle können die **Prüfverwaltung** über das Profilmenü oben rechts öffnen.
+Nutzer mit Prüfrolle können die **Prüfverwaltung**{/*ui:pages.review.title*/} über das Profilmenü oben rechts öffnen.
 
-Dieser Arbeitsbereich ist rollengesteuert und bleibt nicht für alle in der linken Navigation sichtbar.
+Dieser Arbeitsbereich ist rollengesteuert und bleibt nicht für alle Nutzer in der linken Navigation sichtbar.
 
-![Reiter des Prüfer-Arbeitsbereichs](/assets/docs/8e9c116a/review-workspace-member-tabs.png)
+![Reiter des Prüf-Arbeitsbereichs](/assets/docs/8e9c116a/review-workspace-member-tabs.png)
 
-Der markierte Bereich `1` zeigt die Reiter, die dem aktuellen Konto sichtbar sind. Der Screenshot ist
-ein `review-member`-Beispiel; ein `review-admin` sieht ein anderes, verwaltungsorientiertes Reiterset.
+Der markierte Bereich `1` zeigt die Reiterleiste des Prüf-Arbeitsbereichs. Welche Reiter angezeigt werden, hängt von der Prüfrolle des Kontos ab; Prüfer müssen vor dem Zugriff auf die Aufgabenreiter zunächst ihr Prüfprofil einrichten.
 
 ## Arbeitsbereich des Prüfadministrators
 
-Öffnet ein `review-admin` die Prüfverwaltung, lauten die aktuellen Reiter:
+Öffnet ein Prüfadministrator die **Prüfverwaltung**{/*ui:pages.review.title*/}, stehen vier Reiter zur Verfügung:
 
-- **Nicht zugewiesene Aufgabe**
-- **Zugewiesene Aufgabe**
-- **Abgelehnte Aufgabe**
-- **Mitgliederverwaltung**
+- **Nicht zugewiesene Aufgaben**{/*ui:pages.review.tabs.unassigned*/}
+- **Prüfaufgaben in Bearbeitung**{/*ui:pages.review.tabs.inProgress*/}
+- **Abgeschlossene Prüfaufgaben**{/*ui:pages.review.tabs.completed*/}
+- **Mitgliederverwaltung**{/*ui:pages.review.tabs.members*/}
 
-In den Reitern für nicht zugewiesene, zugewiesene oder abgelehnte Aufgaben können Sie mit dem
-Stichwortsuchfeld oberhalb der Tabelle nach Aufgaben in der aktuellen Warteschlange suchen.
+In den Aufgabenreitern können Sie mit dem Stichwortsuchfeld oberhalb der Tabelle nach Aufgaben in der aktuellen Warteschlange suchen.
 
-### Nicht zugewiesene Aufgabe
+### Nicht zugewiesene Aufgaben
 
-Hier werden neu eingereichte Prüfungen den Prüfern zugewiesen.
+Unter **Nicht zugewiesene Aufgaben**{/*ui:pages.review.tabs.unassigned*/} werden neu eingereichte Prüfungen den Prüfern zugewiesen.
 
 Typische Aktionen:
 
 - Mehrere Aufgaben gesammelt auswählen
-- **Prüfer auswählen** öffnen
+- Auf **Prüfende zuweisen**{/*ui:pages.review.selectReviewer.button*/} klicken, um Prüfer zuzuweisen
 - Eine Prüffrist festlegen
-- Die Prüfung auf Aufgabenebene ablehnen
+- Die Prüfung auf Gesamtaufgabenebene ablehnen
+- Manuell auf **Qualitätsdiagnose ausführen**{/*ui:pages.review.qualityDiagnostic.run*/} klicken, um die **Qualitätsdiagnose für ausstehende Prüfungen**{/*ui:pages.review.qualityDiagnostic.title*/} zu öffnen
 
-Nutzen Sie diesen Reiter zuerst, wann immer eine neue Einreichung noch der Prüferzuweisung bedarf.
+Nutzen Sie diesen Reiter zuerst, sobald eine neue Einreichung noch der Prüferzuweisung bedarf.
 
-### Zugewiesene Aufgabe
+### Prüfaufgaben in Bearbeitung
 
-Dieser Reiter dient der Überwachung bereits zugewiesener Arbeit.
+**Prüfaufgaben in Bearbeitung**{/*ui:pages.review.tabs.inProgress*/} dient der Überwachung bereits zugewiesener, noch laufender Prüfungen.
 
-Prüfadministratoren können hier üblicherweise:
+Prüfadministratoren können hier:
 
-- Den Prüfstatus prüfen
-- **Prüffortschritt** öffnen
-- Für unbearbeitete Aufgaben weitere Prüfer hinzuzufügen
+- Den Prüfstatus einzelner Aufgaben kontrollieren
+- **Prüfungsfortschritt**{/*ui:pages.review.progress.button*/} öffnen, um die Rückmeldungen je Prüfer einzusehen
+- Für unbearbeitete Aufgaben weitere Prüfer hinzufügen
 - Noch ausstehende Prüfer abberufen
 - Die gesamte Prüfung genehmigen oder ablehnen
+- Manuell auf **Qualitätsdiagnose ausführen**{/*ui:pages.review.qualityDiagnostic.run*/} klicken, um die **Qualitätsdiagnose für ausstehende Prüfungen**{/*ui:pages.review.qualityDiagnostic.title*/} zu öffnen
 
-### Abgelehnte Aufgabe
+### Abgeschlossene Prüfaufgaben (Administratoransicht)
 
-Dieser Reiter verwaltet Aufgaben, die auf Ebene des Prüfadministrators abgelehnt wurden, damit
-leichter nachvollziehbar bleibt, was zu überarbeiten oder neu zuzuweisen ist.
+**Abgeschlossene Prüfaufgaben**{/*ui:pages.review.tabs.completed*/} bündelt abgeschlossene Prüfvorgänge — sowohl genehmigte als auch auf Ebene des Prüfadministrators abgelehnte Aufgaben. Bei abgelehnten Aufgaben bleiben die Ablehnungsdetails zur Nachverfolgung von Überarbeitungen abrufbar.
 
 ### Mitgliederverwaltung
 
-In der **Mitgliederverwaltung** wird das Prüfungsteam selbst gepflegt. Typische Aktionen:
+In der **Mitgliederverwaltung**{/*ui:pages.review.tabs.members*/} wird das Prüfungsteam gepflegt. Typische Aktionen:
 
 - Prüfer hinzufügen
 - Prüfer entfernen
-- `review-member` zum `review-admin` befördern
-- `review-admin` zurück zum `review-member` herabstufen
+- Einen Prüfer zum Prüfadministrator befördern
+- Einen Prüfadministrator zurück zum Prüfer herabstufen
 - Offene und abgeschlossene Prüfungen je Mitglied einsehen
 
 ## Arbeitsbereich des Prüfers
 
-Öffnet ein `review-member` die Prüfverwaltung, lauten die aktuellen Reiter:
+Öffnet ein Prüfer die **Prüfverwaltung**{/*ui:pages.review.title*/}, stehen vier Reiter zur Verfügung:
 
-- **Geprüft**
-- **Ausstehende Prüfung**
-- **Abgelehnt**
+- **Ausstehende Prüfaufgaben**{/*ui:pages.review.tabs.pending*/}
+- **Eingereichte Stellungnahmen**{/*ui:pages.review.tabs.submitted*/}
+- **Abgeschlossene Prüfaufgaben**{/*ui:pages.review.tabs.completed*/}
+- **Prüfprofil**{/*ui:pages.review.tabs.reviewerProfile*/}
 
-In den Reitern für geprüfte, ausstehende oder abgelehnte Prüfungen können Sie mit dem Stichwortsuchfeld
-oberhalb der Tabelle nach Aufgaben in der aktuellen Warteschlange suchen.
+Solange der Prüfer sein Kontaktprofil unter **Prüfprofil**{/*ui:pages.review.tabs.reviewerProfile*/} nicht vollständig eingerichtet und veröffentlicht hat, bleiben die ersten drei Aufgabenreiter deaktiviert und die Ansicht öffnet standardmäßig auf **Prüfprofil**{/*ui:pages.review.tabs.reviewerProfile*/}. Nach der Freischaltung können Sie in den Aufgabenreitern über das Stichwortsuchfeld oberhalb der Tabelle nach Aufgaben suchen.
 
-### Ausstehende Prüfung
+### Prüfprofil
 
-Dies ist der zentrale Arbeitsbereich der Prüfer. Er listet die Aufgaben, die dem angemeldeten Prüfer
-derzeit zugewiesen sind.
+Unter **Prüfprofil**{/*ui:pages.review.tabs.reviewerProfile*/} pflegt der Prüfer den mit seinem Konto verknüpften Kontaktdatensatz. Erst wenn dieses Prüfprofil erstellt oder aktualisiert und veröffentlicht wurde, werden die drei Aufgabenreiter freigeschaltet.
+
+### Ausstehende Prüfaufgaben
+
+**Ausstehende Prüfaufgaben**{/*ui:pages.review.tabs.pending*/} ist der zentrale Arbeitsbereich für Prüfer. Dort stehen die aktuell zugewiesenen Aufgaben, für die noch keine Stellungnahme eingereicht wurde.
 
 Häufige Aktionen:
 
 - Aufgabendetails öffnen
 - Prüffeedback eintragen
-- Mit **Zwischenspeichern** Arbeit sichern
-- Mit **Speichern** das Prüfergebnis einreichen
+- Mit **Zwischenstand speichern**{/*ui:pages.button.temporarySave*/} den Arbeitsstand sichern
+- Mit **Prüfkommentare einreichen**{/*ui:pages.review.button.submitReview*/} die Stellungnahme verbindlich einreichen
 
-Die Bearbeitungserfahrung unterscheidet sich nach Objekttyp:
+Die Prüfoberfläche unterscheidet sich nach Objekttyp:
 
-- Die Prozessprüfung ist formularlastiger
-- Die Modellprüfung kombiniert üblicherweise Graphansichten mit einem rechten Informationsfeld
+- Die Prozessprüfung ist formular- und feldorientiert
+- Die Modellprüfung kombiniert Graphansichten mit einem rechten Informationsbereich
 
-### Geprüft
+### Eingereichte Stellungnahmen
 
-Dieser Reiter zeigt Aufgaben, die der aktuelle Prüfer bereits bearbeitet hat.
+**Eingereichte Stellungnahmen**{/*ui:pages.review.tabs.submitted*/} listet Aufgaben auf, zu denen der aktuelle Prüfer bereits Kommentare eingereicht hat, während die abschließende Entscheidung des Prüfadministrators noch aussteht.
 
-### Abgelehnt
+### Abgeschlossene Prüfaufgaben (Prüferansicht)
 
-Dieser Reiter betrifft vor allem Aufgaben, die auf Ebene des Prüfadministrators abgelehnt wurden.
+**Abgeschlossene Prüfaufgaben**{/*ui:pages.review.tabs.completed*/} zeigt beendete Prüfvorgänge (genehmigt und abgelehnt).
 
-Erscheint eine Aufgabe hier, bedeutet das üblicherweise, dass der gesamte Prüffluss abgelehnt wurde —
-nicht nur, dass ein einzelner Prüfer ein negatives Kommentar geschrieben hat.
+Wird eine Aufgabe hier als abgelehnt geführt, bedeutet dies, dass der Prüfadministrator den gesamten Prüfvorgang abgelehnt hat — nicht nur, dass ein einzelner Prüfer einen negativen Kommentar verfasst hat.
 
 ## Was Autoren wissen sollten
 
-Auch ohne Prüfrolle sollten Autoren den Prüfrhythmus kennen:
+Auch ohne Prüfrolle sollten Autoren den Ablauf der Datenprüfung kennen:
 
-1. Modellierung und Selbstprüfung in **Meine Daten** abschließen
-2. **Zur Prüfung einreichen** klicken
+1. Modellierung und **Daten prüfen**{/*ui:pages.button.check*/} in **Meine Daten**{/*ui:menu.mydata*/} abschließen
+2. Auf **Zur Prüfung einreichen**{/*ui:pages.button.review*/} klicken
 3. Auf die Prüferzuweisung durch einen Prüfadministrator warten
-4. Gemäß Prüffeedback überarbeiten
+4. Datensatz gemäß Prüffeedback überarbeiten
 5. Bei Bedarf erneut einreichen
 
-Beobachten Sie außerdem den Reiter **Daten-Benachrichtigungen** im [Benachrichtigungszentrum](/de/docs/user-guide/notifications/)
-oben rechts, damit Prüffeedback nicht übersehen wird.
+Beobachten Sie außerdem den Reiter **Datenbenachrichtigungen**{/*ui:notification.tabs.data*/} im [Benachrichtigungszentrum](/de/docs/user-guide/notifications/) oben rechts, damit Prüffeedback nicht übersehen wird.
 
 ## Statusfilter
 
-Prüfbezogene Listen enthalten üblicherweise Statusfilter, die das Auffinden von Elementen in
-unterschiedlichen Phasen erleichtern.
+Prüfbezogene Listen enthalten Statusfilter, um Einträge in unterschiedlichen Bearbeitungsphasen schnell einzugrenzen.
 
 ![Prüfstatusfilter](/assets/docs/9fa6d4a0/review-status.png)
 
-Interpretieren Sie diese Status in der Praxis über Ihre Rolle:
+Interpretieren Sie diese Status anhand Ihrer Rolle:
 
-- Autoren interessiert, ob sie etwas überarbeiten müssen
-- Prüfer interessiert, welche Aufgaben noch ausstehen
-- Prüfadministratoren interessiert, welche Aufgaben unzugewiesen oder blockiert sind
+- Autoren prüfen, ob eine Überarbeitung erforderlich ist
+- Prüfer prüfen, welche Aufgaben noch auf ihre Stellungnahme warten
+- Prüfadministratoren prüfen, welche Aufgaben noch nicht zugewiesen sind oder ins Stocken geraten
 
 ## FAQ
 
 ### Warum sehe ich die Prüfverwaltung nicht?
 
-Der Einstieg wird nur `review-admin` und `review-member` angezeigt. Normale Autoren können Daten zur
-Prüfung einreichen, ohne Zugang zum Prüf-Arbeitsbereich selbst zu haben.
+Die **Prüfverwaltung**{/*ui:pages.review.title*/} wird nur Prüfadministratoren und Prüfern angezeigt. Normale Autoren können Daten zur Prüfung einreichen, ohne Zugang zum Prüf-Arbeitsbereich zu haben.
 
 ### Warum wurde die Einreichung nicht sofort zu einer aktiven Prüfung?
 
-Die Einreichung tritt lediglich in den Workflow ein. Meist muss ein Prüfadministrator noch Prüfer
-zuweisen, bevor die eigentliche Prüfarbeit beginnt.
+Die Einreichung gelangt zunächst in den Prüfablauf für nicht zugewiesene Aufgaben. Ein Prüfadministrator muss erst Prüfer zuweisen, bevor die eigentliche Prüfung beginnt.
 
 ### Ich bin Team-Administrator. Warum sehe ich die Prüfverwaltung trotzdem nicht?
 
-Weil Teamverwaltung und Prüfrollen getrennte Berechtigungsbereiche sind.
+Teamverwaltung und Prüfrollen sind getrennte Berechtigungsbereiche. Team-Administratorrechte gewähren keinen Zugang zur Prüfverwaltung.
 
 ### Wo kann ich all diese Berechtigungen schnell vergleichen?
 
 Fahren Sie fort mit [Berechtigungen und Datenräume](/de/docs/user-guide/permissions-and-data-scopes/).
+
+## Technische Referenz
+
+| Bezeichner | Bedeutung | Wo der Bezeichner auftritt |
+| --- | --- | --- |
+| `review-admin` | Rollenkennung für Prüfadministratoren mit Berechtigung zum Zuweisen von Aufgaben, Ausführen der Qualitätsdiagnose, Verwalten von Prüfern sowie Genehmigen oder Ablehnen von Prüfungen | Rollen-API-Antworten, Zugriffssteuerung und Prüfverwaltungs-Auditprotokolle |
+| `review-member` | Rollenkennung für Prüfer mit Berechtigung zur Pflege des Prüfprofils, Bearbeitung zugewiesener Aufgaben und Einreichung von Prüfkommentaren | Rollen-API-Antworten, Zugriffssteuerung und Prüfverwaltungs-Auditprotokolle |

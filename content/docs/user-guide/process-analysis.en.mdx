@@ -1,12 +1,11 @@
 ---
 title: "Process Analysis Workspace"
-description: "Explain the LCA Analysis workspace in My Data → Processes, including profile, comparison, grouped results, and contribution-path analysis."
+description: "Explain the LCA Analysis workspace under My Data → Processes, including data scopes, process profile, impact comparison, grouped results, and contribution-path analysis."
 ---
 
-TianGong LCA now includes a dedicated **Process Analysis Workspace** for advanced LCIA-oriented
-analysis across multiple processes.
+TianGong LCA provides a dedicated **Process Analysis Workspace** (opened via **LCA Analysis**{/*ui:pages.process.lca.page.title*/}) for LCIA-oriented analysis across multiple processes.
 
-It is different from ordinary [LCIA Calculation & Results](/en/docs/user-guide/lcia/):
+It differs from ordinary [LCIA Calculation & Results](/en/docs/user-guide/lcia/):
 
 - The `LCIA` page is for reading results from one process or one model
 - This workspace is for comparison, grouping, and contribution-path exploration across processes
@@ -15,8 +14,8 @@ It is different from ordinary [LCIA Calculation & Results](/en/docs/user-guide/l
 
 The current entry point is:
 
-1. Open **My Data → Processes**
-2. Click **LCA Analysis** in the process-list toolbar
+1. Open **My Data**{/*ui:menu.mydata*/} → **Processes**{/*ui:menu.mydata.processes*/}
+2. Click **LCA Analysis**{/*ui:pages.process.lca.page.title*/} in the process-list toolbar
 
 This is an advanced workspace entry and may not appear directly in the left navigation menu.
 
@@ -24,34 +23,29 @@ This is an advanced workspace entry and may not appear directly in the left navi
 
 At the top of the page, all tabs share the same analysis inputs:
 
-- **Data scope**
+- **Data scope**{/*ui:pages.process.lca.page.dataScope.label*/}
 - **Process search**
 
 ### Data scope
 
-The current options are:
+The workspace provides four data-scope options:
 
-- **Current user data**
-- **Open data**
-- **All data**
+- **Public data + my drafts**{/*ui:pages.process.lca.page.dataScope.option.publicPlusOwnerDraft*/}
+- **Current user data**{/*ui:pages.process.lca.page.dataScope.option.currentUser*/}
+- **Open data**{/*ui:pages.process.lca.page.dataScope.option.openData*/}
+- **All data**{/*ui:pages.process.lca.page.dataScope.option.allData*/}
 
 Choose them according to your goal:
 
-- Use **Current user data** when checking your own drafts. This scope combines the current account's
-  visible drafts with published reference data in a protected private-draft analysis scope; the
-  backend freezes the participating process/flow scope, LCIA method bundle, and solver snapshot
-  evidence. If evidence does not match or factor coverage is incomplete, the result area shows an
-  untrusted, source-mismatch, or incomplete-coverage state instead of treating the gap as zero impact.
-- Use **Open data** when comparing published datasets. Process profiles and LCIA detail rows in
-  Open Data prefer published LCIA result sets. Those result sets are generated and published from
-  the **Data Processing** workspace by accounts with `data_product_manager` access, and include only
-  inputs that satisfy the published-state eligibility rules. If no published result set is
-  available, the page shows an empty or unavailable state instead of temporarily recalculating and
-  publishing results. Data Processing preview also shows the Calculation Bundle contract, coverage,
-  snapshot / method / factor hashes, and downloadable artifacts; downloads refresh secure links and
-  verify byte size plus SHA-256 before saving. If links expire, artifact metadata changes, or that
-  evidence is incomplete or blocked, Open Data analysis does not treat it as a publishable result.
-- Use **All data** when you need the broadest available candidate set
+- **Public data + my drafts**{/*ui:pages.process.lca.page.dataScope.option.publicPlusOwnerDraft*/}: combines published Open Data with the signed-in owner's private draft processes in a protected private-draft analysis scope. The calculation service freezes the participating process/flow scope, LCIA method bundle, and solver snapshot evidence.
+  - Missing characterization factors are never treated as zero impact; they are recorded in backend calculation evidence artifacts.
+  - The web UI displays localized failure or method-source-mismatch notices when evidence validation fails, but it does not render an incomplete-coverage banner, gap counter, or replacement warning on the result panel.
+- **Current user data**{/*ui:pages.process.lca.page.dataScope.option.currentUser*/}: limits the candidate set to the signed-in user's own datasets.
+- **Open data**{/*ui:pages.process.lca.page.dataScope.option.openData*/}: compares published datasets.
+  - Process profiles and LCIA detail rows in Open Data prefer published LCIA result sets generated and published from the **Data Processing**{/*ui:menu.dataProcessing*/} workspace by authorized Data Product Managers, including only inputs that satisfy published-state eligibility rules.
+  - If no published result set is available, the page shows an empty or unavailable state instead of temporarily recalculating and publishing results.
+  - In **Data Processing**{/*ui:menu.dataProcessing*/} preview, authorized operators can inspect the Calculation Bundle contract, coverage, snapshot/method/factor hashes, and downloadable artifacts. Downloads refresh short-lived secure links and verify byte size plus SHA-256 before saving. If links expire, artifact metadata changes, or evidence is incomplete or blocked, Open Data analysis does not treat it as a publishable result.
+- **All data**{/*ui:pages.process.lca.page.dataScope.option.allData*/}: expands the candidate set to all datasets visible to the current account across scopes.
 
 ### Process search
 
@@ -59,44 +53,42 @@ Process search narrows the list of available candidates for all tabs below.
 
 ![Process analysis workspace](/assets/docs/6d05761e/process-analysis-workspace.png)
 
-In the screenshot, `1` marks the shared input area used by every analysis tab, and `2` marks the
-four analysis tabs. Set the scope and candidate processes first, then switch into the specific
-analysis mode you need.
+In the screenshot, `1` marks the shared input area used by every analysis tab, and `2` marks the four analysis tabs. Set the scope and candidate processes first, then switch into the specific analysis mode you need.
 
-## Tab 1: Process profile
+## Process profile
 
-**Process profile** is for inspecting the LCIA profile of one process.
+The **Process profile**{/*ui:pages.process.lca.page.tab.profile*/} tab inspects the LCIA profile of a single process.
 
 ### Profile steps
 
 1. Select one process
-2. Click **Load profile**
+2. Click **Load LCIA profile**{/*ui:pages.process.lca.page.profile.action.run*/}
 
 ### Profile result content
 
 The result area typically includes:
 
-- Query metadata such as `snapshot_id`, `result_id`, source, and computed time
+- Query metadata such as snapshot ID, result ID, source, and computed time
 - A summary of the selected process
-- A **Non-zero categories** count
-- A **Normalized profile chart**
+- A **Non-zero categories**{/*ui:pages.process.view.lciaresults.profile.nonZeroCount*/} count
+- A **Normalized profile chart**{/*ui:pages.process.lca.page.profile.chart.title*/}
 - A detailed impact-category table
 
-Use this when you need a quick view of the relative impact pattern of a single process.
+Use this tab when you need a quick view of the relative impact pattern of a single process.
 
-## Tab 2: Impact compare
+## Impact comparison
 
-**Impact compare** compares multiple processes under one impact category.
+The **Impact comparison**{/*ui:pages.process.lca.page.tab.compare*/} tab compares multiple processes under one impact category.
 
-### Compare steps
+### Comparison steps
 
-1. Select one **Impact category**
+1. Select one **Impact category**{/*ui:pages.process.lca.analysis.field.impact*/}
 2. Choose multiple processes in the selection table
-3. Click **Run analysis**
+3. Click **Run analysis**{/*ui:pages.process.lca.analysis.action.run*/}
 
-Use **Clear selection** if you want to reset the comparison set.
+Use **Clear selection**{/*ui:pages.process.lca.analysis.action.clearSelection*/} if you want to reset the comparison set.
 
-### Compare result content
+### Comparison result content
 
 The tab typically returns:
 
@@ -106,28 +98,27 @@ The tab typically returns:
 - A comparison chart
 - A detailed comparison table
 
-Use it when you want to know which candidate process contributes more under the same impact
-category.
+Use it when you want to see which candidate process contributes more under the same impact category.
 
-## Tab 3: Grouped results
+## Grouped results
 
-**Grouped results** aggregates multiple processes by a selected dimension before comparison.
+The **Grouped results**{/*ui:pages.process.lca.page.tab.grouped*/} tab aggregates multiple processes by a selected dimension before comparison.
 
 ### Available grouping dimensions
 
 The current UI supports:
 
-- **Location**
-- **Classification**
-- **Type of data set**
-- **Team**
+- **Location**{/*ui:pages.process.lca.page.grouped.groupBy.option.location*/}
+- **Classification**{/*ui:pages.process.lca.page.grouped.groupBy.option.classification*/}
+- **Dataset type**{/*ui:pages.process.lca.page.grouped.groupBy.option.typeOfDataSet*/}
+- **Team**{/*ui:pages.process.lca.page.grouped.groupBy.option.team*/}
 
 ### Grouped-analysis steps
 
-1. Select one **Impact category**
-2. Select one **Group by** rule
+1. Select one **Impact category**{/*ui:pages.process.lca.analysis.field.impact*/}
+2. Select one **Group by**{/*ui:pages.process.lca.page.grouped.groupBy.label*/} dimension
 3. Choose multiple processes
-4. Click **Run grouped analysis**
+4. Click **Run grouped analysis**{/*ui:pages.process.lca.page.grouped.action.run*/}
 
 ### Grouped-analysis result content
 
@@ -137,32 +128,31 @@ The result area usually includes:
 - Number of selected processes
 - Top group
 - Absolute total
-- A **Grouped ranking chart**
+- A **Grouped ranking chart**{/*ui:pages.process.lca.page.grouped.chart.title*/}
 - A grouped detail table
 
-Use this tab when the real question is “which category or cluster contributes the most overall?”
+Use this tab when the question is “which category or cluster contributes the most overall?”
 
-## Tab 4: Contribution path
+## Contribution path
 
-**Contribution path** starts from one root process and explores how impact travels through the
-process network.
+The **Contribution path**{/*ui:pages.process.lca.page.tab.path*/} tab starts from one root process and traces how impact travels through the upstream process network.
 
 ### Inputs
 
 Besides the impact category and root process, the page lets you adjust:
 
-- **Amount**
-- **Max depth**
-- **Top-k children**
-- **Cutoff share**
-- **Max nodes**
+- **Demand amount**{/*ui:pages.process.lca.page.path.field.amount*/}
+- **Max depth**{/*ui:pages.process.lca.page.path.field.maxDepth*/}
+- **Top-K children**{/*ui:pages.process.lca.page.path.field.topKChildren*/}
+- **Cutoff share**{/*ui:pages.process.lca.page.path.field.cutoffShare*/}
+- **Max nodes**{/*ui:pages.process.lca.page.path.field.maxNodes*/}
 
 ### Contribution-path steps
 
-1. Select one **Impact category**
-2. Choose one **root process**
+1. Select one **Impact category**{/*ui:pages.process.lca.analysis.field.impact*/}
+2. Choose one **Root process**{/*ui:pages.process.lca.page.path.field.process*/}
 3. Adjust the numeric parameters if needed
-4. Click **Run contribution path**
+4. Click **Run contribution path analysis**{/*ui:pages.process.lca.page.path.action.run*/}
 
 ### Contribution-path result content
 
@@ -174,39 +164,23 @@ The result area typically includes:
 - Truncated nodes
 - Echoed root-process and parameter settings
 - A direct-contributor chart
-- A **Contribution path Sankey**
+- A **Contribution-path Sankey diagram**{/*ui:pages.process.lca.page.path.sankey.title*/}
 - Additional branch, node, or link tables below
 
 Use this tab when you need to understand which upstream paths dominate the impact.
 
-Contribution paths expand the provider-linking results in the current solver
-snapshot. For product input exchanges, `exchange.location` can set the supply
-region. If no explicit location is available, the consumer process location is
-used as the default supply-region anchor. When multiple providers are available,
-the system first narrows candidates to same-`model_id` reference-output
-providers when the consumer process has such providers for the same product
-flow. If no same-model provider exists, it falls back to the broader regional
-supply mix. The system then chooses the geography tier and weights providers
-inside that tier by annual supply or production volume. Missing or invalid
-annual volume uses a default positive weight. Only a quantitative reference
-output is treated as an eligible provider for that product flow; same-`flow_id`
-non-reference outputs are recorded only as diagnostic candidates. This split
-changes the upstream provider mix; it does not change the total demand of the
-input exchange.
+Contribution paths expand the provider-linking results in the current solver snapshot. For product input exchanges, an explicit supply location on the exchange sets the supply region; if no explicit location is present, the consumer process location serves as the default supply-region anchor. When multiple eligible providers exist for the same product flow (and exact flow version), the default linking strategy picks the narrowest non-empty geography tier (sub-national, national, regional, global, or other) and weights providers inside that tier by annual production volume. Missing or invalid annual volumes use a fallback weight of `1.0`. All eligible providers compete under the same rules without narrowing to same-model candidates first. Only a quantitative reference output qualifies as an eligible provider for that product flow; non-reference co-product outputs for the same flow are excluded from provider selection and recorded only in backend Worker provider-decision diagnostics (not displayed in the web UI). This split changes the upstream provider mix; it does not change the total demand of the input exchange.
 
 ## Relation to Task Center
 
-Some analyses can trigger background solving work. If processing takes longer, keep an eye on
-**Task Center** in the top bar:
+Some analyses trigger background solving work. When processing takes longer, check **Task Center**{/*ui:pages.process.lca.taskCenter.title*/} in the top bar:
 
-- Task Center combines **LCA Calculation**, TIDAS import/export, and review-submit background jobs in one panel.
-- You can switch by task type, and the panel uses progress bars, status tags, and stage labels to show current progress. Review-submit tasks can show queued, gate running, waiting for gate, submitting review, submitted, blocked, stale, cancelled, or error phases.
-- Use **View** or **Details** to inspect result IDs, snapshot IDs, task IDs, failure reasons, and diagnostics. When review submission fails, open the gate reason, `review_submit_job_id`, and worker-job diagnostics before deciding whether to retry.
-- If the same process version already has a review-submit gate running, the page asks you to try again later instead of creating a duplicate background task.
-- Finished tasks can be cleared; failed or cancelled tasks should be opened first so you can decide whether to rerun the related analysis or review submission.
+- **Task Center**{/*ui:pages.process.lca.taskCenter.title*/} combines four background job types in one panel: **LCA Calculation**{/*ui:pages.process.lca.taskCenter.type.lca*/}, **TIDAS Export**{/*ui:component.tidasPackage.taskCenter.kind.packageExport*/}, **TIDAS Import**{/*ui:component.tidasPackage.taskCenter.kind.packageImport*/}, and **Data Product**{/*ui:pages.dataProcessing.taskCenter.kind*/}.
+- You can filter by task type, and the panel displays progress bars, status tags, and stage labels.
+- Use **View**{/*ui:pages.process.lca.taskCenter.view*/} or **Details**{/*ui:pages.process.lca.taskCenter.details*/} to inspect result IDs, snapshot IDs, task IDs, failure reasons, and diagnostics.
+- Use **Clear finished**{/*ui:pages.process.lca.taskCenter.clearFinished*/} to clear completed entries; inspect failed tasks before deciding whether to rerun the analysis.
 
-If you are working with TIDAS packages, also see the
-[TIDAS ZIP Import, Export, and Task Center](/en/docs/user-guide/tidas-zip-workflows/) task-center guidance.
+If you are working with TIDAS packages, also see [TIDAS ZIP Import, Export, and Task Center](/en/docs/user-guide/tidas-zip-workflows/).
 
 ## When not to use this workspace
 
@@ -221,3 +195,16 @@ Those cases fit better with:
 - [LCIA Calculation & Results](/en/docs/user-guide/lcia/)
 - [Data Review](/en/docs/user-guide/data-review/)
 - [Permissions & Data Spaces](/en/docs/user-guide/permissions-and-data-scopes/)
+
+## Technical reference
+
+| Identifier | Plain meaning | Where you can encounter it |
+| --- | --- | --- |
+| `public_plus_owner_draft` | Private-draft analysis scope combining all published Open Data processes with the signed-in owner's draft processes | Process-analysis API request payloads and backend calculation evidence |
+| `current_user` / `open_data` / `all_data` | The remaining three process-analysis data-scope enum values | Process-analysis API request payloads and solver context |
+| `data_product_manager` | Operational role permitted to build and publish Calculation Bundles and result sets in Data Processing | Role configuration, Data Processing audit logs, and backend authorization records |
+| `snapshot_id` / `result_id` | Unique identifiers for a solver snapshot and a calculation result | Analysis result metadata and Task Center detail panel |
+| `exchange.location` | Explicit supply-region field on a process input exchange | Exported process TIDAS JSON and backend provider-linking diagnostics |
+| `flow_id` | Flow identifier used with exact flow version to match eligible providers | Solver snapshot build logs and backend provider-decision diagnostics |
+| `model_id` | Lifecycle model identifier retained for backend provenance tracing (not prioritized ahead of geography tiers under the default volume-weighted strategy) | Backend Worker provider-decision diagnostics and candidate provenance records |
+| `rejected_non_reference_only` | Backend Worker diagnostic code indicating matching candidates expose the flow only as a non-reference co-product rather than a quantitative reference | Backend Worker provider-decision diagnostics and matrix readiness reports (not shown in the web UI) |
