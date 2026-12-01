@@ -1,44 +1,40 @@
 ---
 title: "LCIA-Berechnung und Ergebnisse"
+description: "Erläutert prozess- und modellbezogene LCIA-Ergebnisse in TianGong LCA, Prüfungen veröffentlichter Calculation Bundles und Release-Artefakte, Grenzen der Abdeckungsnachweise sowie Anbieterverknüpfung."
 ---
 
-Diese Seite behandelt die beiden üblichen LCIA-Nutzungsmuster in TianGong LCA:
+Diese Seite behandelt die beiden üblichen Nutzungsmuster für die Wirkungsabschätzung (LCIA) in TianGong LCA:
 
-- LCIA-Ergebnisse direkt innerhalb eines **Prozesses** oder **Modells** ansehen
-- Wechsel zum eigenen [Prozessanalyse-Arbeitsbereich](/de/docs/user-guide/process-analysis/), wenn Sie Vergleich,
-  Gruppierung oder Beitragspfad-Analyse benötigen
+- **LCIA-Ergebnisse**{/*ui:pages.process.view.lciaresults*/} direkt innerhalb eines **Prozesses** oder **Modells** ansehen
+- Wechsel zum eigenen [Arbeitsbereich Prozessanalyse](/de/docs/user-guide/process-analysis/), wenn Sie Vergleich, Gruppierung oder Beitragspfad-Analyse benötigen
 
 ## Was LCIA hier bedeutet
 
-LCIA wandelt Sachbilanzergebnisse in Wirkungskategorien-Ergebnisse um, etwa Klimawandel,
-Versauerung oder Ozonabbau.
+Die Wirkungsabschätzung (LCIA) wandelt Sachbilanzergebnisse (LCI) in Ergebnisse je Wirkungskategorie um, etwa Klimawandel, Versauerung oder Ozonabbau.
 
 Die Plattform unterstützt derzeit beides:
 
 - **Prozessbezogene** LCIA-Ergebnisse
 - **Modellbezogene** LCIA-Ergebnisse
 
-Beide eignen sich zur direkten Betrachtung. Für prozessübergreifende Vergleiche oder Pfadverfolgung
-nutzen Sie den separaten Analyse-Arbeitsbereich.
+Beide eignen sich zur direkten Betrachtung. Für prozessübergreifende Vergleiche oder Pfadverfolgung nutzen Sie den separaten Analyse-Arbeitsbereich.
 
 ## Vor dem LCIA-Lauf
 
 Bestätigen Sie zuerst:
 
-- Der Prozess oder das Modell verfügt über vollständige Eingabe-/Ausgabe-Modellierung
-- Ein Referenzfluss oder eine funktionale Einheit ist korrekt definiert
+- Der Prozess oder das Modell verfügt über eine vollständige Eingabe-/Ausgabe-Modellierung
+- Ein Referenzfluss oder eine funktionelle Einheit ist korrekt definiert
 - Sie verwenden möglichst die Standard-Flusseigenschaften, Einheitengruppen und Elementarflüsse der Plattform
-- Die gewählte Wirkungsmethode enthält tatsächlich passende Charakterisierungsfaktoren
+- Die gewählte Wirkungsmethode enthält passende Charakterisierungsfaktoren
 
-Starke Nutzung eigener Einheiten, eigener Flusseigenschaften oder nicht standardisierter
-Elementarflüsse kann zu fehlenden Ergebnissen oder falschen Größenordnungen führen.
+Starke Nutzung eigener Einheiten, eigener Flusseigenschaften oder nicht standardisierter Elementarflüsse kann zu fehlenden Ergebnissen oder falschen Größenordnungen führen.
 
 ## Prozessbezogene LCIA
 
 ### Einstieg auf Prozessebene
 
-Öffnen Sie einen Prozess unter **Meine Daten → Prozesse** und nutzen Sie den LCIA-Ergebnisbereich
-im Prozess-Editor oder -Betrachter.
+Öffnen Sie einen Prozess unter **Meine Daten**{/*ui:menu.mydata*/} → **Prozesse**{/*ui:menu.mydata.processes*/} und nutzen Sie den Bereich **LCIA-Ergebnisse**{/*ui:pages.process.view.lciaresults*/} im Prozess-Editor oder -Betrachter.
 
 ![LCIA-Ergebnisfeld](/assets/docs/3ef80253/lcia-calculation.png)
 
@@ -57,26 +53,17 @@ Das bedeutet:
 - Sie ist nützlich für **je einen Prozess**
 - Sie ist kein vollständiges Produktsystem-Gesamtergebnis
 - Sie ersetzt weder Prozessvergleiche noch Beitragspfad-Analysen
-- Beim Betrachten der Prozess-LCIA im Bereich **Offene Daten** bevorzugt die Seite veröffentlichte
-  LCIA-Ergebnismengen. Diese werden im Arbeitsbereich **Datenverarbeitung** von
-  `data_product_manager`-Nutzern erzeugt, in der Vorschau angesehen und veröffentlicht und enthalten
-  nur Eingaben, die die Veröffentlichungs-Zulassungsregeln erfüllen. Ist die zugehörige Ergebnismenge
-  nicht veröffentlicht, leer oder vorübergehend nicht verfügbar, zeigt die Seite den entsprechenden
-  leeren bzw. nicht verfügbaren Zustand.
-- Hat der Prozess einen aktuellen Model-/Result-Release, kann die Prozessansicht auch Release-Version,
-  Readback-Status, Prüfpunkte, Manifest-Hashes und herunterladbare ZIPs anzeigen. Beim Download des
-  Calculation Bundle oder eines Sidecar-Artefakts aktualisiert die Seite zuerst sichere Links und
-  prüft Byte-Größe sowie SHA-256 vor dem Speichern; abgelaufene Links oder geänderte Artefaktmetadaten
-  führen zu einem Hinweis, sichere Links zu aktualisieren oder neu zu laden. Alte reine LCIA-Ergebnisse
-  bleiben getrennt; sie sind nicht automatisch dasselbe wie ein Calculation Bundle oder ein
-  Model-Result-Release.
+- Beim Betrachten der Prozess-LCIA im Bereich **Open-Data-Katalog**{/*ui:menu.tgdata*/} bevorzugt die Seite veröffentlichte LCIA-Ergebnismengen. Diese werden im Arbeitsbereich **Datenverarbeitung**{/*ui:menu.dataProcessing*/} von Datenproduktmanagern erzeugt, in der Vorschau geprüft und veröffentlicht und enthalten nur Eingaben, die die Veröffentlichungs-Zulassungsregeln erfüllen. Ist die zugehörige Ergebnismenge nicht veröffentlicht, leer oder vorübergehend nicht verfügbar, zeigt die Seite den entsprechenden leeren bzw. nicht verfügbaren Zustand.
+- Hat der Prozess eine aktuelle Modell-/Ergebnisveröffentlichung, bietet der Reiter **Veröffentlichungen**{/*ui:pages.process.view.releases*/} in der Prozessansicht Metadaten und geprüfte Exporte:
+  - **Veröffentlichungs-Metadaten**: Anzeige von Release-Version, Status der Rückleseprüfung, Prüfpunkten, Manifest-Hashes und herunterladbaren ZIP-Archiven.
+  - **Sicherheitsprüfung beim Herunterladen**: Beim Herunterladen eines Calculation Bundle oder Begleitartefakts aktualisiert die Seite zuerst sichere Links und prüft Byte-Größe sowie SHA-256 vor dem Speichern; bei abgelaufenen Links oder geänderten Metadaten fordert sie zum Aktualisieren oder Neuladen auf.
+  - **Abgrenzung zu Alt-Ergebnissen**: Frühere reine LCIA-Ergebnisse bleiben getrennt und entsprechen nicht automatisch einem Calculation Bundle oder einer Modell-/Ergebnisveröffentlichung.
 
 ## Modellbezogene LCIA
 
 ### Einstieg auf Modellebene
 
-Öffnen Sie ein Modell unter **Meine Daten → Modelle** und nutzen Sie den LCIA-Ergebnisbereich im
-Modellergebnis-Arbeitsbereich.
+Öffnen Sie ein Modell unter **Meine Daten**{/*ui:menu.mydata*/} → **Lebenszyklusmodelle**{/*ui:menu.mydata.models*/} und nutzen Sie den Bereich **LCIA-Ergebnisse**{/*ui:pages.process.view.lciaresults*/} im Modellergebnis-Arbeitsbereich.
 
 ### Beste Anwendungsfälle auf Modellebene
 
@@ -90,19 +77,19 @@ Modellergebnis-Arbeitsbereich.
 | --- | --- |
 | Einen Prozess betrachten | Prozessbezogene LCIA |
 | Das Gesamtsystem betrachten | Modellbezogene LCIA |
-| Mehrere Prozesse vergleichen | [Prozessanalyse-Arbeitsbereich](/de/docs/user-guide/process-analysis/) |
-| Beitragspfade verfolgen | [Prozessanalyse-Arbeitsbereich](/de/docs/user-guide/process-analysis/) |
+| Mehrere Prozesse vergleichen | [Arbeitsbereich Prozessanalyse](/de/docs/user-guide/process-analysis/) |
+| Beitragspfade verfolgen | [Arbeitsbereich Prozessanalyse](/de/docs/user-guide/process-analysis/) |
 
 ## Wann der Wechsel zur Prozessanalyse sinnvoll ist
 
-Reicht das LCIA-Ergebnisfeld nicht mehr aus, wenn Ihre Aufgabe eine der folgenden ist:
+Wenn das LCIA-Ergebnisfeld für Ihre Aufgabe nicht mehr ausreicht — etwa bei einem der folgenden Anwendungsfälle — wechseln Sie zur Prozessanalyse:
 
 - **Wirkungsvergleich** über mehrere Prozesse
 - **Gruppierte** Analyse nach Standort, Klassifikation, Datensatztyp oder Team
 - **Beitragspfad**-Exploration ab einem Wurzelprozess
-- Wechsel zwischen **Daten des aktuellen Nutzers**, **Offenen Daten** und **Allen Daten**
+- Wechsel zwischen **Öffentliche Daten + meine Entwürfe**{/*ui:pages.process.lca.page.dataScope.option.publicPlusOwnerDraft*/}, **Daten des aktuellen Benutzers**{/*ui:pages.process.lca.page.dataScope.option.currentUser*/}, **Open Data**{/*ui:pages.process.lca.page.dataScope.option.openData*/} und **Alle Daten**{/*ui:pages.process.lca.page.dataScope.option.allData*/}
 
-Gehen Sie in diesen Fällen direkt zum [Prozessanalyse-Arbeitsbereich](/de/docs/user-guide/process-analysis/).
+Gehen Sie in diesen Fällen direkt zum [Arbeitsbereich Prozessanalyse](/de/docs/user-guide/process-analysis/).
 
 ## Fehlerbehebung
 
@@ -112,43 +99,36 @@ Prüfen Sie:
 
 - Ob Flüsse mit den korrekten Standard-Flusseigenschaften verknüpft sind
 - Ob Einheitenumrechnungen gültig sind
-- Ob die gewählte Wirkungsmethode passende Faktoren enthält
+- Ob die gewählte Wirkungsmethode passende Charakterisierungsfaktoren enthält
 
-Das Ergebnisfeld prüft außerdem das LCIA-Methodenpaket, die Solver-Snapshot-Nachweise und die
-Abdeckung der Charakterisierungsfaktoren. Ein fehlender Faktor erscheint als unvollständige
-Abdeckung, nicht als Nullwirkung. Stimmen Methodenpaket-Hash, Quell-Snapshot, Methodenidentität oder
-Nachweisversion nicht überein, zeigt die Seite einen Hinweis auf nicht vertrauenswürdige Daten oder
-eine Quellenabweichung, statt weiter ein numerisches Ergebnis anzuzeigen. Prüfen Sie bei
-Lückennachweisen zuerst den fehlenden Fluss, die Richtung und die Wirkungsmethode, bevor Sie
-Elementarfluss-Zuordnungen ergänzen oder den Analysebereich ändern.
+Das Ergebnisfeld prüft den Methodenpaket-Hash, den Quell-Snapshot, die Methodenidentitäten und die Version der Berechnungsnachweise; bei Abweichungen zeigt die Seite einen Fehler- oder Quellenabweichungshinweis an und blendet nicht vertrauenswürdige Zahlenwerte aus. Fehlende Charakterisierungsfaktoren werden niemals als Nullwirkung gewertet, sondern in den Backend-Berechnungsnachweisen und Lückenartefakten dokumentiert; die Web-Oberfläche zeigt im Ergebnisfeld jedoch bewusst kein Banner für unvollständige Abdeckung, keinen Lückenzähler und keine Ersatzwarnung an. Um fehlende Elementarflüsse, Richtungen und Wirkungsmethoden zu prüfen, laden Sie das JSON der Berechnungsnachweise bzw. die Backend-Abdeckungsartefakte herunter, bevor Sie Elementarfluss-Zuordnungen ergänzen oder den Analysebereich ändern.
 
 ### Warum wirken die Größenordnungen falsch?
 
 Häufige Ursachen:
 
 - Falsche Einheitenumrechnung
-- Eigene Einheitengruppen oder Flusseigenschaften, die nicht zu den Plattformdefaults passen
-- Falscher Referenzfluss oder funktionale Einheit
-- Ein Produkteingabe-Austausch verweist mit `exchange.location` auf eine andere Versorgungsregion,
-  oder das jährliche Versorgungs-/Produktionsvolumen verändert die Anbieteranteile bei mehreren
-  Anbietern
-- Teilen der Verbraucherprozess und ein zulässiger Referenzausgangs-Anbieter für den Produktfluss
-  dasselbe `model_id`, nutzt das System zuerst diese Anbieter-Teilmenge gleichen Modells, bevor es
-  die Geografie-Ebene wählt und nach Jahresvolumen gewichtet. Anbieter aus einem anderen Modell
-  gelangen nicht allein deshalb in den Versorgungsmix dieses Austauschs, weil sie geografisch näher
-  liegen oder ein größeres Jahresvolumen haben
-- Fehlende, ungültige oder nicht-positive Jahresvolumen nutzen ein positives Standardgewicht.
-  Prüfen Sie bei der Untersuchung die Snapshot-Abdeckung und die Anbieter-Verknüpfungsdiagnosen auf
-  Fallback-Zähler und Quellen der Versorgungsregionen
-- Die automatische Anbieter-Verknüpfung behandelt nur einen quantitativen Referenzausgang als
-  zulässigen Anbieter für diesen Produktfluss. Nicht-Referenzausgänge mit gleichem `flow_id` werden
-  nur als Diagnosekandidaten erfasst und gelangen nicht automatisch in den Versorgungsmix. Melden
-  die Diagnosen `rejected_non_reference_only`, reparieren Sie den Referenzausgang, ergänzen Sie
-  Anbieterdaten oder modellieren Sie den Markt-/Koprodukt-Prozess explizit, bevor Sie neu rechnen.
+- Eigene Einheitengruppen oder Flusseigenschaften, die nicht zu den Plattformstandards passen
+- Falscher Referenzfluss oder falsche funktionelle Einheit
+- Die Standortangabe eines Produkteingabe-Austauschs verweist auf eine andere Versorgungsregion, oder das jährliche Produktionsvolumen verändert die Anteile zwischen mehreren zulässigen Anbieterprozessen. In der Standardstrategie des impliziten regionalen Versorgungsmixes wählt der Solver zuerst die erste nicht-leere Geografieebene und normiert die Anteile innerhalb dieser Ebene nach jährlichem Produktionsvolumen; zulässige Anbieter aus demselben Modell und aus anderen Modellen konkurrieren nach denselben Geografie- und Produktionsvolumenregeln.
+- Bei fehlendem, ungültigem oder nicht-positivem jährlichem Produktionsvolumen greift innerhalb der gewählten Geografieebene ein positives Ausweichgewicht (`1,0`). Beachten Sie, dass Verknüpfungsdiagnosen wie Quellen der Versorgungsregion und Zähler für Ausweichgewichte ausschließlich in den Backend-Worker-Diagnosen für Snapshot-Aufbau und Matrix-Bereitschaft erzeugt werden und nicht im Web-Ergebnisfeld erscheinen.
+- Die automatische Anbieterverknüpfung akzeptiert nur Prozesse, die die passende Flussversion mit entgegengesetztem Vorzeichen als quantitativen Bezug führen. Prozesse, die denselben Fluss nur als nicht-referenzielles Kopplungsprodukt aufführen, gelangen nicht automatisch in den Versorgungsmix und werden ausschließlich in den Backend-Worker-Diagnosen als abgelehnte Kandidaten markiert. Melden die Backend-Diagnosen, dass nur nicht-referenzielle Kandidaten vorlagen, korrigieren Sie den quantitativen Bezug, ergänzen Sie zulässige Anbieterdaten oder modellieren Sie den Markt- bzw. Kopplungsproduktprozess explizit vor einer Neuberechnung.
 
-Die vollständige Routing-Reihenfolge des impliziten regionalen Versorgungsmixes, Diagnosesignale und Kriterien für explizite Modellierung finden Sie unter [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/); Details zu Calculation Bundles, `U(P)/R(P)/M(P)`-Artefakten und Rücklesegrenzen unter [Generierte Daten & Release-Artefakte](/de/docs/database/generated-data/); Allokations- und Matrixregeln unter [Modellierungs- und Berechnungskonventionen](/de/docs/database/modeling/).
+Weiterführende Dokumentation zu diesen Regeln:
+
+- [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/): vollständige Routing-Reihenfolge des impliziten regionalen Versorgungsmixes, Backend-Diagnosesignale und Kriterien für explizite Modellierung.
+- [Generierte Daten & Release-Artefakte](/de/docs/database/generated-data/): Calculation Bundles, `U(P)/R(P)/M(P)`-Artefakte und Grenzen der Rückleseprüfung.
+- [Modellierungs- und Berechnungskonventionen](/de/docs/database/modeling/): Allokations- und Matrixberechnungsregeln.
 
 ### Warum sollte ich stattdessen die Prozessanalyse nutzen?
 
-Sind Sie über das Auslesen eines einzelnen Ergebnisses hinaus und brauchen Vergleich, Gruppierung
-oder Verfolgung, fahren Sie fort mit dem [Prozessanalyse-Arbeitsbereich](/de/docs/user-guide/process-analysis/).
+Wenn Sie über das Prüfen eines einzelnen Ergebnisses hinausgehen und Vergleich, Gruppierung oder Pfadverfolgung benötigen, fahren Sie mit dem [Arbeitsbereich Prozessanalyse](/de/docs/user-guide/process-analysis/) fort.
+
+## Technische Referenz
+
+| Bezeichner | Bedeutung | Wo der Bezeichner auftritt |
+| --- | --- | --- |
+| `data_product_manager` | Rollenkennung für Datenproduktmanager mit Berechtigung zum Erzeugen, Prüfen und Veröffentlichen von Calculation Bundles und Release-Artefakten unter **Datenverarbeitung** | Rollen-API-Antworten, Zugriffssteuerung und Auditprotokolle der Datenverarbeitung |
+| `flow_id` | Kennung des von einem Austausch oder quantitativen Bezug referenzierten Flusses, gemeinsam mit der exakten Version zur Kandidatenprüfung genutzt | Backend-Worker-Snapshot-Diagnosen, Matrix-Bereitschaftsberichte und TIDAS-JSON-Exporte |
+| `model_id` | Kennung des Lebenszyklusmodells zur Herkunftsnachverfolgung und Kandidateneingrenzung in ausgewählten nicht standardmäßigen expliziten Strategien (in der Standardstrategie nicht vor Geografieebenen priorisiert) | Backend-Worker-Anbieterdiagnosen und Herkunftsfelder der Kandidaten |
+| `rejected_non_reference_only` | Backend-Worker-Ablehnungsgrund: Alle passenden Kandidaten führen den Fluss nur als nicht-referenzielles Kopplungsprodukt statt als quantitativen Bezug | Backend-Worker-Anbieterdiagnosen und Matrix-Bereitschaftsberichte |

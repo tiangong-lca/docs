@@ -1,185 +1,186 @@
 ---
 title: "Data Review"
+description: "Explains the TianGong LCA data review workflow, pre-submission validation, Review Admin and Review Member workspace tabs, manual quality diagnostics, and status troubleshooting."
 ---
 
-Data review is no longer just “submit and wait.” It involves distinct workspaces and responsibilities
- for authors, review members, and review admins. This page is organised as **pre-submit steps →
-roles → review workspace → FAQ**.
+Data review in TianGong LCA coordinates distinct workspaces and responsibilities across authors, review members, and review admins. This page is organized as **pre-submit steps → roles → review workspace → FAQ**.
 
 ## Before submission
 
-Before sending data into review from **My Data**, complete two steps first:
+Before sending data into review from **My Data**{/*ui:menu.mydata*/}, complete two steps first:
 
-1. Run **Data check**
-2. Click **Submit for review**
+1. Run **Data Check**{/*ui:pages.button.check*/}
+2. Click **Submit for Review**{/*ui:pages.button.review*/}
 
-![Data check button](/assets/docs/0a311ce8/data-check.png)
+![Data Check button](/assets/docs/0a311ce8/data-check.png)
 
-If the platform finds blocking issues during submission, it opens a problem list. Fix those issues
-first, then submit again.
+If the platform finds blocking issues during submission, it opens a problem list. Fix those issues first, then submit again.
 
 ![Submission validation prompt](/assets/docs/956dc785/data-problem.png)
 
-For process datasets, **Submit for review** now calls the review submission directly. If the system
-rejects the submission, fix the issues shown on the page, save again, and resubmit. You no longer
-need to wait for a separate numerical-stability-gate task in Task Center.
+For process datasets, **Submit for Review**{/*ui:pages.button.review*/} invokes the review submission directly and does not enqueue or wait on a submission-time numerical stability gate in Task Center. If the system rejects the submission, fix the issues shown on the page, save again, and resubmit.
+
+To inspect completeness and joint-matrix numerical stability across all currently pending processes, a review admin can manually click **Run quality diagnostic**{/*ui:pages.review.qualityDiagnostic.run*/} from the **Unassigned Task**{/*ui:pages.review.tabs.unassigned*/} or **Review Tasks in Progress**{/*ui:pages.review.tabs.inProgress*/} tab to open **Pending-review quality diagnostic**{/*ui:pages.review.qualityDiagnostic.title*/}. This diagnostic is informational only: it does not modify review status and does not block assignment, approval, or rejection.
 
 ## Who does what
 
 | Role | Primary responsibility | Main entry |
 | --- | --- | --- |
-| Author | Model data, self-check, submit for review, revise after feedback | My Data |
-| Review member (`review-member`) | Review assigned tasks and submit review comments | Avatar menu → Review Management |
-| Review admin (`review-admin`) | Assign work, track progress, manage review members, approve or reject the full review | Avatar menu → Review Management |
-| Team admin | Coordinate with authors and help track project progress | My Team, [notification center](/en/docs/user-guide/notifications/) |
+| Author | Model data, self-check, submit for review, revise after feedback | **My Data**{/*ui:menu.mydata*/} |
+| Review Member | Maintain reviewer contact profile, review assigned tasks, and submit review opinions | Avatar menu → **Review Management**{/*ui:pages.review.title*/} |
+| Review Admin | Assign work, track progress, run pending-review quality diagnostics, manage review members, approve or reject the full review | Avatar menu → **Review Management**{/*ui:pages.review.title*/} |
+| Team Admin | Coordinate with authors and help track project progress | My Team, [notification center](/en/docs/user-guide/notifications/) |
 
-> Review roles and team roles are different permission systems. A person may have both, or only one
-> of them.
+> Review roles and team roles are separate permission systems. A user may hold both, only one, or neither.
 
 ## How to open the review workspace
 
-Users with a review role can open **Review Management** from the avatar menu in the top-right
-corner.
+Users with a review role can open **Review Management**{/*ui:pages.review.title*/} from the avatar menu in the top-right corner.
 
-This workspace is role-gated and does not stay visible in the left navigation for everyone.
+This workspace is role-gated and does not stay visible in the left navigation for all users.
 
-![Review member workspace tabs](/assets/docs/8e9c116a/review-workspace-member-tabs.png)
+![Review workspace tabs example](/assets/docs/8e9c116a/review-workspace-member-tabs.png)
 
-The marked area `1` shows the tabs visible to the current account. This screenshot is a
-`review-member` example; a `review-admin` sees a different management-oriented tab set.
+The marked area `1` highlights the workspace tab bar. The visible tab set depends on the account's review role, and review members must complete their reviewer profile before task tabs are unlocked.
 
 ## Review admin workspace
 
-When a `review-admin` opens Review Management, the current tabs are:
+When a review admin opens **Review Management**{/*ui:pages.review.title*/}, four tabs are shown:
 
-- **Unassigned Task**
-- **Assigned Task**
-- **Rejected Task**
-- **Member Management**
+- **Unassigned Task**{/*ui:pages.review.tabs.unassigned*/}
+- **Review Tasks in Progress**{/*ui:pages.review.tabs.inProgress*/}
+- **Completed Review Tasks**{/*ui:pages.review.tabs.completed*/}
+- **Member Management**{/*ui:pages.review.tabs.members*/}
 
-In the Unassigned Task, Assigned Task or Rejected Task tab, use the keyword search box above the
-table to find tasks in the current queue.
+In the task tabs, use the keyword search box above the table to find tasks in the current queue.
 
 ### Unassigned Task
 
-This is where newly submitted reviews are assigned to review members.
+**Unassigned Task**{/*ui:pages.review.tabs.unassigned*/} is where newly submitted reviews are assigned to review members.
 
 Typical actions include:
 
 - Selecting multiple tasks in bulk
-- Opening **Select Reviewer**
+- Clicking **Assign for review**{/*ui:pages.review.selectReviewer.button*/} to assign review members
 - Setting a review deadline
 - Rejecting the review at the whole-task level
+- Manually clicking **Run quality diagnostic**{/*ui:pages.review.qualityDiagnostic.run*/} to open **Pending-review quality diagnostic**{/*ui:pages.review.qualityDiagnostic.title*/}
 
 Use this tab first whenever a new submission still needs reviewer assignment.
 
-### Assigned Task
+### Review Tasks in Progress
 
-This tab is for monitoring already assigned work.
+**Review Tasks in Progress**{/*ui:pages.review.tabs.inProgress*/} is used to monitor assigned tasks that are still active.
 
-Review admins can typically:
+Review admins can:
 
-- Check review progress
-- Open **Review Progress**
+- Check review progress for each task
+- Open **Review Progress**{/*ui:pages.review.progress.button*/} to inspect per-reviewer status
 - Add more reviewers to unfinished work
-- Revoke reviewers that are still pending
+- Revoke reviewers who are still pending
 - Approve or reject the whole review
+- Manually click **Run quality diagnostic**{/*ui:pages.review.qualityDiagnostic.run*/} to open **Pending-review quality diagnostic**{/*ui:pages.review.qualityDiagnostic.title*/}
 
-### Rejected Task
+### Completed Review Tasks (admin view)
 
-This tab stores tasks that were rejected at the review-admin level, making it easier to trace what
-needs to be revised or reassigned.
+**Completed Review Tasks**{/*ui:pages.review.tabs.completed*/} stores finalized reviews, including both approved tasks and tasks rejected by a review admin. For rejected tasks, rejection details remain accessible to trace required revisions or follow-up actions.
 
 ### Member Management
 
-**Member Management** is where the review team itself is maintained. Typical actions include:
+**Member Management**{/*ui:pages.review.tabs.members*/} maintains the review team itself. Typical actions include:
 
 - Adding review members
 - Removing review members
-- Promoting `review-member` to `review-admin`
-- Demoting `review-admin` back to `review-member`
+- Promoting a review member to review admin
+- Demoting a review admin back to review member
 - Inspecting each member's pending and reviewed counts
 
 ## Review member workspace
 
-When a `review-member` opens Review Management, the current tabs are:
+When a review member opens **Review Management**{/*ui:pages.review.title*/}, four tabs are shown:
 
-- **Reviewed**
-- **Pending Review**
-- **Rejected**
+- **Pending Review Tasks**{/*ui:pages.review.tabs.pending*/}
+- **Submitted Opinions**{/*ui:pages.review.tabs.submitted*/}
+- **Completed Review Tasks**{/*ui:pages.review.tabs.completed*/}
+- **Reviewer profile**{/*ui:pages.review.tabs.reviewerProfile*/}
 
-In the Reviewed, Pending Review or Rejected tab, use the keyword search box above the table to find
-tasks in the current queue.
+Until the reviewer completes and publishes their profile under **Reviewer profile**{/*ui:pages.review.tabs.reviewerProfile*/}, the first three task tabs remain disabled and the workspace opens on **Reviewer profile**{/*ui:pages.review.tabs.reviewerProfile*/} by default. Once enabled, use the keyword search box above each task table to locate tasks in the current queue.
 
-### Pending Review
+### Reviewer profile
 
-This is the main working area for review members. It lists the tasks currently assigned to the
-logged-in reviewer.
+**Reviewer profile**{/*ui:pages.review.tabs.reviewerProfile*/} manages the reviewer contact dataset associated with the account. A review member must complete and publish this contact profile before the three task tabs become accessible.
+
+### Pending Review Tasks
+
+**Pending Review Tasks**{/*ui:pages.review.tabs.pending*/} is the main working area for review members. It lists active tasks assigned to the logged-in reviewer that do not yet have a submitted opinion.
 
 Common actions include:
 
 - Opening task details
-- Filling in review feedback
-- Using **Temporary Save** to keep work in progress
-- Using **Save** to submit the review result
+- Entering review comments
+- Clicking **Temporary Save**{/*ui:pages.button.temporarySave*/} to save draft progress
+- Clicking **Submit Review**{/*ui:pages.review.button.submitReview*/} to formally submit the review opinion
 
-The editing experience differs by object type:
+The review interface varies by object type:
 
-- Process review is more form-oriented
-- Model review typically combines graph views with a right-side information panel
+- Process review is form- and field-oriented
+- Model review combines graph views with a right-side information panel
 
-### Reviewed
+### Submitted Opinions
 
-This tab shows tasks that the current review member has already processed.
+**Submitted Opinions**{/*ui:pages.review.tabs.submitted*/} lists tasks for which the current reviewer has already submitted comments while awaiting the review admin's final whole-review decision.
 
-### Rejected
+### Completed Review Tasks (reviewer view)
 
-This tab is mainly for tasks that were rejected at the review-admin level.
+**Completed Review Tasks**{/*ui:pages.review.tabs.completed*/} shows finalized review tasks (both approved and rejected).
 
-If a task appears here, it usually means the whole review flow was rejected, not just that an
-individual reviewer wrote a negative comment.
+If a task appears here as rejected, it reflects the review admin's decision to reject the whole review rather than merely an individual reviewer's negative comment.
 
 ## What authors should know
 
-Even if an author does not have a review role, they should still understand the review rhythm:
+Even without a review role, authors should follow the core review stages:
 
-1. Finish modelling and self-check in **My Data**
-2. Click **Submit for review**
+1. Finish modeling and run **Data Check**{/*ui:pages.button.check*/} in **My Data**{/*ui:menu.mydata*/}
+2. Click **Submit for Review**{/*ui:pages.button.review*/}
 3. Wait for a review admin to assign reviewers
 4. Revise according to review feedback
 5. Resubmit if necessary
 
-Also watch the **Data Notifications** tab in the top-right [notification center](/en/docs/user-guide/notifications/) so
-that review feedback is not missed.
+Monitor the **Data Notifications**{/*ui:notification.tabs.data*/} tab in the top-right [notification center](/en/docs/user-guide/notifications/) so review feedback is not missed.
 
 ## Status filters
 
-Review-related lists commonly include status filters to help locate items at different stages.
+Review-related lists commonly provide status filters to locate items at different stages.
 
 ![Review status filters](/assets/docs/9fa6d4a0/review-status.png)
 
-In practice, interpret those statuses through your role:
+Interpret those statuses according to your role:
 
-- Authors care whether they must revise something
-- Review members care which tasks are still pending
-- Review admins care which tasks are unassigned or stuck
+- Authors check whether a dataset was returned for revision
+- Review members check which assigned tasks still await an opinion
+- Review admins check which tasks are unassigned or stalled
 
 ## FAQ
 
 ### Why can’t I see Review Management?
 
-Because the entry is shown only to `review-admin` and `review-member`. Regular authors can submit
-for review without having access to the review workspace itself.
+**Review Management**{/*ui:pages.review.title*/} is visible only to review admins and review members. Regular authors can submit datasets for review without having access to the review workspace itself.
 
 ### Why did submission not immediately become an active review?
 
-Submission only enters the workflow. A review admin usually still needs to assign reviewers before
-the real review work begins.
+Submission places the dataset into the unassigned queue. A review admin must assign reviewers before active review work begins.
 
 ### I am a team admin. Why do I still not see Review Management?
 
-Because team administration and review roles are separate permission domains.
+Team administration and review roles are separate permission domains. Team admin permissions do not grant access to the review workspace.
 
 ### Where can I compare all of these permissions quickly?
 
 Continue with [Permissions & Data Spaces](/en/docs/user-guide/permissions-and-data-scopes/).
+
+## Technical reference
+
+| Identifier | Plain meaning | Where you can encounter it |
+| --- | --- | --- |
+| `review-admin` | Role identifier for Review Admin accounts with permissions to assign tasks, run quality diagnostics, manage review members, and approve or reject reviews | Role API payloads, access-control configuration, and review audit logs |
+| `review-member` | Role identifier for Review Member accounts with permissions to maintain a reviewer profile, open assigned tasks, and submit review opinions | Role API payloads, access-control configuration, and review audit logs |

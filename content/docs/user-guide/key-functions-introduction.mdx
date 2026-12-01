@@ -1,31 +1,27 @@
 ---
 title: "按键功能介绍"
+description: "按场景梳理天工 LCA 平台的顶部全局控件、全国碳数据公开大屏、头像菜单、数据列表操作与团队协作入口。"
 ---
 
-本文按使用场景归纳界面中的常用按钮，重点覆盖顶部全局控件、数据列表操作以及协作入口。
-如果您要处理 TIDAS ZIP 数据包，请继续阅读
-[TIDAS ZIP 导入、导出与任务中心](/zh/docs/user-guide/tidas-zip-workflows/)。
+本文按使用场景归纳界面中的常用按钮，重点覆盖顶部全局控件、数据列表操作以及协作入口。如果您要处理 TIDAS ZIP 数据包，请继续阅读[TIDAS ZIP 导入、导出与任务中心](/zh/docs/user-guide/tidas-zip-workflows/)。
 
 ## 全国碳数据公开大屏
 
-如果您收到或需要展示 `/dashboard/national-carbon` 链接，可以直接打开全国碳数据公开大屏。
-该页面不在常规菜单中显示，但当前只有系统管理员账号可以查看；无权限账号会看到 403 访问受限提示。
+如果您收到或需要展示 `/dashboard/national-carbon` 链接，可以直接打开全国碳数据公开大屏。该页面不在常规菜单中显示，目前仅对系统管理员和系统所有者账号开放访问；无权限账号打开时会看到 403 访问受限提示。
 
-大屏用于展示国家碳数据平台建设进展，包含**总览**、**态势**、**成果**、**可计算**与**过程流拓扑**视图。过程流拓扑视图用于查看过程和流的连接关系，可在球形 3D、展开 2D 和地理地图布局之间切换，并通过节点搜索、快速选择和缓存任务状态了解图谱是否已准备好。
-图谱缓存加载期间，页面会保持等待状态，只有在缓存不可用时才显示“暂无可用数据”等说明。它适合会议展示、公开看板或离线演示场景，不用于编辑数据。
+大屏用于展示国家碳数据平台建设进展，包含**总览**、**态势**、**成果**、**可计算**与**过程流拓扑**视图。过程流拓扑视图用于查看过程和流的连接关系，可在球形 3D、展开 2D 和地理地图布局之间切换，并通过节点搜索、快速选择和缓存任务状态了解图谱是否已准备好。图谱缓存加载期间，页面会保持等待状态；只有在缓存不可用时，才显示“暂无可用数据”等说明。该页面适合会议展示、公开看板或离线演示场景，不用于编辑数据。
 
 ## 顶部全局控件
 
-用户登录后，右上角顶部工具条会长期显示一组全局控件。它们不属于某个单独页面，而是随
-工作区一起出现。
+用户登录后，右上角顶部工具条会长期显示一组全局控件。它们不属于某个单独页面，而是随工作区一起出现。
 
 ### 控件顺序
 
 从左到右通常包括：
 
-1. **导入 TIDAS ZIP 数据包**
-2. **导出 TIDAS ZIP 数据包**
-3. **数据处理**（仅 `data_product_manager` 角色可见）
+1. **导入 TIDAS ZIP 数据包**{/*ui:component.tidasPackage.import.tooltip*/}
+2. **导出 TIDAS ZIP 数据包**{/*ui:component.tidasPackage.export.tooltip*/}
+3. **数据处理**{/*ui:menu.dataProcessing*/}（仅数据产品经理角色可见）
 4. **任务中心**
 5. **通知中心**
 6. **浅色 / 深色模式切换**
@@ -36,56 +32,53 @@ title: "按键功能介绍"
 
 | 控件 | 作用 | 说明 |
 | --- | --- | --- |
-| 导入 TIDAS ZIP 数据包 | 从 ZIP 包导入符合 TIDAS 结构的数据 | 仅支持 `.zip`，详细流程见 [TIDAS ZIP 导入、导出与任务中心](/zh/docs/user-guide/tidas-zip-workflows/) |
-| 导出 TIDAS ZIP 数据包 | 将当前可访问的数据打包导出 | 为异步任务，完成后到任务中心下载 |
-| 数据处理 | 生成、预览、发布 LCIA 结果集和模型 / 结果 Release ZIP | 仅具备 `data_product_manager` 权限的账号可见 |
-| 任务中心 | 查看后台任务进度 | 汇总 LCA 分析、TIDAS 导入/导出和提交审核等后台任务 |
-| 通知中心 | 查看团队、数据、问题通知 | 支持最近 3 天、7 天、30 天或全部时间筛选，详细说明见 [通知中心](/zh/docs/user-guide/notifications/) |
+| **导入 TIDAS ZIP 数据包**{/*ui:component.tidasPackage.import.tooltip*/} | 从 ZIP 包导入符合 TIDAS 结构的数据 | 仅支持 `.zip`，详细流程见[TIDAS ZIP 导入、导出与任务中心](/zh/docs/user-guide/tidas-zip-workflows/) |
+| **导出 TIDAS ZIP 数据包**{/*ui:component.tidasPackage.export.tooltip*/} | 将当前可访问的数据打包导出 | 为异步任务，完成后到任务中心下载 |
+| **数据处理**{/*ui:menu.dataProcessing*/} | 生成、预览、发布 LCIA 结果集和模型 / 结果发布 ZIP 包 | 仅具备数据产品经理权限的账号可见 |
+| 任务中心 | 查看后台任务进度 | 汇总**LCA**{/*ui:component.tidasPackage.taskCenter.kind.lca*/}、**TIDAS 导出**{/*ui:component.tidasPackage.taskCenter.kind.packageExport*/}、**TIDAS 导入**{/*ui:component.tidasPackage.taskCenter.kind.packageImport*/}与**数据产品**{/*ui:pages.dataProcessing.taskCenter.kind*/}四类后台任务 |
+| 通知中心 | 查看团队、数据与问题通知 | 支持最近 3 天、7 天、30 天或全部时间筛选，详细说明见[通知中心](/zh/docs/user-guide/notifications/) |
 | 浅色 / 深色模式切换 | 调整界面主题 | 适合不同光照环境或个人偏好 |
-| 语言切换 | 切换中文 / 英文 / 德文界面 | 同时影响文档入口语言 |
-| 文档入口 | 打开 TianGong LCA 文档站 | 中文界面默认打开中文文档，英文和德文界面默认打开英文文档 |
+| 语言切换 | 切换中文 / 英文 / 德文 / 法文界面 | 同时决定顶部文档入口打开的默认文档语言 |
+| 文档入口 | 打开 TianGong LCA 文档站 | 中文界面默认打开中文文档，英文、德文与法文界面当前默认打开英文文档 |
 
 ![顶部全局控件示意](/assets/docs/5cda6150/top-bar-controls-current.png)
 
-图中 `1-7` 依次对应：`1` 导入 TIDAS ZIP 数据包、`2` 导出 TIDAS ZIP 数据包、`3` 任务中心、
-`4` 通知中心、`5` 浅色 / 深色模式切换、`6` 语言切换、`7` 文档入口。
-具备 `data_product_manager` 权限的账号还会在任务中心前看到**数据处理**入口；未授权账号不会显示该控件。
+图中 `1-7` 标出了所有已登录账号默认可见的七个控件，依次对应：`1` **导入 TIDAS ZIP 数据包**{/*ui:component.tidasPackage.import.tooltip*/}、`2` **导出 TIDAS ZIP 数据包**{/*ui:component.tidasPackage.export.tooltip*/}、`3` 任务中心、`4` 通知中心、`5` 浅色 / 深色模式切换、`6` 语言切换、`7` 文档入口。上方顺序列表中的第 3 项**数据处理**{/*ui:menu.dataProcessing*/}仅对具备数据产品经理权限的账号显示在任务中心之前，因此未出现在这张普通账号截图中。
 
 ### 通知中心
 
 通知中心包含三个标签：
 
-- **团队通知**：如团队邀请等协作消息
-- **数据通知**：如审核相关提醒
-- **问题通知**：如平台中的问题或系统动态
+- **团队通知**{/*ui:notification.tabs.team*/}：如团队邀请等协作消息
+- **数据通知**{/*ui:notification.tabs.data*/}：如审核相关提醒
+- **问题通知**{/*ui:notification.tabs.issue*/}：如平台中的问题或系统动态
 
-首次打开对应标签后，系统会更新该类通知的已读时间。建议每日工作前查看一次，避免遗漏
-待处理事项。更多处理方式见 [通知中心](/zh/docs/user-guide/notifications/)。
+首次打开对应标签后，系统会更新该类通知的已读时间。建议每日工作前查看一次，避免遗漏待处理事项。更多处理方式见[通知中心](/zh/docs/user-guide/notifications/)。
 
 ## 头像菜单入口
 
 点击右上角头像或用户名后，可看到与当前角色相关的菜单项：
 
-- **账号信息**
-- **我的团队**
-- **审核管理**：仅审核角色可见
-- **系统管理**：仅系统角色可见
-- **退出登录**
+- **账号信息**{/*ui:menu.account.profile*/}
+- **我的团队**{/*ui:menu.account.team*/}
+- **审核管理**{/*ui:menu.account.review*/}：仅审核角色可见
+- **系统管理**{/*ui:menu.manageSystem*/}：仅系统角色可见
+- **退出登录**{/*ui:menu.account.logout*/}
 
 其中：
 
-- **账号信息** 对应 [账号管理与已连接应用](/zh/docs/user-guide/account-profile/)
-- **审核管理** 对应 [数据审核](/zh/docs/user-guide/data-review/)
-- **系统管理** 对应 [系统管理工作区](/zh/docs/user-guide/system-management/)
+- **账号信息**{/*ui:menu.account.profile*/}对应[账号管理与已连接应用](/zh/docs/user-guide/account-profile/)
+- **审核管理**{/*ui:menu.account.review*/}对应[数据审核](/zh/docs/user-guide/data-review/)
+- **系统管理**{/*ui:menu.manageSystem*/}对应[系统管理工作区](/zh/docs/user-guide/system-management/)
 
 ## 数据列表视图
 
-列表页右上角通常还会提供一组表格操作：
+列表页右上角通常还会提供一组表格工具操作：
 
-- **刷新**：拉取最新数据状态
-- **显示密度**：在宽松 / 中等 / 紧凑之间切换表格行距
-- **列设置**：选择显示列并重置默认方案
-- **全屏模式**：隐藏侧边导航和搜索区，专注查看表格
+- 刷新：拉取最新数据状态
+- 显示密度：在宽松 / 中等 / 紧凑之间切换表格行距
+- 列设置：选择显示列并重置默认方案
+- 全屏模式：隐藏侧边导航和搜索区，专注查看表格
 
 ![数据列表常用按钮](/assets/docs/83e564da/page-button-1.png)
 
@@ -99,10 +92,10 @@ title: "按键功能介绍"
 
 数据列表中的常见动作包括：
 
-- **查看所有版本**：回溯版本差异，并结合 [数据审核](/zh/docs/user-guide/data-review/) 了解发布历史
-- **查看详情（只读）**：检查原始字段与结构
-- **复制**：基于已有数据创建个人副本
-- **导出 JSON**：下载标准 `.json` 文件，便于备份或系统对接
+- **所有版本**{/*ui:pages.button.allVersion*/}：回溯版本差异，并结合[数据审核](/zh/docs/user-guide/data-review/)了解发布历史
+- **查看**{/*ui:pages.button.view*/}：以只读模式打开并检查完整记录字段与结构
+- **复制**{/*ui:pages.button.copy*/}：基于已有数据创建个人副本到**我的数据**{/*ui:menu.mydata*/}
+- 导出 JSON：下载标准 `.json` 文件，便于备份或系统对接
 
 > 导出的 JSON 仍遵循 TIDAS 结构，请确保接收方系统可以识别对应字段。
 
@@ -110,12 +103,12 @@ title: "按键功能介绍"
 
 ### 我的数据专属动作
 
-“我的数据”模块在列表右上角通常额外提供：
+**我的数据**{/*ui:menu.mydata*/}模块在列表右上角与行操作中通常额外提供：
 
-- **新增数据项**：创建过程、模型、流等对象，详见 [数据新建](/zh/docs/user-guide/create-my-data/)
-- **导入**：导入符合 TIDAS 结构的 `.json` 文件
-- **编辑**：进入详情页修改字段
-- **贡献给团队**：将当前数据推送到团队空间
+- 新增数据项：创建过程、模型、流等对象，详见[数据新建](/zh/docs/user-guide/create-my-data/)
+- 导入：导入符合 TIDAS 结构的 `.json` 文件
+- **编辑**{/*ui:pages.button.edit*/}：进入详情页修改字段
+- **贡献给团队**{/*ui:pages.button.contribute*/}：将当前数据推送到团队空间
 
 ![我的数据专属操作](/assets/docs/67b11bbe/page-button-3.png)
 
@@ -125,14 +118,18 @@ title: "按键功能介绍"
 
 ### 团队管理动作
 
-在“我的团队”界面，授权用户可执行：
+在**我的团队**{/*ui:menu.account.team*/}界面，授权用户可执行：
 
-- **邀请成员**
-- **重新邀请**
-- **设为管理员 / 设为成员**
-- **移除成员**
+- 邀请成员 / 重新邀请
+- 设为管理员 / 设为成员
+- 移除成员
 
 ![团队管理按钮](/assets/docs/ea9a9ce7/members-message-actions.png)
 
-不同角色的具体边界，请参考 [团队功能介绍](/zh/docs/user-guide/team-function/#权限矩阵与常见操作) 与
-[权限与数据空间矩阵](/zh/docs/user-guide/permissions-and-data-scopes/)。
+不同角色的具体边界，请参考[团队功能介绍](/zh/docs/user-guide/team-function/#权限矩阵与常见操作)与[权限与数据空间矩阵](/zh/docs/user-guide/permissions-and-data-scopes/)。
+
+## 技术参考
+
+| 标识符 | 含义说明 | 用户可见位置 |
+| --- | --- | --- |
+| `data_product_manager` | 数据产品经理角色标识，控制顶部栏**数据处理**入口及计算包构建、发布权限 | 角色接口返回值、权限配置与数据处理操作审计日志 |

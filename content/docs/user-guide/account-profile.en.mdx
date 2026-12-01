@@ -3,11 +3,11 @@ title: "Account Management & Connected Applications"
 description: "Manage profile details, login credentials, and OAuth grants for CLI and MCP clients."
 ---
 
-Open the avatar menu in the top-right corner and select **Account Profile**. The page manages basic information, password, email, and connected applications.
+Open the avatar menu in the top-right corner and select **Account Profile**{/*ui:menu.account.profile*/}. The page manages basic information, password, email, and connected applications.
 
 ## Basic information
 
-View your current email, role, and nickname. Email and role are read-only identity fields; a saved nickname is reflected in the page header.
+Under **Basic Information**{/*ui:pages.account.baseInfo*/}, view your current email, role, and nickname. Email and role are read-only identity fields; a saved nickname is reflected in the page header.
 
 ![Basic Information](/assets/docs/603f6b1d/basic-information.png)
 
@@ -27,11 +27,11 @@ After submitting and confirming a new email address, the platform sends a verifi
 
 ## Connected applications
 
-After the CLI or remote MCP is authorized in the browser for the first time, it appears under **Connected applications**. Each item shows the application, authorization time, and available action.
+After the CLI or remote MCP is authorized in the browser for the first time, it appears under **Connected applications**{/*ui:pages.account.oauth.connected.title*/}. Each item shows the application, authorization time, and available action.
 
 - Confirm the current account and application name on the consent page before allowing access.
-- Revoking an application immediately deletes its Supabase grant and prevents future refreshes.
-- An already issued short-lived access token can remain valid until expiry; sensitive endpoints follow their own online-validation contract.
+- Revoking an application immediately deletes its Supabase OAuth grant and prevents future refreshes.
+- An already issued short-lived access token can remain valid until expiry; sensitive endpoints follow their own online validation rules.
 - After revocation, the client must start browser authorization again. Run `pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca auth login` for the CLI or reconnect the MCP host.
 - CLI `auth logout` or a local MCP disconnect removes only local state; it is not account-side revocation.
 
@@ -39,6 +39,6 @@ After the CLI or remote MCP is authorized in the browser for the first time, it 
 
 - [TianGong CLI](/en/docs/integration/cli/) uses a public OAuth client, S256 PKCE, and an exact `127.0.0.1` callback.
 - [TianGong LCA MCP - Remote](/en/docs/integration/mcp-lca-remote/) uses MCP discovery and browser consent; the user never copies a code or token.
-- Supabase OAuth supports neither password nor client-credentials grants. Headless work needs a human-authorized refresh session, an orchestrator-injected short-lived actor token, or a separately reviewed service capability.
+- Supabase OAuth supports neither password nor client-credentials grants. Headless automation requires a user-authorized refresh session, a short-lived actor token injected by an orchestrator, or a separately audited service capability.
 
-Never give an AI or external tool a password, authorization code, access token, or refresh token. External integrations use registered OAuth clients, with grants managed under Connected applications.
+Never give an AI or external tool a password, authorization code, access token, or refresh token. External integrations use registered OAuth clients, with grants managed under **Connected applications**{/*ui:pages.account.oauth.connected.title*/}.

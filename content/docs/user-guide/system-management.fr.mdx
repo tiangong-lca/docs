@@ -1,89 +1,91 @@
 ---
 title: "Espace d'administration système"
-description: "Explique l'espace des rôles système pour la gestion de l'affichage des équipes sur la page d'accueil et la gestion des membres système."
+description: "Explique l'espace des rôles système consacré à la gestion de l'affichage sur la page d'accueil et à la gestion des membres."
 ---
 
-L'espace d'administration système est destiné aux rôles de niveau plateforme. Il sert à maintenir
-les paramètres d'affichage des équipes sur la page d'accueil et les autorisations des membres
-système. Les utilisateurs finaux ordinaires n'ont généralement pas besoin de cette page.
+L'espace d'administration système est destiné aux rôles système de niveau plateforme. Il sert à gérer l'affichage des équipes sur la page d'accueil et les autorisations des membres système. Les utilisateurs ordinaires n'ont généralement pas besoin de cette page.
 
 ## Public visé
 
-Cet espace est principalement destiné aux rôles système suivants :
+Cet espace est principalement destiné aux rôles système de niveau plateforme suivants :
 
-- **owner**
-- **admin**
-- **member**
+- **Propriétaire système**
+- **Administrateur système**
+- **Membre système**
 
-Ce sont des rôles système de niveau plateforme, à ne pas confondre avec les rôles d'équipe ou de revue.
+Il s'agit de rôles système de niveau plateforme, à ne pas confondre avec les rôles d'équipe ou les rôles de revue.
 
-## Comment l'ouvrir
+## Comment l’ouvrir
 
-Si votre compte possède un rôle système, le menu du profil en haut à droite affiche une entrée
-**Administration système**.
+Si votre compte possède un rôle système, le menu du profil en haut à droite affiche l'entrée **Gestion du système**{/*ui:menu.manageSystem*/}.
 
-C'est un espace discret qui ne reste pas visible dans la navigation gauche pour tout le monde.
+Cet espace est filtré par autorisation et ne reste pas affiché dans la navigation gauche pour tous les utilisateurs.
 
 ![Onglets de l'administration système](/assets/docs/7764be16/system-management-tabs.png)
 
-La zone marquée `1` montre la zone d'onglets principale, contenant actuellement **Gestion des
-affichages** et **Gestion des membres**.
+La zone marquée `1` présente les onglets principaux de l'espace : **Gestion de l’affichage sur la page d’accueil**{/*ui:pages.manageSystem.tabs.teams*/} et **Gestion des membres**{/*ui:pages.manageSystem.tabs.members*/}.
 
-## Onglet 1 : Gestion des affichages
+## Gestion de l’affichage sur la page d’accueil
 
-Le premier onglet gère actuellement les équipes apparaissant sur la page d'accueil — d'où le libellé
-UI **Gestion des affichages**.
+**Gestion de l’affichage sur la page d’accueil**{/*ui:pages.manageSystem.tabs.teams*/} gère les équipes affichées sur la page d'accueil de la plateforme ainsi que leur ordre d'apparition.
 
-Il sert principalement à :
+Cet onglet sert principalement à :
 
-- Passer en revue les équipes incluses dans l'ensemble d'affichage de la page d'accueil
-- Modifier l'ordre d'affichage
-- Éditer les informations affichées
-- Retirer une équipe de l'affichage
-- Sélectionner les équipes à afficher
+- consulter les équipes incluses dans l'affichage de la page d'accueil
+- modifier l'ordre d'affichage
+- éditer les informations affichées
+- retirer une équipe de l'affichage sur la page d'accueil
+- sélectionner les équipes à afficher
 
-Si votre responsabilité est « quelles équipes apparaissent sur la page d'accueil, et dans quel
-ordre », c'est le point d'entrée pertinent.
+Les propriétaires système et les administrateurs système peuvent effectuer ces modifications ; les membres système disposent uniquement d'un accès en lecture seule sur cet onglet. Si vous devez déterminer quelles équipes apparaissent sur la page d'accueil et dans quel ordre, cet onglet constitue le point d'entrée approprié.
 
-## Onglet 2 : Gestion des membres
+## Gestion des membres
 
-La **Gestion des membres** est l'endroit où les rôles de comptes au niveau système sont maintenus.
+**Gestion des membres**{/*ui:pages.manageSystem.tabs.members*/} permet de gérer les rôles de comptes au niveau système.
 
-Le tableau liste généralement :
+Le tableau affiche généralement :
 
-- L'e-mail
-- Le nom du membre
-- Le rôle courant
+- l'adresse e-mail
+- le nom du membre
+- le rôle actuel
 
 ### Actions courantes
 
-Les actions disponibles dépendent du rôle système courant :
+Les actions disponibles dépendent du rôle système actuel :
 
-- **owner** peut promouvoir un `member` en `admin`
-- **owner** peut rétrograder un `admin` en `member`
-- **owner / admin** peuvent retirer des membres non-`owner`
-- **owner / admin** peuvent ajouter des membres système
-- **member** y est généralement en lecture seule
+- **Propriétaire système** : peut promouvoir un membre système en administrateur système
+- **Propriétaire système** : peut rétrograder un administrateur système en membre système
+- **Propriétaire système / Administrateur système** : peuvent retirer des membres système non propriétaires
+- **Propriétaire système / Administrateur système** : peuvent ajouter des membres système
+- **Membre système** : accès en lecture seule uniquement, sans modification privilégiée
 
-## Remarques d'usage
+## Remarques d’usage
 
-### Confirmez le domaine d'autorisation modifié
+### Confirmez le domaine d’autorisation modifié
 
 Cette page gère les **rôles système de niveau plateforme**. Ne les confondez pas avec :
 
-- Les rôles de propriétaire / admin / membre d'équipe
-- Les rôles review-admin / review-member
+- les rôles de propriétaire, administrateur et membre d'équipe
+- les rôles d'administrateur de revue et d'évaluateur dans l'espace de revue
 
-### Vérifiez l'impact avant de modifier un accès de haut niveau
+### Vérifiez l’impact avant de modifier un accès de haut niveau
 
-Avant d'ajouter, retirer ou modifier un rôle système, confirmez :
+Avant d'ajouter, de retirer ou de modifier un rôle système, vérifiez :
 
-- Si l'utilisateur possède encore des tâches de maintenance au niveau plateforme
-- Si le changement affecte des points d'entrée visibles pour d'autres
-- Si les utilisateurs concernés doivent être notifiés
+- si l'utilisateur conserve des tâches de maintenance au niveau de la plateforme
+- si le changement modifie les points d'entrée visibles pour d'autres utilisateurs
+- si les personnes concernées doivent être prévenues
 
 ## Pages liées
 
 - Pour la collaboration d'équipe ordinaire, voir [Fonctions d'équipe](/fr/docs/user-guide/team-function/)
 - Pour les rôles propres à la revue, voir [Revue de données](/fr/docs/user-guide/data-review/)
 - Pour un résumé consolidé des accès, voir [Autorisations et espaces de données](/fr/docs/user-guide/permissions-and-data-scopes/)
+
+## Référence technique
+
+| Identifiant | Signification | Où l’utilisateur peut le rencontrer |
+| --- | --- | --- |
+| `owner` / `admin` / `member` | Codes de rôles système au niveau plateforme (propriétaire système, administrateur système, membre système) | Réponses d'API de gestion des membres système et configuration des rôles côté serveur |
+| `review-admin` | Identifiant du rôle d'administrateur de revue chargé de l'attribution des tâches, du suivi d'avancement et des décisions finales | Configuration des rôles de revue, réponses d'API et journaux de diagnostic des autorisations |
+| `review-member` | Identifiant du rôle d'évaluateur chargé de rédiger et soumettre les avis de revue | Configuration des rôles de revue, réponses d'API et journaux de diagnostic des autorisations |

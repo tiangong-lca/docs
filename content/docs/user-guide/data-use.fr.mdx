@@ -1,5 +1,6 @@
 ---
 title: "Guide d'utilisation des données"
+description: "Consulter les jeux de données publics sans connexion et afficher, référencer, copier et gérer les versions historiques sur la plateforme TianGong LCA."
 ---
 
 ## Consulter les données publiques sans connexion
@@ -12,40 +13,41 @@ Les opérations suivantes s’effectuent sur la plateforme TianGong LCA et néce
 
 ## Consulter les données
 
-1. Ouvrir le panneau de données : repérez la barre de navigation gauche et cliquez sur « Données ouvertes » ou « Données commerciales » pour activer l'interface de gestion des données.
-2. Naviguer dans le répertoire de processus : sélectionnez les entrées cibles dans la liste hiérarchique pour accéder à l'espace de données correspondant.
-3. Consulter les détails : les listes et résultats de recherche affichent par défaut la dernière version visible de chaque identifiant de jeu de données. Cliquez sur le bouton « Voir » à droite de la liste pour accéder aux informations complètes, notamment :
+1. Dans la barre de navigation gauche, sélectionnez **Données ouvertes**{/*ui:menu.tgdata*/} ou **Données commerciales**{/*ui:menu.codata*/}.
+2. Sélectionnez le type de jeu de données cible dans la liste hiérarchique pour accéder à l'espace correspondant.
+3. Les listes et résultats de recherche affichent par défaut la dernière version visible de chaque identifiant de jeu de données (la dernière version publiée dans **Données ouvertes**{/*ui:menu.tgdata*/}). Cliquez sur **Afficher**{/*ui:pages.button.view*/} à droite de la ligne pour consulter les détails de l'enregistrement, notamment :
    - Coordonnées géographiques
    - Plages d'horodatage
-   - Limites du système
+   - Frontières du système
    - Inventaires d'entrées/sorties
    - Classifications sectorielles et produits
    - [Référence : lignes directrices CIFA, chapitre 6, annexe](https://www.carbonfootprint.network/docs/cifa-guidelines/lca-database-guideline/chapter-6-appendix#product-classification)
-4. Consulter l'historique des versions : cliquez sur « Toutes les versions » dans la liste du jeu de données pour accéder à chaque version historique.
-5. Consulter les données historiques : cliquez sur « Voir » à côté d'une version pour voir les données historiques détaillées. Lorsqu'une page prend en charge la sélection de version, choisissez la version cible et validez.
-6. Inspecter la configuration de base dans **Mes données** : groupes d'unités et propriétés de flux prennent en charge recherche, filtres, Recherche de références, Toutes les versions et export afin de vérifier les enregistrements existants. Les utilisateurs ordinaires n'y voient pas d'actions de maintenance telles que **Créer une version**.
-7. Poursuivre le même identifiant : pour créer une nouvelle version à partir d'une version historique, sélectionnez la version source dans **Toutes les versions** et cliquez sur **Créer une version**. Le formulaire indique « La nouvelle version sera générée automatiquement » et le système attribue la version suivante à l'enregistrement. Si vous souhaitez plutôt une copie modifiable indépendante, utilisez **Copier les données**. Pour les opérations de nouvelle version, copie ou autre maintenance des groupes d'unités et propriétés de flux, contactez un administrateur système.
+4. Cliquez sur **Toutes les versions**{/*ui:pages.button.allVersion*/} sur une ligne pour consulter l'ensemble des versions historiques de ce jeu de données.
+5. Cliquez sur **Afficher**{/*ui:pages.button.view*/} à côté d'une version historique pour consulter ses détails. Lorsqu'une page prend en charge la sélection de version, choisissez la version cible et validez.
+6. Pour inspecter la configuration de base dans **Mes données**{/*ui:menu.mydata*/}, utilisez la recherche, les filtres, **Recherche de références**{/*ui:pages.search.referenceLookup*/}, **Toutes les versions**{/*ui:pages.button.allVersion*/} et l'export sur les groupes d'unités et propriétés de flux. Les utilisateurs ordinaires n'y voient pas d'actions de maintenance telles que **Créer une version**{/*ui:pages.button.createVersion*/}.
+7. Pour poursuivre le même identifiant à partir d'une version historique, sélectionnez la version source dans **Toutes les versions**{/*ui:pages.button.allVersion*/} et cliquez sur **Créer une version**{/*ui:pages.button.createVersion*/}. Le formulaire indique « La nouvelle version sera générée automatiquement » et le système attribue la version suivante à l'enregistrement. Si vous souhaitez plutôt une copie modifiable indépendante, cliquez sur **Copier**{/*ui:pages.button.copy*/}. Pour créer une version, copier ou effectuer toute autre maintenance sur les groupes d'unités et propriétés de flux, contactez un administrateur système.
 
-![](/assets/docs/bc7c31a8/open1.png)
+![Affichage d'un processus et ouverture du panneau Toutes les versions depuis la liste Processus des Données ouvertes](/assets/docs/bc7c31a8/open1.png)
 
 ## Citer les données
 
-1. Ouvrir le panneau de sélection : cliquez sur le bouton « Sélectionner » à côté du contenu à citer pour ouvrir le panneau d'information.
-2. Changer de catégorie : utilisez la barre de navigation supérieure pour sélectionner d'autres catégories de données.
-3. Sélectionner les données : cochez les cases des informations cibles (les lignes sélectionnées sont surlignées en violet). Pour citer une version historique, ouvrez d'abord « Toutes les versions » et sélectionnez la version cible. Les groupes d'unités et propriétés de flux dans **Mes données** prennent aussi en charge la Recherche de références pour trouver les relations, dans les mêmes limites d'espace de données, d'équipe et d'autorisation.
-4. Enregistrer : cliquez sur « Enregistrer » en bas de la page d'édition pour revenir au panneau précédent.
+1. À côté du champ dans lequel vous souhaitez référencer un jeu de données, cliquez sur **Sélectionner**{/*ui:pages.button.select*/} pour ouvrir le panneau de sélection.
+2. Utilisez les onglets supérieurs pour changer de catégorie de données.
+3. Cochez la ligne cible (les lignes sélectionnées sont surlignées en violet). Pour référencer une version historique, ouvrez d'abord **Toutes les versions**{/*ui:pages.button.allVersion*/} et sélectionnez la version cible. Les groupes d'unités et propriétés de flux dans **Mes données**{/*ui:menu.mydata*/} prennent aussi en charge **Recherche de références**{/*ui:pages.search.referenceLookup*/} pour trouver les relations, dans les mêmes limites d'espace de données, d'équipe et d'autorisation.
+4. Cliquez sur **Enregistrer**{/*ui:pages.button.save*/} en bas du panneau pour confirmer et revenir au formulaire précédent.
 
-> Important : **les données commerciales ne peuvent pas être citées**
+> **Remarque** : les données commerciales ne peuvent pas être citées.
 
-![](/assets/docs/7cfea29e/choose.png)
+![Panneau de sélection ouvert depuis le bouton Sélectionner, affichant les onglets de catalogue, une ligne sélectionnée surlignée et le bouton de validation](/assets/docs/7cfea29e/choose.png)
 
 ## Copier les données
 
-1. Ouvrir le panneau de données : repérez la barre de navigation gauche et cliquez sur « Données ouvertes » ou « Données commerciales ».
-2. Naviguer dans le répertoire : sélectionnez les entrées cibles dans la liste hiérarchique.
-3. Ouvrir l'interface de copie : cliquez sur « Copier les données » pour ouvrir la page de copie.
-4. Enregistrer : cliquez sur « Enregistrer » pour confirmer l'opération de copie.
-5. Accéder aux données copiées : rendez-vous dans « Mes données » dans la barre latérale gauche et sélectionnez l'entrée cible pour consulter vos données copiées (modifiables — voir le [Guide Mes données](/fr/docs/user-guide/create-my-data/)).
+1. Dans la barre de navigation gauche, sélectionnez **Données ouvertes**{/*ui:menu.tgdata*/} ou **Données commerciales**{/*ui:menu.codata*/}.
+2. Sélectionnez le type de jeu de données cible dans la liste hiérarchique.
+3. Cliquez sur **Copier**{/*ui:pages.button.copy*/} sur la ligne cible pour ouvrir le formulaire de copie.
+4. Cliquez sur **Enregistrer**{/*ui:pages.button.save*/} en bas du formulaire pour créer la copie.
+5. Ouvrez **Mes données**{/*ui:menu.mydata*/} dans la barre latérale gauche et sélectionnez la catégorie correspondante pour consulter et modifier votre copie (voir [Créer mes données](/fr/docs/user-guide/create-my-data/)).
 
-![](/assets/docs/fa42abab/open2.png)
-![](/assets/docs/561b27b2/open3.png)
+![Clic sur Copier sur une ligne de processus dans Données ouvertes pour ouvrir le formulaire de copie et enregistrer](/assets/docs/fa42abab/open2.png)
+
+![Consultation du processus copié et de ses actions d'édition dans la liste Processus de Mes données](/assets/docs/561b27b2/open3.png)

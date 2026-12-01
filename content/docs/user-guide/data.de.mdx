@@ -3,17 +3,15 @@ title: "Überblick Datenplattform"
 description: "Führt in das Datenmodul von TianGong LCA ein: Rolle, Kernbegriffe wie Modell, Prozess, Fluss, Einheitengruppe und Quelle, Berechtigungsunterschiede und typische Nutzung vor dem Anlegen oder Prüfen von Daten."
 ---
 
-Nutzen Sie diese Seite, um Umfang, Berechtigungen und typische Nutzung jedes Datenmoduls zu verstehen,
-bevor Sie mit [Datenerstellung](/de/docs/user-guide/create-my-data/) oder [Datenprüfung](/de/docs/user-guide/data-review/) beginnen.
+Nutzen Sie diese Seite, um Umfang, Berechtigungen und typische Nutzung jedes Datenmoduls zu verstehen, bevor Sie mit [Datenerstellung](/de/docs/user-guide/create-my-data/) oder [Datenprüfung](/de/docs/user-guide/data-review/) beginnen.
 
-> Neu auf der Plattform? Absolvieren Sie zuerst die [Erste Anmeldung](/de/docs/quick-start/first-login/)
-> und sehen Sie sich die [Demonstrationen](/de/docs/quick-start/demonstrations/) an.
+> Neu auf der Plattform? Absolvieren Sie zuerst die [Erste Anmeldung](/de/docs/quick-start/first-login/) und sehen Sie sich die [Demonstrationen](/de/docs/quick-start/demonstrations/) an.
 
 ## Zentrale Terminologie
 
-- **Modell**: Prozessinstanzen, ihre Verbindungen und ein Referenzziel beschreiben ein Produktsystem. Die berechnete Ergebnisbilanz kann als Ergebnisprozess gespeichert und in einem weiteren Modell referenziert werden.
-- **Prozess**: Ein Datensatz mit einer Input-/Output-Bilanz sowie Modellierungs- und Verwaltungsinformationen. Er kann einen Unit-Prozess oder eine aus einem Modell berechnete aggregierte Bilanz enthalten.
-- **Fluss**: Definiert den ausgetauschten Stoff, das Produkt, den Energieträger oder Abfall und dessen Messeigenschaften. Die Austauscheinträge eines Prozesses verweisen auf den Fluss und geben Richtung und Menge an.
+- **Modell**: Prozessinstanzen, ihre Verbindungen und ein quantitativer Bezug beschreiben ein Produktsystem. Die berechnete Ergebnisbilanz kann als Ergebnisprozess gespeichert und in einem weiteren Modell referenziert werden.
+- **Prozess**: Ein Datensatz mit einer Input-/Output-Bilanz sowie Modellierungs- und Verwaltungsinformationen. Er kann einen Einheitsprozess oder eine aus einem Modell berechnete aggregierte Bilanz enthalten.
+- **Fluss**: Definiert den ausgetauschten Stoff, das Produkt, den Energieträger oder Abfall und dessen Flusseigenschaften. Die Austauscheinträge eines Prozesses verweisen auf den Fluss und geben Richtung und Menge an.
 - **Einheitengruppe**: Eine Menge verwandter Einheiten mit definierten Umrechnungsfaktoren.
 - **Quellen / Kontakte**: Referenzdokumente und verantwortliche Personen, die Datensätzen zugeordnet sind.
 
@@ -25,70 +23,55 @@ Diese Elemente erscheinen in jedem Modul, aber die Berechtigungen unterscheiden 
 
 | Modul | Primäre Zielgruppe | Hauptzweck | Berechtigungen | Typische Aktionen |
 | --- | --- | --- | --- | --- |
-| **Offene Daten** | Alle Plattformnutzer | Geprüfte Datensätze durchsuchen und referenzieren | Nur Lesen | Suchen, filtern, kopieren, exportieren |
-| **Kommerzielle Daten** | Nutzer mit Bedarf an Drittanbieter-Datensätzen | Metadaten entdecken und Anbieter kontaktieren | Metadaten lesen | Durchsuchen, Kontaktinformationen kopieren |
-| **Meine Daten** | Autoren und Pflegeverantwortliche | Datensätze erstellen, bearbeiten, importieren und versionieren | Lesen/Schreiben; Einheitengruppen und Flusseigenschaften sind schreibgeschützte Basiskonfiguration | Erstellen, importieren, bearbeiten, beitragen, zur Prüfung einreichen; Einheitengruppen und Flusseigenschaften ansehen, durchsuchen und exportieren |
-| **Teamdaten** | Teammitglieder | Gemeinsame Assets teilen und wiederverwenden | Nur Lesen | Entdecken, referenzieren, nach Meine Daten kopieren |
+| **Open-Data-Katalog**{/*ui:menu.tgdata*/} | Alle Plattformnutzer | Plattformgeprüfte Datensätze durchsuchen und referenzieren | Nur Lesen | Suchen, filtern, kopieren, exportieren |
+| **Kommerzielle Daten**{/*ui:menu.codata*/} | Nutzer mit Bedarf an Drittanbieter-Datensätzen | Metadaten entdecken und Anbieter kontaktieren | Metadaten lesen | Durchsuchen, Kontaktinformationen kopieren |
+| **Meine Daten**{/*ui:menu.mydata*/} | Autoren und Pflegeverantwortliche | Datensätze erstellen, bearbeiten, importieren und versionieren | Lesen/Schreiben; Einheitengruppen und Flusseigenschaften sind schreibgeschützte Basiskonfiguration | Erstellen, importieren, bearbeiten, beitragen, zur Prüfung einreichen; Einheitengruppen und Flusseigenschaften ansehen, durchsuchen und exportieren |
+| **Teamdaten**{/*ui:menu.tedata*/} | Teammitglieder | Gemeinsame Assets teilen und wiederverwenden | Nur Lesen | Entdecken, referenzieren, nach Meine Daten kopieren |
 
-> Offene Daten und Kommerzielle Daten können nicht direkt bearbeitet werden. Kopieren Sie sie nach
-> [Meine Daten](/de/docs/user-guide/create-my-data/), bevor Sie Änderungen vornehmen.
+> **Open-Data-Katalog**{/*ui:menu.tgdata*/} und **Kommerzielle Daten**{/*ui:menu.codata*/} können nicht direkt bearbeitet werden. Kopieren Sie Datensätze zuerst nach [Meine Daten](/de/docs/user-guide/create-my-data/), bevor Sie Änderungen vornehmen.
 >
-> Datenlisten und Suchergebnisse zeigen standardmäßig die **zuletzt sichtbare Version** je Datensatz-ID.
-> Nutzen Sie **Versionen ansehen** in einer Zeile, wenn Sie die Historie einsehen möchten.
+> Datenlisten und Suchergebnisse zeigen standardmäßig die für das aktuelle Konto **zuletzt sichtbare Version** je Datensatz-ID: Im **Open-Data-Katalog**{/*ui:menu.tgdata*/} entspricht dies der **zuletzt veröffentlichten Version**, während in **Meine Daten**{/*ui:menu.mydata*/} und **Teamdaten**{/*ui:menu.tedata*/} auch sichtbare Entwürfe oder Teamversionen enthalten sein können. Öffnen Sie **Alle Versionen**{/*ui:pages.button.allVersion*/} in einer Zeile, um die Versionshistorie einzusehen.
 >
-> Haben Sie eine Datensatz-ID kopiert, aktivieren Sie **Referenzsuche** in den Listen für Kontakte,
-> Quellen, Einheitengruppen, Flusseigenschaften, Flüsse, Prozesse oder Modelle und suchen Sie mit der
-> vollständigen Datensatz-UUID. Angezeigt werden Datensätze im aktuellen Datenraum, die diese ID
-> referenzieren – unter denselben Quellen-, Team- und Berechtigungsbeschränkungen, mit bis zu den
-> ersten 50 Referenzsuche-Ergebnissen.
+> Haben Sie eine Datensatz-ID kopiert, aktivieren Sie **Referenzsuche**{/*ui:pages.search.referenceLookup*/} in den Listen für Kontakte, Quellen, Einheitengruppen, Flusseigenschaften, Flüsse, Prozesse oder Modelle und suchen Sie mit der vollständigen Datensatz-UUID. Angezeigt werden Datensätze im aktuellen Datenraum, die diese ID referenzieren – unter denselben Quellen-, Team- und Berechtigungsbeschränkungen, mit höchstens den ersten 50 Ergebnissen.
 
 ## Moduldetails
 
 ### Offene Daten
 
-- Geprüfte, standardisierte Lebenszyklus-Datensätze, kuratiert vom TianGong-Team.
-- Ideal für Forschung, Referenzierung und Vergleich.
-- Unterstützt Suche, Filter, Kopieren und Export; Listenergebnisse zeigen die zuletzt veröffentlichte Version je Datensatz.
+- Standardisierte, durch die Plattformprüfung freigegebene Lebenszyklus-Datensätze.
+- Unterstützt Volltextsuche, Filtern, Referenzieren, Kopieren und Exportieren; Listenergebnisse zeigen je Datensatz die **zuletzt veröffentlichte Version**, geeignet für Forschung und Analyse.
+- Nutzer werden ermutigt, ausgereifte Datensätze zur Prüfung einzureichen, damit sie in diesem Modul veröffentlicht werden können.
 
 ### Kommerzielle Daten
 
-- Zeigt beschreibende Metadaten kommerzieller Datensätze.
-
-> Nutzen Sie die aufgeführten Kontakte, um vollständige Datensätze von Anbietern zu beziehen.
-
-- Geeignet für Organisationen mit Bedarf an lizenzierten oder Premium-Inhalten.
+- Zeigt beschreibende Metadaten kommerzieller Datensätze (Beschreibung, Geltungsbereich, Kontaktangaben).
+- Enthält keine Kerndaten für die Modellierung; wenden Sie sich über die angegebenen Kontakte an die Anbieter, um vollständige Datensätze zu beziehen.
+- Geeignet für Organisationen mit Bedarf an kommerziellen Datenbanken oder Beratungsleistungen.
 
 ### Meine Daten
 
-- Ihr zentraler Autoren-Arbeitsbereich für Modelle, Prozesse, Flüsse, Quellen, Kontakte und zugehörige Datensätze. Einheitengruppen und Flusseigenschaften sind Basiskonfiguration: Normale Nutzer können sie in **Meine Daten** ansehen, durchsuchen, per Referenzsuche finden, alle Versionen einsehen und exportieren. Erstellen, Importieren, Kopieren, Version-Anlegen, Bearbeiten, Löschen und Beitragsaktionen werden üblicherweise von Systemadministratoren durchgeführt. Wenden Sie sich an einen Administrator, wenn diese Datensätze ergänzt werden sollen.
-- Unterstützt Entwürfe, Import/Export, Versionierung und Team-Beiträge; normale Listen bevorzugen die zuletzt sichtbare Version. Beim Anlegen einer neuen Version aus **Alle Versionen** behält die Plattform die Datensatz-ID bei und erzeugt automatisch die nächste Versionsnummer.
-- Detaillierte Workflows: [Meine Daten erstellen](/de/docs/user-guide/create-my-data/) und [Datennutzung](/de/docs/user-guide/data-use/).
+- Ihr zentraler Autoren-Arbeitsbereich für Modelle, Prozesse, Flüsse, Quellen, Kontakte und zugehörige Datensätze. Einheitengruppen und Flusseigenschaften sind Basiskonfiguration: Normale Nutzer können sie in **Meine Daten**{/*ui:menu.mydata*/} ansehen, durchsuchen, per **Referenzsuche**{/*ui:pages.search.referenceLookup*/} finden, über **Alle Versionen**{/*ui:pages.button.allVersion*/} einsehen und exportieren. Erstellen, Importieren, Kopieren, Anlegen einer neuen Version, Bearbeiten, Löschen und Beitragen stehen ausschließlich Systemadministratoren zur Verfügung; wenden Sie sich an einen Administrator, wenn diese Datensätze ergänzt werden sollen.
+- Unterstützt Entwürfe, Import/Export, Versionierung und Team-Beiträge; reguläre Listen zeigen standardmäßig die **zuletzt sichtbare Version** und bilden den Ausgangspunkt für die Einreichung zur Prüfung. Beim Anlegen einer neuen Version aus **Alle Versionen**{/*ui:pages.button.allVersion*/} behält die Plattform die Datensatz-ID bei und erzeugt automatisch die nächste Versionsnummer.
+- Detaillierte Anleitungen finden Sie unter [Meine Daten erstellen](/de/docs/user-guide/create-my-data/) und [Datennutzung](/de/docs/user-guide/data-use/).
 - ⚠️ Bevorzugen Sie die Standard-Einheitengruppen und Flusseigenschaften der Plattform, um LCIA-Kompatibilitätsprobleme zu vermeiden.
 
 ### Teamdaten
 
-- Zeigt Datensätze, die innerhalb Ihrer Teams geteilt wurden.
-- Kopieren Sie Elemente nach „Meine Daten", wenn Sie sie bearbeiten möchten, und teilen Sie Updates zurück ins Team.
-- Arbeitet Hand in Hand mit dem Rollenmanagement aus [Teamfunktionen](/de/docs/user-guide/team-function/).
+- Teilt Datensatzentwürfe und Prüfergebnisse mit Teammitgliedern.
+- Ermöglicht das Kopieren in **Meine Daten**{/*ui:menu.mydata*/} zur weiteren Bearbeitung und unterstützt die projektübergreifende Zusammenarbeit.
+- Die Datenpflege erfolgt weiterhin in **Meine Daten**{/*ui:menu.mydata*/}; der Teambereich dient der Anzeige und Referenzierung.
 
 ## Berechtigungsmatrix
 
 | Modul | Vollständige Daten ansehen | Metadaten ansehen | Erstellen | Bearbeiten | Löschen | Kopieren |
 | --- | --- | --- | --- | --- | --- | --- |
-| Offene Daten | ✅ | | | | | ✅ |
+| Offene Daten | ✅ | ✅ | | | | ✅ |
 | Kommerzielle Daten | | ✅ | | | | ✅ |
 | Meine Daten | ✅ | ✅ | ✅* | ✅ | ✅ | ✅* |
-| Teamdaten | ✅ | | | | | ✅ |
+| Teamdaten | ✅ | ✅ | | | | ✅ |
 
-`*` In **Meine Daten** können normale Nutzer Einheitengruppen und Flusseigenschaften ansehen, durchsuchen,
-per Referenzsuche finden, in allen Versionen einsehen und exportieren. Erstellen, Importieren, Kopieren,
-Version-Anlegen, Bearbeiten, Löschen, Beitrags- und ähnliche Pflege-Einstiegspunkte stehen ausschließlich
-Systemadministratoren zur Verfügung. Zeigt die Seite „Einheitengruppen ergänzen? Wenden Sie sich an einen
-Administrator." oder „Flusseigenschaften ergänzen? Wenden Sie sich an einen Administrator.", bitten Sie
-zuerst einen Administrator, die Basiskonfiguration zu pflegen.
+`*` In **Meine Daten**{/*ui:menu.mydata*/} können normale Nutzer Einheitengruppen und Flusseigenschaften ansehen, durchsuchen, per **Referenzsuche**{/*ui:pages.search.referenceLookup*/} finden, über **Alle Versionen**{/*ui:pages.button.allVersion*/} einsehen und exportieren. Erstellen, Importieren, Kopieren, Anlegen einer neuen Version, Bearbeiten, Löschen, Beitragen und ähnliche Pflegeaktionen stehen ausschließlich Systemadministratoren zur Verfügung. Zeigt die Seite „Einheitengruppen ergänzen? Wenden Sie sich an einen Administrator.“ oder „Flusseigenschaften ergänzen? Wenden Sie sich an einen Administrator.“, bitten Sie zuerst einen Administrator, die Basiskonfiguration zu pflegen.
 
-Nächste Schritte: Fahren Sie mit [Meine Daten erstellen](/de/docs/user-guide/create-my-data/) fort oder
-springen Sie zu [Teamfunktionen](/de/docs/user-guide/team-function/) für Hinweise zur Zusammenarbeit.
+Nächste Schritte: Fahren Sie mit [Meine Daten erstellen](/de/docs/user-guide/create-my-data/) fort oder springen Sie zu [Teamfunktionen](/de/docs/user-guide/team-function/) für Hinweise zur Zusammenarbeit.
 
-Eine konsolidierte Übersicht zu Datenräumen, Teamrollen, Prüfrollen und Systemrollen finden Sie unter
-[Berechtigungen und Datenräume](/de/docs/user-guide/permissions-and-data-scopes/). Zu Aufbau, Live-Abdeckung, Versionierung und Lizenzgrenzen der TianGong-Datenbank siehe [Datenbanküberblick](/de/docs/database/overview/) und [Versionen, Lizenzen & Zitierung](/de/docs/database/versions-citation/).
+Eine konsolidierte Übersicht zu Datenräumen, Teamrollen, Prüfrollen und Systemrollen finden Sie unter [Berechtigungen und Datenräume](/de/docs/user-guide/permissions-and-data-scopes/). Zu Aufbau, Live-Abdeckung, Versionierung und Lizenzgrenzen der TianGong-Datenbank siehe [Datenbanküberblick](/de/docs/database/overview/) und [Versionen, Lizenzen & Zitierung](/de/docs/database/versions-citation/).

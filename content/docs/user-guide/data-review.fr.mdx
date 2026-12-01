@@ -1,190 +1,186 @@
 ---
 title: "Revue de données"
+description: "Présente le processus de revue de données dans TianGong LCA, les vérifications avant soumission, les onglets des administrateurs et évaluateurs, le diagnostic qualité manuel et les filtres d'état."
 ---
 
-La revue de données n'est plus simplement « soumettre et attendre ». Elle implique des espaces de
-travail et des responsabilités distincts pour les auteurs, les membres relecteurs et les
-administrateurs de revue. Cette page est organisée en **étapes avant soumission → rôles → espace de
-revue → FAQ**.
+La revue de données dans TianGong LCA répartit des espaces de travail et des responsabilités distincts entre les auteurs, les évaluateurs et les administrateurs de revue. Cette page est organisée en **étapes avant soumission → rôles → espace de revue → FAQ**.
 
 ## Avant la soumission
 
-Avant d'envoyer des données en revue depuis **Mes données**, terminez d'abord deux étapes :
+Avant d'envoyer des données en revue depuis **Mes données**{/*ui:menu.mydata*/}, terminez d'abord deux étapes :
 
-1. Exécutez le **Contrôle des données**
-2. Cliquez sur **Soumettre pour revue**
+1. Cliquez sur **Vérifier les données**{/*ui:pages.button.check*/}
+2. Cliquez sur **Soumettre pour revue**{/*ui:pages.button.review*/}
 
-![Bouton de contrôle des données](/assets/docs/0a311ce8/data-check.png)
+![Bouton Vérifier les données](/assets/docs/0a311ce8/data-check.png)
 
-Si la plateforme détecte des problèmes bloquants lors de la soumission, elle ouvre une liste de
-problèmes. Corrigez-les d'abord, puis soumettez à nouveau.
+Si la plateforme détecte des problèmes bloquants lors de la soumission, elle ouvre une liste de problèmes. Corrigez-les d'abord, puis soumettez à nouveau.
 
 ![Invite de validation de la soumission](/assets/docs/956dc785/data-problem.png)
 
-Pour les jeux de données de processus, **Soumettre pour revue** appelle désormais directement la
-soumission de revue. Si le système rejette la soumission, corrigez les problèmes affichés sur la
-page, enregistrez à nouveau et soumettez de nouveau. Il n'est plus nécessaire d'attendre une tâche
-séparée de contrôle de stabilité numérique dans le centre de tâches.
+Pour les jeux de données de processus, **Soumettre pour revue**{/*ui:pages.button.review*/} lance directement la soumission de revue sans déclencher de contrôle de stabilité numérique dans le centre des tâches. Si le système rejette la soumission, corrigez les problèmes affichés sur la page, enregistrez à nouveau et soumettez de nouveau.
+
+Pour examiner la complétude et la stabilité numérique de la matrice conjointe de tous les processus en attente de revue, un administrateur de revue peut cliquer manuellement sur **Lancer le diagnostic qualité**{/*ui:pages.review.qualityDiagnostic.run*/} depuis l'onglet **Tâches non attribuées**{/*ui:pages.review.tabs.unassigned*/} ou **Tâches de revue en cours**{/*ui:pages.review.tabs.inProgress*/} afin d'ouvrir le **Diagnostic qualité des revues en attente**{/*ui:pages.review.qualityDiagnostic.title*/}. Ce diagnostic est purement informatif : il ne modifie pas l'état de revue et ne bloque ni l'attribution, ni l'approbation, ni le rejet.
 
 ## Qui fait quoi
 
 | Rôle | Responsabilité principale | Entrée principale |
 | --- | --- | --- |
-| Auteur | Modéliser les données, auto-contrôle, soumettre pour revue, réviser après retour | Mes données |
-| Membre relecteur (`review-member`) | Relire les tâches assignées et soumettre les commentaires | Menu du profil → Gestion des revues |
-| Administrateur de revue (`review-admin`) | Attribuer le travail, suivre l'avancement, gérer les relecteurs, approuver ou rejeter la revue | Menu du profil → Gestion des revues |
-| Admin d'équipe | Coordonner avec les auteurs et aider à suivre l'avancement du projet | Mon équipe, [centre de notifications](/fr/docs/user-guide/notifications/) |
+| Auteur | Modéliser les données, auto-contrôle, soumettre pour revue, réviser après retour | **Mes données**{/*ui:menu.mydata*/} |
+| Évaluateur | Maintenir le profil d'évaluateur, examiner les tâches attribuées et soumettre des commentaires | Menu du profil → **Gestion des revues**{/*ui:pages.review.title*/} |
+| Administrateur de revue | Attribuer les tâches, suivre l'avancement, lancer le diagnostic qualité, gérer les évaluateurs, approuver ou rejeter la revue complète | Menu du profil → **Gestion des revues**{/*ui:pages.review.title*/} |
+| Administrateur d'équipe | Coordonner avec les auteurs et suivre l'avancement du projet | Mon équipe, [centre de notifications](/fr/docs/user-guide/notifications/) |
 
-> Les rôles de revue et les rôles d'équipe sont des systèmes d'autorisation distincts. Une personne
-> peut cumuler les deux, n'en avoir qu'un, ou aucun.
+> Les rôles de revue et les rôles d'équipe sont des systèmes d'autorisation distincts. Une personne peut cumuler les deux, n'en détenir qu'un seul ou aucun.
 
 ## Comment ouvrir l'espace de revue
 
-Les utilisateurs dotés d'un rôle de revue peuvent ouvrir la **Gestion des revues** depuis le menu du
-profil en haut à droite.
+Les utilisateurs dotés d'un rôle de revue peuvent ouvrir **Gestion des revues**{/*ui:pages.review.title*/} depuis le menu du profil en haut à droite.
 
-Cet espace est conditionné au rôle et ne reste pas visible dans la navigation gauche pour tous.
+Cet espace est conditionné au rôle et ne reste pas visible dans la navigation gauche pour tous les utilisateurs.
 
-![Onglets de l'espace du relecteur](/assets/docs/8e9c116a/review-workspace-member-tabs.png)
+![Onglets de l'espace de revue](/assets/docs/8e9c116a/review-workspace-member-tabs.png)
 
-La zone marquée `1` montre les onglets visibles pour le compte courant. Cette capture est un exemple
-`review-member` ; un `review-admin` voit un jeu d'onglets différent, orienté gestion.
+La zone marquée `1` montre la barre d'onglets de l'espace de revue. L'ensemble d'onglets visible dépend du rôle de revue du compte ; les évaluateurs doivent compléter leur profil avant que les onglets de tâches ne soient déverrouillés.
 
 ## Espace de l'administrateur de revue
 
-Quand un `review-admin` ouvre la Gestion des revues, les onglets actuels sont :
+Quand un administrateur de revue ouvre **Gestion des revues**{/*ui:pages.review.title*/}, quatre onglets sont affichés :
 
-- **Tâche non assignée**
-- **Tâche assignée**
-- **Tâche rejetée**
-- **Gestion des membres**
+- **Tâches non attribuées**{/*ui:pages.review.tabs.unassigned*/}
+- **Tâches de revue en cours**{/*ui:pages.review.tabs.inProgress*/}
+- **Tâches de revue terminées**{/*ui:pages.review.tabs.completed*/}
+- **Gestion des membres**{/*ui:pages.review.tabs.members*/}
 
-Dans les onglets des tâches non assignées, assignées ou rejetées, utilisez le champ de recherche par
-mot-clé au-dessus du tableau pour retrouver des tâches dans la file courante.
+Dans les onglets de tâches, utilisez le champ de recherche par mot-clé au-dessus du tableau pour retrouver des tâches dans la file courante.
 
-### Tâche non assignée
+### Tâches non attribuées
 
-C'est ici que les revues nouvellement soumises sont attribuées aux membres relecteurs.
+**Tâches non attribuées**{/*ui:pages.review.tabs.unassigned*/} permet d'attribuer les revues nouvellement soumises aux évaluateurs.
 
 Actions typiques :
 
 - Sélectionner plusieurs tâches en bloc
-- Ouvrir **Sélectionner un relecteur**
-- Définir un délai de revue
+- Cliquer sur **Attribuer pour revue**{/*ui:pages.review.selectReviewer.button*/} pour choisir les évaluateurs
+- Définir une date limite de revue
 - Rejeter la revue au niveau de la tâche entière
+- Cliquer manuellement sur **Lancer le diagnostic qualité**{/*ui:pages.review.qualityDiagnostic.run*/} pour ouvrir le **Diagnostic qualité des revues en attente**{/*ui:pages.review.qualityDiagnostic.title*/}
 
-Utilisez d'abord cet onglet chaque fois qu'une nouvelle soumission attend encore l'attribution d'un
-relecteur.
+Utilisez d'abord cet onglet chaque fois qu'une nouvelle soumission attend l'attribution d'évaluateurs.
 
-### Tâche assignée
+### Tâches de revue en cours
 
-Cet onglet sert à suivre le travail déjà attribué.
+**Tâches de revue en cours**{/*ui:pages.review.tabs.inProgress*/} sert à suivre les tâches déjà attribuées et toujours actives.
 
-Les administrateurs de revue peuvent généralement :
+Les administrateurs de revue peuvent y :
 
-- Vérifier l'avancement de la revue
-- Ouvrir **Avancement de la revue**
-- Ajouter des relecteurs au travail inachevé
-- Retirer des relecteurs encore en attente
+- Vérifier l'avancement de chaque tâche
+- Ouvrir **Avancement de la revue**{/*ui:pages.review.progress.button*/} pour consulter le détail par évaluateur
+- Ajouter des évaluateurs sur les tâches inachevées
+- Retirer des évaluateurs encore en attente
 - Approuver ou rejeter la revue entière
+- Cliquer manuellement sur **Lancer le diagnostic qualité**{/*ui:pages.review.qualityDiagnostic.run*/} pour ouvrir le **Diagnostic qualité des revues en attente**{/*ui:pages.review.qualityDiagnostic.title*/}
 
-### Tâche rejetée
+### Tâches de revue terminées (vue administrateur)
 
-Cet onglet regroupe les tâches rejetées au niveau de l'administrateur de revue, facilitant le suivi
-de ce qui doit être révisé ou réattribué.
+**Tâches de revue terminées**{/*ui:pages.review.tabs.completed*/} regroupe les revues clôturées, qu'elles aient été approuvées ou rejetées par l'administrateur de revue. Pour les tâches rejetées, les détails du rejet restent consultables afin de suivre les révisions attendues.
 
 ### Gestion des membres
 
-La **Gestion des membres** est l'endroit où l'équipe de revue elle-même est maintenue. Actions
-typiques :
+**Gestion des membres**{/*ui:pages.review.tabs.members*/} permet d'administrer l'équipe de revue. Actions typiques :
 
-- Ajouter des membres relecteurs
-- Retirer des membres relecteurs
-- Promouvoir un `review-member` en `review-admin`
-- Rétrograder un `review-admin` en `review-member`
-- Inspecter les compteurs de revues en attente et effectuées de chaque membre
+- Ajouter des évaluateurs
+- Retirer des évaluateurs
+- Promouvoir un évaluateur en administrateur de revue
+- Rétrograder un administrateur de revue en évaluateur
+- Consulter les compteurs de revues en attente et terminées de chaque membre
 
-## Espace du membre relecteur
+## Espace de l'évaluateur
 
-Quand un `review-member` ouvre la Gestion des revues, les onglets actuels sont :
+Quand un évaluateur ouvre **Gestion des revues**{/*ui:pages.review.title*/}, quatre onglets sont affichés :
 
-- **Relu**
-- **Revue en attente**
-- **Rejeté**
+- **Tâches de revue en attente**{/*ui:pages.review.tabs.pending*/}
+- **Avis soumis**{/*ui:pages.review.tabs.submitted*/}
+- **Tâches de revue terminées**{/*ui:pages.review.tabs.completed*/}
+- **Profil d'évaluateur**{/*ui:pages.review.tabs.reviewerProfile*/}
 
-Dans les onglets des revues effectuées, en attente ou rejetées, utilisez le champ de recherche par
-mot-clé au-dessus du tableau pour retrouver des tâches dans la file courante.
+Tant que l'évaluateur n'a pas complété et publié son profil de contact dans **Profil d'évaluateur**{/*ui:pages.review.tabs.reviewerProfile*/}, les trois premiers onglets de tâches restent désactivés et l'espace s'ouvre par défaut sur **Profil d'évaluateur**{/*ui:pages.review.tabs.reviewerProfile*/}. Une fois les onglets activés, utilisez le champ de recherche par mot-clé au-dessus du tableau pour retrouver une tâche dans la file courante.
 
-### Revue en attente
+### Profil d'évaluateur
 
-C'est la zone de travail principale des relecteurs. Elle liste les tâches actuellement attribuées
-au relecteur connecté.
+**Profil d'évaluateur**{/*ui:pages.review.tabs.reviewerProfile*/} gère le jeu de données de contact associé au compte évaluateur. L'évaluateur doit créer ou mettre à jour puis publier ce profil de contact pour débloquer les trois onglets de tâches.
+
+### Tâches de revue en attente
+
+**Tâches de revue en attente**{/*ui:pages.review.tabs.pending*/} est la zone de travail principale des évaluateurs. Elle liste les tâches attribuées à l'évaluateur connecté pour lesquelles aucun avis n'a encore été soumis.
 
 Actions courantes :
 
 - Ouvrir les détails de la tâche
-- Renseigner le retour de revue
-- Utiliser **Sauvegarde temporaire** pour conserver le travail en cours
-- Utiliser **Enregistrer** pour soumettre le résultat de la revue
+- Renseigner les commentaires de revue
+- Cliquer sur **Enregistrer temporairement**{/*ui:pages.button.temporarySave*/} pour conserver le brouillon en cours
+- Cliquer sur **Soumettre la revue**{/*ui:pages.review.button.submitReview*/} pour transmettre officiellement l'avis de revue
 
-L'expérience d'édition varie selon le type d'objet :
+L'interface de revue varie selon le type d'objet :
 
-- La revue de processus est plus orientée formulaire
-- La revue de modèle combine généralement des vues graphe avec un panneau d'information latéral
+- La revue de processus est orientée formulaire et champs
+- La revue de modèle combine des vues graphe avec un panneau d'information latéral
 
-### Relu
+### Avis soumis
 
-Cet onglet montre les tâches déjà traitées par le relecteur courant.
+**Avis soumis**{/*ui:pages.review.tabs.submitted*/} affiche les tâches pour lesquelles l'évaluateur courant a déjà soumis son avis en attendant la décision finale de l'administrateur de revue.
 
-### Rejeté
+### Tâches de revue terminées (vue évaluateur)
 
-Cet onglet concerne principalement les tâches rejetées au niveau de l'administrateur de revue.
+**Tâches de revue terminées**{/*ui:pages.review.tabs.completed*/} affiche les tâches de revue clôturées (approuvées et rejetées).
 
-Si une tâche apparaît ici, cela signifie généralement que tout le flux de revue a été rejeté, et pas
-seulement qu'un relecteur a émis un commentaire négatif.
+Si une tâche y apparaît comme rejetée, cela indique que l'administrateur de revue a rejeté la revue dans son ensemble, et non simplement qu'un évaluateur a formulé un commentaire négatif.
 
 ## Ce que les auteurs doivent savoir
 
-Même sans rôle de revue, les auteurs doivent comprendre le rythme de la revue :
+Même sans rôle de revue, les auteurs doivent connaître les étapes clés de la revue :
 
-1. Terminer la modélisation et l'auto-contrôle dans **Mes données**
-2. Cliquer sur **Soumettre pour revue**
-3. Attendre qu'un administrateur de revue attribue des relecteurs
-4. Réviser selon le retour de revue
+1. Terminer la modélisation et exécuter **Vérifier les données**{/*ui:pages.button.check*/} dans **Mes données**{/*ui:menu.mydata*/}
+2. Cliquer sur **Soumettre pour revue**{/*ui:pages.button.review*/}
+3. Attendre qu'un administrateur de revue attribue des évaluateurs
+4. Réviser les données selon les commentaires reçus
 5. Soumettre à nouveau si nécessaire
 
-Surveillez aussi l'onglet **Notifications de données** du [centre de notifications](/fr/docs/user-guide/notifications/)
-en haut à droite afin de ne manquer aucun retour de revue.
+Surveillez aussi l'onglet **Notifications de données**{/*ui:notification.tabs.data*/} du [centre de notifications](/fr/docs/user-guide/notifications/) en haut à droite afin de ne manquer aucun retour de revue.
 
 ## Filtres d'état
 
-Les listes liées à la revue comportent couramment des filtres d'état pour repérer les éléments aux
-différentes étapes.
+Les listes liées à la revue proposent des filtres d'état pour repérer rapidement les éléments à chaque étape.
 
 ![Filtres d'état de revue](/assets/docs/9fa6d4a0/review-status.png)
 
-En pratique, interprétez ces états selon votre rôle :
+Interprétez ces états selon votre rôle :
 
-- Les auteurs veulent savoir s'ils doivent réviser quelque chose
-- Les relecteurs veulent savoir quelles tâches restent en attente
-- Les administrateurs de revue veulent savoir quelles tâches sont non assignées ou bloquées
+- Les auteurs vérifient si des révisions sont demandées
+- Les évaluateurs identifient les tâches qui attendent encore leur avis
+- Les administrateurs de revue repèrent les tâches non attribuées ou en attente prolongée
 
 ## FAQ
 
 ### Pourquoi ne vois-je pas la Gestion des revues ?
 
-L'entrée n'est affichée qu'aux `review-admin` et `review-member`. Les auteurs ordinaires peuvent
-soumettre pour revue sans avoir accès à l'espace de revue lui-même.
+**Gestion des revues**{/*ui:pages.review.title*/} n'est visible que pour les administrateurs de revue et les évaluateurs. Les auteurs ordinaires peuvent soumettre des données pour revue sans avoir accès à l'espace de revue.
 
 ### Pourquoi la soumission n'est-elle pas devenue immédiatement une revue active ?
 
-La soumission entre simplement dans le workflow. Un administrateur de revue doit généralement encore
-attribuer des relecteurs avant que le véritable travail de revue commence.
+La soumission inscrit le jeu de données dans le processus de revue en file d'attente non attribuée. Un administrateur de revue doit ensuite attribuer des évaluateurs avant le début effectif de l'examen.
 
-### Je suis admin d'équipe. Pourquoi ne vois-je toujours pas la Gestion des revues ?
+### Je suis administrateur d'équipe. Pourquoi ne vois-je toujours pas la Gestion des revues ?
 
-Parce que l'administration d'équipe et les rôles de revue sont des domaines d'autorisation distincts.
+L'administration d'équipe et les rôles de revue relèvent de domaines d'autorisation distincts. Les droits d'administrateur d'équipe ne donnent pas accès à l'espace de revue.
 
 ### Où comparer rapidement toutes ces autorisations ?
 
 Poursuivez avec [Autorisations et espaces de données](/fr/docs/user-guide/permissions-and-data-scopes/).
+
+## Référence technique
+
+| Identifiant | Signification | Où l’utilisateur peut le rencontrer |
+| --- | --- | --- |
+| `review-admin` | Identifiant de rôle des administrateurs de revue autorisés à attribuer les tâches, lancer le diagnostic qualité, gérer les évaluateurs et approuver ou rejeter les revues | Réponses API de rôle, configuration des autorisations et journaux d’audit de revue |
+| `review-member` | Identifiant de rôle des évaluateurs autorisés à gérer leur profil de contact, ouvrir les tâches attribuées et soumettre leurs avis | Réponses API de rôle, configuration des autorisations et journaux d’audit de revue |

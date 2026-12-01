@@ -1,5 +1,6 @@
 ---
 title: "Anleitung zur Datennutzung"
+description: "Öffentliche Datensätze ohne Anmeldung durchsuchen sowie Datensätze und historische Versionen auf der TianGong-LCA-Plattform ansehen, referenzieren und kopieren."
 ---
 
 ## Öffentliche Daten ohne Anmeldung lesen
@@ -12,40 +13,41 @@ Die folgenden Schritte finden auf der TianGong-LCA-Plattform statt und erfordern
 
 ## Daten ansehen
 
-1. Datenpanel öffnen: Suchen Sie die linke Navigationsleiste und klicken Sie auf „Offene Daten" oder „Kommerzielle Daten", um die Datenverwaltungsoberfläche zu aktivieren.
-2. Prozessverzeichnis navigieren: Wählen Sie Zieleinträge in der hierarchischen Liste, um zum entsprechenden Datenraum zu springen.
-3. Datendetails ansehen: Datenlisten und Suchergebnisse zeigen standardmäßig die zuletzt sichtbare Version je Datensatz-ID. Klicken Sie in der Datenliste rechts auf „Ansehen", um umfassende Informationen zu erhalten, einschließlich:
+1. Wählen Sie in der linken Navigationsleiste **Open-Data-Katalog**{/*ui:menu.tgdata*/} oder **Kommerzielle Daten**{/*ui:menu.codata*/}.
+2. Wählen Sie den gewünschten Datensatztyp in der hierarchischen Liste, um den entsprechenden Datenraum zu öffnen.
+3. Datenlisten und Suchergebnisse zeigen standardmäßig die zuletzt sichtbare Version je Datensatz-ID (im **Open-Data-Katalog**{/*ui:menu.tgdata*/} die zuletzt veröffentlichte Version). Klicken Sie rechts in der Zeile auf **Anzeigen**{/*ui:pages.button.view*/}, um die Datensatzdetails einzusehen, einschließlich:
    - Geografische Koordinaten
    - Zeitstempelbereiche
    - Systemgrenzen
    - Eingabe-/Ausgabe-Inventare
    - Branchen- und Produktklassifikationen
    - [Referenz: CIFA-Leitfaden Kapitel 6 Anhang](https://www.carbonfootprint.network/docs/cifa-guidelines/lca-database-guideline/chapter-6-appendix#product-classification)
-4. Versionshistorie ansehen: Klicken Sie in der Datensatzliste auf „Alle Versionen", um auf jede historische Version dieses Datensatzes zuzugreifen.
-5. Historische Daten ansehen: Klicken Sie neben bestimmten Versionen auf „Ansehen", um detaillierte historische Daten zu sehen. Unterstützt eine Seite die Versionsauswahl, wählen Sie die Zielversion aus und bestätigen Sie.
-6. Basiskonfiguration in **Meine Daten** einsehen: Einheitengruppen und Flusseigenschaften unterstützen Suche, Filter, Referenzsuche, Alle Versionen und Export, damit Sie bestehende Datensätze prüfen können. Normale Nutzer sehen dort keine Pflegeaktionen wie **Version erstellen**.
-7. Dieselbe Datensatz-ID fortführen: Um aus einer historischen Version eine neue Version zu erstellen, wählen Sie die Quellversion unter **Alle Versionen** und klicken Sie auf **Version erstellen**. Das Formular zeigt „Die neue Version wird automatisch generiert", und das System vergibt beim Speichern die nächste Versionsnummer. Benötigen Sie stattdessen eine unabhängig bearbeitbare Kopie, nutzen Sie **Daten kopieren**. Für Neue-Version-, Kopier- oder sonstige Pflegearbeiten an Einheitengruppen und Flusseigenschaften wenden Sie sich an einen Systemadministrator.
+4. Klicken Sie in einer Zeile auf **Alle Versionen**{/*ui:pages.button.allVersion*/}, um jede historische Version dieses Datensatzes zu öffnen.
+5. Klicken Sie neben einer historischen Version auf **Anzeigen**{/*ui:pages.button.view*/}, um deren Details einzusehen. Unterstützt eine Seite die Versionsauswahl, wählen Sie die Zielversion aus und bestätigen Sie.
+6. Um die Basiskonfiguration in **Meine Daten**{/*ui:menu.mydata*/} zu prüfen, nutzen Sie Suche, Filter, **Referenzsuche**{/*ui:pages.search.referenceLookup*/}, **Alle Versionen**{/*ui:pages.button.allVersion*/} und Export bei Einheitengruppen und Flusseigenschaften. Normale Nutzer sehen dort keine Pflegeaktionen wie **Neue Version erstellen**{/*ui:pages.button.createVersion*/}.
+7. Um dieselbe Datensatz-ID ausgehend von einer historischen Version fortzuführen, wählen Sie die Quellversion unter **Alle Versionen**{/*ui:pages.button.allVersion*/} und klicken Sie auf **Neue Version erstellen**{/*ui:pages.button.createVersion*/}. Das Formular zeigt „Die neue Version wird automatisch generiert“, und das System vergibt beim Speichern die nächste Versionsnummer. Benötigen Sie stattdessen eine unabhängig bearbeitbare Kopie, klicken Sie auf **Kopieren**{/*ui:pages.button.copy*/}. Für neue Versionen, Kopien oder sonstige Pflegearbeiten an Einheitengruppen und Flusseigenschaften wenden Sie sich an einen Systemadministrator.
 
-![](/assets/docs/bc7c31a8/open1.png)
+![Anzeigen eines Prozessdatensatzes und Öffnen des Fensters Alle Versionen in der Prozessliste des Open-Data-Katalogs](/assets/docs/bc7c31a8/open1.png)
 
 ## Daten zitieren
 
-1. Auswahlfenster öffnen: Klicken Sie neben dem Inhalt, den Sie zitieren möchten, auf „Auswählen", um das Informationsfeld zu öffnen.
-2. Kategorien wechseln: Nutzen Sie die obere Navigationsleiste, um andere Datenkategorien auszuwählen.
-3. Daten auswählen: Aktivieren Sie die Kontrollkästchen der Zielinformationen (ausgewählte Zeilen werden lila hervorgehoben). Um eine historische Version zu zitieren, öffnen Sie zuerst „Alle Versionen" und wählen die Zielversion. Einheitengruppen und Flusseigenschaften in **Meine Daten** unterstützen ebenfalls die Referenzsuche zum Auffinden von Beziehungen — unter denselben Datenraum-, Team- und Berechtigungsbeschränkungen.
-4. Änderungen speichern: Klicken Sie unten auf der Bearbeitungsseite auf „Speichern", um zum vorherigen Feld zurückzukehren.
+1. Klicken Sie neben dem Feld, in dem Sie einen Datensatz referenzieren möchten, auf **Auswählen**{/*ui:pages.button.select*/}, um das Auswahlpanel zu öffnen.
+2. Nutzen Sie die oberen Reiter, um zwischen Datenkategorien zu wechseln.
+3. Aktivieren Sie das Kontrollkästchen der gewünschten Zeile (ausgewählte Zeilen werden lila hervorgehoben). Um eine historische Version zu referenzieren, öffnen Sie zuerst **Alle Versionen**{/*ui:pages.button.allVersion*/} und wählen die Zielversion. Einheitengruppen und Flusseigenschaften in **Meine Daten**{/*ui:menu.mydata*/} unterstützen ebenfalls die **Referenzsuche**{/*ui:pages.search.referenceLookup*/} zum Auffinden von Beziehungen — unter denselben Datenraum-, Team- und Berechtigungsbeschränkungen.
+4. Klicken Sie unten auf **Speichern**{/*ui:pages.button.save*/}, um die Auswahl zu übernehmen und zum vorherigen Formular zurückzukehren.
 
-> Wichtig: **Kommerzielle Daten können nicht zitiert werden**
+> **Hinweis**: Kommerzielle Daten können nicht referenziert werden.
 
-![](/assets/docs/7cfea29e/choose.png)
+![Über die Schaltfläche Auswählen geöffnetes Auswahlpanel mit Katalogreitern, lila hervorgehobener Zeile und Bestätigungsschaltfläche](/assets/docs/7cfea29e/choose.png)
 
 ## Daten kopieren
 
-1. Datenpanel öffnen: Suchen Sie die linke Navigationsleiste und klicken Sie auf „Offene Daten" oder „Kommerzielle Daten".
-2. Prozessverzeichnis navigieren: Wählen Sie Zieleinträge in der hierarchischen Liste.
-3. Kopier-Oberfläche öffnen: Klicken Sie auf „Daten kopieren", um die Kopierseite zu öffnen.
-4. Änderungen speichern: Klicken Sie auf „Speichern", um den Kopiervorgang zu bestätigen.
-5. Kopierte Daten aufrufen: Gehen Sie in der linken Seitenleiste zu „Meine Daten" und wählen Sie den Zieleintrag, um Ihre kopierten Daten zu sehen (die bearbeitet werden können — siehe [Anleitung Meine Daten](/de/docs/user-guide/create-my-data/)).
+1. Wählen Sie in der linken Navigationsleiste **Open-Data-Katalog**{/*ui:menu.tgdata*/} oder **Kommerzielle Daten**{/*ui:menu.codata*/}.
+2. Wählen Sie den gewünschten Datensatztyp in der hierarchischen Liste.
+3. Klicken Sie in der Zielzeile auf **Kopieren**{/*ui:pages.button.copy*/}, um das Kopierformular zu öffnen.
+4. Klicken Sie unten im Formular auf **Speichern**{/*ui:pages.button.save*/}, um die Kopie anzulegen.
+5. Öffnen Sie in der linken Navigationsleiste **Meine Daten**{/*ui:menu.mydata*/} und wählen Sie denselben Datensatztyp, um Ihre kopierten Daten anzuzeigen und zu bearbeiten (siehe [Meine Daten erstellen](/de/docs/user-guide/create-my-data/)).
 
-![](/assets/docs/fa42abab/open2.png)
-![](/assets/docs/561b27b2/open3.png)
+![Klicken auf Kopieren in einer Prozesszeile im Open-Data-Katalog zum Öffnen des Kopierformulars und Speichern der Kopie](/assets/docs/fa42abab/open2.png)
+
+![Anzeigen des neu kopierten Prozessdatensatzes samt Bearbeitungsaktionen in der Prozessliste unter Meine Daten](/assets/docs/561b27b2/open3.png)

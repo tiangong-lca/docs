@@ -1,22 +1,21 @@
 ---
 title: "过程分析工作区"
-description: "说明“我的数据 → 过程”中的 LCA Analysis 工作区，包括过程画像、影响比较、分组结果和贡献路径分析。"
+description: "说明“我的数据 → 过程”中的 LCA 分析工作区，包括数据范围、过程画像、影响对比、分组结果和贡献路径分析。"
 ---
 
-TianGong LCA 现在提供了一个独立的**过程分析工作区**，用于在多个过程之间进行 LCIA 相关的
-高级分析。
+TianGong LCA 提供**过程分析工作区**，用于在多个过程之间进行 LCIA 相关的高级分析。
 
 它与普通的 [LCIA 计算与结果查看](/zh/docs/user-guide/lcia/) 不同：
 
 - `LCIA` 页面更适合查看单个过程或单个模型的结果
-- 本页介绍的工作区更适合跨过程比较、分组和路径追踪
+- 本页介绍的工作区更适合跨过程对比、分组汇总和上游路径追踪
 
 ## 从哪里进入
 
 当前入口位于：
 
-1. 打开**我的数据 → 过程**
-2. 在过程列表页工具栏中点击 **LCA Analysis**
+1. 打开 **我的数据**{/*ui:menu.mydata*/} → **过程**{/*ui:menu.mydata.processes*/}
+2. 在过程列表页工具栏中点击 **LCA 分析**{/*ui:pages.process.lca.page.title*/}
 
 该页面属于工作区内的高级入口，不一定直接出现在左侧导航菜单中。
 
@@ -24,30 +23,29 @@ TianGong LCA 现在提供了一个独立的**过程分析工作区**，用于在
 
 进入分析页后，页面顶部会先要求您设置分析输入。所有分析标签都共享两组核心条件：
 
-- **数据范围**
+- **数据范围**{/*ui:pages.process.lca.page.dataScope.label*/}
 - **过程搜索**
 
 ### 数据范围
 
-当前可选范围包括：
+当前可选的四种数据范围包括：
 
-- **当前用户数据**
-- **开放数据**
-- **全部数据**
+- **公开数据 + 我的草稿**{/*ui:pages.process.lca.page.dataScope.option.publicPlusOwnerDraft*/}
+- **当前用户数据**{/*ui:pages.process.lca.page.dataScope.option.currentUser*/}
+- **开放数据**{/*ui:pages.process.lca.page.dataScope.option.openData*/}
+- **全量数据**{/*ui:pages.process.lca.page.dataScope.option.allData*/}
 
 建议按分析目标选择：
 
-- 只想检查个人草稿时，用**当前用户数据**。该范围会把当前账号可见的个人草稿与已发布参考数据放入
-  一个受保护的私有草稿分析范围；后台会冻结参与分析的过程 / 流范围、LCIA 方法包和求解快照证据。
-  如果证据不匹配或表征因子覆盖不完整，结果区会显示不可信、来源不一致或覆盖不完整状态，而不是把
-  缺口当成 0 影响。
-- 想基于已发布数据做比较时，用**开放数据**。开放数据中的过程画像和 LCIA 明细会优先读取已发布的
-  LCIA 结果集；这些结果集由具备 `data_product_manager` 权限的账号在**数据处理**工作区生成和发布，
-  只包含符合发布状态条件的输入过程。如果结果集尚不可用，页面会显示空结果或不可用提示，而不是临时
-  重新计算并发布结果。数据处理预览会同时展示 Calculation Bundle 合同、覆盖率、快照 / 方法 /
-  因子哈希和可下载制品；下载这些制品时，页面会刷新安全链接，并在保存前校验字节数和 SHA-256。
-  如果链接过期、制品元数据变化，或这些证据不完整或阻断，开放数据分析页不会把它当作可发布结果使用。
-- 想扩大候选范围时，再使用**全部数据**
+- **公开数据 + 我的草稿**{/*ui:pages.process.lca.page.dataScope.option.publicPlusOwnerDraft*/}：在受保护的私有草稿分析范围内，将已发布的开放数据与当前登录账号本人的草稿过程合并分析。后台计算服务会冻结参与分析的过程与流范围、LCIA 评价方法包以及求解快照证据。
+  - 缺失的表征因子不会被当作 0 影响，而是记录在后端计算证据制品中。
+  - 当计算失败或方法来源不匹配时，网页端会显示本地化报错或来源不匹配提示；网页端结果面板不会额外渲染覆盖不完整横幅、缺口计数器或替代告警。
+- **当前用户数据**{/*ui:pages.process.lca.page.dataScope.option.currentUser*/}：仅将候选范围限定在当前登录账号名下的个人数据。
+- **开放数据**{/*ui:pages.process.lca.page.dataScope.option.openData*/}：基于已发布的公开数据集做分析与对比。
+  - 开放数据中的过程画像和 LCIA 明细会优先读取已发布的 LCIA 结果集；这些结果集由具备数据产品经理权限的账号在 **数据处理**{/*ui:menu.dataProcessing*/} 工作区生成并发布，仅包含符合发布状态条件的输入过程。
+  - 如果尚无可用的已发布结果集，页面会显示空结果或不可用状态，而不会临时重新计算并发布结果。
+  - 在 **数据处理**{/*ui:menu.dataProcessing*/} 预览中，授权运营人员可核对计算包契约、覆盖率、快照/方法/因子哈希与可下载制品；下载时会刷新短期安全链接，并在保存前校验字节数和 SHA-256。如果链接过期、制品元数据变化，或证据不完整或被阻断，开放数据分析页不会将其作为可发布结果使用。
+- **全量数据**{/*ui:pages.process.lca.page.dataScope.option.allData*/}：在需要最宽候选集合时使用，涵盖当前账号有权查看的跨范围过程。
 
 ### 过程搜索
 
@@ -55,73 +53,72 @@ TianGong LCA 现在提供了一个独立的**过程分析工作区**，用于在
 
 ![过程分析工作区](/assets/docs/6d05761e/process-analysis-workspace.png)
 
-图中 `1` 为所有分析标签共享的公共输入区，`2` 为四个分析标签。建议先设定范围和候选过程，再
-切换到具体分析页签执行计算。
+图中 `1` 为所有分析标签共享的公共输入区，`2` 为四个分析标签。建议先设定范围和候选过程，再切换到具体分析标签执行计算。
 
-## 标签一：过程画像
+## LCIA 概览
 
-**过程画像**适合查看一个过程的 LCIA 影响轮廓。
+**LCIA 概览**{/*ui:pages.process.lca.page.tab.profile*/} 标签用于查看单个过程在各影响类别上的整体轮廓。
 
 ### 过程画像的操作方式
 
 1. 选择一个过程
-2. 点击 **Load profile**
+2. 点击 **加载 LCIA 概览**{/*ui:pages.process.lca.page.profile.action.run*/}
 
 ### 过程画像的结果内容
 
 结果区域通常包括：
 
-- 查询元信息，如 `snapshot_id`、`result_id`、来源、计算时间
+- 查询元信息，如快照 ID、结果 ID、来源与计算时间
 - 当前选中过程的摘要
-- **Non-zero categories** 统计
-- **Normalized profile chart**
+- **非零类别数**{/*ui:pages.process.view.lciaresults.profile.nonZeroCount*/} 统计
+- **归一化 LCIA 概览图**{/*ui:pages.process.lca.page.profile.chart.title*/}
 - 下方的影响类别明细表
 
 如果您只想快速了解某个过程在各影响类别上的相对强弱，这个标签通常已经足够。
 
-## 标签二：影响比较
+## 影响对比
 
-**影响比较**用于在同一个影响类别下比较多个过程。
+**影响对比**{/*ui:pages.process.lca.page.tab.compare*/} 标签用于在同一个影响类别下对比多个过程。
 
-### 影响比较的操作方式
+### 影响对比的操作方式
 
-1. 选择一个**影响类别**
+1. 选择一个 **影响类别**{/*ui:pages.process.lca.analysis.field.impact*/}
 2. 在过程选择区勾选多个过程
-3. 点击 **Run analysis**
+3. 点击 **开始分析**{/*ui:pages.process.lca.analysis.action.run*/}
 
-如需重选，可先点击 **Clear selection**。
+如需重选，可先点击 **清空选择**{/*ui:pages.process.lca.analysis.action.clearSelection*/}。
 
-### 影响比较的结果内容
+### 影响对比的结果内容
 
 该标签通常会给出：
 
-- 比较过程数量
+- 对比过程数量
 - 最高贡献项
 - 绝对总量
-- 比较图表
+- 对比图表
 - 过程明细表
 
 当您要比较多个候选过程哪一个环境影响更高时，应优先使用此标签。
 
-## 标签三：分组结果
+## 分组结果
 
-**分组结果**适合把多个过程按某种维度汇总后再比较。
+**分组结果**{/*ui:pages.process.lca.page.tab.grouped*/} 标签适合把多个过程按某种维度汇总后再对比。
 
 ### 可选分组维度
 
 当前界面支持的分组方式包括：
 
-- **地区**
-- **分类**
-- **数据集类型**
-- **团队**
+- **地理位置**{/*ui:pages.process.lca.page.grouped.groupBy.option.location*/}
+- **分类**{/*ui:pages.process.lca.page.grouped.groupBy.option.classification*/}
+- **数据集类型**{/*ui:pages.process.lca.page.grouped.groupBy.option.typeOfDataSet*/}
+- **团队**{/*ui:pages.process.lca.page.grouped.groupBy.option.team*/}
 
 ### 分组结果的操作方式
 
-1. 选择一个**影响类别**
-2. 选择一个 **Group by** 维度
+1. 选择一个 **影响类别**{/*ui:pages.process.lca.analysis.field.impact*/}
+2. 选择一个 **分组方式**{/*ui:pages.process.lca.page.grouped.groupBy.label*/} 维度
 3. 勾选多个过程
-4. 点击 **Run grouped analysis**
+4. 点击 **开始分组分析**{/*ui:pages.process.lca.page.grouped.action.run*/}
 
 ### 分组结果的结果内容
 
@@ -131,31 +128,31 @@ TianGong LCA 现在提供了一个独立的**过程分析工作区**，用于在
 - 选中过程数量
 - 最高贡献组
 - 绝对总量
-- **Grouped ranking chart**
+- **分组排序图**{/*ui:pages.process.lca.page.grouped.chart.title*/}
 - 分组明细表
 
 这个标签适合回答“哪一类过程总体影响最大”之类的问题。
 
-## 标签四：贡献路径
+## 贡献路径
 
-**贡献路径**用于从一个根过程出发，追踪影响沿过程网络展开的主要路径。
+**贡献路径**{/*ui:pages.process.lca.page.tab.path*/} 标签用于从一个根过程出发，追踪影响沿过程网络展开的主要路径。
 
 ### 输入项
 
 除了影响类别和根过程外，页面还支持调整以下参数：
 
-- **Amount**
-- **Max depth**
-- **Top-k children**
-- **Cutoff share**
-- **Max nodes**
+- **需求量**{/*ui:pages.process.lca.page.path.field.amount*/}
+- **最大深度**{/*ui:pages.process.lca.page.path.field.maxDepth*/}
+- **子节点 Top-K**{/*ui:pages.process.lca.page.path.field.topKChildren*/}
+- **截断占比**{/*ui:pages.process.lca.page.path.field.cutoffShare*/}
+- **最大节点数**{/*ui:pages.process.lca.page.path.field.maxNodes*/}
 
 ### 贡献路径的操作方式
 
-1. 选择一个**影响类别**
-2. 通过单选方式指定一个**根过程**
+1. 选择一个 **影响类别**{/*ui:pages.process.lca.analysis.field.impact*/}
+2. 通过单选方式指定一个 **根过程**{/*ui:pages.process.lca.page.path.field.process*/}
 3. 根据需要调整参数
-4. 点击 **Run contribution path**
+4. 点击 **开始贡献路径分析**{/*ui:pages.process.lca.page.path.action.run*/}
 
 ### 贡献路径的结果内容
 
@@ -167,32 +164,23 @@ TianGong LCA 现在提供了一个独立的**过程分析工作区**，用于在
 - 截断节点数
 - 根过程与参数回显
 - 直接贡献者图表
-- **Contribution path Sankey**
+- **贡献路径 Sankey 图**{/*ui:pages.process.lca.page.path.sankey.title*/}
 - 下方的分支、节点或连接明细表
 
 如果您的目标是理解“某个影响主要是沿哪些上游路径传递出来的”，应优先使用这一标签。
 
-贡献路径基于当前求解快照中的 provider linking 结果展开。对于产品输入交换，`exchange.location`
-可指定供应区域；如果没有显式位置，系统会使用消费过程的位置作为默认供应区域。存在多个可用
-provider 时，如果消费过程和可供应同一产品流的 reference-output provider 处在同一 `model_id`，
-系统会先把候选范围收窄到这个同模型子集；如果没有同模型 provider，才回到更宽的区域供应组合。
-随后系统会在选定地理层级内按过程的年供应量或年产量分配份额，缺失或无效年量会使用默认
-正权重。只有 quantitative reference output 会被视为可供应该产品流的 provider；同 `flow_id` 的
-非 reference output 只作为诊断候选项记录。这个分配只改变上游供应者结构，不改变该输入交换的总
-需求量。
+贡献路径基于当前求解快照中的供应过程链接结果展开。对于产品输入交换，交换项本身可显式指定供应区域；如果没有显式位置，系统会使用消费过程所在位置作为默认供应区域。当同一产品流（及精确版本）存在多个合格供应过程时，默认链接策略按同一地方行政区、同一国家、同一区域、全球、其他的顺序选取首个非空地理层级，再在该层级内按各供应过程的年产量分配份额；缺失或无效年产量使用回退权重 `1.0`。所有合格供应过程在地理层级内按相同规则竞争，不按所属模型提前收窄。只有将该流设为定量参考输出的过程才具备供应资格；同流上的非参考副产品输出不会参与供应分配，仅记录在后端求解器的供应决策诊断制品中（不会显示在网页界面中）。这个分配只改变上游供应者结构，不改变该输入交换的总需求量。
 
 ## 与任务中心的关系
 
-部分分析任务会触发后台求解。出现等待时，请留意顶部工具条中的**任务中心**：
+部分分析任务会触发后台求解。出现等待时，请留意顶部工具条中的 **任务中心**{/*ui:pages.process.lca.taskCenter.title*/}：
 
-- 任务中心会把 **LCA 计算**、TIDAS 导入/导出和提交审核等后台任务放在同一个面板中。
-- 面板可按任务类型切换标签，并用进度条、状态标签和阶段信息说明当前进度；提交审核任务会显示排队、门禁运行、等待门禁、提交审核、已提交、阻断、过期、取消或异常等阶段。
-- 点击 **查看** 或 **详情** 可以检查结果 ID、快照 ID、任务 ID、失败原因和诊断信息；提交审核失败时，请先查看门禁原因、`review_submit_job_id` 和 worker job 诊断，再决定是否重试。
-- 如果同一个过程版本已经有提交审核门禁在运行，页面会提示稍后再试，避免重复创建后台任务。
-- 已完成任务可清除；失败或取消的任务需要先查看详情，再决定是否重新运行相关分析或提交审核。
+- **任务中心**{/*ui:pages.process.lca.taskCenter.title*/} 将 **LCA 计算**{/*ui:pages.process.lca.taskCenter.type.lca*/}、**TIDAS 导出**{/*ui:component.tidasPackage.taskCenter.kind.packageExport*/}、**TIDAS 导入**{/*ui:component.tidasPackage.taskCenter.kind.packageImport*/} 和 **数据产品**{/*ui:pages.dataProcessing.taskCenter.kind*/} 四类后台任务汇总在同一面板中。
+- 面板支持按任务类型筛选，并用进度条、状态标签和阶段信息展示当前进度。
+- 点击 **查看**{/*ui:pages.process.lca.taskCenter.view*/} 或 **详情**{/*ui:pages.process.lca.taskCenter.details*/} 可检查结果 ID、快照 ID、任务 ID、失败原因和诊断信息。
+- 已完成任务可通过 **清除已完成**{/*ui:pages.process.lca.taskCenter.clearFinished*/} 清理；失败任务建议先查看详情与诊断信息，再决定是否重新运行相关分析。
 
-如果您正在处理 TIDAS 数据包，也可以参考
-[TIDAS ZIP 导入、导出与任务中心](/zh/docs/user-guide/tidas-zip-workflows/) 中的任务中心说明。
+如果您正在处理 TIDAS 数据包，也可以参考 [TIDAS ZIP 导入、导出与任务中心](/zh/docs/user-guide/tidas-zip-workflows/) 中的任务中心说明。
 
 ## 什么时候不用这个工作区
 
@@ -207,3 +195,16 @@ provider 时，如果消费过程和可供应同一产品流的 reference-output
 - [LCIA 计算与结果查看](/zh/docs/user-guide/lcia/)
 - [数据审核](/zh/docs/user-guide/data-review/)
 - [权限与数据空间矩阵](/zh/docs/user-guide/permissions-and-data-scopes/)
+
+## 技术参考
+
+| 标识符 | 含义说明 | 用户可见位置 |
+| --- | --- | --- |
+| `public_plus_owner_draft` | 私有草稿分析范围标识，包含所有已发布开放数据与当前账号本人的草稿过程 | 过程分析接口请求参数与后端计算证据 |
+| `current_user` / `open_data` / `all_data` | 其余三个过程分析数据范围枚举值 | 过程分析接口请求参数与求解上下文 |
+| `data_product_manager` | 允许在数据处理工作区构建并发布计算包和结果集的角色标识 | 权限配置、数据处理操作日志与后台授权记录 |
+| `snapshot_id` / `result_id` | 求解快照与计算结果的唯一标识 | 分析结果元信息区与任务中心详情面板 |
+| `exchange.location` | 过程输入交换项上的显式供应区域字段 | 过程 TIDAS JSON 导出与后端供应链接诊断 |
+| `flow_id` | 流的唯一标识，用于按精确流版本匹配合格供应过程 | 求解快照构建日志与后端供应决策诊断 |
+| `model_id` | 过程所属生命周期模型的标识，用于后端诊断溯源（默认年产量加权策略不再优先按同模型过滤） | 后端求解器供应决策诊断与候选溯源字段 |
+| `rejected_non_reference_only` | 后端求解器诊断码，表示候选过程仅在非参考副产品输出中列出该流，而非定量参考输出 | 后端求解器供应决策诊断与矩阵就绪报告（不显示在网页界面中） |

@@ -1,19 +1,17 @@
 ---
 title: "Teamfunktionen"
+description: "Erklärt Team-Arbeitsbereiche auf der TianGong-LCA-Plattform, einschließlich Erstellen oder Beitreten, Einladungsablauf, Rollenberechtigungen und häufiger Fragen."
 ---
 
-Team-Arbeitsbereiche zentralisieren gemeinsame Datensätze, erzwingen Berechtigungen und erleichtern
-die Zusammenarbeit. Diese Seite erklärt, warum Teams wichtig sind, wie man einem beitritt oder eines
-gründet und was jede Rolle tun kann.
+Team-Arbeitsbereiche zentralisieren gemeinsame Datensätze, setzen rollenbasierte Berechtigungen durch und unterstützen die Zusammenarbeit im Team. Diese Seite erläutert den Zweck von Teams, das Erstellen oder Beitreten, den Einladungsablauf, die Berechtigungen je Rolle sowie häufige Fragen.
 
 ## Warum Teams nutzen?
 
 - **Zentralisierte Verwaltung**: Eigentümer überblicken Mitglieder, Datensätze und Prüfungsfortschritt an einem Ort.
-- **Berechtigungskontrolle**: Rollen zuweisen, damit nur autorisierte Personen Assets veröffentlichen oder entfernen können.
-- **Effiziente Zusammenarbeit**: Geteilte „Teamdaten" halten alle auf dem Stand der neuesten Versionen.
+- **Berechtigungskontrolle**: Durch die Rollenverteilung können nur autorisierte Personen Mitglieder verwalten oder Datensätze entfernen.
+- **Effiziente Zusammenarbeit**: Gemeinsam genutzte **Teamdaten**{/*ui:menu.tedata*/} halten alle Mitglieder auf dem Stand der neuesten Versionen und vermeiden doppelte Uploads.
 
-Öffnen Sie **Mein Team** in der Seitenleiste, um Ihren Arbeitsbereich zu sehen. Gehören Sie noch
-keinem Team an, werden Sie aufgefordert, eines zu erstellen oder beizutreten.
+Öffnen Sie **Mein Team**{/*ui:menu.account.team*/} in der Seitenleiste, um Ihren Arbeitsbereich aufzurufen. Gehören Sie noch keinem Team an, können Sie **Team erstellen**{/*ui:teams.modal.noTeam.create*/} oder **Team beitreten**{/*ui:teams.modal.noTeam.join*/} wählen.
 
 ![Einstieg Mein Team](/assets/docs/94247755/my-team.png)
 
@@ -21,28 +19,33 @@ keinem Team an, werden Sie aufgefordert, eines zu erstellen oder beizutreten.
 
 ### Team erstellen
 
-1. Klicken Sie auf **Team erstellen**.
-2. Geben Sie Name und Beschreibung an. **Teaminformationen veröffentlichen** ist standardmäßig deaktiviert; aktivieren Sie es nur, wenn andere den Team-Eigentümer per E-Mail kontaktieren können sollen.
-3. Um die Startseitenanzeige zu beantragen, aktivieren Sie **Antrag auf Anzeige auf der Startseite** und laden Sie helle und dunkle Team-Logos hoch. Empfohlen werden transparente PNG- oder SVG-Dateien, damit das Logo in verschiedenen Designs klar bleibt.
+1. Klicken Sie auf **Team erstellen**{/*ui:teams.modal.noTeam.create*/}.
+2. Geben Sie Name und Beschreibung an. **Öffentliche Teaminformationen**{/*ui:pages.team.info.public*/} ist standardmäßig deaktiviert; aktivieren Sie diese Option nur, wenn andere Personen die Teamleitung per E-Mail kontaktieren dürfen.
+3. Um die Startseitendarstellung zu beantragen, aktivieren Sie **Darstellung auf der Startseite beantragen**{/*ui:pages.team.info.showInHome*/} und laden Sie helle und dunkle Team-Logos hoch. Empfohlen werden transparente PNG- oder SVG-Dateien, damit das Logo in beiden Designs klar bleibt.
 4. Bestätigen Sie, um Team-Eigentümer zu werden.
 
 ![Ablauf der Teamerstellung](/assets/docs/cbe70691/create-team.png)
 
 ### Team beitreten
 
-1. Nutzen Sie **Team beitreten**, um bestehende Teams zu suchen und Kontaktinformationen einzusehen.
+1. Nutzen Sie **Team beitreten**{/*ui:teams.modal.noTeam.join*/}, um bestehende Teams zu suchen und Kontaktinformationen einzusehen.
 2. Wenden Sie sich an den Eigentümer oder Administrator, um eine Einladung zu erbitten.
-3. Die Mitgliedschaft erfolgt nur auf Einladung; Selbstregistrierung wird nicht unterstützt.
+3. Die Mitgliedschaft erfolgt ausschließlich auf Einladung; eine Selbstregistrierung wird nicht unterstützt.
 
 ![Teamsuche zum Beitreten](/assets/docs/95c64ae3/join-team.png)
 
-## Einladungs-Workflow
+## Einladungsablauf
 
 1. **Einladung senden**: Eigentümer oder Administratoren suchen einen Benutzernamen und senden eine Einladung.
+
    ![Einladung senden](/assets/docs/b0f5ddb5/add-member.png) ![Detail der Einladungs-E-Mail](/assets/docs/1f7d08c6/team-member-email.png)
-2. **Benachrichtigung erhalten**: Eingeladene Nutzer sehen ein Badge im Benachrichtigungszentrum; das Annehmen fügt sie dem Team hinzu.
+
+2. **Benachrichtigung erhalten**: Eingeladene Benutzer sehen einen Hinweis im Benachrichtigungszentrum; durch Annehmen der Einladung treten sie dem Team bei.
+
    ![Einladungs-Benachrichtigung](/assets/docs/fc1cc877/team-invitation.png)
-3. **Zusammenarbeiten**: Neue Mitglieder erhalten Zugriff auf Teamdaten und können über „Meine Daten → Zum Team beitragen" beitragen.
+
+3. **Zusammenarbeiten**: Neue Mitglieder erhalten Zugriff auf Teamdaten und können Aktualisierungen aus **Meine Daten**{/*ui:menu.mydata*/} über **Dem Team Daten zur Verfügung stellen**{/*ui:pages.button.contribute*/} teilen.
+
    ![Teamdaten-Ansicht](/assets/docs/cc528959/team-member-data.png)
 
 ## Berechtigungsmatrix und häufige Aktionen
@@ -58,9 +61,22 @@ keinem Team an, werden Sie aufgefordert, eines zu erstellen oder beizutreten.
 
 ### Praktische Hinweise
 
-- Befördern Sie vertrauenswürdige Mitwirkende zu Administratoren, um Onboarding-Aufgaben zu verteilen.
-- Teilen Sie nach der Bearbeitung in „Meine Daten" Updates über **Zum Team beitragen** mit Kollegen.
-- Sie finden die richtige Schaltfläche nicht? Sehen Sie sich die Steuerelemente in der [Übersicht der Kernfunktionen](/de/docs/user-guide/key-functions-introduction/#zusammenarbeitsaktionen) an.
+- **Rollenverwaltung**: Standardmäßig kann nur der Eigentümer Rollen verwalten. Um Einladungs- und Verwaltungsaufgaben zu verteilen, können Sie vertrauenswürdige Mitwirkende zu Administratoren ernennen.
+- **Daten teilen**: Teilen Sie nach der Bearbeitung in **Meine Daten**{/*ui:menu.mydata*/} Aktualisierungen über **Dem Team Daten zur Verfügung stellen**{/*ui:pages.button.contribute*/} mit dem Team.
+- **Steuerelemente nachschlagen**: Die Position und Funktion der Schaltflächen zum Einladen, Entfernen und Teilen finden Sie in der [Übersicht der Kernfunktionen](/de/docs/user-guide/key-functions-introduction/#zusammenarbeitsaktionen).
 
-Eine gemeinsame Übersicht über Datenräume, Teamrollen, Prüfrollen und Systemrollen finden Sie unter
-[Berechtigungen und Datenräume](/de/docs/user-guide/permissions-and-data-scopes/).
+## Häufige Fragen
+
+- **Warum fehlen bei geteilten Prozessen manchmal die Einheiten?**
+
+  Einheiteninformationen stammen aus der Flusseigenschaft und der Einheitengruppe des jeweils referenzierten Flusses. Wenn nur der Prozess, nicht aber die zugehörigen Flüsse und Einheitengruppen geteilt wurden, fehlen die Einheiten im Teamraum oder lassen sich nicht umrechnen. Stellen Sie daher zuerst sicher, dass die zugrunde liegenden Flüsse und Einheitengruppen geteilt sind, bevor Sie Prozesse oder Modelle ins Team einbringen.
+
+- **Warum hat ein Teammitglied keine Einladung erhalten?**
+
+  Bitten Sie die Person, das Benachrichtigungszentrum oben rechts zu prüfen. Erscheint dort nichts, überprüfen Sie, ob das Konto existiert, und senden Sie die Einladung erneut.
+
+- **Warum lassen sich Datensätze in Teamdaten nicht direkt bearbeiten?**
+
+  **Teamdaten**{/*ui:menu.tedata*/} sind schreibgeschützt, um gleichzeitige Bearbeitungskonflikte zu vermeiden. Kopieren Sie den Datensatz in **Meine Daten**{/*ui:menu.mydata*/}, bearbeiten Sie ihn dort und stellen Sie die aktualisierte Fassung anschließend über **Dem Team Daten zur Verfügung stellen**{/*ui:pages.button.contribute*/} wieder dem Team zur Verfügung.
+
+Eine gemeinsame Übersicht über Datenräume, Teamrollen, Prüfrollen und Systemrollen finden Sie unter [Berechtigungen und Datenräume](/de/docs/user-guide/permissions-and-data-scopes/).

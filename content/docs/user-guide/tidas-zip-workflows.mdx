@@ -3,23 +3,19 @@ title: "TIDAS ZIP 导入、导出与任务中心"
 description: "说明顶部全局入口中的 TIDAS ZIP 导入、导出，以及任务中心中的异步任务处理方式。"
 ---
 
-平台当前提供了面向终端用户的 TIDAS ZIP 数据包工作流。相关入口都位于顶部全局工具条，而不
-是在某一个数据列表页内部。
+平台提供面向终端用户的 TIDAS ZIP 数据包工作流。相关入口都位于顶部全局工具条，而不是在某一个数据列表页内部。
 
-如果您只需要接口方式，请阅读 [TIDAS 数据包导入 API](/zh/docs/openapi/tidas-package-import/)。
-本文主要说明网页端的交互流程。
+如果您只需要接口方式，请阅读 [TIDAS 数据包导入 API](/zh/docs/openapi/tidas-package-import/)。本文主要说明网页端的交互流程。
 
-需要在上传前从 EcoSpold、openLCA、SimaPro 或 ILCD/eILCD 准备并校验 TIDAS 包时，请使用已发布
-的 Rust [`tidas` 0.2.1 命令行工具](/zh/docs/integration/tidas/installation/)。它是独立的本地包工具，
-不是网页端或 `tiangong-lca` 平台客户端的别名。
+需要在上传前从 EcoSpold、openLCA、SimaPro 或 ILCD/eILCD 准备并校验 TIDAS 包时，请使用已发布的 Rust [`tidas` 0.2.1 命令行工具](/zh/docs/integration/tidas/installation/)。它是独立的本地包工具，不是网页端或 `tiangong-lca` 平台客户端的别名。
 
 ## 入口位置
 
 顶部工具条中与数据包相关的三个入口分别是：
 
-- **导入 TIDAS ZIP 数据包**
-- **导出 TIDAS ZIP 数据包**
-- **任务中心**
+- **导入 TIDAS ZIP 数据包**{/*ui:component.tidasPackage.import.tooltip*/}
+- **导出 TIDAS ZIP 数据包**{/*ui:component.tidasPackage.export.tooltip*/}
+- **任务中心**{/*ui:pages.process.lca.taskCenter.title*/}
 
 建议先了解 [按键功能介绍](/zh/docs/user-guide/key-functions-introduction/) 中的顶部控件地图，再回来执行具体操作。
 
@@ -28,7 +24,7 @@ description: "说明顶部全局入口中的 TIDAS ZIP 导入、导出，以及�
 ### 适用场景
 
 - 将外部整理好的 TIDAS 数据包整体导入当前系统
-- 批量迁移流程、模型、流及其依赖对象
+- 批量迁移过程、模型、流及其依赖对象
 - 对接其他支持 TIDAS 结构的工具链
 
 ### 基本规则
@@ -41,9 +37,9 @@ description: "说明顶部全局入口中的 TIDAS ZIP 导入、导出，以及�
 
 ### 导入步骤
 
-1. 点击顶部工具条中的**导入 TIDAS ZIP 数据包**。
+1. 点击顶部工具条中的 **导入 TIDAS ZIP 数据包**{/*ui:component.tidasPackage.import.tooltip*/}。
 2. 在弹窗中拖拽或选择一个 `.zip` 文件。
-3. 点击**导入**。
+3. 点击 **导入**{/*ui:component.tidasPackage.import.confirm*/}。
 4. 等待系统完成校验并返回结果。
 
 ![导入 TIDAS ZIP 数据包弹窗](/assets/docs/7a1e01b2/tidas-zip-import-modal.png)
@@ -58,13 +54,11 @@ description: "说明顶部全局入口中的 TIDAS ZIP 导入、导出，以及�
 
 #### 成功但跳过部分开放数据
 
-如果 ZIP 中包含不应重复导入的开放数据，系统会提示“部分开放数据已跳过”。这通常表示导入
-已完成，但系统没有重复写入已有开放数据。
+如果 ZIP 中包含不应重复导入的开放数据，系统会提示“部分开放数据已跳过”。这通常表示导入已完成，但系统没有重复写入已有开放数据。
 
 #### 因校验问题被阻止
 
-如果结构、引用或字段完整性存在问题，系统会弹出校验问题提示，阻止导入继续进行。
-常见原因包括 schema 不匹配、引用缺失、eILCD/ILCD XML 不符合随包 schema，或 CAS 号校验位错误。
+如果结构、引用或字段完整性存在问题，系统会弹出校验问题提示，阻止导入继续进行。常见原因包括 schema 不匹配、引用缺失、eILCD/ILCD XML 不符合随包 schema，或 CAS 号校验位错误。
 
 #### 因冲突被拒绝
 
@@ -82,8 +76,7 @@ description: "说明顶部全局入口中的 TIDAS ZIP 导入、导出，以及�
 
 ### 使用 `tidas` 从外部格式准备 ZIP
 
-`tidas import` 支持 EcoSpold1、EcoSpold2、SimaPro CSV、openLCA JSON-LD、openLCA process
-XLSX 和 ILCD/eILCD 输入。下面的流程会生成 TIDAS 包目录并执行原生校验：
+`tidas import` 支持 EcoSpold1、EcoSpold2、SimaPro CSV、openLCA JSON-LD、openLCA process XLSX 和 ILCD/eILCD 输入。下面的流程会生成 TIDAS 包目录并执行原生校验：
 
 ```bash
 tidas import ./source-package.zip \
@@ -98,8 +91,7 @@ tidas validate ./prepared/tidas \
   --format json
 ```
 
-导入命令会自动检测受支持的来源格式；输入有歧义时可用 `--from-format` 明确指定。`.zolca`
-文件会被拒绝，请先从 openLCA 导出为支持的交换格式。
+导入命令会自动检测受支持的来源格式；输入有歧义时可用 `--from-format` 明确指定。`.zolca` 文件会被拒绝，请先从 openLCA 导出为支持的交换格式。
 
 准备上传文件时，应让 TIDAS 包内容位于 ZIP 根目录。Linux/macOS 示例：
 
@@ -113,28 +105,26 @@ Windows PowerShell 示例：
 Compress-Archive -Path .\prepared\tidas\* -DestinationPath .\prepared-tidas.zip
 ```
 
-随后在网页端选择 `prepared-tidas.zip`。压缩前请先确认 `tidas validate` 返回退出码 `0`；
-退出码 `2` 表示命令已完成但发现数据问题，不应忽略。
+随后在网页端选择 `prepared-tidas.zip`。打包前请先确认 `tidas validate` 返回退出码 `0`。如果返回退出码 `2`，说明命令已执行完成但检测到数据问题，请检查 `validation-issues.jsonl` 和 `issues.jsonl`，修复报错字段或缺失引用后重新运行 `tidas validate`，直至返回退出码 `0`。
 
 导入前还建议检查 `tidas` 生成的报告与审查文件：
 
 - EcoSpold1 / EcoSpold2 转换会尽量保留来源过程、流、交换编号、分类、地理位置、CAS 号和数值文本；无法安全写入正式字段的来源信息会保存在 TIDAS import trace 中。
 - openLCA JSON-LD 转换会把可解析的 `defaultProvider` 关系生成候选生命周期模型，并把无法直接映射的来源元数据保留为 trace，便于后续人工核对。
-- 对于 openLCA / USLCI 中按 `Occupation, ...` 或 `Transformation, from|to ...` 命名的土地利用流，`tidas import` 会写成 `Land use` 下的 elementary flow，而不是产品流占位分类；原始来源类型和分类仍会保存在 trace 中，便于审查。
+- 对于 openLCA / USLCI 中按 `Occupation, ...` 或 `Transformation, from|to ...` 命名的土地利用流，`tidas import` 会将其写入 `Land use` 下的基本流，而不是产品流占位分类。原始来源类型和分类仍会保留在 trace 中，便于人工审查。
 - openLCA JSON-LD 交换量会按每个流的参考流属性基准单位进行换算；原始数量和单位会保留在来源信息中。若 `import-report.json` 或 `issues.jsonl` 提示存在无法换算的交换量，请先核对来源单位组、流属性和参考单位，再决定是否导入。
 - 默认会写出 `process-bundles/<process_uuid>/` 子目录，便于下游按单个过程处理依赖对象；如不需要，可在导入命令中加入 `--no-process-bundles`。
 - 专家审查用 mapping CSV 默认不会生成。需要逐字段复核时，使用 `--write-mapping`；成功后会生成 `mapping.csv.gz`，用于检查正式字段、trace-only 字段、占位字段和生成字段。
 - `import-report.json` 是导入操作报告，`issues.jsonl` 是完整问题流。请把它们和可选的 `mapping.csv.gz` 一起检查，不要只看终端摘要。
 - 若报告中出现 schema、引用、CAS 或分类问题，应先回到来源数据或转换配置中修正，再重新生成 ZIP。
 
-如果您需要做自动化导入、重复执行或更细粒度的错误处理，建议改用
-[TIDAS 数据包导入 API](/zh/docs/openapi/tidas-package-import/)。
+如果您需要做自动化导入、重复执行或更细粒度的错误处理，建议改用 [TIDAS 数据包导入 API](/zh/docs/openapi/tidas-package-import/)。
 
 ## 导出 TIDAS ZIP 数据包
 
 ### 基本行为
 
-导出操作不是即时下载，而是会先创建一个后台导出任务。文件准备完成后，再到任务中心下载。
+导出操作不是即时下载，而是会先创建一个后台导出任务。文件准备完成后，再到 **任务中心**{/*ui:pages.process.lca.taskCenter.title*/} 下载。
 
 ### 可选范围
 
@@ -142,15 +132,15 @@ Compress-Archive -Path .\prepared\tidas\* -DestinationPath .\prepared-tidas.zip
 
 | 角色范围 | 可选项 |
 | --- | --- |
-| 普通用户 | 当前用户数据 |
-| 系统管理员 / 系统所有者 | 当前用户数据、开放数据、当前用户数据 + 开放数据 |
+| 普通用户 | **当前用户数据**{/*ui:component.tidasPackage.scope.currentUser*/} |
+| 系统管理员 / 系统所有者 | **当前用户数据**{/*ui:component.tidasPackage.scope.currentUser*/}、**开放数据**{/*ui:component.tidasPackage.scope.openData*/}、**当前用户数据 + 开放数据**{/*ui:component.tidasPackage.scope.currentUserAndOpenData*/} |
 
 ### 导出步骤
 
-1. 点击顶部工具条中的**导出 TIDAS ZIP 数据包**。
+1. 点击顶部工具条中的 **导出 TIDAS ZIP 数据包**{/*ui:component.tidasPackage.export.tooltip*/}。
 2. 选择导出范围。
-3. 点击**导出**。
-4. 系统提示任务已提交后，转到**任务中心**等待完成。
+3. 点击 **导出**{/*ui:component.tidasPackage.export.confirm*/}。
+4. 系统提示任务已提交后，转到 **任务中心**{/*ui:pages.process.lca.taskCenter.title*/} 等待完成。
 
 ![导出 TIDAS ZIP 数据包弹窗](/assets/docs/37198c14/tidas-zip-export-modal.png)
 
@@ -158,43 +148,42 @@ Compress-Archive -Path .\prepared\tidas\* -DestinationPath .\prepared-tidas.zip
 
 ### 什么时候去任务中心
 
-提交导出后，系统不会立即返回 ZIP 文件，而是提示您到任务中心查看进度并下载结果。不要在导出
-弹窗里反复重复提交。
+提交导出后，系统不会立即返回 ZIP 文件，而是提示您到 **任务中心**{/*ui:pages.process.lca.taskCenter.title*/} 查看进度并下载结果。不要在导出弹窗里反复提交。
 
 ## 任务中心
 
 ### 任务中心会显示什么
 
-任务中心是顶部工具条中的全局后台任务面板，目前会汇总多类任务：
+**任务中心**{/*ui:pages.process.lca.taskCenter.title*/} 是顶部工具条中的全局后台任务面板，汇总以下四类任务：
 
-- **LCA** 任务
-- **TIDAS 导出**任务
-- **TIDAS 导入**任务
-- **提交审核**任务
+- **LCA**{/*ui:component.tidasPackage.taskCenter.kind.lca*/} 任务
+- **TIDAS 导出**{/*ui:component.tidasPackage.taskCenter.kind.packageExport*/} 任务
+- **TIDAS 导入**{/*ui:component.tidasPackage.taskCenter.kind.packageImport*/} 任务
+- **数据产品**{/*ui:pages.dataProcessing.taskCenter.kind*/} 任务
 
 导入弹窗仍会返回当前操作结果；当导入进入后台任务流时，任务中心会显示导入任务的校验、导入和报告阶段。
 
 ### 常见操作
 
-在任务中心中，您通常可以执行：
+在 **任务中心**{/*ui:pages.process.lca.taskCenter.title*/} 中，您通常可以执行：
 
-- **清除已完成**：清空已经完成的任务记录
-- **下载**：仅对已完成的 TIDAS 导出任务显示
-- **详情**：查看任务 ID、结果 ID、时间戳、文件名等元数据
-- **诊断信息**：查看失败原因、后端任务 ID 或请求上下文
-- **查看**：打开任务详情，确认进度、阶段和可执行动作
+- **清除已完成**{/*ui:pages.process.lca.taskCenter.clearFinished*/}：清空已经完成的任务记录
+- **下载**{/*ui:component.tidasPackage.taskCenter.download*/}：仅对已完成的 TIDAS 导出任务显示
+- **详情**{/*ui:pages.process.lca.taskCenter.details*/}：查看任务 ID、结果 ID、时间戳、文件名等元数据
+- **诊断信息**{/*ui:pages.process.lca.taskCenter.diagnostics*/}：查看失败原因、后端任务 ID 或请求上下文
+- **查看**{/*ui:pages.process.lca.taskCenter.view*/}：打开任务详情，确认进度、阶段和可执行动作
 
 ### 导出失败时要看什么
 
 如果导出失败，先看任务详情和错误说明。一个常见场景是：
 
-- 导出包体积过大，超出当前环境的大文件上传限制
+- 导出包体积过大，后端将生成的导出 ZIP 上传至对象存储时触发 HTTP 413，超出当前环境的存储上传限制。此时任务中心会显示：“导出包过大，当前对象存储上传限制已拒绝该文件。请缩小导出范围，或联系管理员启用大文件上传支持。”
 
 此时应优先尝试：
 
 - 缩小导出范围
 - 分批导出
-- 联系系统管理员确认是否允许大文件上传
+- 联系系统管理员确认是否启用大文件上传支持
 
 ## 什么时候使用网页端，什么时候使用 API
 

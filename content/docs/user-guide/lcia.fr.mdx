@@ -1,47 +1,42 @@
 ---
-title: "Calcul LCIA et résultats"
+title: "Calcul d'ÉICV et résultats"
+description: "Présente la consultation des résultats d'ÉICV au niveau processus et modèle dans TianGong LCA, la vérification des paquets de calcul et publications, les limites d'affichage de la couverture et le dépannage de la liaison fournisseurs."
 ---
 
-Cette page couvre les deux modèles d'usage LCIA courants dans TianGong LCA :
+Cette page couvre les deux usages courants de l'évaluation de l'impact du cycle de vie (ÉICV, en anglais LCIA) dans TianGong LCA :
 
-- Consulter les résultats LCIA directement dans un **processus** ou un **modèle**
-- Passer à l'[Espace d'analyse de processus](/fr/docs/user-guide/process-analysis/) dédié lorsqu'il faut comparer,
-  grouper ou analyser les chemins de contribution
+- Consulter les **Résultats d’ÉICV**{/*ui:pages.process.view.lciaresults*/} directement dans un **processus** ou un **modèle**
+- Passer à l'[Espace d'analyse de processus](/fr/docs/user-guide/process-analysis/) dédié lorsqu'il faut comparer, grouper ou analyser les chemins de contribution
 
-## Ce que signifie LCIA ici
+## Ce que signifie l'ÉICV ici
 
-La LCIA convertit les résultats d'inventaire de cycle de vie en résultats par catégorie d'impact,
-comme le changement climatique, l'acidification ou l'appauvrissement de l'ozone.
+L'ÉICV convertit les résultats d'inventaire du cycle de vie (ICV) en résultats par catégorie d'impact, comme le changement climatique, l'acidification ou l'appauvrissement de la couche d'ozone.
 
 La plateforme prend actuellement en charge :
 
-- Les résultats LCIA **au niveau processus**
-- Les résultats LCIA **au niveau modèle**
+- Les résultats d'ÉICV **au niveau processus**
+- Les résultats d'ÉICV **au niveau modèle**
 
-Les deux servent à l'inspection directe. Pour la comparaison entre processus ou le suivi de chemins,
-utilisez l'espace d'analyse séparé.
+Les deux servent à l'inspection directe. Pour la comparaison entre processus ou le suivi de chemins, utilisez l'espace d'analyse séparé.
 
-## Avant de lancer la LCIA
+## Avant de lancer l'ÉICV
 
 Vérifiez d'abord :
 
 - Le processus ou le modèle dispose d'une modélisation entrées/sorties complète
 - Un flux de référence ou une unité fonctionnelle est correctement défini
-- Vous réutilisez autant que possible les propriétés de flux, groupes d'unités et flux élémentaires
-  standard de la plateforme
-- La méthode d'impact choisie contient effectivement des facteurs de caractérisation correspondants
+- Vous réutilisez autant que possible les propriétés de flux, groupes d'unités et flux élémentaires standard de la plateforme
+- La méthode d'impact choisie contient des facteurs de caractérisation correspondants
 
-Un usage intensif d'unités personnalisées, de propriétés de flux personnalisées ou de flux
-élémentaires non standard peut entraîner des résultats manquants ou des ordres de grandeur erronés.
+Un usage intensif d'unités personnalisées, de propriétés de flux personnalisées ou de flux élémentaires non standard peut entraîner des résultats manquants ou des ordres de grandeur erronés.
 
-## LCIA au niveau processus
+## ÉICV au niveau processus
 
 ### Point d'entrée (niveau processus)
 
-Ouvrez un processus dans **Mes données → Processus** et utilisez la zone de résultats LCIA de
-l'éditeur ou de la visionneuse de processus.
+Ouvrez un processus dans **Mes données**{/*ui:menu.mydata*/} → **Processus**{/*ui:menu.mydata.processes*/} et utilisez la zone **Résultats d’ÉICV**{/*ui:pages.process.view.lciaresults*/} de l'éditeur ou de la visionneuse de processus.
 
-![Panneau de résultats LCIA](/assets/docs/3ef80253/lcia-calculation.png)
+![Panneau de résultats d'ÉICV](/assets/docs/3ef80253/lcia-calculation.png)
 
 ### Cas d'usage idéaux (niveau processus)
 
@@ -51,35 +46,24 @@ l'éditeur ou de la visionneuse de processus.
 
 ### Limitation importante
 
-La LCIA au niveau processus reflète principalement les impacts de flux élémentaires associés à ce
-processus.
+L'ÉICV au niveau processus reflète principalement les impacts des flux élémentaires associés à ce processus.
 
 Cela signifie :
 
 - Elle est utile **pour un processus à la fois**
 - Elle ne correspond pas au total d'un système de produits complet
 - Elle ne remplace ni la comparaison multi-processus ni l'analyse des chemins de contribution
-- Lorsque vous consultez la LCIA de processus dans le périmètre **Données ouvertes**, la page
-  privilégie les ensembles de résultats LCIA publiés. Ces ensembles sont générés, prévisualisés et
-  publiés depuis l'espace **Traitement des données** par les utilisateurs `data_product_manager`,
-  et n'incluent que les entrées satisfaisant les règles d'éligibilité à l'état publié. Si l'ensemble
-  de résultats associé n'est pas publié, est vide ou temporairement indisponible, la page affiche
-  l'état vide ou indisponible correspondant.
-- Si le processus possède une release Model / Result courante, la visionneuse peut aussi afficher
-  version de release, état de relecture, contrôles de validation, hachages de manifeste et ZIPs
-  téléchargeables. Lors du téléchargement du Calculation Bundle ou d'un artefact associé, la page
-  actualise d'abord les liens sécurisés et vérifie la taille en octets ainsi que le SHA-256 avant
-  l'enregistrement ; des liens expirés ou des métadonnées d'artefact modifiées déclenchent une
-  demande d'actualisation des liens sécurisés ou de rechargement. Les anciens résultats uniquement
-  LCIA restent séparés ; ils ne sont pas automatiquement équivalents à un Calculation Bundle ou à une
-  release model-result.
+- Lorsque vous consultez l'ÉICV de processus dans le périmètre **Données ouvertes**{/*ui:menu.tgdata*/}, la page privilégie les ensembles de résultats d'ÉICV publiés. Ces ensembles sont générés, prévisualisés et publiés depuis l'espace **Traitement des données**{/*ui:menu.dataProcessing*/} par les gestionnaires de produits de données, et n'incluent que les entrées satisfaisant les règles d'admissibilité à l'état publié. Si l'ensemble de résultats associé n'est pas publié, est vide ou est temporairement indisponible, la page affiche l'état vide ou indisponible correspondant.
+- Si le processus dispose d'une publication modèle/résultat courante, l'onglet **Releases**{/*ui:pages.process.view.releases*/} de la visionneuse présente les métadonnées publiées et les téléchargements vérifiés :
+  - **Métadonnées publiées** : version publiée, état de vérification par relecture, contrôles de validation, empreintes de manifeste et archives ZIP téléchargeables.
+  - **Vérification au téléchargement** : lors du téléchargement d'un paquet de calcul ou d'un artefact associé, la page actualise les liens sécurisés et vérifie la taille en octets ainsi que l'empreinte SHA-256 avant l'enregistrement ; des liens expirés ou des métadonnées modifiées déclenchent une demande d'actualisation ou de rechargement.
+  - **Distinction avec les anciens résultats** : les anciens résultats uniquement ÉICV restent séparés et ne sont pas automatiquement équivalents à un paquet de calcul ou à une publication de résultats modèle.
 
-## LCIA au niveau modèle
+## ÉICV au niveau modèle
 
 ### Point d'entrée (niveau modèle)
 
-Ouvrez un modèle dans **Mes données → Modèles** et utilisez la zone de résultats LCIA de l'espace
-de résultats du modèle.
+Ouvrez un modèle dans **Mes données**{/*ui:menu.mydata*/} → **Modèles**{/*ui:menu.mydata.models*/} et utilisez la zone **Résultats d’ÉICV**{/*ui:pages.process.view.lciaresults*/} de l'espace de résultats du modèle.
 
 ### Cas d'usage idéaux (niveau modèle)
 
@@ -87,25 +71,25 @@ de résultats du modèle.
 - Comparer des configurations de modèles alternatives
 - Vérifier qu'un modèle résolu se comporte comme prévu
 
-### Comparaison avec la LCIA processus
+### Comparaison avec l'ÉICV processus
 
 | Scénario | Meilleur point d'entrée |
 | --- | --- |
-| Inspecter un processus | LCIA niveau processus |
-| Inspecter le système complet | LCIA niveau modèle |
+| Inspecter un processus | ÉICV au niveau processus |
+| Inspecter le système complet | ÉICV au niveau modèle |
 | Comparer plusieurs processus | [Espace d'analyse de processus](/fr/docs/user-guide/process-analysis/) |
 | Tracer les chemins de contribution | [Espace d'analyse de processus](/fr/docs/user-guide/process-analysis/) |
 
 ## Quand passer à l'analyse de processus
 
-Si votre tâche correspond à l'un des cas suivants, le panneau de résultats LCIA ne suffit plus :
+Si votre tâche correspond à l'un des cas suivants, le panneau de résultats d'ÉICV ne suffit plus :
 
 - **Comparaison d'impacts** entre plusieurs processus
 - Analyse **groupée** par localisation, classification, type de jeu de données ou équipe
 - Exploration des **chemins de contribution** depuis un processus racine
-- Bascule entre **Données de l'utilisateur courant**, **Données ouvertes** et **Toutes les données**
+- Bascule entre **Données publiques + mes brouillons**{/*ui:pages.process.lca.page.dataScope.option.publicPlusOwnerDraft*/}, **Données de l’utilisateur actuel**{/*ui:pages.process.lca.page.dataScope.option.currentUser*/}, **Données ouvertes**{/*ui:pages.process.lca.page.dataScope.option.openData*/} et **Toutes les données**{/*ui:pages.process.lca.page.dataScope.option.allData*/}
 
-Dans ces cas, rendez-vous directement à l'[Espace d'analyse de processus](/fr/docs/user-guide/process-analysis/).
+Dans ces cas, rendez-vous directement dans l'[Espace d'analyse de processus](/fr/docs/user-guide/process-analysis/).
 
 ## Dépannage
 
@@ -115,16 +99,9 @@ Vérifiez :
 
 - Si les flux sont liés aux propriétés de flux standard correctes
 - Si les conversions d'unités sont valides
-- Si la méthode d'impact choisie contient des facteurs correspondants
+- Si la méthode d'impact choisie contient des facteurs de caractérisation correspondants
 
-Le panneau de résultats vérifie aussi le paquet de méthodes LCIA, les preuves d'instantané du solveur
-et la couverture des facteurs de caractérisation. Un facteur manquant est affiché comme une
-couverture incomplète, pas comme un impact nul. Si le hachage du paquet de méthodes, l'instantané
-source, l'identité de méthode ou la version de preuve ne correspond pas, la page affiche un avis de
-donnée non fiable ou d'écart de source au lieu de continuer à afficher un résultat numérique. Lorsque
-des preuves de lacune apparaissent, vérifiez d'abord le flux, la direction et la méthode d'impact
-manquants avant d'ajouter des correspondances de flux élémentaires ou de changer de périmètre
-d'analyse.
+Le panneau de résultats vérifie l'empreinte du paquet de méthodes d'ÉICV, l'instantané source, les identités de méthodes et la version des preuves de calcul ; en cas d'écart, la page affiche un avis d'échec ou d'écart de source au lieu de présenter des résultats numériques non fiables. Les facteurs de caractérisation manquants ne sont jamais traités comme un impact nul et sont enregistrés dans les preuves de calcul et artefacts de lacunes côté backend ; toutefois, l'interface web n'affiche volontairement ni bannière de couverture incomplète, ni compteur de lacunes, ni avertissement de remplacement dans la vue de résultats. Pour examiner les flux élémentaires, directions et méthodes sans correspondance, téléchargez et consultez le JSON des preuves de calcul ou les artefacts de couverture backend avant d'ajouter des correspondances de flux ou de modifier le périmètre d'analyse.
 
 ### Pourquoi les ordres de grandeur semblent-ils erronés ?
 
@@ -133,27 +110,25 @@ Causes fréquentes :
 - Conversion d'unités incorrecte
 - Groupes d'unités ou propriétés de flux personnalisés non alignés sur les valeurs par défaut de la plateforme
 - Flux de référence ou unité fonctionnelle incorrects
-- Un échange d'entrée de produit dont `exchange.location` pointe vers une autre région
-  d'approvisionnement, ou un volume annuel d'approvisionnement / production qui modifie les parts
-  de fournisseurs
-- Si le processus consommateur et un fournisseur éligible de sortie de référence pour le flux de
-  produit partagent le même `model_id`, le système utilise d'abord ce sous-ensemble de fournisseurs
-  du même modèle avant la sélection du niveau géographique et la pondération par volume annuel. Des
-  fournisseurs d'un autre modèle n'entrent pas dans le mix d'approvisionnement de cette entrée au
-  seul motif qu'ils sont géographiquement plus proches ou d'un volume annuel supérieur
-- Un volume annuel manquant, invalide ou non positif reçoit une pondération positive par défaut.
-  Lors de l'analyse, consultez la couverture de l'instantané et les diagnostics de liaison des
-  fournisseurs pour les compteurs de repli et les sources des régions d'approvisionnement
-- La liaison automatique des fournisseurs ne traite comme fournisseur éligible pour ce flux de
-  produit qu'une sortie de référence quantitative. Les sorties non-référence de même `flow_id` ne
-  sont enregistrées qu'à titre de candidats de diagnostic et n'entrent pas automatiquement dans le
-  mix. Si les diagnostics signalent `rejected_non_reference_only`, réparez la sortie de référence,
-  ajoutez des données de fournisseur ou modélisez explicitement le processus de marché /
-  coproduit avant de recalculer.
+- La localisation d'un échange d'entrée de produit pointe vers une autre région d'approvisionnement, ou le volume de production annuel modifie les parts réparties entre plusieurs fournisseurs admissibles. Avec la stratégie par défaut de mix d'approvisionnement régional implicite, le solveur choisit d'abord le premier niveau géographique non vide puis normalise les parts selon le volume de production annuel au sein de ce niveau ; les fournisseurs admissibles issus du même modèle ou d'autres modèles concourent selon les mêmes règles de niveau géographique et de volume de production annuel.
+- Un volume de production annuel manquant, invalide ou non positif reçoit un poids de repli positif (`1,0`) dans le niveau géographique retenu. Les diagnostics de liaison des fournisseurs (sources de région d'approvisionnement et compteurs de repli) sont générés uniquement dans les diagnostics backend du Worker lors de la construction d'instantané et ne s'affichent pas dans le panneau web.
+- La liaison automatique des fournisseurs n'accepte comme fournisseur admissible que les processus exposant la version exacte du flux comme référence quantitative de signe opposé. Les processus qui ne listent ce flux qu'en tant que coproduit non-référence n'entrent pas automatiquement dans le mix d'approvisionnement et sont signalés comme candidats rejetés uniquement dans les diagnostics backend du Worker. Lorsque ces diagnostics indiquent que seuls des candidats non-référence ont été trouvés, corrigez la référence quantitative, ajoutez des données fournisseurs admissibles ou modélisez explicitement le processus de marché ou de coproduit avant de recalculer.
 
-Consultez [Liaison d'approvisionnement et mécanisme de marché](/fr/docs/database/supply-markets/) pour l'ordre complet de routage du mix régional implicite, les diagnostics et les cas nécessitant une modélisation explicite ; [Données générées et artefacts de publication](/fr/docs/database/generated-data/) pour les Calculation Bundles, les artefacts `U(P)/R(P)/M(P)` et les limites de relecture ; et [Conventions de modélisation et de calcul](/fr/docs/database/modeling/) pour les règles d'allocation et de calcul matriciel.
+Pour approfondir ces règles et conventions :
+
+- [Liaison d'approvisionnement et mécanisme de marché](/fr/docs/database/supply-markets/) : ordre complet de routage du mix d'approvisionnement régional implicite, diagnostics backend et critères de modélisation explicite.
+- [Données générées et artefacts de publication](/fr/docs/database/generated-data/) : paquets de calcul, artefacts `U(P)/R(P)/M(P)` et limites de vérification par relecture.
+- [Conventions de modélisation et de calcul](/fr/docs/database/modeling/) : règles d'allocation multi-produits et de calcul matriciel.
 
 ### Pourquoi utiliser plutôt l'analyse de processus ?
 
-Si vous avez dépassé la lecture d'un résultat unique et avez besoin de comparaison, de groupement
-ou de suivi, poursuivez avec l'[Espace d'analyse de processus](/fr/docs/user-guide/process-analysis/).
+Si vous avez dépassé la lecture d'un résultat unique et avez besoin de comparaison, de groupement ou de suivi, poursuivez avec l'[Espace d'analyse de processus](/fr/docs/user-guide/process-analysis/).
+
+## Référence technique
+
+| Identifiant | Signification | Où l’utilisateur peut le rencontrer |
+| --- | --- | --- |
+| `data_product_manager` | Identifiant de rôle des gestionnaires de produits de données autorisés à générer, prévisualiser et publier les paquets de calcul et artefacts dans **Traitement des données** | Réponses API de rôle, configuration des autorisations et journaux d’audit du traitement des données |
+| `flow_id` | Identifiant du flux référencé par un échange ou une référence quantitative, associé à sa version exacte lors de la recherche de fournisseurs | Diagnostics d’instantané du Worker backend, rapports de préparation matricielle et exports JSON TIDAS |
+| `model_id` | Identifiant du modèle de cycle de vie associé aux processus candidats pour la traçabilité de lignée et le filtrage dans certaines stratégies explicites non par défaut (non prioritaire devant les niveaux géographiques avec la stratégie par défaut) | Diagnostics de décision des fournisseurs du Worker backend et champs de traçabilité des candidats |
+| `rejected_non_reference_only` | Motif de rejet diagnostique du Worker backend indiquant que tous les candidats correspondants exposent le flux uniquement comme coproduit non-référence et non comme référence quantitative | Diagnostics de décision des fournisseurs du Worker backend et rapports de préparation matricielle |

@@ -3,11 +3,11 @@ title: "账号管理与已连接应用"
 description: "管理个人资料、登录凭据以及 CLI/MCP 的 OAuth 授权。"
 ---
 
-点击右上角头像或用户名，选择**账号信息**，即可进入账户页。这里可以管理基本信息、密码、邮箱和已连接应用。
+点击右上角头像或用户名，选择**账号信息**{/*ui:menu.account.profile*/}，即可进入账户页。这里可以管理基本信息、密码、邮箱和已连接应用。
 
 ## 基本信息
 
-在**基本信息**中查看当前邮箱、角色和昵称。邮箱与角色为只读身份字段；昵称保存后会同步到页面右上角。
+在**基本信息**{/*ui:pages.account.baseInfo*/}中查看当前邮箱、角色和昵称。邮箱与角色为只读身份字段；昵称保存后会同步到页面右上角。
 
 ![基本信息](/assets/docs/603f6b1d/basic-information.png)
 
@@ -27,18 +27,18 @@ description: "管理个人资料、登录凭据以及 CLI/MCP 的 OAuth 授权�
 
 ## 已连接应用
 
-CLI 或远程 MCP 首次通过浏览器授权后，会出现在**已连接应用**列表中。每条记录显示应用名称、授权时间和可用操作。
+CLI 或远程 MCP 首次通过浏览器授权后，会出现在**已连接应用**{/*ui:pages.account.oauth.connected.title*/}列表中。每条记录显示应用名称、授权时间和可用操作。
 
 - 在授权页确认当前账号与应用名称后再允许访问。
-- 撤销某个应用会立即删除该应用的 Supabase grant，并阻止后续 refresh。
-- 已签发的短期 access token 仍可能有效到到期；敏感接口按自己的在线校验契约处理。
+- 撤销某个应用会立即删除该应用在 Supabase 中保存的 OAuth 授权，并阻止后续刷新（refresh）。
+- 已签发的短期访问令牌（access token）在到期前仍可能有效；各敏感接口会按其在线校验规则重新判断是否放行。
 - 撤销后，客户端必须重新发起浏览器授权。CLI 可再次运行 `pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca auth login`；MCP host 重新连接即可。
-- CLI 的 `auth logout` 或 MCP host 本地断开只删除本地 session，不等于账号侧撤销。
+- CLI 的 `auth logout` 或 MCP host 本地断开只删除本地会话，不等于账号侧撤销。
 
 ## CLI、MCP 与自动化
 
 - [TianGong CLI](/zh/docs/integration/cli/) 使用 public OAuth client、S256 PKCE 和精确 `127.0.0.1` 回调。
 - [TianGong LCA MCP（远程）](/zh/docs/integration/mcp-lca-remote/) 使用 MCP discovery 与浏览器 consent；用户不复制 code 或 token。
-- Supabase OAuth 不支持 password/client-credentials grant。headless 任务需要人类预先授权的 refresh session、orchestrator 注入的短期 actor token，或单独审计的 service capability。
+- Supabase OAuth 不支持密码模式（password grant）或客户端凭据模式（client-credentials grant）。无浏览器界面的自动化任务（headless）需要以下任一条件：用户预先授权的刷新会话（refresh session）、由编排服务注入的短期访问令牌，或经单独审计的服务端能力。
 
-不要向 AI 或外部工具提供密码、authorization code、access token 或 refresh token。外部集成只使用已登记的 OAuth client，并在“已连接应用”中管理授权。
+不要向 AI 或外部工具提供密码、authorization code、access token 或 refresh token。外部集成只使用已登记的 OAuth client，并在**已连接应用**{/*ui:pages.account.oauth.connected.title*/}中管理授权。

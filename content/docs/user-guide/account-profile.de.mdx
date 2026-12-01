@@ -3,11 +3,11 @@ title: "Kontoverwaltung und verbundene Anwendungen"
 description: "Profil, Anmeldedaten und OAuth-Berechtigungen für CLI- und MCP-Clients verwalten."
 ---
 
-Öffnen Sie oben rechts das Profilmenü und wählen Sie **Kontoprofil**. Die Seite verwaltet Grundinformationen, Passwort, E-Mail und verbundene Anwendungen.
+Öffnen Sie oben rechts das Profilmenü und wählen Sie **Kontoprofil**{/*ui:menu.account.profile*/}. Die Seite verwaltet Grundinformationen, Passwort, E-Mail und verbundene Anwendungen.
 
 ## Grundinformationen
 
-Hier sehen Sie E-Mail, Rolle und Spitznamen. E-Mail und Rolle sind schreibgeschützte Identitätsfelder; ein gespeicherter Spitzname erscheint in der Kopfleiste.
+Unter **Grundinformationen**{/*ui:pages.account.baseInfo*/} sehen Sie E-Mail, Rolle und Anzeigenamen. E-Mail und Rolle sind schreibgeschützte Identitätsfelder; ein gespeicherter Anzeigename erscheint in der Kopfleiste.
 
 ![Grundinformationen](/assets/docs/603f6b1d/basic-information.png)
 
@@ -27,11 +27,11 @@ Nach Eingabe und Bestätigung der neuen Adresse sendet die Plattform eine Verifi
 
 ## Verbundene Anwendungen
 
-Nach der ersten Browserautorisierung erscheinen CLI oder Remote-MCP unter **Verbundene Anwendungen**. Jeder Eintrag zeigt Anwendung, Autorisierungszeit und verfügbare Aktion.
+Nach der ersten Browserautorisierung erscheinen CLI oder Remote-MCP unter **Verbundene Anwendungen**{/*ui:pages.account.oauth.connected.title*/}. Jeder Eintrag zeigt Anwendung, Autorisierungszeit und verfügbare Aktion.
 
 - Prüfen Sie Konto und Anwendungsname auf der Einwilligungsseite.
-- Ein Widerruf löscht den Supabase-Grant sofort und verhindert weitere Refreshes.
-- Ein bereits ausgestelltes kurzlebiges Access-Token kann bis zum Ablauf gültig bleiben; sensible Endpunkte folgen ihrem Online-Validierungsvertrag.
+- Ein Widerruf löscht die in Supabase gespeicherte OAuth-Freigabe sofort und verhindert weitere Aktualisierungen (Refreshes).
+- Ein bereits ausgestelltes kurzlebiges Access-Token kann bis zum Ablauf gültig bleiben; sensible Endpunkte prüfen den Zugriff nach ihren eigenen Online-Validierungsregeln.
 - Nach Widerruf muss der Client erneut Browser-OAuth starten: `pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca auth login` für die CLI oder erneutes Verbinden des MCP-Hosts.
 - CLI `auth logout` oder lokales MCP-Trennen entfernt nur lokalen Zustand und ist kein kontoseitiger Widerruf.
 
@@ -39,6 +39,6 @@ Nach der ersten Browserautorisierung erscheinen CLI oder Remote-MCP unter **Verb
 
 - [TianGong CLI](/de/docs/integration/cli/) nutzt einen öffentlichen OAuth-Client, S256-PKCE und einen exakten `127.0.0.1`-Callback.
 - [TianGong LCA MCP – remote](/de/docs/integration/mcp-lca-remote/) nutzt MCP-Discovery und Browser-Einwilligung; Nutzer kopieren weder Code noch Token.
-- Supabase OAuth unterstützt weder Password- noch Client-Credentials-Grant. Headless-Arbeit benötigt eine menschlich autorisierte Refresh-Sitzung, ein kurzlebiges Akteur-Token vom Orchestrator oder eine separat geprüfte Service Capability.
+- Supabase OAuth unterstützt weder die Vergabe per Passwort (Password Grant) noch per Client-Anmeldedaten (Client-Credentials Grant). Automatisierte Abläufe ohne Browser (Headless) erfordern eine vorab vom Benutzer autorisierte Aktualisierungssitzung (Refresh-Sitzung), ein vom Orchestrator injiziertes kurzlebiges Akteur-Token oder eine separat geprüfte Dienstfähigkeit (Service Capability).
 
-Geben Sie KI oder externen Tools niemals Passwort, Autorisierungscode oder Access-/Refresh-Token. Externe Integrationen verwenden registrierte OAuth-Clients; Freigaben werden unter „Verbundene Anwendungen“ verwaltet.
+Geben Sie KI oder externen Tools niemals Passwort, Autorisierungscode oder Access-/Refresh-Token. Externe Integrationen verwenden registrierte OAuth-Clients; Freigaben werden unter **Verbundene Anwendungen**{/*ui:pages.account.oauth.connected.title*/} verwaltet.
