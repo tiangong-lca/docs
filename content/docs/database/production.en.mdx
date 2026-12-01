@@ -1,138 +1,114 @@
 ---
-title: "Data Production & Release Pipeline"
-description: "An end-to-end guide to how TianGong LCA datasets move from literature collection, web/CLI/Foundry authoring, Data Check, and multi-role Data Review (0→20→100) through the data_product_manager Data Processing workspace and deterministic Release workflows."
+title: "Data production and release pipeline"
+description: "Explains TianGong LCA's end-to-end production pipeline from source collection, four authoring paths, data validation and multi-role review rules, Data Processing closure states and on-demand export limits, to immutable release candidates and independent readback verification."
 ---
 
-Many practitioners know how to author a single unit process in the web UI, yet remain unsure **which exact gates a draft dataset must pass before it enters Open Data, appears in published LCIA result sets, or ships inside a formal database Release.**
+Moving an LCA dataset from primary literature or plant records into TianGong LCA Open Data, into backend calculation bundles, and finally into an authorized public release requires clear stage boundaries and role separation. This page documents the seven-stage production pipeline, four authoring paths, multi-role review tabs and approval preconditions, Data Processing closure states and export limits, and release-control-plane candidate and readback rules.
 
-This guide maps the full end-to-end production, review, processing, and release lifecycle in TianGong LCA—along with the exact boundaries of every tool and role.
+## Seven-stage end-to-end production pipeline
 
-> **At a Glance**
->
-> - **Four isolated quality gates**: (1) Personal authoring & self-check (`state_code = 0`) → (2) Multi-role human review (`state_code = 20 → 100`) → (3) `data_product_manager` result-set computation and preview in the **Data Processing** workspace → (4) Offline deterministic **Release workflows** materializing Result Processes (`state_code = 120`), immutable Release Candidates, and independent readback verification.
-> - **Saving is not reviewing, and reviewing is not releasing**: Saving a model or previewing a calculation stays inside your personal workspace; datasets become public only after review or governed release publication.
-> - **Roles are independent dimensions**: Team admin, `review-admin`, `data_product_manager`, and system admin are separate permissions—holding one never grants another automatically.
+TianGong separates individual authoring, public review admission, and full-database calculation and release into seven sequential stages. Passing an earlier stage never substitutes for later authorization or verification.
 
-## 1. The Seven-Stage End-to-End Pipeline
-
-Every dataset published across the TianGong ecosystem follows this progression:
-
-```text
-Stage 1: Data Collection & Normalization (literature / measurements / PCR rules / standard units)
-   ↓
-Stage 2: Authoring & Ingestion (Web "My Data" / tidas CLI / tiangong-lca CLI / Data Foundry)
-   ↓
-Stage 3: Schema Validation & Self-Check (Web Data Check / local tidas validate; draft state_code = 0)
-   ↓
-Stage 4: Multi-Role Data Review (0 -> 20 -> review-admin assignment -> review-member review -> Open Data 100)
-   ↓
-Stage 5: Data Processing Workspace (data_product_manager: closure check -> bundle build -> preview/export -> publish LCIA set)
-   ↓
-Stage 6: Deterministic Database Release (release-workflows: calculation -> materialization -> immutable Candidate -> approval -> readback)
-   ↓
-Stage 7: Multi-Channel Distribution (Open Data / Public Catalog / LCDN ILCD node / Release archive packages)
-```
-
-## 2. Choosing the Right Authoring & Ingestion Path
-
-Match the official toolchain to the scale of your data-production task (see [Data Collection Guidelines](/en/docs/data-collection/data-collection-instructions/) for sourcing rules and [TianGong PCR Documentation](https://pcr.tiangong.earth/en/) for sector boundaries):
-
-| Authoring path | Best suited for | Built-in capabilities & gates | Guide |
+| Stage | Owner or system | Core inputs and actions | Stage output and status boundary |
 | --- | --- | --- | --- |
-| **Web Workspace** | Authoring individual unit processes, flows, sources, contacts, and Lifecycle Models | Guided forms, canvas modeling, live **Data Check**, one-click team contribution or review submission, and ZIP package import/export | [Create My Data](/en/docs/user-guide/create-my-data/), [TIDAS ZIP Workflows](/en/docs/user-guide/tidas-zip-workflows/) |
-| **Local `tidas` CLI** | Converting external LCA formats and validating packages offline | Converts ILCD/eILCD, EcoSpold 1/2, openLCA JSON-LD/XLSX, and SimaPro CSV to TIDAS JSON and runs deterministic schema/reference validation (exit code `0` required) | [`tidas` CLI Guide](/en/docs/integration/tidas/) |
-| **`tiangong-lca` CLI** | Scripted batch lookups, curation queues, and governed remote writes | OAuth identity receipts, `curation-queue` batch tracking, controlled dataset writes, maintenance, and post-write readback | [CLI User Guide](/en/docs/integration/cli/) |
-| **TianGong Data Foundry** | Whole-library curated migrations (e.g., BAFU, USLCI, worldsteel) or batch literature-evidence authoring | Two structured lanes: (1) **external-dataset-curated-import** (per-process dependency bundles); (2) **source-evidence-dataset-development** (extracting traceable TIDAS rows from PDFs, spreadsheets, and papers). Every remote write is gated offline by schema, QA, curation, cleanup, dry-run, reference closure, commit handoff, and post-write verification | See note below |
+| **Source collection and preparation** | Dataset author | Gather process parameters, energy/material flows, emissions monitoring, and literature citations following [Data Collection Instructions](/en/docs/data-collection/data-collection-instructions/) and applicable PCRs; verify existing flows and unit groups | Traceable primary documentation and source attachment list |
+| **Structured authoring and ingestion** | Author (Web UI, CLI, TIDAS ZIP, or Data Foundry) | Create or import unit processes, flows, sources, contacts, and life cycle models in **My Data**{/*ui:menu.mydata*/} | Personal draft datasets visible to the owner only; excluded from the public background pool |
+| **Structural validation and self-check** | Author (**Data Check**{/*ui:pages.button.check*/} or local `tidas` CLI) | Validate TIDAS JSON Schema, required fields, exact reference IDs and versions, classifications, allocation closure, and string length limits | Field-level repair list; passing syntax checks does not prove scientific compliance |
+| **Team collaboration and multi-role review** | Author, Review Admin, and reviewers | Click **Submit for Review**{/*ui:pages.button.review*/} into **Review Management**{/*ui:menu.review*/}; Review Admin assigns tasks and may run the manual **Pending-review quality diagnostic**{/*ui:pages.review.qualityDiagnostic.title*/}; reviewers evaluate and submit opinions | Approved records enter **Open Data**{/*ui:menu.tgdata*/}; rejected records return to drafts with **Rejection reasons**{/*ui:pages.review.rejection.drawer.title*/} |
+| **Calculation bundle build and completeness check** | Account with data product manager privileges (**Data Processing**{/*ui:menu.dataProcessing*/}) | Run **Check data completeness**{/*ui:pages.dataProcessing.action.checkCompleteness*/} for scope closure, click **Generate result set**{/*ui:pages.dataProcessing.action.createBuild*/} to solve all Open Data processes, and inspect via **Preview result set**{/*ui:pages.dataProcessing.action.previewPackage*/} | Private calculation bundle containing full LCI, 25-method LCIA, coverage, and audit evidence |
+| **Result materialization and release candidate packaging** | Release control plane (`release-workflows`) | Materialize deterministic datasets from a verified bundle (stable UUIDv5 result processes, one-hop models, or derived results), package via pinned 7-Zip and HDF5 tools, and read back unpacked bytes | Immutable release candidate (solid `.7z` + HDF5), explicitly marked unauthorized for publication |
+| **Authorized publication and independent readback** | Authorized release operator and data product manager | Sign scope attestation, execute the controlled publication plan, write archived results to the isolated release partition, and run independent content-hash and byte-hash readback | Live published release and independent readback proof |
 
-> **Data Foundry's anti-fabrication rule**: When source data omits a required field—such as a process's annual supply or production volume (`annualSupplyOrProductionVolume`)—Foundry never invents a placeholder quantity from a reference flow or default unit. Deterministic cleanup records an explicit evidence gap for downstream human review or repair.
+## Choosing among four authoring and ingestion paths
 
-## 3. Pre-Submission Self-Check & Multi-Role Review (`0 → 20 → 100`)
+All four supported authoring paths produce datasets conforming to the same TIDAS schema and multi-role review rules:
 
-Whether authored interactively or imported via CLI/Foundry, records enter **Open Data** only after passing multi-role review (see [Data Review](/en/docs/user-guide/data-review/) for full UI instructions):
+| Authoring path | Best fit | Primary entry point | Key strengths and notes |
+| --- | --- | --- | --- |
+| **Web UI form authoring** | Individual or small-batch processes, onboarding, careful manual review | Sign in to **My Data**{/*ui:menu.mydata*/} and follow [Create My Data](/en/docs/user-guide/create-my-data/) | Inline field validation and interactive reference pickers; suited to detailed manual modelling |
+| **TIDAS ZIP / eILCD bulk import** | Migrating existing ILCD/TIDAS packages or importing exports from tools such as openLCA | Web [TIDAS ZIP Workflows](/en/docs/user-guide/tidas-zip-workflows/) or [OpenAPI Package Import](/en/docs/openapi/tidas-package-import/) | Preserves cross-object references and historical versions; validate locally with the [TIDAS Toolkit Guide](/en/docs/integration/tidas/) before upload |
+| **CLI batch workflows** | Scripted queries, bulk validation, automated pipelines, and pre-release checks | Official [@tiangong-lca/cli Guide](/en/docs/integration/cli/) | Standard browser OAuth or explicit headless credentials for reproducible CI/CD automation |
+| **AI-assisted production (Data Foundry)** | High-volume literature extraction, PCR-guided unit-process drafting, validation repair, and pre-review preparation | [Data Foundry Managed Workflows](/en/docs/integration/skills/foundry/) | Bound to published toolchains and PCR rules; outputs still require full validation and human review |
 
-### 1. Four Checks Before Clicking Submit
+## Multi-role review workflow, UI tabs, and approval preconditions
 
-1. **Reuse standard reference objects**: Prefer standard platform Flow Properties, Unit Groups, and Elementary Flows so downstream models link cleanly and LCIA factors match accurately.
-2. **Complete Source, Contact, and licensing metadata**: Attach verifiable bibliographic sources and verify ownership, copyright, and `licenseType` under `publicationAndOwnership` (see [Versions, Licensing & Citation](/en/docs/database/versions-citation/)).
-3. **Run `Data Check` until zero blockers remain**: Validate required fields, reference integrity, and [TIDAS](https://tidas.tiangong.earth/en/) compliance in **My Data**.
-4. **Click `Submit for review`**: Process submissions enter review directly. If blocking issues exist, the UI lists them immediately so you can fix, save, and resubmit without waiting for a separate numerical-stability gate job in Task Center.
+Admitting a draft into **Open Data**{/*ui:menu.tgdata*/} enforces clear role separation inside **Review Management**{/*ui:menu.review*/}, displaying role-specific tabs and traceable approval preconditions:
 
-### 2. How Multi-Role Review Works
+### Review Admin vs. reviewer tab structure
 
-Submission moves the record from Draft (`state_code = 0`) to **Under Review (`state_code = 20`)** and locks it against editing:
-
-- **Review Admin (`review-admin`)**: Uses the avatar menu → **Review Management** (`Unassigned`, `Assigned`, `Rejected`, `Members` tabs) to assign one or more reviewers, set deadlines, monitor **Review Progress**, manage the reviewer roster, and issue the final **Approve** or **Reject** decision for the whole submission.
-- **Review Member (`review-member`)**: Inspects assigned process forms or model graphs in the **Pending** queue, saving intermediate notes with **Temporary Save** and submitting final comments with **Save**.
-- **Outcome**: Final approval publishes the dataset as read-only **Open Data (`state_code = 100`)** and makes it visible in the [Public Data Catalog](https://www.tiangong.earth/en/lca-database). Rejection returns the submission to **My Data** for author revision and resubmission.
-
-## 4. The `data_product_manager` Data Processing Workspace
-
-Open Data review publishes unit processes and models. To compute, inspect, and publish consistent Open Data LCIA result sets—and surface downloadable release artifacts in process detail views—accounts holding the `data_product_manager` role gain access to the dedicated **Data Processing** workspace (hidden from accounts without that role).
-
-Inside Data Processing, each result set moves through four explicit stages:
-
-| Stage | Workspace action & background job | Status & output |
+| Platform role | Exact four tabs shown in **Review Management**{/*ui:menu.review*/} | Core responsibilities and prerequisites |
 | --- | --- | --- |
-| **1. Scope Closure Check** | Start check (`lcia.scope_closure_check`) | Audits the selected result set under a frozen `cutoff` boundary, surfacing every missing supplier or broken reference before moving from *Checking* to *Ready to calculate* or *Needs attention* |
-| **2. Calculation Package Build** | Start calculation (`lcia_result.package_build`) | Worker solves full LCI, the 25-method LCIA bundle, and `lca.calculation_evidence.v2` coverage metrics across eligible published inputs, producing a private **Calculation Bundle** |
-| **3. Preview & Bounded Exports** | Preview result / Export Parquet or CSV | Opens exact `(process UUID, version)` LCIA and paginated LCI views without loading whole matrices into the browser; supports on-demand Parquet or bounded gzipped CSV exports (up to 250,000 rows or 64 MiB per file); every download refreshes short-lived signed links and verifies byte size plus SHA-256 before saving |
-| **4. Publish Result Set** | Publish current result set | Promotes the verified LCIA result set so all users see current published results in Open Data process views and [LCIA Calculation & Results](/en/docs/user-guide/lcia/) |
+| **Review Admin** | **Unassigned Task**{/*ui:pages.review.tabs.unassigned*/}, **Review Tasks in Progress**{/*ui:pages.review.tabs.inProgress*/}, **Completed Review Tasks**{/*ui:pages.review.tabs.completed*/}, **Member Management**{/*ui:pages.review.tabs.members*/} | Handles **Assign for review**{/*ui:pages.review.selectReviewer.button*/} across root and reference reviews, runs the manual **Pending-review quality diagnostic**{/*ui:pages.review.qualityDiagnostic.title*/}, manages review members, and executes final **Approve Review**{/*ui:pages.review.ReviewProcessDetail.assigned.save*/} or **Reject Review**{/*ui:pages.review.ReviewProcessDetail.assigned.reject*/} |
+| **Reviewer** | **Pending Review Tasks**{/*ui:pages.review.tabs.pending*/}, **Submitted Opinions**{/*ui:pages.review.tabs.submitted*/}, **Completed Review Tasks**{/*ui:pages.review.tabs.completed*/}, **Reviewer profile**{/*ui:pages.review.tabs.reviewerProfile*/} | Must complete and publish a public contact record under **Reviewer profile**{/*ui:pages.review.tabs.reviewerProfile*/} before the first three task tabs unlock; once in Open Data, a reviewer profile cannot be edited in place and must be updated via a new version with an explicit bind choice |
 
-> **Important boundary**: The web frontend (`platform`) is **never** a formal Release publication authority—it cannot approve, overwrite, or repair formal Releases and receives no service-role credentials. Full database Releases run through the deterministic `release-workflows` pipeline below.
+### Approval preconditions, batch operations, and review logs
 
-## 5. Deterministic Database Releases (`release-workflows`)
+1. **Pre-submission check and non-blocking submission**: Running **Data Check**{/*ui:pages.button.check*/} validates required fields, exact reference IDs and versions, classifications, and allocation closure under current TIDAS rules. Clicking **Submit for Review**{/*ui:pages.button.review*/} queues the record immediately—the legacy blocking submit-time numerical gate has been removed from production.
+2. **Four mandatory preconditions for final approval**: Final **Approve Review**{/*ui:pages.review.ReviewProcessDetail.assigned.save*/} is disabled unless all four conditions hold: (1) at least one reviewer is assigned; (2) at least one currently assigned reviewer has submitted an approval opinion; (3) no currently assigned reviewer has a pending opinion; and (4) not all reviewers have rejected the record. Furthermore, a reviewer who has already submitted an opinion cannot be revoked from the assignment.
+3. **Batch actions with eligible vs. skipped isolation**: Before applying **Batch approve**{/*ui:pages.review.batch.approve*/} or **Batch reject**{/*ui:pages.review.batch.reject*/}, the platform expands selected root reviews together with their linked reference reviews and separates eligible items from skipped items (for example already completed, unassigned, pending opinions, or changed opinion state), applying the action only to eligible entries and attaching the rejection reason uniformly on batch reject.
+4. **Rejection reasons and review logs**: Rejected records return to the author's drafts, where the **Rejection reasons**{/*ui:pages.review.rejection.drawer.title*/} drawer displays reviewer or admin comments and timestamps. **Review Logs**{/*ui:pages.reviewDetail.title*/} record the full chronological trail: submit review, temporary reviewer assignment, assign reviewers, revoke reviewer, temporary save comments, submit comments, reviewer rejection handling, reject review, and approve review.
+5. **Manual joint quality diagnostic (non-blocking)**: From **Unassigned Task**{/*ui:pages.review.tabs.unassigned*/} or **Review Tasks in Progress**{/*ui:pages.review.tabs.inProgress*/}, Review Admins can trigger the **Pending-review quality diagnostic**{/*ui:pages.review.qualityDiagnostic.title*/} to check data completeness and numerical stability of the combined pending-plus-open matrix. The report is explicitly marked **Informational only**{/*ui:pages.review.qualityDiagnostic.informationalOnly*/} and never alters review state or disables assignment, approval, or rejection (see [Data quality and review](/en/docs/database/data-quality/)).
+6. **Read-only lock upon publication**: Approved records enter **Open Data**{/*ui:menu.tgdata*/} as immutable read-only versions. Fixing errors or updating reference years requires clicking **Create Version**{/*ui:pages.button.createVersion*/} to author and review a new revision (see [Versions, changes, and status](/en/docs/database/versions-citation/)).
 
-For large-scale, reproducible database editions distributed across the public catalog, LCDN, and downloadable archives, TianGong runs a standalone local control plane (**`release-workflows`**) split into five strictly bounded workflows:
+## Data Processing workspace: result-set closure states and on-demand exports
+
+Standard users and reviewers do not see **Data Processing**{/*ui:menu.dataProcessing*/} in the navigation menu; access is restricted to accounts holding the data product manager role, which create named result sets keeping completeness checks, calculation builds, previews, and publication inside one resumable context (see [Permissions and Data Scopes](/en/docs/user-guide/permissions-and-data-scopes/)):
+
+### Five closure states and build gating
+
+Before building a calculation bundle, the data product manager must run **Check data completeness**{/*ui:pages.dataProcessing.action.checkCompleteness*/} for the selected scope. The closure column transitions across five exact UI states:
+
+| Closure UI status | Meaning and next action |
+| --- | --- |
+| **Not checked**{/*ui:pages.dataProcessing.resultSets.closure.notChecked*/} | Result set created, scope closure not yet run; calculation builds remain gated |
+| **Checking**{/*ui:pages.dataProcessing.resultSets.closure.checking*/} | Backend is running scope closure under the frozen cutoff boundary policy to generate issue reports |
+| **Needs attention**{/*ui:pages.dataProcessing.resultSets.closure.needsAttention*/} | Closure surfaced items requiring review; download the human issue report (XLSX) and machine manifest, resolve issues, and re-run |
+| **Ready to calculate**{/*ui:pages.dataProcessing.resultSets.closure.ready*/} | Valid scope-closure certificate baseline established; **Generate result set**{/*ui:pages.dataProcessing.action.createBuild*/} is enabled to solve full-database LCI and 25-method LCIA |
+| **Check failed**{/*ui:pages.dataProcessing.resultSets.closure.failed*/} | Completeness check encountered an execution failure; diagnose and re-run |
+
+### Preview and on-demand export constraints
+
+Calculation bundle readiness is independent of optional export jobs—even if an export job fails, the calculation results remain valid and usable. **Preview result set**{/*ui:pages.dataProcessing.action.previewPackage*/} and **On-demand exports**{/*ui:pages.dataProcessing.exports.title*/} enforce the following rules:
+
+- **Exact-version preview**: Opening a process from the result list resolves by exact process ID and version (displaying LCIA first) and never falls back to another process if that version is absent from the bundle.
+- **Parquet default and bounded gzipped CSV shards**: Exports default to Parquet and only enqueue when you explicitly click **Generate export**{/*ui:pages.dataProcessing.exports.generate*/} (refreshing status never restarts a job). CSV exports produce independently gzipped shards capped at **`250,000` rows** and **`64 MiB`** serialized size per file, paginated to at most `20` member download links per page alongside **Download export manifest**{/*ui:pages.dataProcessing.exports.manifest*/}; audit exports reuse canonical calculation evidence.
+- **Per-download hash verification**: Every download click refreshes authorization and obtains a short-lived signed URL without credentials, verifying Worker job, package, bundle hash, source manifest hash, and target file SHA-256, byte size, and media type before saving a local file (never relying on cross-origin direct `<a download>`). A `401`, `403`, `404`, or `410` storage response refreshes the projection once and retries; any size or digest mismatch aborts without writing a local file.
+- **Web frontend is never a publication authority**: The browser holds no database service credentials and cannot approve, supersede, or modify published archives directly; **Publish result set**{/*ui:pages.dataProcessing.action.publishPackage*/} invokes only the governed backend publication contract.
+
+## Release control plane and immutable candidates
+
+Large-scale formal database releases are orchestrated deterministically by the dedicated release control plane (`release-workflows`) rather than assembled manually in browsers or ad-hoc scripts:
 
 ```text
-1. Calculation
-   Run ResultSet, Scope Closure, and Worker calculation jobs -> download & SHA-256 verify Calculation Bundle
-        │
-        ▼
-2. Result Materialization
-   Consume only verified Bundle bytes locally to create standard TIDAS R(P) and/or M(P) datasets
-   (never edits source U(P), never re-solves, never resolves mutable "latest")
-        │
-        ▼
-3. Release Candidate
-   Supplement exact LCIA-method Flow dependencies -> full TIDAS/eILCD validation & extraction readback
-   -> freeze immutable Candidate (paired .7z + HDF5, or legacy 4 deterministic ZIPs)
-        │                        │
-        │                        └──▶ Optional: Dataset Transformation (deterministic aggregation)
-        │                             • Unit aggregation -> invalidates prior Result evidence; recalculate at Step 1
-        │                             • Result aggregation -> independent Derived Result -> materialize derived -> new Candidate
-        ▼
-4. Publication
-   Select exact subset -> inspect remote target -> bind exact plan SHA-256 & manager attestation approval
-   -> ordinary datasets publish to state_code = 100; Result Processes write directly to isolated state_code = 120
-        │
-        ▼
-5. Independent Readback
-   Run a fresh readback verifying canonical hash, stored-byte hash, target state_code, and live manager role
-   (optional: Portal LCIA projection package publish -> finalize -> independent public readback verification)
+Verified Calculation Bundle
+  → Deterministic Result Materialization (unit process / deterministic UUIDv5 result / one-hop model / derived result)
+  → Release Candidate (pinned 7-Zip LZMA2 256 MiB dictionary solid .7z + HDF5 numerical files, full unpacked readback)
+  → Controlled Publication Approval & Execution (written to isolated archive partition)
+  → Independent Post-Publication Readback (dual-hash verification + public archive verification)
 ```
 
-Three strict safeguards govern every formal Release:
+Four non-negotiable engineering principles govern this pipeline:
 
-- **Building a Candidate never grants publication authority**: Even after all TIDAS/eILCD checks pass, a Release Candidate remains explicitly unauthorized for publication. Any content change requires freezing a brand-new Candidate—never mutating an existing one in place.
-- **Failures stop cleanly and calculate full exclusion impact**: If packaging or validation uncovers bad datasets, the failed build is preserved untouched. Operators run `failure analyze → failure review` (producing a multi-sheet Excel workbook plus SVG previews) `→ failure decide` bound to the exact report SHA-256 before rebuilding a new Candidate.
-- **Transport `OK` never equals publication completion**: Because remote publication spans multiple requests, execution writes an append-only event log for safe recovery, and a Release is complete **only after independent `readback verify` passes and writes an immutable readback receipt**. For deep details on every artifact and trust boundary, see [Generated Data & Release Artifacts](/en/docs/database/generated-data/).
+- **Solid `.7z` and HDF5 dual artifacts**: Final distribution archives are compressed by the release control plane using pinned 7-Zip with **LZMA2 and a `256 MiB` dictionary** into solid `.7z` files (covering canonical TIDAS and eILCD content) paired with independently pinned Rust/HDF5 numerical query files. Temporary ZIP files never serve as final release archives, and compression never alters HDF5 values or result identities.
+- **Whole-candidate authorization required**: Complete prebuilt `.7z` archives become downloadable only after the entire candidate is formally authorized and marked as the current publication. Every candidate carries an unauthorized flag at build time; local validation and archive readback prove byte integrity only, never remote publication authority.
+- **No in-place mutation**: Frozen specifications, release candidates, publication draft plans, approvals, and completed artifacts are immutable. Any change requires creating a new object, while execution event logs remain append-only with a hash chain.
+- **Independent readback defines completion**: HTTP transport success never proves publication completion. A release is complete only after independent post-publication readback fetches live database rows and object-storage bytes and verifies both expected content hashes and stored byte hashes.
 
-## 6. Role & Responsibility Matrix Across Production
+## Common misconceptions clarified
 
-Do not treat platform roles as a single linear hierarchy—one account may hold different combinations across independent dimensions (see [Permissions & Data Spaces](/en/docs/user-guide/permissions-and-data-scopes/) for the complete UI matrix):
+| Common misconception | Actual platform behavior |
+| --- | --- |
+| "Passing Data Check proves ISO 14044 or EU EF 3.1 compliance" | **Data Check**{/*ui:pages.button.check*/} validates TIDAS schema structure and field formats only; methodological compliance requires [Data modelling rules](/en/docs/database/modeling-rules/) and independent human review |
+| "An error finding in the Review Admin quality diagnostic automatically rejects the draft" | **Pending-review quality diagnostic**{/*ui:pages.review.qualityDiagnostic.title*/} is fixed as **Informational only**{/*ui:pages.review.qualityDiagnostic.informationalOnly*/} and never mutates review state or blocks review actions |
+| "Generating a calculation bundle in Data Processing immediately updates public results on the Portal" | Calculation bundles are private workspace read models; public numerical views and final `.7z` archives activate only after formal publication approval, isolated-partition writes, and independent readback |
 
-| Role dimension | Core focus | What it allows | What it does NOT grant |
-| --- | --- | --- | --- |
-| **Author / Submitter** | Collecting data, building processes/models in My Data, running Data Check, submitting & revising | Edit personal drafts, import/export ZIPs, contribute to Team Data, submit for review | Cannot self-publish drafts directly to Open Data (`100`) |
-| **Team Role (`owner` / `admin` / `member`)** | Coordinating collaborative project data inside a team | Share and reuse Team Data, manage team membership | **Never grants** platform Data Review or Data Processing rights |
-| **Review Role (`review-admin` / `review-member`)** | Assigning review tasks, authoring peer comments, approving or rejecting submissions | Publish compliant submissions from `20` to Open Data (`100`) or return for revision | Does not build Open Data LCIA bundles or approve formal Releases |
-| **Data Product Manager (`data_product_manager`)** | Operating the **Data Processing** workspace and signing Result Release attestations | Run Scope Closure checks, build/preview Calculation Bundles, publish Open Data LCIA result sets, attest `state_code = 120` Result Process releases | Distinct from system `admin`; does not grant Data Review roles |
-| **System Role (`owner` / `admin` / `member`)** | Maintaining platform-wide showcase settings, core unit groups/flow properties, and system roster | Operate System Management workspace and foundational platform configuration | Does not replace expert review approval or Data Product Manager attestation |
+## Technical reference
 
-## Where to Go Next
-
-- Understand every artifact created along this pipeline—Solver Snapshots, Model Save outputs, Calculation Bundles, `U(P)/R(P)/M(P)`, `.7z`/HDF5 packages, and `state_code = 120` readback: [Generated Data & Release Artifacts](/en/docs/database/generated-data/)
-- Return to the database entry guide covering the six object types, 25 LCIA methods, and practitioner selection workflow: [Database Overview](/en/docs/database/overview/)
-- Check exact version semantics, lifecycle states, licensing rules, and ready-to-copy citation templates: [Versions, Licensing & Citation](/en/docs/database/versions-citation/)
-- Browse or fetch formal ILCD-format database releases for desktop LCA software via the [TianGong Life Cycle Data Network (LCDN)](https://lcdn.tiangong.earth/).
+| Identifier | Plain meaning | Where a user can encounter it |
+| --- | --- | --- |
+| `data_product_manager` | Specialized role authorized for **Data Processing**{/*ui:menu.dataProcessing*/} operations and release scope attestations | Role configuration, CLI release guides, and permission contracts |
+| `review.quality_diagnostic` | Manual, non-blocking joint pending-review matrix quality diagnostic Worker job | Backend job logs and Worker contract |
+| `review_submit_gate` | Legacy blocking submit-time gate removed from production (retained only as an offline test fixture) | Historical docs and Worker compatibility notes |
+| `tiangong.calculation-bundle.v2` | Schema version of Worker-produced private calculation bundles (LCI, 25-method LCIA, coverage evidence) | Manifest JSON exported from Data Processing |
+| `publicationAuthorized=false` | Fixed unauthorized marker on release candidates prior to formal publication approval | Release-candidate manifests and readback logs |
+| `state_code` | Authoritative runtime status code (`0` draft, `20` under review, `100` Open Data, `120` quarantined archived results) | CLI queries, review diagnostics, and database contracts |

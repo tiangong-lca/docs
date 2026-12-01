@@ -1,0 +1,104 @@
+---
+title: "Qualité des données et revue"
+description: "Détaille les sept indicateurs qualitatifs de qualité des données TIDAS (DQI) de TianGong LCA, les niveaux d'indépendance de revue et les règles EF d'équipe et de rapport de revue, la revue multi-rôles et le Diagnostic qualité des revues en attente, ainsi que la relation entre DQI qualitatifs et note numérique DQR EF 3.1."
+---
+
+Juger si un jeu de données d'ACV convient à un usage donné impose de regarder au-delà de la précision décimale pour évaluer la représentativité technologique, temporelle et géographique, l'exhaustivité de l'inventaire, la précision de mesure, la cohérence méthodologique et les preuves de revue indépendante. Cette page explique les sept indicateurs qualitatifs de qualité des données (DQI) de TianGong LCA, les règles EF relatives aux équipes et aux rapports de revue, le processus de revue multi-rôles et **Diagnostic qualité des revues en attente**{/*ui:pages.review.qualityDiagnostic.title*/} sur la plateforme, ainsi que la différence entre DQI qualitatifs et note numérique DQR du référentiel européen EF.
+
+## Sept indicateurs de qualité des données TIDAS (DQI)
+
+Conformément aux conventions ILCD et TIDAS, les fiches de revue de processus fournissent sept indicateurs qualitatifs caractérisant la fiabilité d'un jeu de données :
+
+| Indicateur de qualité des données | Question centrale évaluée | Marqueurs typiques d'une qualité élevée (`Very good` / `Good`) |
+| --- | --- | --- |
+| **Représentativité technologique** | La technologie, le rendement et la filière matières premières de l'inventaire correspondent-ils au processus cible ? | Mesures primaires ou données d'ingénierie récentes portant sur la filière exacte plutôt que des approximations d'une autre technologie |
+| **Représentativité temporelle** | Les années de collecte et la période de validité correspondent-elles à l'année de référence déclarée ? | Période de collecte étroitement alignée sur l'année de référence et comprise dans les limites de validité |
+| **Représentativité géographique** | La région échantillonnée (réseau électrique, matières premières, climat, normes) correspond-elle au code de localisation déclaré ? | Échantillons nationaux ou infranationaux réels plutôt que des moyennes continentales ou mondiales |
+| **Exhaustivité** | Les matières clés, l'énergie, les auxiliaires, les déchets et les émissions majeures sont-ils inclus sans omission importante ? | Couvre les unités de procédé clés et les flux élémentaires pertinents pour les impacts majeurs sans lacune importante inexpliquée |
+| **Précision** | Les valeurs ont-elles été mesurées directement, déduites de bilans massiques/énergétiques ou estimées approximativement d'après la littérature ? | Majoritairement des mesures industrielles au compteur, un suivi continu ou des bilans stœchiométriques serrés |
+| **Pertinence et cohérence méthodologiques** | Les frontières, unités fonctionnelles, allocations et bilans carbone/eau concordent-ils avec ISO 14044, EF ou la règle PCR applicable ? | Justification documentée pour chaque choix de frontière et d'allocation, sans aucune contradiction avec les normes déclarées |
+| **Qualité globale** | Jugement qualitatif global combinant les six critères ci-dessus | Niveau élevé équilibré en représentativité et en exhaustivité, sans faiblesse critique |
+
+### Cinq niveaux qualitatifs et deux états spéciaux
+
+L'interface de la plateforme et les schémas TIDAS fournissent sept niveaux normalisés pour l'ensemble des sept indicateurs :
+
+| Libellé de niveau | Valeur standard | Interprétation pratique |
+| --- | --- | --- |
+| **Très bonne** | `Very good` | Données primaires mesurées correspondant à la technologie, à l'année et à la géographie cibles, complètes et rigoureusement vérifiées |
+| **Bonne** | `Good` | Mesures de haute qualité ou statistiques sectorielles faisant autorité, proches des conditions cibles avec des approximations mineures |
+| **Moyenne** | `Fair` | Décalage temporel modéré, approximation d'une région voisine ou estimation partielle tandis que la structure centrale reste solide |
+| **Faible** | `Poor` | Approximation d'une autre technologie ou d'une vaste région, flux manquants notables ou forte incertitude d'estimation |
+| **Très faible** | `Very poor` | Données fortement dépassées, non vérifiées ou estimations grossières d'ordre de grandeur inadaptées aux décisions importantes |
+| **Non évaluée / inconnue** | `Not evaluated / unknown` | Critère non encore évalué ou dépourvu de pièces justificatives (distinct d'une faible qualité) |
+| **Non applicable** | `Not applicable` | Critère ne s'appliquant pas à ce type d'enregistrement |
+
+## Relation entre DQI qualitatifs et note numérique DQR EF 3.1
+
+De nombreux praticiens travaillent également avec la note numérique de qualité des données (DQR sur une échelle de 1,0 à 5,0) du référentiel européen Environmental Footprint (EF 3.1). TianGong maintient une frontière stricte entre les deux représentations :
+
+- **Les formulaires de processus TIDAS stockent les sept énumérations DQI qualitatives** : la plateforme ne convertit jamais silencieusement des appréciations qualitatives (telles que `Good`) en notes numériques et n'aplatit jamais de notes numériques DQR externes en étiquettes qualitatives.
+- **Calcul de la DQR numérique EF et plafond par critère individuel** : selon le *Guide for EF compliant data sets v2.0* (section 5.2.17 et Tableau 2), les jeux de données secondaires conformes EF sélectionnent les sous-processus les plus pertinents et les flux élémentaires directs de premier plan couvrant au moins `80 %` du score unique pondéré, calculent les notes pondérées par contribution de représentativité technologique (TeR), géographique (GR), temporelle (TiR) et de précision (P), puis établissent `DQR = (TeR + GR + TiR + P) / 4` (publiée à une décimale, avec « Non applicable » pour la pertinence méthodologique et l'exhaustivité). **Chaque critère individuel ne doit pas dépasser 3,0** — par exemple, des critères de 4,0, 1,0, 1,0 et 1,0 donnent une moyenne de 1,75 mais échouent malgré tout au plafond par critère individuel. Lorsqu'une énumération qualitative cible ne peut pas encoder de valeurs numériques, conservez les nombres d'origine dans la documentation de revue et divulguez l'écart de représentation.
+- **Exemption des sous-jeux de données d'appui** : les sous-jeux de données d'appui non principaux restreints à leur modèle EF de niveau 1 parent sont exemptés de DQR distincte et de revue indépendante, car le jeu de données central porte l'évaluation complète.
+
+## Niveaux d'indépendance de revue et règles EF sur l'équipe et le rapport de revue
+
+Aux côtés des sept DQI, chaque fiche de validation consigne le **type de revue**, la **portée de la revue** et les **méthodes de revue** :
+
+- **Niveaux courants d'indépendance de revue** : sans revue critique, revue critique interne (personne indépendante au sein de la même organisation), revue critique externe indépendante, revue critique par un tiers accrédité et comité indépendant de revue critique.
+- **Méthodes typiques de vérification** : contrôles de bilan massique, contrôles de bilan énergétique, contrôles de bilan élémentaire (carbone/azote/soufre), vérifications croisées avec des sources de données indépendantes, vérification de la traçabilité bibliographique et contrôles de conformité aux normes ISO 14040/14044 ou sectorielles.
+- **Règles EF relatives à l'équipe et au rapport de revue (G 8.1–8.3)** :
+  - **Équipe de revue indépendante éligible** : exige au moins deux évaluateurs indépendants dont au moins un évaluateur externe — soit le type 1 (au moins trois évaluateurs indépendants dont un externe), soit le type 2 (deux évaluateurs indépendants dont un externe). **Un seul évaluateur externe ne suffit pas pour la conformité EF.**
+  - **Seuils collectifs de compétence** : collectivement, l'équipe doit justifier de plus de deux ans de pratique d'audit ou de revue environnementale, de plus de deux revues réalisées, de plus de deux ans de pratique d'ACV, d'une participation à plus de quatre travaux d'ICV et de plus de deux ans d'expérience dans le secteur concerné, avec consignation des contrôles d'indépendance et de conflits d'intérêts.
+  - **Un seul rapport de revue signé convenu et une DQR convenue** : joignez un rapport de revue EF unique, approuvé collectivement et signé par l'équipe (selon le modèle officiel de revue) ainsi qu'une DQR convenue évaluant les règles de méthode et de catégorie, l'allocation, la CFF, la cohérence ÉICV, la nomenclature, la documentation, la validation ILCD, la DQR et la coupure ; faites relire de nouveau les parties concernées après toute modification de contenu central. Plusieurs enregistrements de revue TIDAS peuvent pointer vers ce même rapport convenu, tandis qu'un rapport manquant ne doit jamais être considéré comme preuve de revue EF au seul motif que TIDAS général autorise des rapports facultatifs.
+
+## Flux de revue multi-rôles des données sur la plateforme
+
+Tout brouillon entrant dans **Données ouvertes**{/*ui:menu.tgdata*/} suit une revue multi-rôles structurée (voir [Revue de données](/fr/docs/user-guide/data-review/) pour les écrans pas à pas et [Production des données et pipeline de publication](/fr/docs/database/production/) pour les onglets par rôle et les conditions d'approbation) :
+
+1. **Autocontrôle et soumission par l'auteur** : après avoir réussi **Vérifier les données**{/*ui:pages.button.check*/} dans **Mes données**{/*ui:menu.mydata*/}, l'auteur clique sur **Soumettre pour revue**{/*ui:pages.button.review*/}, ce qui place l'enregistrement en file d'attente et verrouille temporairement les modifications.
+2. **Attribution par l'administrateur de revue** : un administrateur de revue examine les éléments en attente dans **Gestion des revues**{/*ui:menu.review*/} et attribue un ou plusieurs évaluateurs disposant d'un **Profil d'évaluateur**{/*ui:pages.review.tabs.reviewerProfile*/} publié et valide.
+3. **Diagnostic conjoint manuel facultatif de qualité (non bloquant)** : l'administrateur de revue peut cliquer sur **Lancer le diagnostic qualité**{/*ui:pages.review.qualityDiagnostic.run*/} pour inspecter la matrice conjointe réunissant les processus en attente et les processus ouverts (détaillé ci-dessous).
+4. **Évaluation et décision** : les évaluateurs vérifient les valeurs d'inventaire, les sources, le nommage, les frontières géographiques et temporelles ainsi que les entrées DQI ; une fois toutes les conditions préalables d'approbation remplies, l'administrateur exécute **Approuver la revue**{/*ui:pages.review.ReviewProcessDetail.assigned.save*/} vers **Données ouvertes**{/*ui:menu.tgdata*/}, ou rejette avec motifs écrits pour révision.
+
+## Mécanisme complet du diagnostic qualité des revues en attente
+
+Dans **Gestion des revues**{/*ui:menu.review*/}, **Diagnostic qualité des revues en attente**{/*ui:pages.review.qualityDiagnostic.title*/} est un contrôle matriciel conjoint **manuel, non bloquant et informatif** réservé aux administrateurs de revue. Il répond à deux questions d'ingénierie : tous les processus actuellement en attente et leurs dépendances forment-ils une matrice complète, et cette matrice conjointe réussit-elle la factorisation creuse ainsi que les sondes bornées de stabilité en résolution unitaire ?
+
+### Périmètre et garanties de non-blocage
+
+- **Exception combinée en attente + Données ouvertes** : le diagnostic lit toutes les revues racines et de référence aux états non attribué ou en cours, déduplique par table, identifiant et version, et traite tous les processus en attente comme racines de requête au sein d'une unique construction d'instantané conjoint. Son vivier de fournisseurs candidats constitue la seule exception numérique de la plateforme combinant des processus en attente de revue avec les processus de Données ouvertes (les états réservés de publication et les résultats archivés isolés restent exclus).
+- **Mode sans ÉICV** : le contrôle évalue la résolubilité de la matrice de technosphère `M = I − A` et ne dépend pas de l'exhaustivité des facteurs ÉICV.
+- **Frontière strictement non bloquante** : les rapports portent en permanence le libellé **À titre informatif**{/*ui:pages.review.qualityDiagnostic.informationalOnly*/}. Le diagnostic ne s'exécute jamais automatiquement à la soumission, à l'attribution ou à l'approbation ; les soumetteurs ne le consomment pas ; aucune action de dérogation ou d'acceptation de risque n'existe ; et ni les constats ni les échecs d'exécution ne modifient les états de revue ni ne désactivent les commandes d'attribution, d'approbation ou de rejet.
+
+### Interprétation des résultats, des états de section et des niveaux de constat
+
+Chaque rapport comporte deux sections fixes — **Complétude des données**{/*ui:pages.review.qualityDiagnostic.section.completeness*/} (fermeture des fournisseurs, normalisation des références, validité de l'allocation et couverture du graphe) et **Stabilité numérique**{/*ui:pages.review.qualityDiagnostic.section.numericalStability*/} (risque de singularité, factorisation creuse, validation matricielle et résolutions unitaires bornées) :
+
+| État ou libellé d'interface | Condition de déclenchement et signification | Recommandation opérationnelle et de revue |
+| --- | --- | --- |
+| Résultat : **Conforme**{/*ui:pages.review.qualityDiagnostic.outcome.clear*/} | Les contrôles d'exhaustivité et de stabilité numérique exécutés n'ont détecté aucune anomalie — ou il y a actuellement zéro processus en attente (auquel cas les deux sections affichent **Non applicable**{/*ui:pages.review.qualityDiagnostic.sectionStatus.notApplicable*/}) | Remarque : **Conforme**{/*ui:pages.review.qualityDiagnostic.outcome.clear*/} avec zéro processus en attente signifie qu'aucune matrice de processus n'était nécessaire ; cela ne certifie pas les jeux de données en attente qui ne sont pas des processus |
+| Résultat : **Constats détectés**{/*ui:pages.review.qualityDiagnostic.outcome.findings*/} | La matrice conjointe a été construite avec succès, mais les contrôles d'exhaustivité ou de stabilité numérique ont relevé des éléments à examiner | Inspectez la gravité et le détail de chaque constat afin de décider si certains processus en attente doivent être rejetés pour révision |
+| Résultat : **Non évaluable**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/} | La tâche de diagnostic s'est terminée, mais des données manquantes ou invalides ou des dépendances rompues ont empêché de construire la matrice conjointe complète, de sorte que la stabilité numérique n'a pas été exécutée | Corrigez en priorité les références de flux ou de processus manquantes, les références quantitatives invalides ou les allocations mal formées |
+| Statut de tâche : **Échec**{/*ui:pages.review.qualityDiagnostic.status.failed*/} | Un échec de lancement du Worker, un dépassement de délai, un signal ou un incident de transport a empêché de produire un rapport (distinct de **Non évaluable**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/} lié aux données) | Incident opérationnel d'exécution plutôt que verdict sur les données ; les actions de revue restent actives — cliquez de nouveau sur **Lancer le diagnostic qualité**{/*ui:pages.review.qualityDiagnostic.run*/} après rétablissement |
+| Niveaux de constat : **Information**{/*ui:pages.review.qualityDiagnostic.findingLevel.info*/} / **Avertissement**{/*ui:pages.review.qualityDiagnostic.findingLevel.warning*/} / **Erreur**{/*ui:pages.review.qualityDiagnostic.findingLevel.error*/} | Indique des notes informatives, des avertissements de risque ou des anomalies de données de forte gravité (les blocages de préparation matricielle étant mappés sur **Erreur**{/*ui:pages.review.qualityDiagnostic.findingLevel.error*/}) | **Règle clé** : **Erreur**{/*ui:pages.review.qualityDiagnostic.findingLevel.error*/} mesure uniquement la gravité qualitative et ne constitue **jamais un blocage de flux de travail** — aucun bouton de revue n'est désactivé |
+
+## Qualité intrinsèque des données et adéquation à une étude
+
+Des notes DQI élevées ne signifient pas automatiquement qu'un jeu de données convient à votre étude précise. Vérifiez toujours deux niveaux :
+
+1. **Qualité intrinsèque** : les sources sont-elles crédibles, les bilans fermés, les omissions évitées et les revues documentées (réponse fournie par les DQI et les journaux de revue) ?
+2. **Adéquation contextuelle** : ce jeu de données de haute qualité correspond-il à la géographie, à l'année de référence, à la filière technologique et à la frontière du système de votre étude (par exemple, un jeu de données allemand d'électricité au charbon de 2018 noté `Very good` conserve une faible adéquation contextuelle pour un scénario hydroélectrique du sud-ouest de la Chine en 2026) ?
+
+Pour la théorie générale relative à l'applicabilité des données et aux cadres de notation, voir [Base de connaissances TianGong LCA : applicabilité des données](https://prism.tiangong.earth/en/docs/book/data-applicability/).
+
+## Référence technique
+
+| Identifiant | Signification claire | Où l'utilisateur peut le rencontrer |
+| --- | --- | --- |
+| `dataQualityIndicators` | Tableau de validation de processus stockant les noms et valeurs des sept DQI qualitatifs | Fichiers JSON et XML TIDAS/ILCD exportés |
+| `review.quality_diagnostic` | Tâche Worker de diagnostic matriciel conjoint manuel des processus en attente de revue déclenchée par un administrateur de revue | Journaux de diagnostic de revue et contrat du Worker |
+| `review.quality_diagnostic.report.v1` | Version de schéma de rapport du diagnostic conjoint de qualité (`informationalOnly = true`, `affectsReviewState = false`, `blocker_codes = []`) | Réponses d'API backend de diagnostic et journaux d'audit |
+| `workflowBlocking = false` | Indicateur fixe sur les constats de diagnostic confirmant que même les constats de niveau `error` ne désactivent jamais les actions de revue | Rapport JSON de diagnostic du Worker |
+| `ef.review-team` / `ef.review-report` | Entrées méthodologiques de processus `tidas-spec` définissant les seuils d'équipe de revue indépendante EF et les rapports de revue convenus | Fichiers YAML méthodologiques de processus `tidas-spec` |
+| `state_code` | Code d'état du cycle de vie d'un jeu de données (`0` brouillon, `20` en cours de revue, `100` Données ouvertes, `120` résultats archivés isolés) | Sorties CLI et contrats de base de données |

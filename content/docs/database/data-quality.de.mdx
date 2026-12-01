@@ -1,0 +1,104 @@
+---
+title: "Datenqualität & Prüfung"
+description: "Erläutert die sieben qualitativen TIDAS-Datenqualitätsindikatoren (DQI) in TianGong LCA, Prüfungsunabhängigkeit sowie EF-Regeln zu Prüfteams und Prüfberichten, den mehrstufigen Prüfungsprozess mit der Qualitätsdiagnose für ausstehende Prüfungen und das Verhältnis zur numerischen EF-3.1-DQR."
+---
+
+Um zu beurteilen, ob ein Ökobilanzdatensatz für seinen Einsatzzweck geeignet ist, reicht ein Blick auf Nachkommastellen nicht aus – entscheidend sind technologische, zeitliche und geografische Repräsentativität, Vollständigkeit der Sachbilanz, Messpräzision, methodische Konsistenz sowie unabhängige Prüfnachweise. Diese Seite erläutert die sieben qualitativen Datenqualitätsindikatoren (DQI) in TianGong LCA, die EF-Regeln für Prüfteams und Prüfberichte, den mehrstufigen Prüfungsprozess der Plattform einschließlich der **Qualitätsdiagnose für ausstehende Prüfungen**{/*ui:pages.review.qualityDiagnostic.title*/} sowie die Unterschiede zwischen qualitativen DQI und der numerischen EU-EF-DQR.
+
+## Sieben TIDAS-Datenqualitätsindikatoren (DQI)
+
+Entsprechend den ILCD- und TIDAS-Konventionen enthalten Prozessprüfdatensätze sieben qualitative Qualitätsindikatoren, die die Verlässlichkeit eines Datensatzes charakterisieren:
+
+| Datenqualitätsindikator | Geprüfte Kernfrage | Typische Merkmale hoher Qualität („Sehr gut“ / „Gut“) |
+| --- | --- | --- |
+| **Technologische Repräsentativität** | Entsprechen Technologie, Effizienz und Rohstoffroute der Sachbilanz dem Zielprozess? | Primärmessungen oder aktuelle Ingenieurdaten aus der exakten Prozessroute statt technologieübergreifender Näherungen |
+| **Zeitliche Repräsentativität** | Passen Erhebungsjahre und Gültigkeitszeitraum zum deklarierten Referenzjahr? | Erhebungszeitraum stimmt eng mit dem Referenzjahr überein und liegt innerhalb der Gültigkeitsgrenzen |
+| **Geografische Repräsentativität** | Entsprechen Strommix, Rohstoffe, Klima und Emissionsstandards der Stichprobe dem deklarierten Standortcode? | Reale nationale oder subnationale regionale Stichproben statt kontinentaler oder globaler Durchschnittswerte |
+| **Vollständigkeit** | Sind wesentliche Stoffe, Energie, Hilfsstoffe, Abfälle und zentrale Emissionen ohne maßgebliche Lücken enthalten? | Deckt zentrale Prozessstufen und für die Hauptwirkungskategorien relevante Elementarflüsse ohne unerklärte wichtige Lücken ab |
+| **Präzision** | Wurden Werte direkt gemessen, aus Massen-/Energiebilanzen abgeleitet oder nur grob aus der Literatur geschätzt? | Überwiegend gemessene Betriebsdaten, kontinuierliche Überwachung oder enge stöchiometrische Bilanzen |
+| **Methodische Eignung und Konsistenz** | Stimmen Systemgrenzen, funktionelle Einheiten, Allokation und Kohlenstoff-/Wasserbilanzen mit ISO 14044, EF oder der maßgeblichen PCR überein? | Dokumentierte Grundlage für jede Grenz- und Allokationsentscheidung ohne Widerspruch zu den deklarierten Standards |
+| **Gesamtqualität** | Ganzheitliche qualitative Gesamteinschätzung aus den sechs genannten Kriterien | Ausgewogen hohe Leistung bei Repräsentativität und Vollständigkeit ohne kritische Schwachstelle |
+
+### Fünf qualitative Bewertungsstufen und zwei Sonderzustände
+
+Sowohl die Plattformoberfläche als auch die TIDAS-Schemas stellen für alle sieben Indikatoren sieben Standardbewertungen bereit:
+
+| Bewertungsstufe | Standardwert | Praktische Einordnung |
+| --- | --- | --- |
+| **Sehr gut** | `Very good` | Primärmessdaten passend zu Zieltechnologie, Referenzjahr und Geografie, vollständig und streng verifiziert |
+| **Gut** | `Good` | Hochwertige Messwerte oder anerkannte Branchenstatistiken nahe an den Zielbedingungen mit geringfügigen Näherungen |
+| **Befriedigend** | `Fair` | Mäßiger zeitlicher Versatz, Näherung über Nachbarregionen oder teilweise Schätzung bei solider Grundstruktur |
+| **Schlecht** | `Poor` | Technologie- oder großregionale Näherung, deutliche fehlende Flüsse oder große Schätzunsicherheit |
+| **Sehr schlecht** | `Very poor` | Stark veraltete, ungeprüfte oder lediglich größenordnungsmäßige Grobschätzungen, ungeeignet für wesentliche Entscheidungen |
+| **Nicht bewertet / unbekannt** | `Not evaluated / unknown` | Kriterium wurde noch nicht bewertet oder verfügt über keine Belege (nicht gleichbedeutend mit schlechter Qualität) |
+| **Nicht anwendbar** | `Not applicable` | Kriterium ist auf diesen Datensatztyp nicht anwendbar |
+
+## Verhältnis zwischen qualitativen DQI und numerischer EU-EF-3.1-DQR
+
+Viele Praktikerinnen und Praktiker arbeiten parallel mit der numerischen Datenqualitätsbewertung des Europäischen Umweltfußabdrucks (EF 3.1 DQR auf einer Skala von 1,0 bis 5,0). TianGong zieht eine klare Grenze zwischen beiden Darstellungsformen:
+
+- **TIDAS-Prozessformulare speichern die sieben qualitativen DQI-Aufzählungswerte**: Die Plattform wandelt qualitative Bewertungen (etwa „Gut“) niemals stillschweigend in Zahlenwerte um und reduziert externe numerische DQR-Werte niemals gewaltsam auf qualitative Bezeichnungen.
+- **Berechnung der numerischen EF-DQR und Einzelkriterium-Obergrenze**: Gemäß dem *Guide for EF compliant data sets v2.0* (Abschnitt 5.2.17 und Tabelle 2) wählen EF-konforme Sekundärdatensätze die relevantesten Teilprozesse und direkten Vordergrund-Elementarflüsse aus, die mindestens 80 % des gewichteten Gesamtpunktwerts abdecken, bestimmen beitragsgewichtete Bewertungen für technologische (TeR), geografische (GR), zeitliche (TiR) Repräsentativität sowie Präzision (P) und berechnen `DQR = (TeR + GR + TiR + P) / 4` (auf eine Nachkommastelle gerundet; methodische Eignung und Vollständigkeit werden auf „Nicht anwendbar“ gesetzt). **Kein einzelnes Kriterium darf 3,0 überschreiten** – Werte von 4,0, 1,0, 1,0 und 1,0 ergeben zwar einen Durchschnitt von 1,75, verfehlen aber dennoch das Einzelkriterium-Limit. Kann ein qualitatives Zielfeld keine numerischen Bewertungen codieren, bewahren Sie die Originalzahlen in der Prüfdokumentation auf und legen die Darstellungslücke offen.
+- **Ausnahme für unterstützende Teildatensätze**: Nicht-primäre unterstützende Teildatensätze, deren Nutzung auf ihr übergeordnetes EF-Modell der Ebene 1 beschränkt ist, sind von gesonderter DQR und unabhängiger Einzelprüfung befreit, da der zentrale Datensatz die vollständige Bewertung trägt.
+
+## Unabhängigkeitsstufen der Prüfung sowie EF-Regeln zu Prüfteams und Prüfberichten
+
+Neben den sieben DQI erfasst jeder Validierungsdatensatz die **Prüfungsart**, den **Prüfumfang** und die **Prüfmethoden**:
+
+- **Gängige Unabhängigkeitsstufen der Prüfung**: Nicht geprüft, interne Prüfung (unabhängige Person innerhalb derselben Organisation), unabhängige externe Prüfung, akkreditierte Prüfung durch Dritte und unabhängiges Prüfungsgremium.
+- **Typische Verifikationsmethoden**: Massenbilanzprüfungen, Energiebilanzprüfungen, Elementbilanzprüfungen (Kohlenstoff/Stickstoff/Schwefel), Gegenprüfungen mit unabhängigen Datenquellen, Nachprüfung bis zur Primärliteratur sowie Konformitätsprüfungen nach ISO 14040/14044 oder Branchenstandards.
+- **EF-Regeln zu Prüfteam und Prüfbericht (G 8.1–8.3)**:
+  - **Zulässiges unabhängiges Prüfteam**: Erfordert mindestens zwei unabhängige Prüfende, davon mindestens eine externe prüfende Person – zulässig sind Typ 1 (mindestens drei unabhängige Prüfende einschließlich einer externen Person) oder Typ 2 (zwei unabhängige Prüfende einschließlich einer externen Person). **Eine einzelne externe prüfende Person allein reicht für die EF-Konformität nicht aus.**
+  - **Kollektive Kompetenzschwellen**: Gemeinsam muss das Prüfteam mehr als zwei Jahre Praxis in Umweltaudits oder -prüfungen, mehr als zwei durchgeführte Prüfungen, mehr als zwei Jahre Ökobilanzpraxis, Mitwirkung an mehr als vier Sachbilanzarbeiten sowie mehr als zwei Jahre einschlägige Branchenerfahrung nachweisen, einschließlich dokumentierter Prüfung auf Unabhängigkeit und Interessenkonflikte.
+  - **Ein gemeinsam abgestimmter, unterzeichneter Prüfbericht mit DQR**: Dem Datensatz ist ein vom Prüfteam gemeinsam abgestimmter, unterzeichneter EF-Prüfbericht (gemäß offizieller Prüfvorlage) samt abgestimmter DQR beizufügen, der Methoden- und Kategorieregeln, Allokation, CFF, LCIA-Konsistenz, Nomenklatur, Dokumentation, ILCD-Validierung, DQR und Cut-off abdeckt; nach Änderungen an Kerninhalten müssen die betroffenen Teile erneut geprüft werden. Mehrere TIDAS-Prüfeinträge dürfen auf genau diesen einen abgestimmten Bericht verweisen, während ein fehlender Bericht niemals allein deshalb als Nachweis einer EF-Prüfung gelten darf, weil das allgemeine TIDAS-Schema Berichte optional belässt.
+
+## Mehrstufiger Datenprüfungsprozess der Plattform
+
+Jeder Entwurf durchläuft vor der Aufnahme in den **Open-Data-Katalog**{/*ui:menu.tgdata*/} eine strukturierte mehrstufige Prüfung (Bedienung Schritt für Schritt siehe [Datenprüfung](/de/docs/user-guide/data-review/); Rollen-Registerkarten und Genehmigungsvoraussetzungen siehe [Datenproduktion & Release-Pipeline](/de/docs/database/production/)):
+
+1. **Selbstkontrolle und Einreichung durch Autorinnen und Autoren**: Nach bestandener Prüfung über **Daten prüfen**{/*ui:pages.button.check*/} unter **Meine Daten**{/*ui:menu.mydata*/} klicken Autorinnen und Autoren auf **Zur Prüfung einreichen**{/*ui:pages.button.review*/}; der Datensatz gelangt in die Warteschlange und wird vorübergehend für Bearbeitungen gesperrt.
+2. **Zuweisung durch die Prüfungsadministration**: Die Prüfungsadministration sichtet offene Aufgaben in der **Prüfverwaltung**{/*ui:menu.review*/} und weist eine oder mehrere prüfende Personen zu, die ein gültiges **Prüfprofil**{/*ui:pages.review.tabs.reviewerProfile*/} veröffentlicht haben.
+3. **Optionale manuelle gemeinsame Qualitätsdiagnose (nicht blockierend)**: Die Prüfungsadministration kann auf **Qualitätsdiagnose ausführen**{/*ui:pages.review.qualityDiagnostic.run*/} klicken, um die kombinierte Matrix aus ausstehenden und offenen Prozessen zu prüfen (Einzelheiten unten).
+4. **Prüfung und Entscheidung**: Prüfende kontrollieren Sachbilanzwerte, Quellen, Benennung, geografische und zeitliche Grenzen sowie DQI-Einträge; sobald alle Genehmigungsvoraussetzungen erfüllt sind, führt die Administration **Prüfung genehmigen**{/*ui:pages.review.ReviewProcessDetail.assigned.save*/} zur Aufnahme in den **Open-Data-Katalog**{/*ui:menu.tgdata*/} aus oder lehnt den Datensatz mit schriftlicher Begründung zur Überarbeitung ab.
+
+## Vollständige Funktionsweise der Qualitätsdiagnose für ausstehende Prüfungen
+
+In der **Prüfverwaltung**{/*ui:menu.review*/} stellt die **Qualitätsdiagnose für ausstehende Prüfungen**{/*ui:pages.review.qualityDiagnostic.title*/} eine **manuelle, nicht blockierende und rein informative** Prüfung der gemeinsamen Matrix dar, die ausschließlich der Prüfungsadministration zur Verfügung steht. Sie beantwortet zwei technische Fragen: ob alle derzeit ausstehenden Prozesse samt ihren Abhängigkeiten eine vollständige Matrix bilden und ob diese gemeinsame Matrix eine dünnbesetzte Faktorisierung sowie begrenzte Einheitstestlösungen zur Stabilitätsprüfung besteht.
+
+### Geltungsbereich und Garantien zur Nicht-Blockierung
+
+- **Ausnahmeregelung für die kombinierte Matrix aus ausstehenden und offenen Prozessen**: Die Diagnose liest alle Wurzel- und Referenzprüfungen im nicht zugewiesenen Zustand oder in Bearbeitung aus, dedupliziert nach Tabelle, ID und Version und behandelt sämtliche ausstehenden Prozesse als Anfragewurzeln in einem gemeinsamen Snapshot-Aufbau. Ihr Kandidaten-Anbieterpool bildet die einzige numerische Ausnahme der Plattform, die in Prüfung befindliche Prozesse mit Prozessen der Offenen Daten kombiniert (reservierte Release-Zustände und isolierte archivierte Ergebnisprozesse bleiben weiterhin ausgeschlossen).
+- **Modus ohne LCIA**: Die Prüfung untersucht die Lösbarkeit der Technosphärenmatrix `M = I − A` und hängt nicht von der Vollständigkeit der LCIA-Charakterisierungsfaktoren ab.
+- **Strikt nicht blockierende Grenze**: Berichte sind dauerhaft mit **Nur zur Information**{/*ui:pages.review.qualityDiagnostic.informationalOnly*/} gekennzeichnet. Die Diagnose läuft niemals automatisch beim Einreichen, Zuweisen oder Genehmigen; Einreichende erhalten keinen Zugriff auf diesen Bericht; es existiert keine Funktion zur Risikoakzeptanz oder Ausnahmegenehmigung; und weder Befunde noch Laufzeitfehler verändern den Prüfstatus oder deaktivieren Schaltflächen für Zuweisung, Genehmigung oder Ablehnung.
+
+### Einordnung von Ergebnissen, Abschnittsstatus und Befundstufen
+
+Jeder Bericht gliedert sich in zwei feste Abschnitte – **Datenvollständigkeit**{/*ui:pages.review.qualityDiagnostic.section.completeness*/} (Anbieterabschluss, Referenznormierung, Gültigkeit der Allokation und Graphabdeckung) sowie **Numerische Stabilität**{/*ui:pages.review.qualityDiagnostic.section.numericalStability*/} (Singularitätsrisiko, dünnbesetzte Faktorisierung, Matrixvalidierung und begrenzte Einheitslösungen):
+
+| Status oder Bezeichnung in der Oberfläche | Auslöser und tatsächliche Bedeutung | Betriebs- und Prüfhinweis |
+| --- | --- | --- |
+| Ergebnis: **Unauffällig**{/*ui:pages.review.qualityDiagnostic.outcome.clear*/} | Die ausgeführten Vollständigkeits- und Stabilitätsprüfungen ergaben keine Probleme – oder es gibt derzeit null ausstehende Prozesse (in diesem Fall melden beide Abschnitte **Nicht anwendbar**{/*ui:pages.review.qualityDiagnostic.sectionStatus.notApplicable*/}) | Hinweis: **Unauffällig**{/*ui:pages.review.qualityDiagnostic.outcome.clear*/} bei null ausstehenden Prozessen bedeutet lediglich, dass keine Prozessmatrix erforderlich war; es zertifiziert keine anderen ausstehenden Nicht-Prozess-Datensätze |
+| Ergebnis: **Feststellungen erkannt**{/*ui:pages.review.qualityDiagnostic.outcome.findings*/} | Die gemeinsame Matrix ließ sich erfolgreich aufbauen, doch Vollständigkeits- oder Stabilitätsprüfungen haben prüfbedürftige Punkte aufgedeckt | Prüfen Sie Stufe und Details jeder Feststellung, um im Rahmen der Fachprüfung zu entscheiden, ob bestimmte ausstehende Prozesse zur Überarbeitung abgelehnt werden sollten |
+| Ergebnis: **Nicht auswertbar**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/} | Der Diagnoseauftrag wurde abgeschlossen, aber fehlende oder ungültige Daten bzw. gebrochene Abhängigkeiten verhinderten den vollständigen Aufbau der gemeinsamen Matrix, sodass die numerische Stabilität nicht ausgeführt werden konnte | Beheben Sie vorrangig fehlende Fluss-/Prozessreferenzen, ungültige quantitative Bezüge oder fehlerhafte Allokationen |
+| Auftragsstatus: **Fehlgeschlagen**{/*ui:pages.review.qualityDiagnostic.status.failed*/} | Ein Start-, Zeitüberschreitungs-, Signal- oder Transportfehler des Workers verhinderte die Erstellung eines Berichts (zu unterscheiden vom datenbedingten **Nicht auswertbar**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/}) | Betriebliche Laufzeitstörung statt Datensatzbewertung; Prüfaktionen bleiben aktiv – nach Wiederherstellung erneut auf **Qualitätsdiagnose ausführen**{/*ui:pages.review.qualityDiagnostic.run*/} klicken |
+| Befundstufen: **Info**{/*ui:pages.review.qualityDiagnostic.findingLevel.info*/} / **Warnung**{/*ui:pages.review.qualityDiagnostic.findingLevel.warning*/} / **Fehler**{/*ui:pages.review.qualityDiagnostic.findingLevel.error*/} | Kennzeichnet informative Hinweise, Risikowarnungen oder gravierende Datenqualitätsprobleme (bildet Blocker der Matrixbereitschaft auf **Fehler**{/*ui:pages.review.qualityDiagnostic.findingLevel.error*/} ab) | **Kernregel**: **Fehler**{/*ui:pages.review.qualityDiagnostic.findingLevel.error*/} bemisst ausschließlich den Schweregrad der Datenqualität und ist **niemals ein Workflow-Blocker** – Prüfschaltflächen werden dadurch nicht deaktiviert |
+
+## Datenqualität versus Eignung für eine konkrete Studie
+
+Hohe DQI-Bewertungen bedeuten nicht automatisch, dass ein Datensatz zu Ihrer konkreten Studie passt. Prüfen Sie stets zwei Ebenen:
+
+1. **Intrinsische Qualität**: Sind die Quellen belastbar, Bilanzen geschlossen, Auslassungen vermieden und Prüfungen dokumentiert (beantwortet durch DQI und Prüfprotokolle)?
+2. **Kontextuelle Eignung**: Passt dieser qualitativ hochwertige Datensatz zu Geografie, Referenzjahr, Technologieroute und Systemgrenze Ihrer Studie (so besitzt etwa ein mit „Sehr gut“ bewerteter deutscher Kohlekraftwerksdatensatz aus dem Jahr 2018 dennoch eine geringe kontextuelle Eignung für ein Wasserkraftszenario im Südwesten Chinas im Jahr 2026)?
+
+Allgemeine Grundlagen zur Datenanwendbarkeit und zu Bewertungsrahmen finden Sie in der [TianGong-LCA-Wissensdatenbank: Datenanwendbarkeit](https://prism.tiangong.earth/en/docs/book/data-applicability/).
+
+## Technische Referenz
+
+| Bezeichner | Verständliche Bedeutung | Wo Nutzende ihm begegnen können |
+| --- | --- | --- |
+| `dataQualityIndicators` | Array-Feld im Prozessvalidierungsblock für die Namen und Bewertungen der sieben qualitativen DQI | Exportierte TIDAS-/ILCD-JSON- und XML-Dateien |
+| `review.quality_diagnostic` | Durch die Prüfungsadministration ausgelöster manueller Worker-Auftrag für die Qualitätsdiagnose der gemeinsamen Prüfmatrix | Prüfdiagnoseprotokolle und Worker-Vertrag |
+| `review.quality_diagnostic.report.v1` | Berichtsschema-Version der gemeinsamen Qualitätsdiagnose (`informationalOnly = true`, `affectsReviewState = false`, `blocker_codes = []`) | Antworten der Backend-Diagnose-API und Prüfprotokolle |
+| `workflowBlocking = false` | Feste Kennzeichnung an Diagnosebefunden, die bestätigt, dass selbst Befunde der Stufe `error` niemals Prüfaktionen deaktivieren | JSON des Worker-Diagnoseberichts |
+| `ef.review-team` / `ef.review-report` | Einträge der Prozessmethodik in `tidas-spec` zu den Schwellenwerten für unabhängige EF-Prüfteams und abgestimmte Prüfberichte | Prozessmethodik-YAML in `tidas-spec` |
+| `state_code` | Lebenszyklus-Zustandscode eines Datensatzes (`0` Entwurf, `20` in Prüfung, `100` Offene Daten, `120` isolierte archivierte Ergebnisse) | CLI-Ausgaben und Datenbankverträge |
