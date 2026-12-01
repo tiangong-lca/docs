@@ -4,11 +4,791 @@
   "sourceRef": "origin/main",
   "sourceCommit": "d0473dec5d4f4d54157afc9375741908e42ed3aa",
   "labels": {
+    "menu.codata": {
+      "zh": "商业数据",
+      "en": "Commercial Data",
+      "de": "Kommerzielle Daten",
+      "fr": "Données commerciales"
+    },
+    "menu.dataProcessing": {
+      "zh": "数据处理",
+      "en": "Data Processing",
+      "de": "Datenverarbeitung",
+      "fr": "Traitement des données"
+    },
+    "menu.mydata": {
+      "zh": "我的数据",
+      "en": "My Data",
+      "de": "Meine Daten",
+      "fr": "Mes données"
+    },
+    "menu.mydata.models": {
+      "zh": "模型",
+      "en": "Models",
+      "de": "Lebenszyklusmodelle",
+      "fr": "Modèles"
+    },
+    "menu.review": {
+      "zh": "审核管理",
+      "en": "Review Management",
+      "de": "Prüfverwaltung",
+      "fr": "Gestion des revues"
+    },
+    "menu.tedata": {
+      "zh": "团队数据",
+      "en": "Team Data",
+      "de": "Teamdaten",
+      "fr": "Données de l’équipe"
+    },
+    "menu.tgdata": {
+      "zh": "开放数据",
+      "en": "Open Data",
+      "de": "Open-Data-Katalog",
+      "fr": "Données ouvertes"
+    },
+    "menu.tgdata.contacts": {
+      "zh": "联系人",
+      "en": "Contacts",
+      "de": "Kontakte",
+      "fr": "Contacts"
+    },
+    "menu.tgdata.flowproperties": {
+      "zh": "流属性",
+      "en": "Flow Properties",
+      "de": "Flusseigenschaften",
+      "fr": "Propriétés de flux"
+    },
+    "menu.tgdata.flows": {
+      "zh": "流",
+      "en": "Flows",
+      "de": "Flüsse",
+      "fr": "Flux"
+    },
+    "menu.tgdata.sources": {
+      "zh": "来源",
+      "en": "Sources",
+      "de": "Quelldatensätze",
+      "fr": "Sources"
+    },
+    "menu.tgdata.unitgroups": {
+      "zh": "单位组",
+      "en": "Unit Groups",
+      "de": "Einheitengruppen",
+      "fr": "Groupes d’unités"
+    },
+    "pages.button.allVersion": {
+      "zh": "所有版本",
+      "en": "All Versions",
+      "de": "Alle Versionen",
+      "fr": "Toutes les versions"
+    },
+    "pages.button.check": {
+      "zh": "数据校验",
+      "en": "Data Check",
+      "de": "Daten prüfen",
+      "fr": "Vérifier les données"
+    },
+    "pages.button.copy": {
+      "zh": "复制",
+      "en": "Copy",
+      "de": "Kopieren",
+      "fr": "Copier"
+    },
+    "pages.button.createVersion": {
+      "zh": "新增版本",
+      "en": "Create Version",
+      "de": "Neue Version erstellen",
+      "fr": "Créer une version"
+    },
+    "pages.button.review": {
+      "zh": "提交审核",
+      "en": "Submit for Review",
+      "de": "Zur Prüfung einreichen",
+      "fr": "Soumettre pour revue"
+    },
     "pages.button.save": {
       "zh": "保存",
       "en": "Save",
       "de": "Speichern",
       "fr": "Enregistrer"
+    },
+    "pages.contact.centralContactPoint": {
+      "zh": "中心联络人",
+      "en": "Central contact point",
+      "de": "Zentrale Kontaktstelle",
+      "fr": "Point de contact central"
+    },
+    "pages.contact.classification": {
+      "zh": "分类",
+      "en": "Classification",
+      "de": "Klassifikation",
+      "fr": "Classification"
+    },
+    "pages.contact.contactAddress": {
+      "zh": "联系地址",
+      "en": "Contact address",
+      "de": "Kontaktadresse",
+      "fr": "Adresse du contact"
+    },
+    "pages.contact.contactDescriptionOrComment": {
+      "zh": "联系人描述或备注",
+      "en": "Contact description or comment",
+      "de": "Kontaktbeschreibung oder Kommentar",
+      "fr": "Description ou commentaire du contact"
+    },
+    "pages.contact.contactInformation": {
+      "zh": "联系人信息",
+      "en": "Contact information",
+      "de": "Kontaktinformationen",
+      "fr": "Informations de contact"
+    },
+    "pages.contact.email": {
+      "zh": "邮箱",
+      "en": "E-mail",
+      "de": "E-Mail-Adresse",
+      "fr": "E-mail"
+    },
+    "pages.contact.name": {
+      "zh": "联系人姓名",
+      "en": "Name of contact",
+      "de": "Name des Kontakts",
+      "fr": "Nom du contact"
+    },
+    "pages.contact.referenceToPrecedingDataSetVersion": {
+      "zh": "数据集前一版本",
+      "en": "Preceding data set version",
+      "de": "Vorherige Datensatzversion",
+      "fr": "Version précédente du jeu de données"
+    },
+    "pages.contact.telephone": {
+      "zh": "电话",
+      "en": "Telephone",
+      "de": "Telefonnummer",
+      "fr": "Téléphone"
+    },
+    "pages.contact.WWWAddress": {
+      "zh": "网址",
+      "en": "WWW-Address",
+      "de": "Webadresse",
+      "fr": "Adresse Web"
+    },
+    "pages.dataProcessing.action.checkCompleteness": {
+      "zh": "检查数据完整性",
+      "en": "Check data completeness",
+      "de": "Datenvollständigkeit prüfen",
+      "fr": "Vérifier l’exhaustivité des données"
+    },
+    "pages.dataProcessing.action.createBuild": {
+      "zh": "生成结果集",
+      "en": "Generate result set",
+      "de": "Ergebnisdatensatz generieren",
+      "fr": "Générer le jeu de résultats"
+    },
+    "pages.dataProcessing.action.previewPackage": {
+      "zh": "预览结果集",
+      "en": "Preview result set",
+      "de": "Ergebnisdatensatz in Vorschau anzeigen",
+      "fr": "Prévisualiser le jeu de résultats"
+    },
+    "pages.dataProcessing.action.publishPackage": {
+      "zh": "发布结果集",
+      "en": "Publish result set",
+      "de": "Ergebnisdatensatz veröffentlichen",
+      "fr": "Publier le jeu de résultats"
+    },
+    "pages.dataProcessing.exports.generate": {
+      "zh": "生成导出",
+      "en": "Generate export",
+      "de": "Export erstellen",
+      "fr": "Générer l’export"
+    },
+    "pages.dataProcessing.exports.manifest": {
+      "zh": "下载导出清单",
+      "en": "Download export manifest",
+      "de": "Exportmanifest herunterladen",
+      "fr": "Télécharger le manifeste d’export"
+    },
+    "pages.dataProcessing.exports.title": {
+      "zh": "按需导出",
+      "en": "On-demand exports",
+      "de": "Exporte bei Bedarf",
+      "fr": "Exports à la demande"
+    },
+    "pages.dataProcessing.resultSets.closure.checking": {
+      "zh": "检查中",
+      "en": "Checking",
+      "de": "Prüfung läuft",
+      "fr": "Vérification en cours"
+    },
+    "pages.dataProcessing.resultSets.closure.failed": {
+      "zh": "检查失败",
+      "en": "Check failed",
+      "de": "Prüfung fehlgeschlagen",
+      "fr": "Échec de la vérification"
+    },
+    "pages.dataProcessing.resultSets.closure.needsAttention": {
+      "zh": "需要处理",
+      "en": "Needs attention",
+      "de": "Bearbeitung erforderlich",
+      "fr": "Action requise"
+    },
+    "pages.dataProcessing.resultSets.closure.notChecked": {
+      "zh": "未检查",
+      "en": "Not checked",
+      "de": "Nicht geprüft",
+      "fr": "Non vérifié"
+    },
+    "pages.dataProcessing.resultSets.closure.ready": {
+      "zh": "可以计算",
+      "en": "Ready to calculate",
+      "de": "Bereit zur Berechnung",
+      "fr": "Prêt à calculer"
+    },
+    "pages.process.complianceDeclarations": {
+      "zh": "合规性声明",
+      "en": "Compliance declarations",
+      "de": "Konformitätserklärungen",
+      "fr": "Déclarations de conformité"
+    },
+    "pages.process.exchange.quantitativeReference": {
+      "zh": "定量参考",
+      "en": "Quantitative reference",
+      "de": "Quantitative Referenz",
+      "fr": "Référence quantitative"
+    },
+    "pages.process.modellingAndValidation.validation.review.dataQualityIndicators": {
+      "zh": "数据质量指标",
+      "en": "Data quality indicators",
+      "de": "Datenqualitätsindikatoren",
+      "fr": "Indicateurs de qualité des données"
+    },
+    "pages.process.validation": {
+      "zh": "验证审查",
+      "en": "Validation",
+      "de": "Validierung",
+      "fr": "Validation"
+    },
+    "pages.process.view.administrativeInformation": {
+      "zh": "管理信息",
+      "en": "Administrative information",
+      "de": "Administrative Informationen",
+      "fr": "Informations administratives"
+    },
+    "pages.process.view.administrativeInformation.accessRestrictions": {
+      "zh": "访问和使用限制",
+      "en": "Access and use restrictions",
+      "de": "Zugriffs- und Nutzungsbeschränkungen",
+      "fr": "Restrictions d’accès et d’utilisation"
+    },
+    "pages.process.view.administrativeInformation.dataEntryBy": {
+      "zh": "数据输入方式",
+      "en": "Data entry by",
+      "de": "Dateneingabe durch",
+      "fr": "Saisie des données par"
+    },
+    "pages.process.view.administrativeInformation.dataSetVersion": {
+      "zh": "数据集版本",
+      "en": "Data set version",
+      "de": "Datensatzversion",
+      "fr": "Version du jeu de données"
+    },
+    "pages.process.view.administrativeInformation.intendedApplications": {
+      "zh": "预期应用",
+      "en": "Intended applications",
+      "de": "Vorgesehene Anwendungen",
+      "fr": "Applications prévues"
+    },
+    "pages.process.view.administrativeInformation.licenseType": {
+      "zh": "许可类型",
+      "en": "License type",
+      "de": "Lizenzart",
+      "fr": "Type de licence"
+    },
+    "pages.process.view.administrativeInformation.licenseType.freeOfChargeForAllUsersAndUses": {
+      "zh": "对所有用户和适用类型免费",
+      "en": "Free of charge for all users and uses",
+      "de": "Kostenlos für alle Benutzer und Nutzungsarten",
+      "fr": "Gratuit pour tous les utilisateurs et tous les usages"
+    },
+    "pages.process.view.administrativeInformation.licenseType.freeOfChargeForMembersOnly": {
+      "zh": "仅对会员免费",
+      "en": "Free of charge for members only",
+      "de": "Nur für Mitglieder kostenlos",
+      "fr": "Gratuit pour les membres uniquement"
+    },
+    "pages.process.view.administrativeInformation.licenseType.freeOfChargeForSomeUserTypesOrUseTypes": {
+      "zh": "对特定用户类型或使用类型免费",
+      "en": "Free of charge for some user types or use types",
+      "de": "Kostenlos für bestimmte Benutzer- oder Nutzungsarten",
+      "fr": "Gratuit pour certains types d’utilisateurs ou d’usages"
+    },
+    "pages.process.view.administrativeInformation.licenseType.licenseFee": {
+      "zh": "许可费",
+      "en": "License fee",
+      "de": "Lizenzgebühr",
+      "fr": "Redevance de licence"
+    },
+    "pages.process.view.administrativeInformation.licenseType.other": {
+      "zh": "其他",
+      "en": "Other",
+      "de": "Sonstige",
+      "fr": "Autre"
+    },
+    "pages.process.view.administrativeInformation.permanentDataSetURI": {
+      "zh": "永久数据集统一资源标识符",
+      "en": "Permanent data set URI",
+      "de": "Permanente Datensatz-URI",
+      "fr": "URI permanent du jeu de données"
+    },
+    "pages.process.view.administrativeInformation.publicationAndOwnership": {
+      "zh": "出版和所有权",
+      "en": "Publication and ownership",
+      "de": "Veröffentlichung und Eigentum",
+      "fr": "Publication et propriété"
+    },
+    "pages.process.view.administrativeInformation.referenceToDataSetFormat": {
+      "zh": "数据集格式",
+      "en": "Data set format(s)",
+      "de": "Datensatzformate",
+      "fr": "Format(s) du jeu de données"
+    },
+    "pages.process.view.administrativeInformation.timeStamp": {
+      "zh": "时间戳(最后保存)",
+      "en": "Time stamp (last saved)",
+      "de": "Zeitstempel (zuletzt gespeichert)",
+      "fr": "Horodatage (dernier enregistrement)"
+    },
+    "pages.process.view.exchanges": {
+      "zh": "输入/输出",
+      "en": "Inputs and Outputs",
+      "de": "Inputs und Outputs",
+      "fr": "Intrants et extrants"
+    },
+    "pages.process.view.lciaresults": {
+      "zh": "LCIA 结果",
+      "en": "LCIA Results",
+      "de": "LCIA-Ergebnisse",
+      "fr": "Résultats d’ÉICV"
+    },
+    "pages.process.view.modellingAndValidation": {
+      "zh": "建模和验证",
+      "en": "Modelling and validation",
+      "de": "Modellierung und Validierung",
+      "fr": "Modélisation et validation"
+    },
+    "pages.process.view.modellingAndValidation.completeness": {
+      "zh": "完整性",
+      "en": "Completeness",
+      "de": "Vollständigkeit",
+      "fr": "Exhaustivité"
+    },
+    "pages.process.view.modellingAndValidation.dataCutOffAndCompletenessPrinciples": {
+      "zh": "数据切断和完整性原则",
+      "en": "Data cut-off and completeness principles",
+      "de": "Abschneide- und Vollständigkeitsgrundsätze für Daten",
+      "fr": "Principes de coupure des données et d’exhaustivité"
+    },
+    "pages.process.view.modellingAndValidation.dataSourcesTreatmentAndRepresentativeness": {
+      "zh": "数据来源、处理和代表性",
+      "en": "Data sources, treatment, and representativeness",
+      "de": "Datenquellen, Datenaufbereitung und Repräsentativität",
+      "fr": "Sources de données, traitement et représentativité"
+    },
+    "pages.process.view.modellingAndValidation.useAdviceForDataSet": {
+      "zh": "数据集使用建议",
+      "en": "Use advice for data set",
+      "de": "Hinweise zur Verwendung des Datensatzes",
+      "fr": "Conseils d’utilisation du jeu de données"
+    },
+    "pages.process.view.processInformation": {
+      "zh": "过程信息",
+      "en": "Process information",
+      "de": "Prozessinformationen",
+      "fr": "Informations sur le processus"
+    },
+    "pages.process.view.processInformation.baseName": {
+      "zh": "基本名称",
+      "en": "Base name",
+      "de": "Basisname",
+      "fr": "Nom de base"
+    },
+    "pages.process.view.processInformation.classification": {
+      "zh": "分类",
+      "en": "Classification",
+      "de": "Klassifikation",
+      "fr": "Classification"
+    },
+    "pages.process.view.processInformation.dataSetValidUntil": {
+      "zh": "数据集有效期至:",
+      "en": "Data set valid until:",
+      "de": "Datensatz gültig bis:",
+      "fr": "Jeu de données valide jusqu’au :"
+    },
+    "pages.process.view.processInformation.functionalUnitFlowProperties": {
+      "zh": "定量产品或过程属性",
+      "en": "Quantitative product or process properties",
+      "de": "Quantitative Produkt- oder Prozesseigenschaften",
+      "fr": "Propriétés quantitatives du produit ou du procédé"
+    },
+    "pages.process.view.processInformation.locationOfOperationSupplyOrProduction": {
+      "zh": "运营、供应或生产地点",
+      "en": "Location",
+      "de": "Standort",
+      "fr": "Localisation"
+    },
+    "pages.process.view.processInformation.mathematicalRelations": {
+      "zh": "数学模型",
+      "en": "Mathematical model",
+      "de": "Mathematisches Modell",
+      "fr": "Modèle mathématique"
+    },
+    "pages.process.view.processInformation.mixAndLocationTypes": {
+      "zh": "混合和位置类型",
+      "en": "Mix and location types",
+      "de": "Mix- und Standorttypen",
+      "fr": "Types de mélange et de localisation"
+    },
+    "pages.process.view.processInformation.referenceYear": {
+      "zh": "参考年份",
+      "en": "Reference year",
+      "de": "Referenzjahr",
+      "fr": "Année de référence"
+    },
+    "pages.process.view.processInformation.technologicalApplicability": {
+      "zh": "产品或工艺的技术用途",
+      "en": "Technical purpose of product or process",
+      "de": "Technischer Zweck des Produkts oder Prozesses",
+      "fr": "Fonction technique du produit ou du procédé"
+    },
+    "pages.process.view.processInformation.technology": {
+      "zh": "技术代表性",
+      "en": "Technological representativeness",
+      "de": "Technologische Repräsentativität",
+      "fr": "Représentativité technologique"
+    },
+    "pages.process.view.processInformation.technologyDescriptionAndIncludedProcesses": {
+      "zh": "技术描述及背景系统",
+      "en": "Technology description including background system",
+      "de": "Technologiebeschreibung einschließlich Hintergrundsystem",
+      "fr": "Description de la technologie, système d’arrière-plan inclus"
+    },
+    "pages.process.view.processInformation.time": {
+      "zh": "时间代表性",
+      "en": "Time representativeness",
+      "de": "Zeitliche Repräsentativität",
+      "fr": "Représentativité temporelle"
+    },
+    "pages.process.view.processInformation.treatmentStandardsRoutes": {
+      "zh": "处理、标准、路线",
+      "en": "Treatment, standards, routes",
+      "de": "Behandlung, Standards, Routen",
+      "fr": "Traitement, normes, filières"
+    },
+    "pages.process.view.processInformation.variableParameter": {
+      "zh": "变量/参数",
+      "en": "Variable / parameter",
+      "de": "Variable / Parameter",
+      "fr": "Variable / paramètre"
+    },
+    "pages.process.view.releases": {
+      "zh": "Release",
+      "en": "Releases",
+      "de": "Veröffentlichungen",
+      "fr": "Releases"
+    },
+    "pages.review.batch.approve": {
+      "zh": "批量通过",
+      "en": "Batch approve",
+      "de": "Auswahl genehmigen",
+      "fr": "Approuver la sélection"
+    },
+    "pages.review.batch.reject": {
+      "zh": "批量驳回",
+      "en": "Batch reject",
+      "de": "Auswahl ablehnen",
+      "fr": "Rejeter la sélection"
+    },
+    "pages.review.qualityDiagnostic.findingLevel.error": {
+      "zh": "错误",
+      "en": "Error",
+      "de": "Fehler",
+      "fr": "Erreur"
+    },
+    "pages.review.qualityDiagnostic.findingLevel.info": {
+      "zh": "信息",
+      "en": "Info",
+      "de": "Info",
+      "fr": "Information"
+    },
+    "pages.review.qualityDiagnostic.findingLevel.warning": {
+      "zh": "警告",
+      "en": "Warning",
+      "de": "Warnung",
+      "fr": "Avertissement"
+    },
+    "pages.review.qualityDiagnostic.informationalOnly": {
+      "zh": "仅供参考",
+      "en": "Informational only",
+      "de": "Nur zur Information",
+      "fr": "À titre informatif"
+    },
+    "pages.review.qualityDiagnostic.outcome.clear": {
+      "zh": "正常",
+      "en": "Clear",
+      "de": "Unauffällig",
+      "fr": "Conforme"
+    },
+    "pages.review.qualityDiagnostic.outcome.findings": {
+      "zh": "发现问题",
+      "en": "Findings detected",
+      "de": "Feststellungen erkannt",
+      "fr": "Constats détectés"
+    },
+    "pages.review.qualityDiagnostic.outcome.not_evaluable": {
+      "zh": "无法评估",
+      "en": "Not evaluable",
+      "de": "Nicht auswertbar",
+      "fr": "Non évaluable"
+    },
+    "pages.review.qualityDiagnostic.run": {
+      "zh": "运行质量诊断",
+      "en": "Run quality diagnostic",
+      "de": "Qualitätsdiagnose ausführen",
+      "fr": "Lancer le diagnostic qualité"
+    },
+    "pages.review.qualityDiagnostic.section.completeness": {
+      "zh": "数据完整性",
+      "en": "Data completeness",
+      "de": "Datenvollständigkeit",
+      "fr": "Complétude des données"
+    },
+    "pages.review.qualityDiagnostic.section.numericalStability": {
+      "zh": "数值稳定性",
+      "en": "Numerical stability",
+      "de": "Numerische Stabilität",
+      "fr": "Stabilité numérique"
+    },
+    "pages.review.qualityDiagnostic.sectionStatus.notApplicable": {
+      "zh": "不适用",
+      "en": "Not applicable",
+      "de": "Nicht anwendbar",
+      "fr": "Non applicable"
+    },
+    "pages.review.qualityDiagnostic.status.failed": {
+      "zh": "运行失败",
+      "en": "Failed",
+      "de": "Fehlgeschlagen",
+      "fr": "Échec"
+    },
+    "pages.review.qualityDiagnostic.title": {
+      "zh": "待审核数据质量诊断",
+      "en": "Pending-review quality diagnostic",
+      "de": "Qualitätsdiagnose für ausstehende Prüfungen",
+      "fr": "Diagnostic qualité des revues en attente"
+    },
+    "pages.review.rejection.drawer.title": {
+      "zh": "驳回原因",
+      "en": "Rejection reasons",
+      "de": "Ablehnungsgründe",
+      "fr": "Motifs de rejet"
+    },
+    "pages.review.ReviewProcessDetail.assigned.reject": {
+      "zh": "驳回审核",
+      "en": "Reject Review",
+      "de": "Prüfung ablehnen",
+      "fr": "Rejeter la revue"
+    },
+    "pages.review.ReviewProcessDetail.assigned.save": {
+      "zh": "通过审核",
+      "en": "Approve Review",
+      "de": "Prüfung genehmigen",
+      "fr": "Approuver la revue"
+    },
+    "pages.review.selectReviewer.button": {
+      "zh": "分配审核",
+      "en": "Assign for review",
+      "de": "Prüfende zuweisen",
+      "fr": "Attribuer pour revue"
+    },
+    "pages.review.tabs.completed": {
+      "zh": "已完成任务",
+      "en": "Completed Review Tasks",
+      "de": "Abgeschlossene Prüfaufgaben",
+      "fr": "Tâches de revue terminées"
+    },
+    "pages.review.tabs.inProgress": {
+      "zh": "审核中任务",
+      "en": "Review Tasks in Progress",
+      "de": "Prüfaufgaben in Bearbeitung",
+      "fr": "Tâches de revue en cours"
+    },
+    "pages.review.tabs.members": {
+      "zh": "成员管理",
+      "en": "Member Management",
+      "de": "Mitgliederverwaltung",
+      "fr": "Gestion des membres"
+    },
+    "pages.review.tabs.pending": {
+      "zh": "待审核任务",
+      "en": "Pending Review Tasks",
+      "de": "Ausstehende Prüfaufgaben",
+      "fr": "Tâches de revue en attente"
+    },
+    "pages.review.tabs.reviewerProfile": {
+      "zh": "审核员资料",
+      "en": "Reviewer profile",
+      "de": "Prüfprofil",
+      "fr": "Profil d'évaluateur"
+    },
+    "pages.review.tabs.submitted": {
+      "zh": "已提交意见",
+      "en": "Submitted Opinions",
+      "de": "Eingereichte Stellungnahmen",
+      "fr": "Avis soumis"
+    },
+    "pages.review.tabs.unassigned": {
+      "zh": "待分配任务",
+      "en": "Unassigned Task",
+      "de": "Nicht zugewiesene Aufgaben",
+      "fr": "Tâches non attribuées"
+    },
+    "pages.reviewDetail.title": {
+      "zh": "审核日志",
+      "en": "Review Logs",
+      "de": "Prüfprotokoll",
+      "fr": "Journal des revues"
+    },
+    "pages.source.view.administrativeInformation.referenceToDataSetFormat": {
+      "zh": "数据集格式",
+      "en": "Data set format(s)",
+      "de": "Datensatzformate",
+      "fr": "Format(s) du jeu de données"
+    },
+    "pages.source.view.administrativeInformation.referenceToOwnershipOfDataSet": {
+      "zh": "数据集拥有者",
+      "en": "Owner of data set",
+      "de": "Eigentümer des Datensatzes",
+      "fr": "Propriétaire du jeu de données"
+    },
+    "pages.source.view.administrativeInformation.referenceToPrecedingDataSetVersion": {
+      "zh": "数据集前一版本",
+      "en": "Preceding data set version",
+      "de": "Vorherige Datensatzversion",
+      "fr": "Version précédente du jeu de données"
+    },
+    "pages.source.view.administrativeInformation.TimeStamp": {
+      "zh": "时间戳（最后保存）",
+      "en": "Time stamp (last saved)",
+      "de": "Zeitstempel (zuletzt gespeichert)",
+      "fr": "Horodatage (dernier enregistrement)"
+    },
+    "pages.source.view.sourceInformation": {
+      "zh": "源信息",
+      "en": "Source information",
+      "de": "Informationen zum Quelldatensatz",
+      "fr": "Informations sur la source"
+    },
+    "pages.source.view.sourceInformation.classification": {
+      "zh": "分类",
+      "en": "Classification",
+      "de": "Klassifikation",
+      "fr": "Classification"
+    },
+    "pages.source.view.sourceInformation.publicationType": {
+      "zh": "出版类型",
+      "en": "Publication type",
+      "de": "Publikationsart",
+      "fr": "Type de publication"
+    },
+    "pages.source.view.sourceInformation.publicationType.articleInPeriodical": {
+      "zh": "期刊文章",
+      "en": "Article in periodical",
+      "de": "Zeitschriftenartikel",
+      "fr": "Article de périodique"
+    },
+    "pages.source.view.sourceInformation.publicationType.chapterInAnthology": {
+      "zh": "文集章节",
+      "en": "Chapter in anthology",
+      "de": "Beitrag in einem Sammelband",
+      "fr": "Chapitre d'anthologie"
+    },
+    "pages.source.view.sourceInformation.publicationType.directMeasurement": {
+      "zh": "直接测量",
+      "en": "Direct measurement",
+      "de": "Direkte Messung",
+      "fr": "Mesure directe"
+    },
+    "pages.source.view.sourceInformation.publicationType.monograph": {
+      "zh": "专著",
+      "en": "Monograph",
+      "de": "Monografie",
+      "fr": "Monographie"
+    },
+    "pages.source.view.sourceInformation.publicationType.oralCommunication": {
+      "zh": "口头交流",
+      "en": "Oral communication",
+      "de": "Mündliche Mitteilung",
+      "fr": "Communication orale"
+    },
+    "pages.source.view.sourceInformation.publicationType.otherUnpublishedAndGreyLiterature": {
+      "zh": "其他未发表和灰色文献",
+      "en": "Other unpublished and grey literature",
+      "de": "Sonstige unveröffentlichte und graue Literatur",
+      "fr": "Autre document non publié ou littérature grise"
+    },
+    "pages.source.view.sourceInformation.publicationType.personalWrittenCommunication": {
+      "zh": "个人书面交流",
+      "en": "Personal written communication",
+      "de": "Persönliche schriftliche Mitteilung",
+      "fr": "Communication écrite personnelle"
+    },
+    "pages.source.view.sourceInformation.publicationType.questionnaire": {
+      "zh": "问卷调查",
+      "en": "Questionnaire",
+      "de": "Fragebogen",
+      "fr": "Questionnaire"
+    },
+    "pages.source.view.sourceInformation.publicationType.softwareOrDatabase": {
+      "zh": "软件或数据库",
+      "en": "Software or database",
+      "de": "Software oder Datenbank",
+      "fr": "Logiciel ou base de données"
+    },
+    "pages.source.view.sourceInformation.publicationType.undefined": {
+      "zh": "未定义",
+      "en": "Undefined",
+      "de": "Nicht definiert",
+      "fr": "Non défini"
+    },
+    "pages.source.view.sourceInformation.referenceToContact": {
+      "zh": "属于：",
+      "en": "Belongs to:",
+      "de": "Zugehörig zu:",
+      "fr": "Rattachée à :"
+    },
+    "pages.source.view.sourceInformation.referenceToDigitalFile": {
+      "zh": "电子文档链接",
+      "en": "Link to digital file",
+      "de": "Link zur digitalen Datei",
+      "fr": "Lien vers le fichier numérique"
+    },
+    "pages.source.view.sourceInformation.shortName": {
+      "zh": "源的简称",
+      "en": "Short name of source",
+      "de": "Kurzbezeichnung des Quelldatensatzes",
+      "fr": "Nom abrégé de la source"
+    },
+    "pages.source.view.sourceInformation.sourceCitation": {
+      "zh": "来源引用",
+      "en": "Source citation",
+      "de": "Quellenangabe",
+      "fr": "Référence bibliographique de la source"
+    },
+    "pages.source.view.sourceInformation.sourceDescriptionOrComment": {
+      "zh": "数据源描述或备注",
+      "en": "Source description or comment",
+      "de": "Beschreibung oder Kommentar zum Quelldatensatz",
+      "fr": "Description ou commentaire de la source"
     }
   }
 }

@@ -45,7 +45,19 @@ GitHub issues and pull requests own tracked delivery. This file is for newly dis
 
 ## Active backlog
 
-No active repository-local documentation drift is known after Issue #182. The tool guides explicitly disclose standalone Skill portability, moving-source fingerprints, native output-path requirements, and validation limits; documented upstream constraints are not promises of capabilities the products do not provide.
+Audited during Issue #264 (`Database & Methodology` deepening, verified against `platform@d0473dec5` and `worker@202bcb1`):
+
+1. **Worker provider-linking diagnostics not surfaced in `platform` web UI** (`worker/docs/provider-linking.md@202bcb1`, `platform/src/**@d0473dec5`):
+   - `docs/content/docs/database/supply-markets*.mdx` previously instructed readers to inspect provider fallback counts and diagnostic codes (`rejected_non_reference_only`, `lineage_overlap_requires_binding`, `volume_fallback_to_one_count`) in a web UI diagnostic panel. Those diagnostics exist only in Worker snapshot/readiness/decision artifacts and are not rendered in `platform/src`.
+   - Also, default `split_by_process_volume` (`volume-lineage-evidence-v2`) no longer prioritizes same-`model_id` candidates ahead of geography tiers; legacy docs across `database/supply-markets`, `database/glossary`, `faq/system-models`, `user-guide/lcia`, and `user-guide/process-analysis` still describe the retired same-`model_id` priority.
+   - Disposition: `database/*` pages are corrected in Issue #264; `faq/system-models`, `user-guide/lcia`, and `user-guide/process-analysis` are scheduled for Phase 5 editorial revision.
+2. **Removed submission-time numerical stability gate vs. manual Review Admin quality diagnostic** (`worker/docs/review-quality-diagnostic-contract.md@202bcb1`):
+   - Production `review_submit_gate_runner` has been removed; submitting a process for review no longer enqueues or waits on a blocking numerical stability gate. Review Admins instead trigger a manual, informational, non-blocking `review.quality_diagnostic` across pending (`state_code = 20`) and open (`state_code = 100`) processes.
+   - `content/docs/user-guide/create-my-data*.mdx` still describes submission-time numerical stability gate status messages.
+   - Disposition: `database/*` pages reflect the current non-blocking Review Admin diagnostic in Issue #264; `user-guide/create-my-data*.mdx` will be updated in Phase 5 (`user-guide` revision).
+3. **LCIA incomplete-coverage UI display boundary** (`platform/docs/agents/lcia-calculation-evidence.md:75@d0473dec5`):
+   - While missing characterization factors are never treated as zero and are recorded in calculation evidence artifacts (`lca.calculation_evidence.v2`), the web UI intentionally does not render an incomplete-coverage banner, gap counter, or replacement warning on the result view.
+   - Disposition: Clarified in `database/lcia-methods*.mdx` and `database/overview*.mdx` in Issue #264; `user-guide/lcia*.mdx` will be aligned in Phase 5.
 
 ## Current maintenance baseline
 

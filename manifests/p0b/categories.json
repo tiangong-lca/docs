@@ -40,12 +40,12 @@
     "newBase": "database",
     "labelZh": "数据库与方法",
     "titleZh": "数据库与方法",
-    "descriptionZh": "了解 TianGong LCA 数据库的组成、生产与发布流水线、建模与计算约定、供应连接、生成制品、版本许可引用、跨库比较及核心术语。",
+    "descriptionZh": "按四个专题组系统查阅 TianGong LCA 数据库的组成覆盖、数据生产与建模规则、计算求解与 LCIA 实施，以及数据集阅读、版本、许可引用与跨库比较。",
     "depth": 0,
     "parent": null,
     "labelEn": "Database & Methodology",
     "titleEn": "Database & Methodology",
-    "descriptionEn": "Understand TianGong LCA database structure, production and release workflows, modeling conventions, supply linking, generated artifacts, versioning and citation, cross-database comparison, and core terminology."
+    "descriptionEn": "Explore the TianGong LCA database across four topic groups: database overview and coverage, data production and modeling rules, calculation and LCIA implementation, and dataset reading, versions, licensing, citation, and cross-database comparison."
   },
   {
     "oldSlug": "/data-collection",

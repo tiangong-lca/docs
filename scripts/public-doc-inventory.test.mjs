@@ -133,23 +133,42 @@ test('Knowledge Base MCP pages, public references and exclusive screenshots stay
   }
 });
 
-test('Database & Methodology full section (P0+P1+P2) is complete across all four locales with index excluded from AI/search', () => {
+test('Database & Methodology full section (21 pages + 4 separators) is complete across all four locales with index excluded from AI/search', () => {
   const root = path.resolve(import.meta.dirname, '..');
   const contentRoot = path.join(root, 'content', 'docs');
   const pages = readPublicDocInventory(contentRoot);
   const byUrl = new Map(pages.map((page) => [page.url, page]));
   const read = (relative) => fs.readFileSync(path.join(root, relative), 'utf8');
+  const isSeparator = (entry) => /^---.*---$/u.test(entry);
   const slugs = [
     'index',
     'overview',
+    'content-coverage',
+    'sources-providers',
+    'naming-classification',
     'production',
+    'modeling-rules',
+    'data-quality',
+    'uncertainty',
     'modeling',
     'supply-markets',
+    'lcia-methods',
+    'flow-mapping',
     'generated-data',
+    'reading-a-dataset',
     'versions-citation',
+    'licensing-citation',
     'comparison',
+    'worked-example',
+    'faq',
     'glossary',
   ];
+  const expectedSeparators = {
+    zh: ['---了解数据库---', '---数据如何生产---', '---计算与结果---', '---使用与引用---'],
+    en: ['---Understanding the Database---', '---How Data Is Produced---', '---Calculation & Results---', '---Using & Citing Data---'],
+    de: ['---Datenbank verstehen---', '---Wie Daten entstehen---', '---Berechnung & Ergebnisse---', '---Nutzung & Zitierung---'],
+    fr: ['---Comprendre la base---', '---Production des données---', '---Calcul et résultats---', '---Utilisation et citation---'],
+  };
 
   for (const [locale, suffix] of [['zh', ''], ['en', '.en'], ['de', '.de'], ['fr', '.fr']]) {
     const rootMeta = JSON.parse(read(`content/docs/meta${suffix}.json`));
@@ -157,7 +176,10 @@ test('Database & Methodology full section (P0+P1+P2) is complete across all four
     assert.equal(rootMeta.pages.indexOf('data-collection'), rootMeta.pages.indexOf('database') + 1, `${locale}: data-collection follows database`);
 
     const sectionMeta = JSON.parse(read(`content/docs/database/meta${suffix}.json`));
-    assert.deepEqual(sectionMeta.pages, slugs, `${locale}: database meta ordering`);
+    const separators = sectionMeta.pages.filter(isSeparator);
+    const metaSlugs = sectionMeta.pages.filter((entry) => !isSeparator(entry));
+    assert.deepEqual(separators, expectedSeparators[locale], `${locale}: database meta separators`);
+    assert.deepEqual(metaSlugs, slugs, `${locale}: database meta slug ordering`);
 
     const indexUrl = `/${locale}/docs/database/`;
     assert.equal(byUrl.get(indexUrl)?.indexable, false, `${indexUrl} stays a non-indexable CategoryDirectory root`);
@@ -171,5 +193,21 @@ test('Database & Methodology full section (P0+P1+P2) is complete across all four
         assert.equal(byUrl.get(`/${locale}/docs/database/${slug}/`)?.indexable, true, `/${locale}/docs/database/${slug}/ must be indexable`);
       }
     }
+  }
+});
+
+test('Fumadocs sidebar separator entries are excluded from category-directory target counts', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const read = (relative) => fs.readFileSync(path.join(root, relative), 'utf8');
+  const verifyOutSource = read('scripts/verify-out.mjs');
+  const categoryDirectorySource = read('components/category-directory.tsx');
+
+  assert.match(verifyOutSource, /!\/\^---\.\*---\$\/u\.test\(page\)/u, 'verify-out.mjs must skip Fumadocs separator strings');
+  assert.match(categoryDirectorySource, /if \(node\.type === 'page'\) return \[node\];[\s\S]*if \(node\.type === 'folder'\)[\s\S]*return \[\];/u, 'CategoryDirectory must ignore separator page-tree nodes');
+
+  for (const suffix of ['', '.en', '.de', '.fr']) {
+    const meta = JSON.parse(read(`content/docs/database/meta${suffix}.json`));
+    const targets = meta.pages.filter((page) => page !== 'index' && !/^---.*---$/u.test(page));
+    assert.equal(targets.length, 20, `database/meta${suffix}.json must yield 20 directory targets excluding index and 4 separators`);
   }
 });
