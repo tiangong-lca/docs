@@ -1,62 +1,65 @@
 ---
-title: "Liaison d'approvisionnement et mécanisme de marché"
-description: "Explique pourquoi TianGong LCA ne comporte pas de jeux de données de marché autonomes, détaille l'équilibrage signé des références et flux de déchets, l'algorithme de mix d'approvisionnement régional implicite et l'analyse des volumes annuels, trois exemples chiffrés, l'audit des décisions, les stratégies explicites alternatives et les blocages de disponibilité matricielle."
+title: "Liaison d’approvisionnement et mécanisme de marché"
+description: "Explique pourquoi TianGong LCA ne comporte pas de jeux de données de marché autonomes, détaille l’équilibrage signé des références et flux de déchets, l’algorithme de mix d’approvisionnement régional implicite et l’analyse des volumes annuels, trois exemples chiffrés, l’audit des décisions, les stratégies explicites alternatives et les blocages de disponibilité matricielle."
 ---
 
-Les praticiens arrivant d'ecoinvent posent souvent la même question : « Pourquoi n'existe-t-il aucun jeu de données tel que `market for electricity` ou `market for steel` dans **Données ouvertes**{/*ui:menu.tgdata*/} ? » La réponse tient à une différence architecturale dans la liaison d'arrière-plan : ecoinvent précompile les mix d'approvisionnement régionaux sous forme d'activités de marché statiques, tandis que TianGong LCA associe des liaisons explicites de modèle à des **mix d'approvisionnement régionaux implicites calculés au moment de la résolution**, de manière déterministe lors de la construction de l'instantané du solveur.
+Les **Données ouvertes**{/*ui:menu.tgdata*/} de TianGong LCA ne contiennent aucun jeu de données de marché autonome tel que `market for electricity` ou `market for steel`. Cette différence est architecturale : ecoinvent précompile les mix d’approvisionnement régionaux sous forme d’activités de marché statiques, tandis que TianGong LCA associe des liaisons explicites de modèle à des **mix d’approvisionnement régionaux implicites calculés au moment de la résolution**, de manière déterministe lors de la construction de l’instantané du solveur.
 
-## Liaisons explicites de modèle et mix d'approvisionnement régional implicite
+## Liaisons explicites de modèle et mix d’approvisionnement régional implicite
 
-Tout échange de flux de produit ou de flux de déchets de la technosphère se referme selon l'une des deux voies suivantes :
+Tout échange de flux de produit ou de flux de déchets de la technosphère se referme selon l’une des deux voies suivantes :
 
-- **Liaisons explicites de modèle (à privilégier lorsque les fournisseurs sont connus)** : lorsque l'étude connaît le fournisseur exact, la centrale électrique dédiée ou la filière précise, tracez directement une liaison de l'extrant amont vers l'intrant aval sur le canevas du modèle. L'enregistrement annule par paires les livraisons internes dans l'inventaire du résultat principal, de sorte que le moteur d'arrière-plan ne réaffecte jamais d'autres fournisseurs à ces liaisons.
-- **Mix d'approvisionnement régional implicite (pour les échanges ouverts à la frontière)** : pour les processus élémentaires autonomes ou les échanges de produits et de déchets laissés ouverts à la frontière d'un modèle enregistré, le moteur d'arrière-plan (Worker) compile un instantané du solveur en recensant tous les processus de référence éligibles dans le périmètre et en les pondérant selon le niveau géographique et le volume de production annuel dans la matrice `A`. Ce mix n'existe que dans cet instantané figé et n'est pas persisté comme jeu de données de marché autonome.
-- **Quand rédiger un processus de mélange explicite** : dès qu'un mix régional fixe doit être réutilisé durablement, porter des distances de fret et des pertes de stockage explicites, ou être publié et cité indépendamment, créez un processus de mélange explicite dans **Mes données**{/*ui:menu.mydata*/} et soumettez-le en revue au lieu de vous appuyer sur un mix implicite éphémère.
+- **Liaisons explicites de modèle (à privilégier lorsque les fournisseurs sont connus)** : lorsque l’étude connaît le fournisseur exact, la centrale électrique dédiée ou la filière précise, tracez directement une liaison de l’extrant amont vers l’intrant aval sur le canevas du modèle. L’enregistrement annule par paires les livraisons internes dans l’inventaire du résultat principal, de sorte que le moteur d’arrière-plan ne réaffecte jamais d’autres fournisseurs à ces liaisons.
+- **Mix d’approvisionnement régional implicite (pour les échanges ouverts à la frontière)** : pour les processus élémentaires autonomes ou les échanges de produits et de déchets laissés ouverts à la frontière d’un modèle enregistré, le moteur d’arrière-plan (Worker) compile un instantané du solveur en recensant tous les processus de référence éligibles dans le périmètre et en les pondérant selon le niveau géographique et le volume de production annuel dans la matrice `A`. Ce mix n’existe que dans cet instantané figé et n’est pas persisté comme jeu de données de marché autonome.
+
+**Quand rédiger un processus de mélange explicite** : dès qu’un mix régional fixe doit être réutilisé durablement, porter des distances de fret et des pertes de stockage explicites, ou être publié et cité indépendamment, créez un processus de mélange explicite dans **Mes données**{/*ui:menu.mydata*/} et soumettez-le en revue au lieu de vous appuyer sur un mix implicite éphémère.
 
 ## Échanges à relier et vérification du bilan signé
 
-Le constructeur d'instantanés examine chaque échange du périmètre selon des règles strictes d'éligibilité :
+Le constructeur d’instantanés examine chaque échange du périmètre selon des règles strictes d’éligibilité :
 
-1. **Périmètre de calcul** : les calculs publics ordinaires admettent uniquement les processus publiés dans **Données ouvertes**{/*ui:menu.tgdata*/} ; le périmètre d'analyse des brouillons du propriétaire accepte en outre les propres processus brouillons de l'utilisateur authentifié. Les processus en cours de revue (à l'exception du diagnostic manuel de l'administrateur de revue), les fiches de métadonnées commerciales et les processus de résultat archivés isolés n'entrent pas dans les viviers automatiques de fournisseurs, et les processus hors périmètre n'apparaissent jamais dans les journaux de rejet de candidats.
-2. **Uniquement les échanges technosphériques non nuls** : les échanges non référents et non nuls de flux de produit et de flux de déchets attribués au produit de référence forment des demandes résiduelles `c_r`. Les flux élémentaires vont dans la matrice de biosphère `B`, les autres flux restent informatifs, et les allocations nulles (explicites ou parcimonieuses) n'élargissent ni les dépendances ni les compteurs d'appariement.
+1. **Périmètre de calcul** : les calculs publics ordinaires admettent uniquement les processus publiés dans **Données ouvertes**{/*ui:menu.tgdata*/} ; le périmètre d’analyse des brouillons du propriétaire accepte en outre les propres processus brouillons de l’utilisateur authentifié. Les processus en cours de revue (à l’exception du diagnostic manuel de l’administrateur de revue), les fiches de métadonnées commerciales et les processus de résultat archivés isolés n’entrent pas dans les viviers automatiques de fournisseurs, et les processus hors périmètre n’apparaissent jamais dans les journaux de rejet de candidats.
+2. **Uniquement les échanges technosphériques non nuls** : les échanges non référents et non nuls de flux de produit et de flux de déchets attribués au produit de référence forment des demandes résiduelles `c_r`. Les flux élémentaires vont dans la matrice de biosphère `B`, les autres flux restent informatifs, et les allocations nulles (explicites ou parcimonieuses) n’élargissent ni les dépendances ni les compteurs d’appariement.
 3. **Appariement signé par version exacte sur la référence quantitative** : les intrants portent le signe de direction `−1` et les extrants le signe `+1`. Diviser par la valeur absolue du coefficient de référence brut donne le coefficient de référence normalisé `c_i ∈ {−1, +1}`. Les candidats éligibles doivent réunir quatre conditions :
-   - leur **échange de référence quantitative** correspond exactement à l'UUID du flux et à la version résolue du flux (les versions omises sont résolues une seule fois dans le périmètre de l'instantané puis figées ; plusieurs versions actives d'un même UUID peuvent coexister) ;
-   - les unités sont compatibles avec l'échange ouvert ;
-   - le coefficient de référence normalisé `c_i` est de **signe opposé** à la demande résiduelle `c_r` (les étiquettes produit/déchet ou intrant/extrant ne dictent jamais à elles seules le sens de l'équilibrage) ;
-   - la quantité effective de calcul de l'échange de référence est finie et non nulle.
+   - leur **échange de référence quantitative** correspond exactement à l’UUID du flux et à la version résolue du flux (les versions omises sont résolues une seule fois dans le périmètre de l’instantané puis figées ; plusieurs versions actives d’un même UUID peuvent coexister) ;
+   - les unités sont compatibles avec l’échange ouvert ;
+   - le coefficient de référence normalisé `c_i` est de **signe opposé** à la demande résiduelle `c_r` (les étiquettes produit/déchet ou intrant/extrant ne dictent jamais à elles seules le sens de l’équilibrage) ;
+   - la quantité effective de calcul de l’échange de référence est finie et non nulle.
 4. **Les coproduits non référents ne fournissent pas automatiquement** : un processus qui mentionne simplement le flux cible comme coproduit hors référence ne peut pas le fournir automatiquement ; il faut un processus alloué dédié ayant ce coproduit pour référence quantitative.
 
-### Combinaisons de signes des flux de déchets et entrées diagonales d'auto-approvisionnement
+### Combinaisons de signes des flux de déchets et entrées diagonales d’auto-approvisionnement
 
-Lors de l'audit des flux de déchets ou des boucles sur soi, combinez toujours le signe de direction (`−1` pour intrant, `+1` pour extrant) avec le signe numérique brut :
+Lors de l’audit des flux de déchets ou des boucles sur soi, combinez toujours le signe de direction (`−1` pour intrant, `+1` pour extrant) avec le signe numérique brut :
 
-| Forme de l'échange de référence | Coefficient brut (direction × quantité) | Coefficient normalisé `c_i` | Demande résiduelle `c_r` équilibrable |
+| Forme de l’échange de référence | Coefficient brut (direction × quantité) | Coefficient normalisé `c_i` | Demande résiduelle `c_r` équilibrable |
 | --- | ---: | ---: | --- |
 | Intrant de déchets `+1 000` | `−1 000` | `−1` | Demande résiduelle positive (par exemple extrant de déchets amont `+10`) |
 | Extrant de déchets `−1 000` | `−1 000` | `−1` | Demande résiduelle positive (mathématiquement équivalent à la ligne précédente) |
 | Extrant de déchets `+1 000` | `+1 000` | `+1` | Demande résiduelle négative (par exemple consommateur demandant ce flux de déchets en intrant) |
 
-La référence quantitative propre d'un processus peut aussi participer à la sélection si elle satisfait aux critères de flux, d'unité et de signe opposé, inscrivant alors son besoin d'activité sur le terme diagonal `A[i, i]`. Les seuils d'auto-boucle servent uniquement à la détection diagnostique du risque ; lors de la résolution effective, le solveur conserve les termes diagonaux réels et évalue la résolubilité sur la matrice complète `M = I − A`.
+La référence quantitative propre d’un processus peut aussi participer à la sélection si elle satisfait aux critères de flux, d’unité et de signe opposé, inscrivant alors son besoin d’activité sur le terme diagonal `A[i, i]`. Les seuils d’auto-boucle servent uniquement à la détection diagnostique du risque ; lors de la résolution effective, le solveur conserve les termes diagonaux réels et évalue la résolubilité sur la matrice complète `M = I − A`.
 
 ## Ordre de classement et de pondération de la stratégie par défaut
 
-Une fois tous les candidats de référence de signe opposé rassemblés, la stratégie multi-fournisseurs par défaut tranche dans un ordre déterministe fixe. Contrairement aux descriptions plus anciennes, **la stratégie par défaut actuelle ne privilégie plus les candidats du même modèle avant les niveaux géographiques** : les processus de résultat éligibles, les processus composants et les autres fournisseurs des Données ouvertes concourent selon les mêmes règles, et toute version de processus éligible atteinte par plusieurs chemins ne participe qu'une seule fois :
+Une fois tous les candidats de référence de signe opposé rassemblés, la stratégie multi-fournisseurs par défaut tranche dans un ordre déterministe fixe. Contrairement aux descriptions plus anciennes, **la stratégie par défaut actuelle ne privilégie plus les candidats du même modèle avant les niveaux géographiques** : les processus de résultat éligibles, les processus composants et les autres fournisseurs des Données ouvertes concourent selon les mêmes règles, et toute version de processus éligible atteinte par plusieurs chemins ne participe qu’une seule fois :
 
 | Candidats éligibles | Décision de la stratégie par défaut |
 | --- | --- |
-| `0` | Aucune entrée inscrite dans la matrice `A` ; le solveur distingue l'absence de candidat de référence et l'absence de référence de signe opposé, puis délègue à la politique de frontière de l'instantané |
-| `1` | L'unique candidat fournit 100 % de la demande résiduelle (`w = 1`) |
-| Plusieurs | Exécution de trois étapes : déterminer l'ancre de région d'approvisionnement → retenir le niveau géographique non vide le plus prioritaire → normaliser les poids au sein de ce niveau par le volume de production annuel |
+| `0` | Aucune entrée inscrite dans la matrice `A` ; le solveur distingue l’absence de candidat de référence et l’absence de référence de signe opposé, puis délègue à la politique de frontière de l’instantané |
+| `1` | L’unique candidat fournit 100 % de la demande résiduelle (`w = 1`) |
+| Plusieurs | Exécution de trois étapes : déterminer l’ancre de région d’approvisionnement → retenir le niveau géographique non vide le plus prioritaire → normaliser les poids au sein de ce niveau par le volume de production annuel |
 
-### Étape 1 : déterminer l'ancre de région d'approvisionnement
+### Étape 1 : déterminer l’ancre de région d’approvisionnement
 
-1. Le code de localisation propre de l'échange (lorsqu'il est présent et valide) ;
-2. Le code de localisation du processus parent (lorsque l'échange ne porte pas de localisation) ;
+Le solveur détermine la région d’approvisionnement attendue selon cet ordre de priorité :
+
+1. Le code de localisation propre de l’échange (lorsqu’il est présent et valide) ;
+2. Le code de localisation du processus parent (lorsque l’échange ne porte pas de localisation) ;
 3. Une région non spécifiée si les deux sont absents.
 
-### Étape 2 : échelle géographique à cinq niveaux (le premier niveau l'emporte)
+### Étape 2 : échelle géographique à cinq niveaux (le premier niveau l’emporte)
 
-À partir de l'ancre, le solveur parcourt cinq niveaux dans l'ordre strict et **verrouille le premier niveau non vide**. Des volumes plus importants dans les niveaux de priorité inférieure n'entrent jamais dans le mix :
+À partir de l’ancre, le solveur parcourt cinq niveaux dans l’ordre strict et **verrouille le premier niveau non vide**. Des volumes plus importants dans les niveaux de priorité inférieure n’entrent jamais dans le mix :
 
 1. **Même région infranationale** (par exemple province ou réseau électrique régional tel que `CN-SD`) ;
 2. **Même pays ou territoire** (par exemple `CN`) ;
@@ -64,26 +67,26 @@ Une fois tous les candidats de référence de signe opposé rassemblés, la stra
 4. **Monde (`GLO`)** ;
 5. **Autres localisations** (y compris `RoW` et régions non appariées).
 
-### Étape 3 : pondération par volume annuel dans le niveau et règles d'analyse textuelle
+### Étape 3 : pondération par volume annuel dans le niveau et règles d’analyse textuelle
 
 Pour chaque candidat `i` du niveau retenu :
 
-- **Analyse textuelle stricte** : l'analyseur lit le premier nombre positif fini délimité par un espace au début du champ texte (ou multilingue) de volume annuel d'approvisionnement ou de production du processus, en supprimant les virgules séparatrices de milliers, comme poids brut `v_i`. **Les suffixes d'unité ne déclenchent jamais de conversion d'unité**, et les vérifications de compatibilité d'unités sur les échanges de référence ne contrôlent pas la comparabilité des volumes annuels.
-- **Poids de repli fixe de 1,0** : les valeurs manquantes, illisibles, non finies, nulles ou négatives reçoivent un poids positif fixe de **1,0** et incrémentent un compteur de replis côté arrière-plan. Si tous les candidats se replient, ils se partagent la demande à parts égales ; si seule une partie se replie, `1,0` est normalisé conjointement avec les volumes analysés. **Le poids de repli de 1,0 n'affirme pas une production annuelle égale à 1** : il signale simplement l'absence de métadonnée de volume exploitable.
-- **Formules de part et de besoin d'activité** :
+- **Analyse textuelle stricte** : l’analyseur lit le premier nombre positif fini délimité par un espace au début du champ texte (ou multilingue) de volume annuel d’approvisionnement ou de production du processus, en supprimant les virgules séparatrices de milliers, comme poids brut `v_i`. **Les suffixes d’unité ne déclenchent jamais de conversion d’unité**, et les vérifications de compatibilité d’unités sur les échanges de référence ne contrôlent pas la comparabilité des volumes annuels.
+- **Poids de repli fixe de 1,0** : les valeurs manquantes, illisibles, non finies, nulles ou négatives reçoivent un poids positif fixe de **1,0** et incrémentent un compteur de replis côté arrière-plan. Si tous les candidats se replient, ils se partagent la demande à parts égales ; si seule une partie se replie, `1,0` est normalisé conjointement avec les volumes analysés. **Le poids de repli de 1,0 n’affirme pas une production annuelle égale à 1** : il signale simplement l’absence de métadonnée de volume exploitable.
+- **Formules de part et de besoin d’activité** :
 
 ```text
 w_i = v_i / Σ_k v_k                (w_i >= 0, Σ w_i = 1)
 a_i = (-c_r / c_i) × w_i           (c_r + Σ (c_i × a_i) = 0)
 ```
 
-> **Précaution de comparabilité** : les parts `w_i` ne reflètent des parts de marché réelles que si les candidats d'un même niveau déclarent des unités, des périodes et des périmètres statistiques comparables. Mélanger `500000` (implicitement en tonnes) avec un candidat sans volume recevant `1,0` fausse fortement les proportions ; de même, lorsqu'un processus élémentaire et un résultat de modèle se référant à la production d'une même installation sont tous deux éligibles, vérifiez qu'il n'y a pas recouvrement des volumes déclarés.
+> **Précaution de comparabilité** : les parts `w_i` ne reflètent des parts de marché réelles que si les candidats d’un même niveau déclarent des unités, des périodes et des périmètres statistiques comparables. Mélanger `500000` (implicitement en tonnes) avec un candidat sans volume recevant `1,0` fausse fortement les proportions ; de même, lorsqu’un processus élémentaire et un résultat de modèle se référant à la production d’une même installation sont tous deux éligibles, vérifiez qu’il n’y a pas recouvrement des volumes déclarés.
 
 ## Trois exemples numériques complets
 
-### Exemple 1 : une correspondance infranationale s'arrête avant des volumes nationaux plus élevés
+### Exemple 1 : une correspondance infranationale s’arrête avant des volumes nationaux plus élevés
 
-Une unité chimique située en `CN-SD` (Shandong) requiert `100 kg` de vapeur (localisation d'échange vide → ancre `CN-SD`). Trois processus de vapeur des Données ouvertes sont éligibles :
+Une unité chimique située en `CN-SD` (Shandong) requiert `100 kg` de vapeur (localisation d’échange vide → ancre `CN-SD`). Trois processus de vapeur des Données ouvertes sont éligibles :
 
 - Processus A (`CN-SD`, volume `200 000`) ;
 - Processus B (`CN-SD`, volume `300 000`) ;
@@ -93,7 +96,7 @@ Le niveau 1 (`CN-SD`) retient A et B et exclut le processus C du niveau 2. Les p
 
 ### Exemple 2 : des volumes partiellement manquants déclenchent le poids de repli de 1,0
 
-Un processus situé en `CN` requiert `100 kWh` d'électricité ; trois fournisseurs `CN` sont éligibles :
+Un processus situé en `CN` requiert `100 kWh` d’électricité ; trois fournisseurs `CN` sont éligibles :
 
 - Processus D (volume `99`) ;
 - Processus E (manquant → repli `1,0`) ;
@@ -101,73 +104,73 @@ Un processus situé en `CN` requiert `100 kWh` d'électricité ; trois fournisse
 
 Si les trois avaient été dépourvus de volume, chacun aurait reçu 33,33 %. Comme D déclare `99`, le dénominateur vaut `99 + 1 + 1 = 101`, ce qui donne 98,02 % pour D, 0,99 % pour E et 0,99 % pour F, tandis que les diagnostics consignent 2 replis de volume. Renseignez les volumes manquants ou reliez les fournisseurs explicitement dès que des unités hétérogènes ou des saisies absentes risquent de biaiser les parts.
 
-### Exemple 3 : bilan signé d'un flux de déchets
+### Exemple 3 : bilan signé d’un flux de déchets
 
-Un processus de fabrication émet `10 kg` de déchets plastiques (direction `+1`, demande résiduelle `c_r = +10` par `1 kg` de produit de référence). Un processus d'incinération des Données ouvertes prend `1 kg` de la même version exacte du flux de déchets comme intrant de référence quantitative (direction `−1`, `c_i = −1`). Les signes opposés s'apparient de façon unique, donnant `a = -(10) / (-1) × 1 = 10` (`10 kg` de service de traitement) et fermant le bilan à `10 + (-1) × 10 = 0`.
+Un processus de fabrication émet `10 kg` de déchets plastiques (direction `+1`, demande résiduelle `c_r = +10` par `1 kg` de produit de référence). Un processus d’incinération des Données ouvertes prend `1 kg` de la même version exacte du flux de déchets comme intrant de référence quantitative (direction `−1`, `c_i = −1`). Les signes opposés s’apparient de façon unique, donnant `a = -(10) / (-1) × 1 = 10` (`10 kg` de service de traitement) et fermant le bilan à `10 + (-1) × 10 = 0`.
 
 ## Trois politiques de frontière pour les échanges non résolus
 
-Lorsqu'un échange ouvert de la technosphère n'a aucun fournisseur éligible, l'instantané applique sa politique de frontière déclarée :
+Lorsqu’un échange ouvert de la technosphère n’a aucun fournisseur éligible, l’instantané applique sa politique de frontière déclarée :
 
-| Politique de frontière | Comportement de disponibilité et preuves | Cas d'usage typique |
+| Politique de frontière | Comportement de disponibilité et preuves | Cas d’usage typique |
 | --- | --- | --- |
-| **Fermée (par défaut)** | Exige la fermeture complète de la technosphère ; tout résidu non nul non résolu bloque la disponibilité matricielle | Instantanés standards de base complète exigeant une fermeture d'arrière-plan intégrale |
+| **Fermée (par défaut)** | Exige la fermeture complète de la technosphère ; tout résidu non nul non résolu bloque la disponibilité matricielle | Instantanés standards de base complète exigeant une fermeture d’arrière-plan intégrale |
 | **Ouverte** | Laisse les échanges non résolus sur la frontière du système avec avertissements et preuves par arête | Études de porte à porte ou à frontière volontairement ouverte |
-| **Coupure** | Tronque les échanges non résolus sous coupure déclarée avec preuves par arête ; **politique figée obligatoire pour la clôture de périmètre** | Vérifications d'exhaustivité dans l'espace Traitement des données |
+| **Coupure** | Tronque les échanges non résolus sous coupure déclarée avec preuves par arête ; **politique figée obligatoire pour la clôture de périmètre** | Vérifications d’exhaustivité dans l’espace Traitement des données |
 
-Assouplir vers la politique ouverte ou de coupure convertit uniquement les blocages liés à l'absence de fournisseur en avertissements sans supprimer les preuves par arête, et n'assouplit jamais les blocages stricts de normalisation de référence, de validité d'allocation, de risque singulier élevé, de factorisation ou de calcul non fini.
+Assouplir vers la politique ouverte ou de coupure convertit uniquement les blocages liés à l’absence de fournisseur en avertissements sans supprimer les preuves par arête, et n’assouplit jamais les blocages stricts de normalisation de référence, de validité d’allocation, de risque singulier élevé, de factorisation ou de calcul non fini.
 
-## Limites de visibilité des diagnostics et liste de contrôle d'audit des décisions
+## Limites de visibilité des diagnostics et liste de contrôle d’audit des décisions
 
-Maintenez une séparation claire entre l'**interface web** et les **artefacts du Worker d'arrière-plan** :
+Maintenez une séparation claire entre l’**interface web** et les **artefacts du Worker d’arrière-plan** :
 
-- **Canevas de modèle web** : remonte les erreurs frontales immédiates lors de l'édition ou de l'enregistrement (liens vers plusieurs fournisseurs sur un même intrant, allocation manquante ou références rompues).
-- **Artefacts de diagnostic du Worker d'arrière-plan** : les décisions par arête du mix d'approvisionnement implicite — nombre de candidats, source de la région d'approvisionnement, niveau géographique sélectionné, compteurs de repli sur `1,0`, motifs de rejet, exclusions de coproduits hors référence et conflits de lignée — **sont émis dans les artefacts d'instantané, de disponibilité matricielle et d'export de décisions côté arrière-plan plutôt que rendus sous forme de panneau interactif de mix fournisseurs dans l'interface web**. Les gestionnaires de produits de données exécutant **Vérifier l’exhaustivité des données**{/*ui:pages.dataProcessing.action.checkCompleteness*/} dans **Traitement des données**{/*ui:menu.dataProcessing*/} peuvent télécharger les rapports d'anomalies et les manifestes machine pour examiner les arêtes non fermées.
+- **Canevas de modèle web** : remonte les erreurs frontales immédiates lors de l’édition ou de l’enregistrement (liens vers plusieurs fournisseurs sur un même intrant, allocation manquante ou références rompues).
+- **Artefacts de diagnostic du Worker d’arrière-plan** : les décisions par arête du mix d’approvisionnement implicite — nombre de candidats, source de la région d’approvisionnement, niveau géographique sélectionné, compteurs de repli sur `1,0`, motifs de rejet, exclusions de coproduits hors référence et conflits de lignée — **sont émis dans les artefacts d’instantané, de disponibilité matricielle et d’export de décisions côté arrière-plan plutôt que rendus sous forme de panneau interactif de mix fournisseurs dans l’interface web**. Les gestionnaires de produits de données exécutant **Vérifier l’exhaustivité des données**{/*ui:pages.dataProcessing.action.checkCompleteness*/} dans **Traitement des données**{/*ui:menu.dataProcessing*/} peuvent télécharger les rapports d’anomalies et les manifestes machine pour examiner les arêtes non fermées.
 
-Lors de l'audit d'un échange individuel dans les enregistrements de décision et d'équilibrage côté arrière-plan (les identifiants de champs sous-jacents figurent dans la référence technique en fin de page) :
+Lors de l’audit d’un échange individuel dans les enregistrements de décision et d’équilibrage côté arrière-plan (les identifiants de champs sous-jacents figurent dans la référence technique en fin de page) :
 
-| Question d'audit | Points à vérifier dans les enregistrements de décision et d'équilibrage |
+| Question d’audit | Points à vérifier dans les enregistrements de décision et d’équilibrage |
 | --- | --- |
-| **Quel échange devait être équilibré ?** | Repérez l'UUID du flux, sa version exacte et son unité de référence via l'identifiant de processus et d'échange, puis vérifiez le coefficient résiduel à partir de la direction brute, de la quantité de calcul, de l'échelle de normalisation de référence et de la part d'allocation |
-| **Pourquoi un processus a-t-il été jugé éligible ou exclu ?** | Vérifiez la version du processus candidat, l'échange de référence quantitative et le signe de son coefficient, ainsi que les motifs de rejet (par exemple coproduit hors référence uniquement) et le signe de référence requis sur l'enregistrement non résolu ; remontez la provenance de version de modèle le cas échéant |
-| **Pourquoi ces fournisseurs ont-ils été choisis ?** | Comparez le nombre de candidats de signe opposé avant filtrage par stratégie au nombre de fournisseurs retenus, confirmez le type de décision (fournisseur unique, multi-candidats résolu, multi-candidats non résolu, aucun fournisseur) et la stratégie active, puis contrôlez la source de région d'approvisionnement, le niveau géographique retenu et le compteur de replis de volume |
-| **L'échange s'est-il finalement fermé ?** | Vérifiez `c_r + Σ (c_i × a_i) = 0` à partir de la part, du coefficient de référence et du besoin d'activité de chaque fournisseur retenu ; s'il reste non résolu, examinez le motif d'échec et la politique de frontière de l'instantané |
+| **Quel échange devait être équilibré ?** | Repérez l’UUID du flux, sa version exacte et son unité de référence via l’identifiant de processus et d’échange, puis vérifiez le coefficient résiduel à partir de la direction brute, de la quantité de calcul, de l’échelle de normalisation de référence et de la part d’allocation |
+| **Pourquoi un processus a-t-il été jugé éligible ou exclu ?** | Vérifiez la version du processus candidat, l’échange de référence quantitative et le signe de son coefficient, ainsi que les motifs de rejet (par exemple coproduit hors référence uniquement) et le signe de référence requis sur l’enregistrement non résolu ; remontez la provenance de version de modèle le cas échéant |
+| **Pourquoi ces fournisseurs ont-ils été choisis ?** | Comparez le nombre de candidats de signe opposé avant filtrage par stratégie au nombre de fournisseurs retenus, confirmez le type de décision (fournisseur unique, multi-candidats résolu, multi-candidats non résolu, aucun fournisseur) et la stratégie active, puis contrôlez la source de région d’approvisionnement, le niveau géographique retenu et le compteur de replis de volume |
+| **L’échange s’est-il finalement fermé ?** | Vérifiez `c_r + Σ (c_i × a_i) = 0` à partir de la part, du coefficient de référence et du besoin d’activité de chaque fournisseur retenu ; s’il reste non résolu, examinez le motif d’échec et la politique de frontière de l’instantané |
 
-## Autres stratégies explicites de liaison d'arrière-plan
+## Autres stratégies explicites de liaison d’arrière-plan
 
-Au-delà de la stratégie par défaut pondérée par le volume annuel, le constructeur d'instantanés propose cinq stratégies activables explicitement (désactivées par défaut). Avant le classement multi-candidats, toutes cinq exécutent un **contrôle de lignée à version exacte** : si les candidats de signe opposé comprennent à la fois un résultat de modèle et son composant, plusieurs révisions d'un même UUID de modèle ou des résultats alternatifs d'un même modèle sans que la racine demandée ne lie un résultat de façon unique, l'arête s'arrête sur un conflit de chevauchement de lignée (impossible à outrepasser par pondération ; à résoudre en liant la racine du résultat ou en corrigeant les frontières du modèle) :
+Au-delà de la stratégie par défaut pondérée par le volume annuel, le constructeur d’instantanés propose cinq stratégies activables explicitement (désactivées par défaut). Avant le classement multi-candidats, toutes cinq exécutent un **contrôle de lignée à version exacte**. Si les candidats de signe opposé comprennent à la fois un résultat de modèle et son composant, plusieurs révisions d’un même UUID de modèle ou des résultats alternatifs d’un même modèle sans que la racine demandée ne lie un résultat de façon unique, l’arête s’arrête sur un conflit de chevauchement de lignée ; ce blocage ne peut pas être outrepassé par pondération et doit être résolu en liant la racine du résultat ou en corrigeant les frontières du modèle :
 
 | Stratégie explicite | Comportement face à plusieurs candidats ayant passé le contrôle de lignée |
 | --- | --- |
 | **Fournisseur unique strict** | Marque comme non résolue toute arête comptant plusieurs candidats au lieu de les mélanger |
-| **Meilleur fournisseur strict** | Restreint d'abord aux candidats du même modèle s'il en existe, note selon la géographie et le temps, puis exige un unique premier candidat dépassant les seuils minimaux de score et d'avance relative |
-| **Répartition selon les preuves** | Restreint aux candidats du même modèle s'il en existe et répartit les parts entre les candidats qualifiés proportionnellement à leur score de preuve |
+| **Meilleur fournisseur strict** | Restreint d’abord aux candidats du même modèle s’il en existe, note selon la géographie et le temps, puis exige un unique premier candidat dépassant les seuils minimaux de score et d’avance relative |
+| **Répartition selon les preuves** | Restreint aux candidats du même modèle s’il en existe et répartit les parts entre les candidats qualifiés proportionnellement à leur score de preuve |
 | **Répartition hybride selon les preuves** | Restreint aux candidats du même modèle et répartit selon le score de preuve, avec repli en parts égales lorsque les preuves sont insuffisantes |
 | **Répartition égale** | Répartit les parts à égalité entre tous les candidats éligibles ayant passé le contrôle de lignée |
 
 ## Blocages de disponibilité matricielle et priorités de remédiation en court-circuit
 
-Avant le lancement d'une construction officielle ou d'une publication, les contrôles de disponibilité matricielle évaluent quatre familles de blocages et affectent une recommandation de prochaine action selon une priorité en court-circuit (corrigez d'abord la famille de blocages la plus prioritaire) :
+Avant le lancement d’une construction officielle ou d’une publication, les contrôles de disponibilité matricielle évaluent quatre familles de blocages et affectent une recommandation de prochaine action selon une priorité en court-circuit (corrigez d’abord la famille de blocages la plus prioritaire) :
 
 | Famille de blocages | Conditions de déclenchement | Assouplissable par politique ? | Priorité de remédiation |
 | --- | --- | --- | --- |
 | **Blocages de fermeture fournisseur** | Politique de frontière non prise en charge, taux de fermeture inférieur au seuil, arêtes non appariées dépassant le plafond, candidats uniquement en coproduit hors référence, multi-candidats non résolus (dont chevauchement de lignée) ou repli égal non autorisé | Partiellement assouplissable en politique ouverte/coupure ou par option explicite ; politique invalide et coproduit hors référence uniquement ne sont pas assouplissables | Ajouter des fournisseurs de référence de signe opposé, corriger les versions de flux ou les frontières de modèle, puis revérifier (priorité la plus élevée) |
-| **Blocages de stabilité de calcul** | Échec de factorisation creuse, échec de résolution d'échantillon unitaire (plafond par défaut de 16 processus), valeurs `NaN` ou infinies dans `x`, `g` ou `h`, ou valeurs ÉICV négatives dépassant la politique | Factorisation, résolution d'échantillon et valeurs non finies ne sont pas assouplissables ; les valeurs ÉICV négatives peuvent être réglées sur avertissement ou ignorées | Inspecter les auto-boucles, références nulles, signes d'échange ou facteurs invalides, puis revérifier |
-| **Blocages de facteurs ÉICV** | Facteurs ÉICV requis alors que la matrice de caractérisation `C` compte zéro entrée non nulle | Assouplissable dans les modes sans ÉICV | Vérifier les versions des flux élémentaires par rapport à l'index du paquet statique, puis revérifier |
-| **Blocages de disponibilité du graphe** | Référence quantitative manquante ou invalide, cible ou somme d'allocation invalide, ou risque singulier élevé/moyen non autorisé (à noter que la clôture de périmètre certifiée convertit le risque singulier moyen en avertissement tout en gardant le risque singulier élevé bloquant) | Risque singulier moyen/élevé configurable en mode générique ; référence manquante et allocation invalide ne sont pas assouplissables | Réparer la référence quantitative, la fermeture d'allocation ou le sous-graphe singulier, puis revérifier |
+| **Blocages de stabilité de calcul** | Échec de factorisation creuse, échec de résolution d’échantillon unitaire (plafond par défaut de 16 processus), valeurs `NaN` ou infinies dans `x`, `g` ou `h`, ou valeurs ÉICV négatives dépassant la politique | Factorisation, résolution d’échantillon et valeurs non finies ne sont pas assouplissables ; les valeurs ÉICV négatives peuvent être réglées sur avertissement ou ignorées | Inspecter les auto-boucles, références nulles, signes d’échange ou facteurs invalides, puis revérifier |
+| **Blocages de facteurs ÉICV** | Facteurs ÉICV requis alors que la matrice de caractérisation `C` compte zéro entrée non nulle | Assouplissable dans les modes sans ÉICV | Vérifier les versions des flux élémentaires par rapport à l’index du paquet statique, puis revérifier |
+| **Blocages de disponibilité du graphe** | Référence quantitative manquante ou invalide, cible ou somme d’allocation invalide, ou risque singulier élevé/moyen non autorisé (à noter que la clôture de périmètre certifiée convertit le risque singulier moyen en avertissement tout en gardant le risque singulier élevé bloquant) | Risque singulier moyen/élevé configurable en mode générique ; référence manquante et allocation invalide ne sont pas assouplissables | Réparer la référence quantitative, la fermeture d’allocation ou le sous-graphe singulier, puis revérifier |
 
-Lorsqu'il ne subsiste aucun blocage, le contrôle de disponibilité réussit : le rapport recommande une revue manuelle si des avertissements subsistent, ou indique l'état prêt pour la publication lorsque les blocages et avertissements sont tous deux à zéro.
+Lorsqu’il ne subsiste aucun blocage, le contrôle de disponibilité réussit : le rapport recommande une revue manuelle si des avertissements subsistent, ou indique l’état prêt pour la publication lorsque les blocages et avertissements sont tous deux à zéro.
 
 ## Référence technique
 
-| Identifiant | Signification claire | Où l'utilisateur peut le rencontrer |
+| Identifiant | Signification simple | Où l’utilisateur peut le rencontrer |
 | --- | --- | --- |
-| `split_by_process_volume` | Stratégie multi-fournisseurs par défaut côté arrière-plan (liée à `volume-lineage-evidence-v2`, sans priorité au même modèle) | Configuration d'instantané du Worker et exports de diagnostics de décision |
+| `split_by_process_volume` | Stratégie multi-fournisseurs par défaut côté arrière-plan (liée à `volume-lineage-evidence-v2`, sans priorité au même modèle) | Configuration d’instantané du Worker et exports de diagnostics de décision |
 | `annualSupplyOrProductionVolume` | Champ texte/multilingue lu pour extraire les poids de volume de production annuel | JSON TIDAS/ILCD exporté et journaux du Worker |
-| `volume_fallback_to_one_count` / `supply_region_source` / `geography_tier` | Champs de diagnostic enregistrant le nombre de replis à `1.0`, la source de région d'approvisionnement et le niveau géographique sélectionné | JSON de disponibilité matricielle et de diagnostic de décision du Worker |
-| `candidate_provider_count` / `matched_provider_count` / `decision_kind` / `routing_weight` | Champs de décision par arête indiquant le nombre de candidats, le nombre retenu, le type de décision et la part normalisée | JSON de preuves de décision et d'équilibrage du Worker |
-| `no_provider_candidates` / `no_opposite_sign_reference` / `rejected_non_reference_only` | Codes de diagnostic pour zéro candidat, aucune référence de signe opposé ou uniquement des coproduits hors référence | Diagnostics d'approvisionnement et rapports d'anomalies du Worker |
+| `volume_fallback_to_one_count` / `supply_region_source` / `geography_tier` | Champs de diagnostic enregistrant le nombre de replis à `1,0`, la source de région d’approvisionnement et le niveau géographique sélectionné | JSON de disponibilité matricielle et de diagnostic de décision du Worker |
+| `candidate_provider_count` / `matched_provider_count` / `decision_kind` / `routing_weight` | Champs de décision par arête indiquant le nombre de candidats, le nombre retenu, le type de décision et la part normalisée | JSON de preuves de décision et d’équilibrage du Worker |
+| `no_provider_candidates` / `no_opposite_sign_reference` / `rejected_non_reference_only` | Codes de diagnostic pour zéro candidat, aucune référence de signe opposé ou uniquement des coproduits hors référence | Diagnostics d’approvisionnement et rapports d’anomalies du Worker |
 | `lineage_overlap_requires_binding` | Code de chevauchement de lignée déclenché par les stratégies explicites non par défaut (`version-exact-lineage-gate-v1`) | Rapports de diagnostic des stratégies explicites du Worker |
-| `strict_unique_provider` / `best_provider_strict` / `split_by_evidence` / `split_by_evidence_hybrid` / `split_equal` | Cinq identifiants de stratégies explicites non par défaut de liaison d'approvisionnement côté arrière-plan | Options CLI et configurations d'instantané du Worker |
-| `matrix_readiness_report.v2` / `self_loop_cutoff` | Schéma v2 du rapport de disponibilité matricielle et paramètre de seuil diagnostique d'auto-boucle diagonale | Rapports de disponibilité du Worker et répertoires de couverture d'instantané |
+| `strict_unique_provider` / `best_provider_strict` / `split_by_evidence` / `split_by_evidence_hybrid` / `split_equal` | Cinq identifiants de stratégies explicites non par défaut de liaison d’approvisionnement côté arrière-plan | Options CLI et configurations d’instantané du Worker |
+| `matrix_readiness_report.v2` / `self_loop_cutoff` | Schéma v2 du rapport de disponibilité matricielle et paramètre de seuil diagnostique d’auto-boucle diagonale | Rapports de disponibilité du Worker et répertoires de couverture d’instantané |
 | `closed` / `open` / `cutoff` | Trois valeurs de politique de frontière acceptées par `--technosphere-boundary-policy` | Configuration CLI du Worker et manifestes de paquets de calcul |

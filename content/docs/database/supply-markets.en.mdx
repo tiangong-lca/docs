@@ -3,21 +3,22 @@ title: "Supply linking and market mechanisms"
 description: "Explains why TianGong LCA omits standalone market datasets, signed reference and waste-direction balance, the solve-time implicit regional supply-mix algorithm and volume parsing rules, three worked examples, decision-record auditing, explicit alternative strategies, and matrix-readiness blockers."
 ---
 
-Practitioners arriving from ecoinvent often ask: "Why are there no `market for electricity` or `market for steel` datasets in **Open Data**{/*ui:menu.tgdata*/}?" The answer reflects an architectural difference in background linking: ecoinvent pre-compiles regional supply mixes into static market activities, whereas TianGong LCA combines explicit model connections with **solve-time implicit regional supply mixes** computed deterministically during snapshot construction.
+TianGong LCA contains no standalone `market for electricity` or `market for steel` datasets in **Open Data**{/*ui:menu.tgdata*/}. The difference is architectural: ecoinvent pre-compiles regional supply mixes into static market activities, whereas TianGong LCA pairs explicit model links with **solve-time implicit regional supply mixes** computed deterministically during snapshot construction.
 
 ## Explicit model links vs. implicit regional supply mixes
 
 Any technosphere product or waste exchange closes in one of two ways:
 
 - **Explicit model edges (preferred when known)**: When a study knows the exact supplier, captive power plant, or specific route, draw an edge directly from the upstream output to the downstream input on the model canvas. Saving cancels internal deliveries into the primary result inventory, so the backend never reassigns other suppliers to those edges.
-- **Implicit regional supply mixes (for open boundary exchanges)**: For standalone unit processes or product/waste exchanges left open on a saved model's boundary, the backend Worker builds a solve snapshot by gathering all eligible reference processes in scope and weighting them by geography tier and annual production volume inside matrix `A`. This mix lives only inside that frozen snapshot and is not persisted as a standalone market dataset.
-- **When to author an explicit mix process**: Whenever a fixed regional mix must be reused repeatedly, carry explicit freight distances and storage losses, or be published and cited independently, create an explicit mix process in **My Data**{/*ui:menu.mydata*/} and submit it for review instead of relying on an ephemeral implicit mix.
+- **Implicit regional supply mixes (for open boundary exchanges)**: For standalone unit processes or product/waste exchanges left open on a saved model's boundary, the backend Worker builds a solve snapshot. It gathers all eligible reference processes in scope, then weights them by geography tier and annual production volume inside matrix `A`. This mix lives only inside that frozen snapshot and is not persisted as a standalone market dataset.
+
+**When to author an explicit mix process**: Whenever a fixed regional mix must be reused repeatedly, carry explicit freight distances and storage losses, or be published and cited independently, create an explicit mix process in **My Data**{/*ui:menu.mydata*/} and submit it for review instead of relying on an ephemeral implicit mix.
 
 ## Which exchanges link, and how signed balance works
 
 The snapshot builder inspects every exchange in scope under strict eligibility rules:
 
-1. **Calculation scope**: Ordinary public calculations accept published **Open Data**{/*ui:menu.tgdata*/} processes only; owner-draft analysis scope also accepts the authenticated user's own draft processes. Pending-review processes (except in the manual Review Admin diagnostic), commercial metadata entries, and quarantined archived result processes do not enter automatic supplier pools, and out-of-scope processes never appear in candidate rejection logs.
+1. **Calculation scope**: Ordinary public calculations accept published **Open Data**{/*ui:menu.tgdata*/} processes only; owner-draft analysis scope also accepts the authenticated user's own draft processes. Pending-review processes (except in the manual Review Admin diagnostic), commercial metadata entries, and isolated archived result processes do not enter automatic supplier pools, and out-of-scope processes never appear in candidate rejection logs.
 2. **Non-zero technosphere exchanges only**: Non-zero non-reference product and waste exchanges attributed to the reference product form residual demands `c_r`. Elementary flows go into biosphere matrix `B`, other flows remain informational, and explicit or sparse zero allocations neither expand dependencies nor enter matching counts.
 3. **Signed exact-version quantitative reference match**: Inputs carry direction sign `−1` and outputs `+1`. Dividing by the absolute raw reference coefficient yields normalized reference coefficient `c_i ∈ {−1, +1}`. Eligible candidates must satisfy four conditions:
    - Their **quantitative reference exchange** matches the exact flow UUID and resolved flow version (omitted versions resolve once against snapshot scope and freeze; multiple active versions of the same UUID can coexist);
@@ -49,6 +50,8 @@ Once all opposite-sign reference candidates are gathered, the default multi-prov
 | Multiple | Runs three steps: resolve supply-region anchor → pick highest non-empty geography tier → normalize intra-tier weights by annual production volume |
 
 ### Step 1: Resolve supply-region anchor
+
+The solver resolves the expected supply region in this priority order:
 
 1. Exchange's own location code (when present and valid);
 2. Owning process's location code (when the exchange has no location);
@@ -135,7 +138,7 @@ When auditing an individual exchange in backend decision and balance records (un
 
 ## Non-default explicit backend linking strategies
 
-Beyond the default volume-weighted strategy, the snapshot builder supports five opt-in strategies (not enabled by default). Before multi-candidate ranking, all five run a **version-exact lineage gate**: if opposite-sign candidates include both a model result and its component, multiple revisions of the same model UUID, or alternative results of the same model without the request root uniquely binding one result, the edge stops as a lineage-overlap conflict (cannot be overridden by weights; resolve by binding the result root or fixing model boundaries):
+Beyond the default volume-weighted strategy, the snapshot builder supports five opt-in strategies (not enabled by default). Before multi-candidate ranking, all five run a **version-exact lineage gate**. If opposite-sign candidates include both a model result and its component, multiple revisions of the same model UUID, or alternative results of the same model without the request root uniquely binding one result, the edge stops as a lineage-overlap conflict; this cannot be overridden by weights and must be resolved by binding the result root or fixing model boundaries:
 
 | Explicit strategy | Behavior with multiple candidates passing the lineage gate |
 | --- | --- |

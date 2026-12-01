@@ -3,7 +3,7 @@ title: "Content and coverage"
 description: "Explains TianGong LCA's sector, geographic, temporal, entity, and process-form coverage dimensions, why static docs omit hardcoded live totals, UUID deduplication rules, four quantitative reference types, and target coverage verification."
 ---
 
-Before adopting any background LCA database, researchers need to answer a practical question: which industries, regions, and years are covered, and are usable, computable datasets already available for my target process routes? This page explains TianGong LCA's five coverage dimensions, process forms and computability tiers, catalog counting rules, and practical verification steps, while clearly separating current qualitative guidance from future per-release coverage snapshots.
+Before adopting any background LCA database, researchers need to answer a practical question: which industries, regions, and years are covered, and whether usable, computable datasets already exist for their target process routes. This page explains TianGong LCA's five coverage dimensions, process forms and computability tiers, catalog counting rules, and practical verification steps, while stating the current boundary that per-release static coverage snapshots are not yet published.
 
 ## Why this documentation does not hardcode live dataset totals
 
@@ -12,7 +12,7 @@ Before adopting any background LCA database, researchers need to answer a practi
 TianGong therefore splits coverage reporting into two layers:
 
 1. **Live catalog coverage lives on the public Portal**: The [TianGong LCA Public Data Catalog](https://www.tiangong.earth/en/lca-database) displays live public totals for processes and flows (deduplicated by dataset UUID so historical revisions of the same record are not double-counted) and supports anonymous keyword, region, and provider search without sign-in.
-2. **Per-release static coverage snapshots wait for the official database release**: Analogous to ecoinvent's annual Database Overview, TianGong plans to publish an immutable static coverage snapshot for each official database release (broken down by classification, geography, reference year, and quality ratings) and link it here once official database publication begins. Until then, this page provides structured qualitative coverage and verification guidance.
+2. **Per-release static coverage snapshots are not yet published**: Unlike annual *Database Overview* reports issued with fixed releases (such as ecoinvent's), TianGong has not yet published per-release static coverage statistics. Until an official database release is published, this page provides qualitative coverage dimensions and verification workflows, and all quantitative counts come from live Portal queries.
 
 ## Five dimensions for evaluating coverage
 
@@ -23,7 +23,7 @@ Rather than relying on headline record totals alone, evaluate TianGong's coverag
 | **Dataset entity dimension** | Eight standard TIDAS types (process, flow, life cycle model, flow property, unit group, source, contact, LCIA method) | Having a flow record does not imply an upstream supplier process exists; background solving requires an eligible process whose quantitative reference is that exact flow version |
 | **Process form dimension** | Unit processes (single operation), partly terminated systems, and aggregated result processes (LCI/LCIA) | A single product may have both unit processes and model-generated result processes; the public catalog shows separate visibility flags for inventory vs. LCIA results |
 | **Sector and product classification dimension** | Bundled UNSD CPC 3.0 (4,586 nodes), ISIC Rev. 5 (830 nodes), ILCD Classification (243 nodes), and ILCD Elementary Flow Categorization (56 nodes) | Contributors may attach different classification systems; combine English/Chinese product keywords with classification codes when searching (see [Naming, classification, and geography](/en/docs/database/naming-classification/)) |
-| **Geographic scope dimension** | 647 ILCD-compatible location codes covering sub-national regions (such as provinces or regional grids), countries, multi-country regions (such as `RER`/`RAS`), global (`GLO`), and rest-of-world (`RoW`) | A `GLO` dataset does not guarantee national or provincial coverage; automatic supply linking climbs the five-tier geography ladder whenever local processes are absent (see [Supply linking and market mechanisms](/en/docs/database/supply-markets/)) |
+| **Geographic scope dimension** | 647 ILCD-compatible location codes covering sub-national regions (such as provinces or regional grids), countries, multi-country regions (such as `RER`/`RAS`), and global (`GLO`); `RoW` (rest of world) is supported in the 648-code TIDAS location schema but is not included in the platform's 647-entry built-in location catalog | A `GLO` dataset does not guarantee national or provincial coverage; automatic supply linking climbs the five-tier geography ladder whenever local processes are absent (see [Supply linking and market mechanisms](/en/docs/database/supply-markets/)) |
 | **Temporal and technological representativeness** | Process **Reference year**{/*ui:pages.process.view.processInformation.referenceYear*/}, **Data set valid until:**{/*ui:pages.process.view.processInformation.dataSetValidUntil*/}, route description, and **Technical purpose of product or process**{/*ui:pages.process.view.processInformation.technologicalApplicability*/} | Open Data admission does not guarantee the newest year or exact plant technology; always inspect reference years and technological scope before adoption |
 
 ## Process forms, quantitative reference types, and computability tiers
@@ -36,7 +36,7 @@ Two records both visible in the public catalog can play very different roles in 
 | --- | --- | --- | --- |
 | **Unit process (single operation)** | Direct material, energy, waste, and emission exchanges of one operation only | Yes (when in Open Data with a valid quantitative reference exchange) | Building transparent, traceable foreground or custom supply-chain models |
 | **Partly terminated system** | Model-saved result where internal edges are cancelled while external product or waste exchanges remain open at the boundary | Yes (downstream solvers resolve its remaining open exchanges under the active boundary policy) | Reusing an encapsulated sub-chain (such as chemical intermediates) while keeping external power or feedstock ports open |
-| **Complete LCI result / LCI + LCIA result** | All technosphere exchanges closed, retaining only the quantitative reference and aggregated elementary flows (plus optional 25-method LCIA scores) | Eligible if in Open Data; excluded from automatic supply linking once archived in the quarantined release partition | Direct citation, inspection, or audit comparison of end-to-end results |
+| **Complete LCI result / LCI + LCIA result** | All technosphere exchanges closed, retaining only the quantitative reference and aggregated elementary flows (plus optional 25-method LCIA scores) | Eligible if in Open Data; excluded from automatic supply linking once archived in the isolated release partition | Direct citation, inspection, or audit comparison of end-to-end results |
 | **Coefficient-only record without dataset type** | The TIDAS schema allows omitting the dataset-type enum so coefficient-only records are not forced to claim unit-process status | Must still be checked for a valid quantitative reference exchange with a finite non-zero amount | Specialized statistical coefficients or reference records not representing full unit processes |
 
 ### Specification boundaries for the four quantitative reference types
@@ -45,29 +45,30 @@ Under the TIDAS process specification, every process **Quantitative reference**{
 
 | Quantitative reference type | Required field | Directly usable in matrix solving | Typical meaning |
 | --- | --- | --- | --- |
-| **Reference flow(s)** | Must reference a specific exchange internal ID (optional functional-unit text allowed) | **Yes** (the solver requires a unique reference to one finite, non-zero exchange) | Standard product manufacturing (for example `100 kg` refined methanol output) or waste treatment (`1 kg` hazardous waste input) |
+| **Reference flow(s)** | Must reference a specific exchange internal ID (toggled via the **Reference flow(s)**{/*ui:pages.process.view.exchange.referenceToReferenceFlow*/} switch in the exchange form; optional functional-unit text allowed) | **Yes** (the solver requires a unique reference to one finite, non-zero exchange) | Standard product manufacturing (for example `100 kg` refined methanol output) or waste treatment (`1 kg` hazardous waste input) |
 | **Functional unit** | Must provide multilingual functional-unit text (exchange reference optional) | Cannot serve as an automatic supply port unless paired with a valid reference exchange | Service-oriented specification (for example "protecting 1 m² of wall surface for 10 years") |
 | **Other parameter** | Must provide multilingual denominator text (exchange reference optional) | Cannot serve as an automatic supply port unless paired with a valid reference exchange | Non-standard denominator records (such as the specification example "1 t unwashed raw coal") |
 | **Production period** | Must provide multilingual production-period text (exchange reference optional) | Cannot serve as an automatic supply port unless paired with a valid reference exchange | Facility-level totals aggregated over an annual or seasonal production period |
 
 This distinction explains why a dataset can pass schema validation and appear in search yet never be selected automatically as a background supplier: automatic supply linking accepts only Open Data processes carrying a single valid quantitative reference exchange.
 
-## Coverage boundaries across the four workspaces
+## Coverage boundaries across platform data spaces
 
 Visible datasets and computable background pools differ across platform workspaces:
 
 - **Open Data**{/*ui:menu.tgdata*/}: Publicly visible across all users after multi-role review, and the sole public background pool for ordinary public solving and automatic supply linking.
 - **Commercial Data**{/*ui:menu.codata*/}: Exposes directory-level metadata (titles, scope descriptions, and provider contacts) for third-party commercial databases only; it does not host complete inventories and adds zero records to the computable background matrix.
-- **My Data**{/*ui:menu.mydata*/} and **Team Data**{/*ui:menu.tedata*/}: Store user- and team-authored foreground inventories and private background supplements. Authenticated owners may combine their own drafts with Open Data under owner-draft analysis scope, without exposing private drafts to other users or changing public catalog counts.
+- **My Data**{/*ui:menu.mydata*/}: Stores user-authored foreground inventories and private background supplements. Authenticated owners may combine their own drafts with Open Data under owner-draft analysis scope without exposing private drafts to other users or changing public catalog counts.
+- **Team Data**{/*ui:menu.tedata*/}: Stores team-shared foreground inventories and private background supplements (read-only view for members); these private team records likewise remain hidden from external users and do not alter public catalog counts.
 - **Featured example datasets**: Read-only onboarding samples excluded from public catalog coverage statistics and ordinary background solving.
 
-## Catalog counting conventions and planned per-release snapshots
+## Catalog counting conventions and current reporting boundary
 
 Keep three accounting rules in mind when reading Portal counts or planning coverage assessments:
 
 1. **UUID-deduplicated totals**: Public process and flow counts on the Portal deduplicate by unique dataset UUID. Publishing versions `01.00.000` and `01.01.000` of the same electricity process increments the headline count by `1`, while both exact versions remain independently searchable and citable.
 2. **Inventory visibility vs. LCIA visibility**: Portal catalog cards independently show whether a version exposes its input/output inventory and whether precomputed LCIA results are available. Absence of a precomputed LCIA card does not prevent signed-in calculation against the 25 built-in static methods.
-3. **Scope of future official-release snapshots**: Once an official database release is issued, each fixed release snapshot will report immutable counts by UNSD ISIC Rev. 5 / CPC 3.0 sector, geographic tier (sub-national, national, regional, global), reference-year distribution, process form, and LCIA method coverage. Until then, treat live Portal search as authoritative for current counts.
+3. **Current reporting boundary**: Per-release static coverage breakdowns by UNSD ISIC Rev. 5 / CPC 3.0 sector, geographic tier (sub-national, national, regional, global), reference-year distribution, process form, and LCIA method coverage are not yet published; treat live Portal search as authoritative for current counts.
 
 ## ILCD structural compatibility and repeated-field coverage
 
@@ -85,7 +86,7 @@ Keep in mind that schema-level structural coverage proves representability and c
 
 ## Four-step workflow to verify target coverage
 
-Run this four-step check before starting full-scale modelling so missing background processes or mismatched scopes surface early:
+Run this four-step check before starting full-scale modeling so missing background processes or mismatched scopes surface early:
 
 1. **Screen rapidly on the public Portal**: Open the [TianGong LCA Public Data Catalog](https://www.tiangong.earth/en/lca-database), review live deduplicated totals, search target products or feedstocks in English and Chinese, and check inventory and LCIA visibility badges.
 2. **Verify reference flow, geography, year, and boundary**: Open candidate version details to confirm quantitative reference flow, measurement unit, location code, reference year, validity end date, and boundary (cradle-to-gate vs. gate-to-gate). When multiple revisions exist, compare the newest revision against your study reference year.
@@ -97,9 +98,9 @@ Run this four-step check before starting full-scale modelling so missing backgro
 Database coverage and Product Category Rule (PCR) coverage answer two distinct questions:
 
 - **Database catalog coverage** asks whether reviewed inventory datasets already exist on the platform for a given product or process.
-- **PCR coverage indexing** (maintained in the [TianGong PCR Library](https://pcr.tiangong.earth/)) asks whether a CPC 3.0 classification leaf has an accepted positive mapping edge to a canonical PCR; candidate suggestions and manual-review states do not establish an active rule.
+- **PCR coverage indexing** (maintained in the [TianGong PCR Library](https://pcr.tiangong.earth/en/)) asks whether a CPC 3.0 classification leaf has an accepted positive mapping edge to a canonical PCR; candidate suggestions and manual-review states do not establish an active rule.
 
-When authoring new datasets for an uncovered sector, review both the [TianGong PCR Library](https://pcr.tiangong.earth/) and [Data modelling rules](/en/docs/database/modeling-rules/) first so system boundaries, functional units, and allocation align with sector conventions.
+When authoring new datasets for an uncovered sector, review both the [TianGong PCR Library](https://pcr.tiangong.earth/en/) and [Data modeling rules](/en/docs/database/modeling-rules/) first so system boundaries, functional units, and allocation align with sector conventions.
 
 ## Technical reference
 

@@ -3,7 +3,7 @@ title: "Häufige Fragen zu Datenbank & Methodik"
 description: "Beantwortet zwölf häufige Fragen zur TianGong-LCA-Datenbank: keine eigenständigen Marktdatensätze, warum Kopplungsprodukte nicht automatisch liefern, teilweise abgeschlossene Systeme, Monte-Carlo-Status, fehlende LCIA-Faktoren, Nachvollziehbarkeit von Anbietern, deaktivierte Schaltfläche Prüfung genehmigen, Diagnose Nicht auswertbar, Offene versus Kommerzielle Daten, Zitierung, Live-Bestandszahlen und Zertifizierung."
 ---
 
-Diese Seite beantwortet die zwölf praktischen Fragen, die Nutzer beim Suchen, Modellieren, Prüfen, Berechnen und Zitieren von Daten in TianGong LCA am häufigsten stellen. Jede Antwort spiegelt das verifizierte aktuelle Verhalten der Plattform und des Backend-Solvers wider und verweist auf die jeweilige Vertiefungsseite.
+Diese Seite beantwortet zwölf praxisnahe Fragen, die sich für Nutzende beim Suchen, Modellieren, Prüfen, Berechnen und Zitieren von Daten in TianGong LCA stellen. Jede Antwort spiegelt das aktuelle Verhalten der Plattform und des Backend-Solvers wider und verweist auf die jeweilige Vertiefungsseite.
 
 ## Warum gibt es im Open-Data-Katalog keine Marktdatensätze wie in ecoinvent?
 
@@ -23,7 +23,7 @@ Beim Aufbau des Solver-Snapshots im Backend entspricht jede vollständige TIDAS-
 
 ## Warum wird mein gespeichertes Lebenszyklusmodell-Ergebnis als „teilweise abgeschlossenes System“ eingestuft?
 
-Wenn Sie auf **Speichern**{/*ui:pages.button.save*/} klicken, um den Hauptergebnisprozess eines Modells zu materialisieren, gleicht die Plattform intern die auf der Zeichenfläche explizit verbundenen Lieferungen und Verbräuche gegeneinander aus. Enthält die aggregierte Sachbilanz neben dem quantitativen Bezug und Elementarflüssen weiterhin **unverknüpfte externe Produkt- oder Abfallflüsse ungleich null** (etwa bezogenen Netzstrom oder externe Abfallbehandlung), wird das gespeicherte Hauptergebnis als **teilweise abgeschlossenes System** typisiert; erst wenn jeder Technosphärenaustausch an der Systemgrenze geschlossen ist, entsteht ein vollständiges LCI-Ergebnis.
+Wenn Sie auf **Speichern**{/*ui:pages.button.save*/} klicken, um den Hauptergebnisprozess eines Modells zu materialisieren, gleicht die Plattform intern die auf der Zeichenfläche explizit verbundenen Lieferungen und Verbräuche gegeneinander aus. Enthält die aggregierte Sachbilanz neben dem quantitativen Bezug und Elementarflüssen weiterhin **unverknüpfte externe Produkt- oder Abfallflüsse ungleich null** (etwa bezogenen Netzstrom oder externe Abfallbehandlung), wird das gespeicherte Hauptergebnis als **teilweise abgeschlossenes System** typisiert; erst wenn jeder Technosphärenaustausch an der Systemgrenze geschlossen ist, entsteht ein vollständiges Sachbilanzergebnis.
 
 „Teilweise abgeschlossenes System“ ist eine normale Systemgrenzenklassifikation und kein Fehler: Nachgelagerte Snapshots und Calculation Bundles verknüpfen die verbleibenden offenen Austausche weiterhin gemäß der aktiven geschlossenen, offenen oder Cut-off-Systemgrenzenrichtlinie. Siehe [Inhalte & Abdeckung](/de/docs/database/content-coverage/) und [Modellierungs- und Berechnungskonventionen](/de/docs/database/modeling/).
 
@@ -31,7 +31,7 @@ Wenn Sie auf **Speichern**{/*ui:pages.button.save*/} klicken, um den Hauptergebn
 
 Hier muss klar zwischen **Datenspeicherung** und **gehosteter Berechnung** unterschieden werden:
 
-- **Das Datenschema unterstützt die Speicherung**: Prozess-Austausche, Flusseigenschaften und variable Parameter können Verteilungstypen für Unsicherheit (Log-Normal-, Normal-, Dreiecks-, Gleichverteilung, nicht definiert), die relative 95-%-Standardabweichung, Minimal- und Maximalgrenzen sowie den Datenherleitungsstatus (gemessen, berechnet, geschätzt, fehlend wichtig u. a.) speichern.
+- **Das Datenschema unterstützt die Speicherung**: Prozess-Austausche, Flusseigenschaften und variable Parameter können Verteilungstypen für Unsicherheit (Log-Normal-, Normal-, Dreiecks-, Gleichverteilung, nicht definiert), die relative 95-%-Standardabweichung, Minimal- und Maximalgrenzen sowie alle sechs Datenherleitungsstatus (**Gemessen**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.measured*/}, **Berechnet**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.calculated*/}, **Geschätzt**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.estimated*/}, **Unbekannte Herleitung**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.unknownDerivation*/}, **Wichtig, aber fehlend**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.missingImportant*/} und **Unwichtig und fehlend**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.missingUnimportant*/}) speichern.
 - **Gehostete Berechnungen sind derzeit deterministische Punktrechnungen**: Web-Modellspeicherungen, Einzelprozess-LCIA und in der Datenverarbeitung erstellte Gesamtdatenbank-Calculation-Bundles rechnen ausschließlich mit deterministischen effektiven Mengen und **führen keine datenbankweite Monte-Carlo-Stichprobenziehung oder Pedigree-Varianzfortpflanzung durch** (eine experimentelle begrenzte Studienunsicherheits-Konfiguration im Worker-Code ist betrieblich nicht als gehosteter Auftrag zugelassen).
 
 Um die Robustheit bereits heute nachzuweisen, führen Sie Szenario-Sensitivitätsanalysen über mehrere Modellversionen durch oder exportieren Sie eILCD-Pakete in Desktop-Software wie openLCA zur Monte-Carlo-Simulation. Siehe [Unsicherheit](/de/docs/database/uncertainty/).
@@ -57,12 +57,11 @@ Anders als in älteren Beschreibungen **bevorzugt die aktuelle Standardstrategie
 
 ## Warum ist die Schaltfläche „Prüfung genehmigen“ für die Prüfungsadministration deaktiviert?
 
-In der **Prüfverwaltung**{/*ui:menu.review*/} erzwingt die abschließende Freigabe über **Prüfung genehmigen**{/*ui:pages.review.ReviewProcessDetail.assigned.save*/} vier verbindliche Voraussetzungen und bleibt deaktiviert, sobald eine davon nicht erfüllt ist:
+In der **Prüfverwaltung**{/*ui:menu.review*/} erzwingt die abschließende Freigabe über **Prüfung genehmigen**{/*ui:pages.review.ReviewProcessDetail.assigned.save*/} zwei verbindliche Voraussetzungen (zuzüglich einer technischen Verfügbarkeitsprüfung) und bleibt deaktiviert, sobald eine Prüfung nicht erfüllt ist:
 
 1. **Keine Prüfenden zugewiesen**: Vor der abschließenden Genehmigung muss mindestens eine prüfende Person zugewiesen sein;
-2. **Noch kein zustimmendes Votum**: Mindestens eine aktuell zugewiesene prüfende Person muss eine zustimmende Stellungnahme abgegeben haben;
-3. **Ausstehende Stellungnahmen vorhanden**: Solange mindestens eine zugewiesene prüfende Person noch kein Votum abgegeben hat, bleibt die Genehmigung deaktiviert;
-4. **Alle Prüfenden haben abgelehnt**: Haben sämtliche zugewiesenen Prüfenden die Einreichung abgelehnt, ist die Abschlussgenehmigung gesperrt (lässt sich der Votenstatus vorübergehend nicht verifizieren, laden Sie die Ansicht neu und versuchen Sie es erneut).
+2. **Kein zustimmendes Votum einer aktuell zugewiesenen prüfenden Person**: Mindestens eine aktuell zugewiesene prüfende Person muss eine zustimmende Stellungnahme abgegeben haben (haben alle Prüfenden abgelehnt oder liegt noch keine Zustimmung vor, bleibt die Genehmigung deaktiviert; sobald umgekehrt mindestens eine aktuell zugewiesene prüfende Person zugestimmt hat, sperren verbleibende ausstehende oder ablehnende Stellungnahmen anderer Prüfender die abschließende Genehmigung **nicht**);
+3. **Votenstatus nicht verifizierbar (technische Prüfung)**: Kann das Frontend die Anzahl der Prüfstellungnahmen vorübergehend nicht laden, bleibt die Schaltfläche deaktiviert, bis die Ansicht neu geladen und erneut geprüft wird.
 
 Darüber hinaus müssen Prüfende beim ersten Betreten der Prüfverwaltung zunächst unter **Prüfprofil**{/*ui:pages.review.tabs.reviewerProfile*/} einen gültigen öffentlichen Kontaktdatensatz vervollständigen und veröffentlichen, bevor ihre Aufgaben-Registerkarten freigeschaltet werden. Siehe [Datenproduktion & Release-Pipeline](/de/docs/database/production/).
 
@@ -77,7 +76,7 @@ Halten Sie zwei Abgrenzungen klar auseinander:
 
 ## Worin unterscheiden sich Kommerzielle Daten von Offenen Daten, und warum lassen sie sich nicht in Modelle ziehen?
 
-- Der **Open-Data-Katalog**{/*ui:menu.tgdata*/} enthält vollständige öffentliche Datensätze, die eine mehrstufige Plattformprüfung bestanden haben; Nutzer können sie durchsuchen, vollständige Sachbilanzen einsehen, in Modellen verknüpfen, als JSON exportieren und für öffentliche Hintergrundberechnungen nutzen.
+- Der **Open-Data-Katalog**{/*ui:menu.tgdata*/} enthält vollständige öffentliche Datensätze, die eine mehrstufige Plattformprüfung bestanden haben; Nutzende können sie durchsuchen, vollständige Sachbilanzen einsehen, in Modellen verknüpfen, als JSON exportieren und für öffentliche Hintergrundberechnungen nutzen.
 - **Kommerzielle Daten**{/*ui:menu.codata*/} zeigen ausschließlich Umfangszusammenfassungen, Metadaten und Anbieterkontakte für lizenzierte Drittanbieter-Datenbanken (wie HiQLCD). **Die Plattform hostet deren vollständige Input-/Output-Sachbilanzen nicht**, sodass sie weder in Modelle gezogen noch automatisch vom Solver verknüpft werden können. Zur Lizenzierung vollständiger kommerzieller Datensätze wenden Sie sich über die im Datensatz genannten Kontaktwege direkt an den jeweiligen Anbieter (siehe [Datenquellen & Datenanbieter](/de/docs/database/sources-providers/) und [Zugriff auf kommerzielle Datenbanken](/de/docs/faq/commercial-database/)).
 
 ## Wie zitiere ich TianGong-Daten in Fachartikeln oder CO₂-Fußabdruckberichten? Haben einzelne Datensätze eine DOI?
@@ -104,7 +103,7 @@ Da diese Dokumentationswebsite statisch ohne Abfrage der Produktionsdatenbank er
 
 ## Technische Referenz
 
-| Bezeichner | Einfache Bedeutung | Wo Nutzer darauf stoßen |
+| Bezeichner | Verständliche Bedeutung | Wo Nutzende ihm begegnen können |
 | --- | --- | --- |
 | `split_by_process_volume` | Standardstrategie des Backends für implizite regionale Versorgungsmixe | Worker-Snapshot-Konfiguration und Exporte der Entscheidungsdiagnose |
 | `rejected_non_reference_only` | Diagnosecode des Backends, wenn lediglich Nicht-Referenz-Kopplungsprodukte ohne Anbieter mit quantitativem Bezug vorliegen | Worker-Verknüpfungsdiagnosen und Bereitschaftsberichte |

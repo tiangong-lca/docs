@@ -3,7 +3,7 @@ title: "Uncertainty"
 description: "Documents the uncertainty distribution and data-derivation fields stored in TianGong LCA schemas, deterministic parameter evaluation, the distinction between numerical stability and statistical uncertainty, hosted deterministic boundaries vs. non-admitted study profiles, and practical robustness workflows."
 ---
 
-Many LCA practitioners are accustomed to log-normal distributions, pedigree matrices, and Monte Carlo sampling in ecoinvent + openLCA/Brightway workflows. Grounded in current TianGong LCA code and contracts, this page transparently documents **which uncertainty metadata the platform stores today, how parameter formulas evaluate deterministically, how numerical stability differs from statistical uncertainty, what current hosted calculations and non-admitted experimental profiles do**, and how teams can evaluate robustness rigorously today.
+Many LCA practitioners are accustomed to log-normal distributions, pedigree matrices, and Monte Carlo sampling in ecoinvent + openLCA/Brightway workflows. Grounded in current TianGong LCA code and contracts, this page documents **which uncertainty metadata the platform stores today, how parameter formulas evaluate deterministically, how numerical stability differs from statistical uncertainty, what current hosted calculations and non-admitted experimental profiles do**, and how teams can evaluate robustness rigorously today.
 
 ## Uncertainty metadata supported in the data schema
 
@@ -15,10 +15,10 @@ Each unit-process input/output exchange, flow property, and process/model variab
 
 | Field | Supported values or units | Meaning and entry notes |
 | --- | --- | --- |
-| **Uncertainty distribution type** | `Undefined`, `Log-normal`, `Normal`, `Triangular`, `Uniform` | Shape of parameter dispersion around the mean value; defaults to `Undefined` |
-| **Relative standard deviation 95% (%)** | Percentage (`%`) | Used primarily for normal and log-normal distributions to quantify 95% dispersion |
-| **Minimum amount** | Numeric value in the exchange unit | Lower bound used primarily for triangular or uniform distributions |
-| **Maximum amount** | Numeric value in the exchange unit | Upper bound used primarily for triangular or uniform distributions |
+| **Uncertainty distribution type**{/*ui:processExchange.uncertaintyDistributionType*/} | `Undefined`, `Log-normal`, `Normal`, `Triangular`, `Uniform` | Shape of parameter dispersion around the mean value; defaults to `Undefined` |
+| **Relative standard deviation (95%) in %**{/*ui:pages.process.view.processInformation.variableParameter.relativeStandardDeviation95In*/} | Percentage (`%`) | Used primarily for normal and log-normal distributions to quantify 95% dispersion (abbreviated `Relative StdDev in %` on the exchange form) |
+| **Minimum amount**{/*ui:processExchange.minimumAmount*/} | Numeric value in the exchange unit | Lower bound used primarily for triangular or uniform distributions |
+| **Maximum amount**{/*ui:processExchange.maximumAmount*/} | Numeric value in the exchange unit | Upper bound used primarily for triangular or uniform distributions |
 
 ### Exchange-level data derivation status
 
@@ -26,12 +26,12 @@ Alongside probability parameters, each process exchange can declare how its nume
 
 | Derivation status | Standard value | Meaning |
 | --- | --- | --- |
-| **Measured** | `Measured` | Direct plant metering, continuous emissions monitoring, or laboratory testing |
-| **Calculated** | `Calculated` | Derived from stoichiometry, thermodynamics, mass/energy balances, or engineering formulas |
-| **Estimated** | `Estimated` | Expert judgment, analogous processes, or literature empirical factors |
-| **Unknown derivation** | `Unknown derivation` | Source material does not specify whether values were measured, calculated, or estimated |
-| **Missing important** | `Missing important` | Flow is known to occur and may matter materially, but no valid figure is yet available (distinct from zero) |
-| **Missing unimportant** | `Missing unimportant` | Uncollected flow expected to have negligible impact on results |
+| **Measured**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.measured*/} | `Measured` | Direct plant metering, continuous emissions monitoring, or laboratory testing |
+| **Calculated**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.calculated*/} | `Calculated` | Derived from stoichiometry, thermodynamics, mass/energy balances, or engineering formulas |
+| **Estimated**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.estimated*/} | `Estimated` | Expert judgment, analogous processes, or literature empirical factors |
+| **Unknown derivation**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.unknownDerivation*/} | `Unknown derivation` | Source material does not specify whether values were measured, calculated, or estimated |
+| **Missing important**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.missingImportant*/} | `Missing important` | Flow is known to occur and may matter materially, but no valid figure is yet available (distinct from zero) |
+| **Missing unimportant**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.missingUnimportant*/} | `Missing unimportant` | Uncollected flow expected to have negligible impact on results |
 
 > Separating "Missing important" from an explicit numeric `0` prevents readers from misinterpreting an unmeasured emission as zero impact.
 
@@ -55,7 +55,7 @@ When reading matrix-readiness reports or review quality diagnostics, practitione
 
 ## Explicit boundaries of current hosted calculations
 
-Unlike workflows that auto-inflate pedigree variances and run 1,000 Monte Carlo draws on every solve, TianGong's current hosted platform maintains three explicit boundaries:
+Unlike workflows that pre-populate pedigree variances and can run 1,000-draw Monte Carlo simulations on demand, TianGong's current hosted platform maintains three explicit boundaries:
 
 1. **Standard hosted calculations are deterministic point solves**: Web model **Save**{/*ui:pages.button.save*/}, single-process LCIA, and full-database calculation bundles in **Data Processing**{/*ui:menu.dataProcessing*/} all solve `(I − A)x = y`, `g = Bx`, and `h = Cg` using deterministic effective amounts to produce a single point estimate.
 2. **No automatic database-wide Monte Carlo or pedigree variance inflation**: Even when exchanges carry distribution types and 95% relative standard deviations, the hosted platform does **not** automatically run Monte Carlo sampling or convert the seven qualitative DQIs into geometric variances via a pedigree matrix.

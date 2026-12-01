@@ -7,7 +7,7 @@ LCA databases evolve continuously as new primary measurements are added and exis
 
 ## Exact dataset identity and three-segment version numbers
 
-TianGong and the [TIDAS Data Specification](https://tidas.tiangong.earth/) identify every record by an immutable **UUID + three-segment version** pair (`<UUID>@XX.XX.XXX`, such as `01.01.000`; note that EF mandates three segments while general TIDAS schema validation accepts two or three segments for compatibility):
+TianGong and the [TIDAS Data Specification](https://tidas.tiangong.earth/en/) identify every record by an immutable **UUID + three-segment version** pair (`<UUID>@XX.XX.XXX`, such as `01.01.000`; note that EF mandates three segments while general TIDAS schema validation accepts two or three segments for compatibility):
 
 - **First segment (major `XX`)**: Signals substantive changes in system boundaries, technology route, allocation basis, or core methodology—generally not interchangeable with the prior major version.
 - **Second segment (minor `XX`)**: Signals updated inventory numbers, reference years, source references, or additional exchanges while keeping the same core process and boundary.
@@ -35,7 +35,7 @@ When updating or reusing an existing record, choose carefully between **Create V
 
 Three concrete persistence rules govern life cycle models and formally materialized release results:
 
-1. **Changing a model's primary product or direction requires a new Model version**: Under the single-primary result policy, switching a life cycle model's primary product to another co-product or switching its quantitative reference between product supply and waste treatment is disallowed in place—you must click **Create Version**{/*ui:pages.button.createVersion*/} to start a new model version (upgrading a historical multi-result model via a new version activates single-primary policy on the new version while keeping prior secondary references intact on the old version).
+1. **Changing a model's primary product or direction requires a new Model version**: Under the single-primary result policy, you cannot switch a life cycle model's primary product to another co-product or change its quantitative reference between product supply and waste treatment in place. Both changes require clicking **Create Version**{/*ui:pages.button.createVersion*/} to start a new model version (upgrading a historical multi-result model via a new version activates the single-primary policy on the new version while keeping prior secondary references intact on the old version).
 2. **Result processes retain their own independent ID and version across recalculations**: Repeatedly clicking **Save**{/*ui:pages.button.save*/} to recalculate a model version reuses the existing result process's own UUID and version—a result process neither shares the model's UUID nor increments in lockstep with the model's version number.
 3. **Batch-planned result versioning during formal release materialization**: During release materialization, each result process derives a deterministic business UUID (UUIDv5) from the source Process UUID plus the reference Flow UUID, while the exact source version enters the result and life cycle model's dataset version and provenance rather than the UUID. Consequently, **multiple source revisions of the same Process UUID share one stable Result UUID while receiving distinct, non-colliding dataset versions planned across the entire batch before writing files**—unchanged content can reuse an existing version, metadata changes and numerical semantic changes evolve under distinct rules, and models/providers always pin exact versions rather than reading mutable `latest`.
 
@@ -53,7 +53,7 @@ Understanding lifecycle transitions requires separating two independent status f
 | **Personal draft** | **My Data**{/*ui:menu.mydata*/} | Read/write by owner (read-only in **Team Data**{/*ui:menu.tedata*/} once contributed) | No (available to the owner only under owner-draft analysis scope) |
 | **Under review** | **Review Management**{/*ui:menu.review*/} | Read-only lock for owner; inspected by Review Admins and assigned reviewers | No (included read-only solely in the manual Review Admin quality diagnostic) |
 | **Open Data** | **Open Data**{/*ui:menu.tgdata*/} and public Portal | Read-only for all signed-in users (summaries mirrored to Portal); immutable | **Yes (sole public source for ordinary solving and automatic supply linking)** |
-| **Quarantined archived result processes** | Published-release read panels | Read-only via governed release query APIs; absent from ordinary public process lists and standard exports | **No (strictly isolated from automatic supply pools)** |
+| **Isolated archived result processes** | Published-release read panels | Read-only via governed release query APIs; absent from ordinary public process lists and standard exports | **No (strictly isolated from automatic supply pools)** |
 | **Commercial metadata** | **Commercial Data**{/*ui:menu.codata*/} | Displays third-party commercial catalog summaries and provider contact info | **No (no complete inventories hosted)** |
 | **Featured example datasets** | Onboarding sample entry | Read-only practice datasets for signed-in users | **No (excluded from public catalog totals)** |
 
@@ -67,7 +67,7 @@ Once datasets enter **Open Data**{/*ui:menu.tgdata*/} or a formal release archiv
 
 ## EF published dataset update categories (A1 / A2 / B)
 
-For teams maintaining EU Environmental Footprint (EF)-compliant datasets, *Guide for EF compliant data sets v2.0* (sections 3.1–3.6 and 5.2, referenced in `tidas-spec`) requires classifying updates on published datasets before assigning new identities while retaining the original published version (these procedures apply to published EF stocks rather than ordinary working drafts):
+For teams maintaining EU Environmental Footprint (EF)-compliant datasets, *Guide for EF compliant data sets v2.0* (sections 3.1–3.6 and 5.2, referenced in the TIDAS specification) requires classifying updates on published datasets before assigning new identities while retaining the original published version (these procedures apply to published EF stocks rather than ordinary working drafts):
 
 | Update class | Applicable changes | UUID and version rules | Lineage and data-stock rules |
 | --- | --- | --- | --- |
@@ -75,7 +75,7 @@ For teams maintaining EU Environmental Footprint (EF)-compliant datasets, *Guide
 | **Class A2 (non-core correction and upload exception)** | Non-core metadata corrections, or a dataset used correctly in a PEFCR/OEFSR that was uploaded erroneously | **Retain existing UUID** and increment version number | Keep the original data stock and predecessor chain |
 | **Class B (new EF reference package adaptation)** | Adaptation solely to a newer EF reference package (updated flow links and compliance declarations) | **Retain existing UUID and name**, increment version number | Link predecessor, update compliance declarations, and place in a new package-consistent stock; any extra provider edits during migration must be classified separately under A1 or A2 rather than hidden inside Class B |
 
-Across all update classes, whenever substantive content changes, update the last-revision date using an ISO 8601 date-time with explicit time-zone information.
+Across all update classes, whenever substantive content changes, update **Date of last revision**{/*ui:pages.process.view.administrativeInformation.dateOfLastRevision*/} using an ISO 8601 date-time with explicit time-zone information.
 
 ## Permanent dataset URI and DOI policy
 
@@ -87,7 +87,7 @@ At the same time, **TianGong does not currently mint individual external DOIs fo
 
 | Identifier | Plain meaning | Where a user can encounter it |
 | --- | --- | --- |
-| `state_code` | Authoritative runtime permission code (`0` draft, `20` under review, `100` Open Data, `120` quarantined archived results, `200` commercial metadata, `-1` featured example) | CLI output, review diagnostics, and database contracts |
+| `state_code` | Authoritative runtime permission code (`0` draft, `20` under review, `100` Open Data, `120` isolated archived results, `200` commercial metadata, `-1` featured example) | CLI output, review diagnostics, and database contracts |
 | `common:workflowAndPublicationStatus` | In-JSON TIDAS/ILCD bibliographic publication status (distinct from runtime permissions) | Exported TIDAS/ILCD JSON and XML |
 | `common:permanentDataSetURI` | LCDN-style permanent dataset URI generated by entity type | Exported records and **Publication and ownership**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/} |
 | `referenceToPrecedingDataSetVersion` | Lineage reference to the previous UUID and version of the same dataset | Exported TIDAS JSON and version audits |

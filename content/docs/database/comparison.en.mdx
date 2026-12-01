@@ -3,7 +3,7 @@ title: "Cross-database comparison and interoperability"
 description: "Separates software tools, background databases, and exchange formats/networks, systematically compares TianGong LCA with ecoinvent v3, openLCA, SimaPro, GaBi/LCA for Experts, USLCI, and BAFU, and lists format conversion losses."
 ---
 
-When evaluating TianGong LCA alongside international LCA tools and databases, the most frequent source of confusion is blending desktop modelling software, background inventory databases, and data exchange formats or distribution networks into a single bucket. This page separates those three architectural layers, compares TianGong LCA in detail against ecoinvent v3, major LCA software platforms, and public/government databases, and concludes with a practical **semantic mapping and conversion-loss checklist** for cross-database migration (for broader international database history and general methodology, see [TianGong LCA Knowledge Base: Database Landscape](https://prism.tiangong.earth/en/docs/book/lca-database-landscape-and-history/)).
+When evaluating TianGong LCA alongside international LCA tools and databases, a common source of confusion is blending desktop modelling software, background inventory databases, and data exchange formats or distribution networks into a single bucket. This page separates those three architectural layers, compares TianGong LCA in detail against ecoinvent v3, major LCA software platforms, and public/government databases, and concludes with a practical **semantic mapping and conversion-loss checklist** for cross-database migration (for broader international database history and general methodology, see [TianGong LCA Knowledge Base: Database Landscape](https://prism.tiangong.earth/en/docs/book/lca-database-landscape-and-history/)).
 
 ## Separating three layers: software tools, background databases, and exchange networks
 
@@ -11,7 +11,7 @@ When evaluating TianGong LCA alongside international LCA tools and databases, th
 | --- | --- | --- | --- |
 | **Software and calculation layer** | Which UI or engine builds graphs, solves matrices, computes LCIA, and exports reports | openLCA, SimaPro, LCA for Experts (formerly GaBi), Umberto, Brightway2 | TianGong LCA Platform (web modeller, CLI, OpenAPI, Worker solver engine) |
 | **Background inventory database layer** | Where process inventories come from, which market/system model links them, and who reviews them | ecoinvent v3, Sphera MLC, Agribalyse, USLCI, BAFU, EF 3.1 datasets | TianGong **Open Data**{/*ui:menu.tgdata*/} and formal release archives (solved via implicit regional supply mixes and 25 static methods) |
-| **Data format and distribution network layer** | Which schema serializes records and how datasets are exchanged across platforms | ecoSpold2, ILCD / eILCD, openLCA JSON-LD, LCDN, GLAD | [TIDAS Data Specification](https://tidas.tiangong.earth/) (ILCD/eILCD-compatible) and [TianGong LCDN Node](https://lcdn.tiangong.earth/) |
+| **Data format and distribution network layer** | Which schema serializes records and how datasets are exchanged across platforms | ecoSpold2, ILCD / eILCD, openLCA JSON-LD, LCDN, GLAD | [TIDAS Data Specification](https://tidas.tiangong.earth/en/) (ILCD/eILCD-compatible) and [TianGong LCDN Node](https://lcdn.tiangong.earth/) |
 
 Once these three layers are separated, common misconceptions disappear quickly: for example, the openLCA manual does not document market system models because database providers such as ecoinvent define them. Because TianGong operates an open-source software platform, a TIDAS-based open database, and an LCDN distribution node simultaneously, its documentation covers both platform mechanics and database conventions.
 
@@ -40,7 +40,7 @@ ecoinvent v3 is one of the most extensively documented commercial background dat
 
 ## Comparison with public and government databases (ILCD/EF, USLCI, BAFU)
 
-- **EU EF 3.1 / ILCD Node databases**: Closest to TianGong in data structure and the 25 built-in LCIA categories. Key differences are that official EU EF nodes (and commercial EF nodes) maintain dedicated compliance toolchains for regionalized characterization factors and four-dimensional numeric DQR, whereas TianGong runs a non-regionalized default profile and stores seven qualitative DQIs.
+- **EU EF 3.1 / ILCD Node databases**: Closest to TianGong in data structure and the 25 built-in LCIA methods (covering 12 impact categories). Key differences are that official EU EF nodes (and commercial EF nodes) maintain dedicated compliance toolchains for regionalized characterization factors and four-dimensional numeric DQR, whereas TianGong runs a non-regionalized default profile and stores seven qualitative DQIs.
 - **US Federal LCA Commons (USLCI)**: Publicly accessible and free, covering North American energy and industrial datasets distributed widely in openLCA JSON-LD and ILCD formats, often with unit processes whose background closure must be completed by the user. When migrating USLCI datasets into TianGong, verify elementary flow UUIDs and US sub-regional location mappings carefully.
 - **Swiss BAFU (Federal Office for the Environment) background database**: Widely used in European building and policy studies, with several flow-property and unit-group definitions that differ subtly from standard ILCD conventions. Always reconcile unit groups and flow properties before cross-importing so amounts are never mixed without verified unit conversion.
 
@@ -89,4 +89,4 @@ Daily interoperability entry points:
 | `Partly terminated system` / `LCI result` | Process-type values on exported eILCD/TIDAS datasets indicating whether system boundaries are fully closed | Cross-tool exported process metadata |
 | `tidas-toolkit` | Official native repository for TIDAS JSON and eILCD/ILCD XML validation and conversion tools | [TIDAS Toolkit Guide](/en/docs/integration/tidas/) and release packages |
 | `current_user` / `open_data` / `current_user_and_open_data` / `selected_roots` | Four supported scope values for async TIDAS package export jobs | Worker package contract and OpenAPI docs |
-| `intervensionSubLocation` / `scalingFactors` | Examples of legacy ILCD field aliases accepted on input but rejected alongside canonical keys | `tidas-spec` compatibility reference table |
+| `intervensionSubLocation` / `scalingFactors` | Examples of legacy ILCD field aliases accepted on input but rejected alongside canonical keys | TIDAS specification compatibility guide |

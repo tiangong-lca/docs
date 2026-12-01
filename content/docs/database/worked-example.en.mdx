@@ -9,11 +9,11 @@ This example tracks the functional unit of delivering **`1,000 kg` of refined me
 
 ## Scenario setup and input process inventories
 
-Suppose we author three unit processes in **My Data**{/*ui:menu.mydata*/} and leave residual electricity open to link automatically against **Open Data**{/*ui:menu.tgdata*/}:
+Suppose we author two unit processes in **My Data**{/*ui:menu.mydata*/} and leave residual electricity open to link automatically against **Open Data**{/*ui:menu.tgdata*/}:
 
 ### Process 1: Methanol synthesis with co-produced steam (`CN-SD`, unit process)
 
-This unit outputs both primary product "Refined methanol" and co-product "Industrial steam". In process inputs and outputs, standard per-exchange target allocation assigns **`80%` to refined methanol and `20%` to industrial steam** (closing to `100%`) across feedstock, electricity, direct fossil carbon dioxide emissions, and trace specialty additive volatilization:
+This unit outputs both primary product "Refined methanol" and co-product "Industrial steam". Under **Inputs and Outputs**{/*ui:pages.process.view.exchanges*/}, standard per-exchange target allocation assigns **`80%` to refined methanol and `20%` to industrial steam** (closing to `100%`) across feedstock, electricity, direct fossil carbon dioxide emissions, and trace specialty organic additive vapor (which has no characterization factor in the 25 built-in methods):
 
 | Exchange | Flow type | Direction | Raw amount (per reference run) | Target allocation (methanol / steam) | Quantitative reference |
 | --- | --- | --- | ---: | --- | --- |
@@ -48,17 +48,17 @@ Open Data contains three eligible processes whose quantitative reference output 
 
 Applying the allocation formula `b_e × α_{e,p} / q_p` from [Platform modelling and calculation conventions](/en/docs/database/modeling/) with reference output `q = 100 kg` and allocation share `α = 0.8`:
 
-- Syngas per kg methanol: `150 × 0.8 / 100 = 1.20 kg / kg methanol`
-- Electricity per kg methanol: `125 × 0.8 / 100 = 1.00 kWh / kg methanol`
-- Direct fossil CO₂ per kg methanol: `100 × 0.8 / 100 = 0.80 kg / kg methanol`
-- Specialty organic additive vapor per kg methanol: `0.02 × 0.8 / 100 = 0.00016 kg / kg methanol`
+- Syngas per kg methanol: `150 × 0.8 / 100 = 1.20 kg/kg methanol`
+- Electricity per kg methanol: `125 × 0.8 / 100 = 1.00 kWh/kg methanol`
+- Direct fossil CO₂ per kg methanol: `100 × 0.8 / 100 = 0.80 kg/kg methanol`
+- Specialty organic additive vapor per kg methanol: `0.02 × 0.8 / 100 = 0.00016 kg/kg methanol`
 
 Scaling to the functional unit of **`1,000 kg` of refined methanol** (a `1,000×` scale on the allocated `1 kg` basis, corresponding to a `10×` multiplication factor on the raw `100 kg` reference process):
 
 - Net syngas demand = `1,200 kg`
 - Net industrial electricity demand = `1,000 kWh`
 - Process 1 direct fossil CO₂ = `800 kg`
-- Process 1 specialty additive vapor = `0.16 kg`
+- Process 1 specialty organic additive vapor = `0.16 kg`
 
 ## Step 2: Explicit linking and matrix solve with an internal loop
 
@@ -89,7 +89,7 @@ When the backend subsequently builds a solve snapshot for that primary result pr
 4. **Background electricity emissions**:
    - Shandong thermal power A: `600 × 0.85 = 510.00 kg` fossil CO₂
    - Shandong wind power B: `400 × 0.05 = 20.00 kg` fossil CO₂
-   - Electricity mix subtotal: `530.00 kg` fossil CO₂ (effective weighted factor `0.53 kg CO2 / kWh`)
+   - Electricity mix subtotal: `530.00 kg` fossil CO₂ (effective weighted factor `0.53 kg CO2/kWh`)
 
 > If a real facility has a dedicated `100%` direct wind-power contract, do not leave electricity unlinked for implicit regional supply mixing. Link Shandong wind power B explicitly to Process 1 on the model canvas instead; electricity emissions then drop to `1,000 × 0.05 = 50.00 kg` instead of the `530.00 kg` regional mix.
 
@@ -104,9 +104,9 @@ Summing foreground (Process 1 + Process 2) and background (implicit electricity 
 
 Computing `h = C g` with the 25-method static LCIA bundle (version `1.2.4`):
 
-- **Climate change (total)** and **Climate change – fossil**: Exact five-tuple matching assigns `1.0 kg CO2 eq / kg` to fossil carbon dioxide (emission to air, output), producing **`1,930.00 kg CO2 eq`** (`1.93 kg CO2 eq` per kg refined methanol).
+- **Climate change (total)** and **Climate change – fossil**: Exact five-tuple matching assigns `1.0 kg CO2 eq/kg` to fossil carbon dioxide (emission to air, output), producing **`1,930.00 kg CO2 eq`** (`1.93 kg CO2 eq` per kg refined methanol).
 - **Climate change – biogenic** and **Climate change – land use and land use change**: Both sub-indicators equal `0` because this example emits no biogenic or LULUC carbon flows.
-- **Coverage-gap recording**: The `0.16 kg` of specialty organic additive vapor has no characterization factor in the 25 built-in methods. The platform **never silently treats it as `0` impact**; instead, it records the `(method, flow UUID, version, direction)` entry in the uncharacterized-flow gap log inside calculation evidence. Under the current UI policy, the web process result view does not display an inline incomplete-coverage banner, so auditors inspect the exported calculation evidence JSON to judge whether the gap is acceptable for the study boundary.
+- **Coverage-gap recording**: The `0.16 kg` of specialty organic additive vapor has no characterization factor in the 25 built-in methods. The platform **never silently treats it as `0` impact**; instead, it records the `(method UUID, method version, flow UUID, flow version, direction)` entry in the uncharacterized-flow gap log inside calculation evidence. Under the current UI policy, the web process result view does not display an inline incomplete-coverage banner, so auditors inspect the exported calculation evidence JSON to judge whether the gap is acceptable for the study boundary.
 
 ## Step 5: Three illustrative scenario comparisons derived from the same formulas
 
@@ -155,7 +155,7 @@ When delivering these results to a reviewer or client, disclose five facts toget
 1. **Exact functional unit and system boundary**: `1,000 kg` refined methanol (cradle-to-gate), stating that Process 1 used `80% / 20%` target allocation against co-produced steam.
 2. **Explicit vs. implicit supply sources**: State that syngas was explicitly linked (including a `10%` internal recycle solve) while electricity was resolved via the `CN-SD` sub-national implicit supply mix (`60%` thermal / `40%` wind) without additional implicit grid losses.
 3. **LCIA method bundle and non-regionalized profile**: Declare TianGong static method bundle `1.2.4` (25 EF 3.1-aligned methods, non-regionalized default profile).
-4. **Uncharacterized flows and deterministic scope**: Disclose the `0.16 kg` uncharacterized additive vapor and note that the score is a deterministic point estimate (without database-wide Monte Carlo propagation).
+4. **Uncharacterized flows and deterministic scope**: Disclose the `0.16 kg` uncharacterized specialty organic additive vapor and note that the score is a deterministic point estimate (without database-wide Monte Carlo propagation).
 5. **Versions and citations**: List `<UUID>@<version>` for every referenced process using the templates in [Licensing and citation](/en/docs/database/licensing-citation/).
 
 ## Technical reference
@@ -166,4 +166,4 @@ When delivering these results to a reviewer or client, disclose five facts toget
 | `Partly terminated system` | Boundary type assigned to the Process 1 + Process 2 result because electricity remains unlinked | Exported model result JSON metadata |
 | `split_by_process_volume` | Default backend strategy applying the five-tier geography ladder and annual volume weighting to open electricity in Step 3 | Worker snapshot configuration and decision diagnostics |
 | `lcia.static_cache_bundle.v1` | Identifier of the 25-method static LCIA bundle (`1.2.4`) applied in Step 4 | Calculation evidence JSON and platform manifest |
-| `lcia-uncharacterized-jsonl:v2` | Backend gap-evidence format logging the uncharacterized specialty additive vapor in Step 4 | Audit files exported from Data Processing |
+| `lcia-uncharacterized-jsonl:v2` | Backend gap-evidence format logging the uncharacterized specialty organic additive vapor in Step 4 | Audit files exported from Data Processing |

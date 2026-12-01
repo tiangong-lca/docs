@@ -52,17 +52,17 @@ Für ein klares Verständnis der Lebenszyklusübergänge müssen zwei voneinande
 | --- | --- | --- | --- |
 | **Persönlicher Entwurf** | **Meine Daten**{/*ui:menu.mydata*/} | Lese- und Schreibrecht für den Eigentümer (nach Bereitstellung schreibgeschützt in **Teamdaten**{/*ui:menu.tedata*/}) | Nein (nur für den Eigentümer im persönlichen Entwurfs-Analysebereich verfügbar) |
 | **In Prüfung** | **Prüfverwaltung**{/*ui:menu.review*/} | Schreibschutzsperre für den Eigentümer; Prüfung durch Prüfungsadministration und zugewiesene Prüfende | Nein (nur schreibgeschützt in der manuellen Qualitätsdiagnose der Prüfungsadministration enthalten) |
-| **Offene Daten** | **Open-Data-Katalog**{/*ui:menu.tgdata*/} und öffentliches Portal | Schreibgeschützt für alle angemeldeten Nutzer (Übersichten im Portal gespiegelt); unveränderlich | **Ja (einzige öffentliche Quelle für reguläre Berechnungen und automatische Versorgungsverknüpfungen)** |
+| **Offene Daten** | **Open-Data-Katalog**{/*ui:menu.tgdata*/} und öffentliches Portal | Schreibgeschützt für alle angemeldeten Nutzenden (Übersichten im Portal gespiegelt); unveränderlich | **Ja (einzige öffentliche Quelle für reguläre Berechnungen und automatische Versorgungsverknüpfungen)** |
 | **Isolierte archivierte Ergebnisprozesse** | Leseansichten für veröffentlichte Releases | Schreibgeschützt über gesteuerte Release-Abfrage-APIs; in regulären öffentlichen Prozesslisten und Standardexporten verborgen | **Nein (strikt von automatischen Anbieterpools isoliert)** |
 | **Kommerzielle Metadaten** | **Kommerzielle Daten**{/*ui:menu.codata*/} | Zeigt Katalogzusammenfassungen und Anbieterkontakte kommerzieller Drittanbieter | **Nein (keine vollständigen Sachbilanzen gehostet)** |
-| **Kuratierte Beispieldatensätze** | Einstiegsbeispiele | Schreibgeschützte Übungsdatensätze für angemeldete Nutzer | **Nein (von öffentlichen Katalogzählungen ausgeschlossen)** |
+| **Kuratierte Beispieldatensätze** | Einstiegsbeispiele | Schreibgeschützte Übungsdatensätze für angemeldete Nutzende | **Nein (von öffentlichen Katalogzählungen ausgeschlossen)** |
 
 ## Ersetzung, Änderungen und Rückzugsgrenzen
 
 Sobald Datensätze in den **Open-Data-Katalog**{/*ui:menu.tgdata*/} oder ein formelles Release-Archiv aufgenommen wurden, priorisiert TianGong Nachvollziehbarkeit vor stillschweigender Veränderung:
 
 - **Durch neue Versionen ersetzen statt überschreiben**: Veröffentlichen Sie Korrekturen, aktualisierte Jahre oder Taxonomieanpassungen über **Neue Version erstellen**{/*ui:pages.button.createVersion*/} mit klaren Revisionshinweisen, während ältere Versionen für bereits veröffentlichte Studien einsehbar bleiben.
-- **Kontrollierte Release-Aktivierung und Rücknahme**: In der formellen Release-Steuerung legt der Zeiger auf die aktive Veröffentlichung fest, welches geprüfte Release öffentlich ausgeliefert wird; er wird erst nach bestandener unabhängiger Rückleseprüfung umgeschaltet. Wird ein schwerwiegender Mangel entdeckt, können autorisierte Betreiber das Release kontrolliert zurückziehen oder auf eine zuvor verifizierte Version zurückschalten; alle Vorgänge werden in nur anfügbaren Prüfprotokollen festgehalten.
+- **Kontrollierte Release-Aktivierung und Rücknahme**: In der formellen Release-Steuerung legt der Zeiger auf die aktive Veröffentlichung fest, welches geprüfte Release öffentlich ausgeliefert wird; er wird erst nach bestandener unabhängiger Rückleseprüfung umgeschaltet. Wird ein schwerwiegender Mangel entdeckt, können autorisierte Betreiber das Release kontrolliert zurückziehen oder auf eine zuvor verifizierte Version zurückschalten; alle Vorgänge werden in revisionssicheren (append-only) Prüfprotokollen festgehalten.
 - **Keine stillschweigende versionsübergreifende Ersetzung**: Analog zur jährlichen Zuordnungstabelle von ecoinvent, die eine bewusste manuelle Migration unterstützt, **aktualisiert TianGong Modellverweise niemals automatisch über Versionen hinweg**. Um eine neuere vorgelagerte Prozessversion zu übernehmen, wählen Sie diese exakte Version in Ihrem Modell aus und klicken auf **Speichern**{/*ui:pages.button.save*/}, um die Ergebnisabweichung zu prüfen.
 
 ## Aktualisierungskategorien veröffentlichter EF-Datensätze (A1 / A2 / B)
@@ -75,7 +75,7 @@ Für Teams, die konforme Datensätze nach dem Europäischen Umweltfußabdruck (E
 | **Klasse A2 (nicht-kernsemantische Korrektur und Upload-Ausnahme)** | Nicht-kernsemantische Metadatenkorrekturen oder ein in einer PEFCR/OEFSR korrekt genutzter Datensatz, der fehlerhaft hochgeladen wurde | **Bestehende UUID beibehalten** und Versionsnummer hochzählen | Ursprünglichen Datenbestand und Vorgängerkette beibehalten |
 | **Klasse B (Anpassung an ein neues EF-Referenzpaket)** | Reine Anpassung an ein neueres EF-Referenzpaket (aktualisierte Flussverweise und Konformitätserklärungen) | **Bestehende UUID und Namen beibehalten**, Versionsnummer hochzählen | Vorgänger verknüpfen, Konformitätserklärungen aktualisieren und in einen neuen, paketkonsistenten Datenbestand überführen; zusätzliche eigene Bearbeitungen des Anbieters während der Migration müssen gesondert unter A1 oder A2 eingeordnet werden und dürfen nicht in Klasse B verborgen bleiben |
 
-Über alle Aktualisierungsklassen hinweg gilt: Sobald sich wesentliche Inhalte ändern, muss das Datum der letzten Überarbeitung im ISO-8601-Datums- und Zeitformat mit expliziter Zeitzonenangabe aktualisiert werden.
+Über alle Aktualisierungsklassen hinweg gilt: Sobald sich wesentliche Inhalte ändern, muss **Datum der letzten Überarbeitung**{/*ui:pages.process.view.administrativeInformation.dateOfLastRevision*/} im ISO-8601-Datums- und Zeitformat mit expliziter Zeitzonenangabe aktualisiert werden.
 
 ## Permanente Datensatz-URI und DOI-Richtlinie
 
@@ -85,7 +85,7 @@ Zugleich gilt: **TianGong vergibt derzeit keine einzelnen externen DOIs für ein
 
 ## Technische Referenz
 
-| Bezeichner | Einfache Bedeutung | Wo Nutzer darauf stoßen |
+| Bezeichner | Verständliche Bedeutung | Wo Nutzende ihm begegnen können |
 | --- | --- | --- |
 | `state_code` | Maßgeblicher Laufzeit-Berechtigungscode (`0` Entwurf, `20` in Prüfung, `100` Offene Daten, `120` isolierte archivierte Ergebnisse, `200` kommerzielle Metadaten, `-1` kuratierte Beispiele) | CLI-Ausgaben, Prüfdiagnosen und Datenbankverträge |
 | `common:workflowAndPublicationStatus` | Bibliografischer TIDAS-/ILCD-Veröffentlichungsstatus im JSON (getrennt von Laufzeitberechtigungen) | Exportiertes TIDAS-/ILCD-JSON und XML |

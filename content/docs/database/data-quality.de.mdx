@@ -11,13 +11,13 @@ Entsprechend den ILCD- und TIDAS-Konventionen enthalten Prozessprüfdatensätze 
 
 | Datenqualitätsindikator | Geprüfte Kernfrage | Typische Merkmale hoher Qualität („Sehr gut“ / „Gut“) |
 | --- | --- | --- |
-| **Technologische Repräsentativität** | Entsprechen Technologie, Effizienz und Rohstoffroute der Sachbilanz dem Zielprozess? | Primärmessungen oder aktuelle Ingenieurdaten aus der exakten Prozessroute statt technologieübergreifender Näherungen |
-| **Zeitliche Repräsentativität** | Passen Erhebungsjahre und Gültigkeitszeitraum zum deklarierten Referenzjahr? | Erhebungszeitraum stimmt eng mit dem Referenzjahr überein und liegt innerhalb der Gültigkeitsgrenzen |
-| **Geografische Repräsentativität** | Entsprechen Strommix, Rohstoffe, Klima und Emissionsstandards der Stichprobe dem deklarierten Standortcode? | Reale nationale oder subnationale regionale Stichproben statt kontinentaler oder globaler Durchschnittswerte |
-| **Vollständigkeit** | Sind wesentliche Stoffe, Energie, Hilfsstoffe, Abfälle und zentrale Emissionen ohne maßgebliche Lücken enthalten? | Deckt zentrale Prozessstufen und für die Hauptwirkungskategorien relevante Elementarflüsse ohne unerklärte wichtige Lücken ab |
-| **Präzision** | Wurden Werte direkt gemessen, aus Massen-/Energiebilanzen abgeleitet oder nur grob aus der Literatur geschätzt? | Überwiegend gemessene Betriebsdaten, kontinuierliche Überwachung oder enge stöchiometrische Bilanzen |
-| **Methodische Eignung und Konsistenz** | Stimmen Systemgrenzen, funktionelle Einheiten, Allokation und Kohlenstoff-/Wasserbilanzen mit ISO 14044, EF oder der maßgeblichen PCR überein? | Dokumentierte Grundlage für jede Grenz- und Allokationsentscheidung ohne Widerspruch zu den deklarierten Standards |
-| **Gesamtqualität** | Ganzheitliche qualitative Gesamteinschätzung aus den sechs genannten Kriterien | Ausgewogen hohe Leistung bei Repräsentativität und Vollständigkeit ohne kritische Schwachstelle |
+| **Technologische Repräsentativität**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.technologicalRepresentativeness*/} | Entsprechen Technologie, Effizienz und Rohstoffroute der Sachbilanz dem Zielprozess? | Primärmessungen oder aktuelle Ingenieurdaten aus der exakten Prozessroute statt technologieübergreifender Näherungen |
+| **Zeitliche Repräsentativität**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.timeRepresentativeness*/} | Passen Erhebungsjahre und Gültigkeitszeitraum zum deklarierten Referenzjahr? | Erhebungszeitraum stimmt eng mit dem Referenzjahr überein und liegt innerhalb der Gültigkeitsgrenzen |
+| **Geografische Repräsentativität**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.geographicalRepresentativeness*/} | Entsprechen Strommix, Rohstoffe, Klima und Emissionsstandards der Stichprobe dem deklarierten Standortcode? | Reale nationale oder subnationale regionale Stichproben statt kontinentaler oder globaler Durchschnittswerte |
+| **Vollständigkeit**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.completeness*/} | Sind wesentliche Stoffe, Energie, Hilfsstoffe, Abfälle und zentrale Emissionen ohne maßgebliche Lücken enthalten? | Deckt zentrale Prozessstufen und für die Hauptwirkungskategorien relevante Elementarflüsse ohne unerklärte wichtige Lücken ab |
+| **Präzision**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.precision*/} | Wurden Werte direkt gemessen, aus Massen-/Energiebilanzen abgeleitet oder nur grob aus der Literatur geschätzt? | Überwiegend gemessene Betriebsdaten, kontinuierliche Überwachung oder enge stöchiometrische Bilanzen |
+| **Methodische Eignung und Konsistenz**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.methodologicalAppropriateness*/} | Stimmen Systemgrenzen, funktionelle Einheiten, Allokation und Kohlenstoff-/Wasserbilanzen mit ISO 14044, EF oder der maßgeblichen PCR überein? | Dokumentierte Grundlage für jede Grenz- und Allokationsentscheidung ohne Widerspruch zu den deklarierten Standards |
+| **Gesamtqualität**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.overallQuality*/} | Ganzheitliche qualitative Gesamteinschätzung aus den sechs genannten Kriterien | Ausgewogen hohe Leistung bei Repräsentativität und Vollständigkeit ohne kritische Schwachstelle |
 
 ### Fünf qualitative Bewertungsstufen und zwei Sonderzustände
 
@@ -25,13 +25,13 @@ Sowohl die Plattformoberfläche als auch die TIDAS-Schemas stellen für alle sie
 
 | Bewertungsstufe | Standardwert | Praktische Einordnung |
 | --- | --- | --- |
-| **Sehr gut** | `Very good` | Primärmessdaten passend zu Zieltechnologie, Referenzjahr und Geografie, vollständig und streng verifiziert |
-| **Gut** | `Good` | Hochwertige Messwerte oder anerkannte Branchenstatistiken nahe an den Zielbedingungen mit geringfügigen Näherungen |
-| **Befriedigend** | `Fair` | Mäßiger zeitlicher Versatz, Näherung über Nachbarregionen oder teilweise Schätzung bei solider Grundstruktur |
-| **Schlecht** | `Poor` | Technologie- oder großregionale Näherung, deutliche fehlende Flüsse oder große Schätzunsicherheit |
-| **Sehr schlecht** | `Very poor` | Stark veraltete, ungeprüfte oder lediglich größenordnungsmäßige Grobschätzungen, ungeeignet für wesentliche Entscheidungen |
-| **Nicht bewertet / unbekannt** | `Not evaluated / unknown` | Kriterium wurde noch nicht bewertet oder verfügt über keine Belege (nicht gleichbedeutend mit schlechter Qualität) |
-| **Nicht anwendbar** | `Not applicable` | Kriterium ist auf diesen Datensatztyp nicht anwendbar |
+| **Sehr gut**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.veryGood*/} | `Very good` | Primärmessdaten passend zu Zieltechnologie, Referenzjahr und Geografie, vollständig und streng verifiziert |
+| **Gut**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.good*/} | `Good` | Hochwertige Messwerte oder anerkannte Branchenstatistiken nahe an den Zielbedingungen mit geringfügigen Näherungen |
+| **Befriedigend**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.fair*/} | `Fair` | Mäßiger zeitlicher Versatz, Näherung über Nachbarregionen oder teilweise Schätzung bei solider Grundstruktur |
+| **Schlecht**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.poor*/} | `Poor` | Technologie- oder großregionale Näherung, deutliche fehlende Flüsse oder große Schätzunsicherheit |
+| **Sehr schlecht**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.veryPoor*/} | `Very poor` | Stark veraltete, ungeprüfte oder lediglich größenordnungsmäßige Grobschätzungen, ungeeignet für wesentliche Entscheidungen |
+| **Nicht bewertet / unbekannt**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.notEvaluatedUnknown*/} | `Not evaluated / unknown` | Kriterium wurde noch nicht bewertet oder verfügt über keine Belege (nicht gleichbedeutend mit schlechter Qualität) |
+| **Nicht anwendbar**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.notApplicable*/} | `Not applicable` | Kriterium ist auf diesen Datensatztyp nicht anwendbar |
 
 ## Verhältnis zwischen qualitativen DQI und numerischer EU-EF-3.1-DQR
 
@@ -45,7 +45,7 @@ Viele Praktikerinnen und Praktiker arbeiten parallel mit der numerischen Datenqu
 
 Neben den sieben DQI erfasst jeder Validierungsdatensatz die **Prüfungsart**, den **Prüfumfang** und die **Prüfmethoden**:
 
-- **Gängige Unabhängigkeitsstufen der Prüfung**: Nicht geprüft, interne Prüfung (unabhängige Person innerhalb derselben Organisation), unabhängige externe Prüfung, akkreditierte Prüfung durch Dritte und unabhängiges Prüfungsgremium.
+- **Sechs Unabhängigkeitsstufen der Prüfung**: Nicht geprüft, Abhängige interne Prüfung (innerhalb des Erstellungs- oder Auftragsteams), Unabhängige interne Prüfung (unabhängige Person innerhalb derselben Organisation), Unabhängige externe Prüfung, Akkreditierte Prüfung durch Dritte und Unabhängiges Prüfungsgremium.
 - **Typische Verifikationsmethoden**: Massenbilanzprüfungen, Energiebilanzprüfungen, Elementbilanzprüfungen (Kohlenstoff/Stickstoff/Schwefel), Gegenprüfungen mit unabhängigen Datenquellen, Nachprüfung bis zur Primärliteratur sowie Konformitätsprüfungen nach ISO 14040/14044 oder Branchenstandards.
 - **EF-Regeln zu Prüfteam und Prüfbericht (G 8.1–8.3)**:
   - **Zulässiges unabhängiges Prüfteam**: Erfordert mindestens zwei unabhängige Prüfende, davon mindestens eine externe prüfende Person – zulässig sind Typ 1 (mindestens drei unabhängige Prüfende einschließlich einer externen Person) oder Typ 2 (zwei unabhängige Prüfende einschließlich einer externen Person). **Eine einzelne externe prüfende Person allein reicht für die EF-Konformität nicht aus.**
@@ -63,7 +63,7 @@ Jeder Entwurf durchläuft vor der Aufnahme in den **Open-Data-Katalog**{/*ui:men
 
 ## Vollständige Funktionsweise der Qualitätsdiagnose für ausstehende Prüfungen
 
-In der **Prüfverwaltung**{/*ui:menu.review*/} stellt die **Qualitätsdiagnose für ausstehende Prüfungen**{/*ui:pages.review.qualityDiagnostic.title*/} eine **manuelle, nicht blockierende und rein informative** Prüfung der gemeinsamen Matrix dar, die ausschließlich der Prüfungsadministration zur Verfügung steht. Sie beantwortet zwei technische Fragen: ob alle derzeit ausstehenden Prozesse samt ihren Abhängigkeiten eine vollständige Matrix bilden und ob diese gemeinsame Matrix eine dünnbesetzte Faktorisierung sowie begrenzte Einheitstestlösungen zur Stabilitätsprüfung besteht.
+In der **Prüfverwaltung**{/*ui:menu.review*/} stellt die **Qualitätsdiagnose für ausstehende Prüfungen**{/*ui:pages.review.qualityDiagnostic.title*/} eine **manuelle, nicht blockierende und rein informative** Prüfung der gemeinsamen Matrix dar, die ausschließlich der Prüfungsadministration zur Verfügung steht. Sie beantwortet zwei technische Fragen: ob alle derzeit ausstehenden Prozesse samt ihren Abhängigkeiten eine vollständige Matrix bilden und ob diese gemeinsame Matrix eine dünnbesetzte Faktorisierung sowie begrenzte Einheitstestlösungen zur Stabilitätsprüfung erfolgreich durchläuft.
 
 ### Geltungsbereich und Garantien zur Nicht-Blockierung
 
@@ -77,7 +77,7 @@ Jeder Bericht gliedert sich in zwei feste Abschnitte – **Datenvollständigkeit
 
 | Status oder Bezeichnung in der Oberfläche | Auslöser und tatsächliche Bedeutung | Betriebs- und Prüfhinweis |
 | --- | --- | --- |
-| Ergebnis: **Unauffällig**{/*ui:pages.review.qualityDiagnostic.outcome.clear*/} | Die ausgeführten Vollständigkeits- und Stabilitätsprüfungen ergaben keine Probleme – oder es gibt derzeit null ausstehende Prozesse (in diesem Fall melden beide Abschnitte **Nicht anwendbar**{/*ui:pages.review.qualityDiagnostic.sectionStatus.notApplicable*/}) | Hinweis: **Unauffällig**{/*ui:pages.review.qualityDiagnostic.outcome.clear*/} bei null ausstehenden Prozessen bedeutet lediglich, dass keine Prozessmatrix erforderlich war; es zertifiziert keine anderen ausstehenden Nicht-Prozess-Datensätze |
+| Ergebnis: **Unauffällig**{/*ui:pages.review.qualityDiagnostic.outcome.clear*/} | Die ausgeführten Vollständigkeits- und Stabilitätsprüfungen ergaben keine Probleme – oder es gibt derzeit keine ausstehenden Prozesse (in diesem Fall melden beide Abschnitte **Nicht anwendbar**{/*ui:pages.review.qualityDiagnostic.sectionStatus.notApplicable*/}) | Hinweis: **Unauffällig**{/*ui:pages.review.qualityDiagnostic.outcome.clear*/} ohne ausstehende Prozesse bedeutet lediglich, dass keine Prozessmatrix erforderlich war; es zertifiziert keine anderen ausstehenden Nicht-Prozess-Datensätze |
 | Ergebnis: **Feststellungen erkannt**{/*ui:pages.review.qualityDiagnostic.outcome.findings*/} | Die gemeinsame Matrix ließ sich erfolgreich aufbauen, doch Vollständigkeits- oder Stabilitätsprüfungen haben prüfbedürftige Punkte aufgedeckt | Prüfen Sie Stufe und Details jeder Feststellung, um im Rahmen der Fachprüfung zu entscheiden, ob bestimmte ausstehende Prozesse zur Überarbeitung abgelehnt werden sollten |
 | Ergebnis: **Nicht auswertbar**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/} | Der Diagnoseauftrag wurde abgeschlossen, aber fehlende oder ungültige Daten bzw. gebrochene Abhängigkeiten verhinderten den vollständigen Aufbau der gemeinsamen Matrix, sodass die numerische Stabilität nicht ausgeführt werden konnte | Beheben Sie vorrangig fehlende Fluss-/Prozessreferenzen, ungültige quantitative Bezüge oder fehlerhafte Allokationen |
 | Auftragsstatus: **Fehlgeschlagen**{/*ui:pages.review.qualityDiagnostic.status.failed*/} | Ein Start-, Zeitüberschreitungs-, Signal- oder Transportfehler des Workers verhinderte die Erstellung eines Berichts (zu unterscheiden vom datenbedingten **Nicht auswertbar**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/}) | Betriebliche Laufzeitstörung statt Datensatzbewertung; Prüfaktionen bleiben aktiv – nach Wiederherstellung erneut auf **Qualitätsdiagnose ausführen**{/*ui:pages.review.qualityDiagnostic.run*/} klicken |
@@ -96,9 +96,9 @@ Allgemeine Grundlagen zur Datenanwendbarkeit und zu Bewertungsrahmen finden Sie 
 
 | Bezeichner | Verständliche Bedeutung | Wo Nutzende ihm begegnen können |
 | --- | --- | --- |
-| `dataQualityIndicators` | Array-Feld im Prozessvalidierungsblock für die Namen und Bewertungen der sieben qualitativen DQI | Exportierte TIDAS-/ILCD-JSON- und XML-Dateien |
+| `common:dataQualityIndicators` | Array-Feld im Prozessvalidierungsblock für die Namen und Bewertungen der sieben qualitativen DQI | Exportierte TIDAS-/ILCD-JSON- und XML-Dateien |
 | `review.quality_diagnostic` | Durch die Prüfungsadministration ausgelöster manueller Worker-Auftrag für die Qualitätsdiagnose der gemeinsamen Prüfmatrix | Prüfdiagnoseprotokolle und Worker-Vertrag |
 | `review.quality_diagnostic.report.v1` | Berichtsschema-Version der gemeinsamen Qualitätsdiagnose (`informationalOnly = true`, `affectsReviewState = false`, `blocker_codes = []`) | Antworten der Backend-Diagnose-API und Prüfprotokolle |
 | `workflowBlocking = false` | Feste Kennzeichnung an Diagnosebefunden, die bestätigt, dass selbst Befunde der Stufe `error` niemals Prüfaktionen deaktivieren | JSON des Worker-Diagnoseberichts |
-| `ef.review-team` / `ef.review-report` | Einträge der Prozessmethodik in `tidas-spec` zu den Schwellenwerten für unabhängige EF-Prüfteams und abgestimmte Prüfberichte | Prozessmethodik-YAML in `tidas-spec` |
+| `ef.review-team` / `ef.review-report` | Einträge der TIDAS-Prozessmethodik zu den Schwellenwerten für unabhängige EF-Prüfteams und abgestimmte Prüfberichte | Öffentliches Paket `@tiangong-lca/tidas-spec` (Prozessmethodik-Assets) und TIDAS-Spezifikationswebsite (tidas.tiangong.earth) |
 | `state_code` | Lebenszyklus-Zustandscode eines Datensatzes (`0` Entwurf, `20` in Prüfung, `100` Offene Daten, `120` isolierte archivierte Ergebnisse) | CLI-Ausgaben und Datenbankverträge |

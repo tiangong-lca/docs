@@ -1,38 +1,38 @@
 ---
 title: "Conventions de modélisation et de calcul"
-description: "Détaille les huit concepts fondamentaux d'un modèle de cycle de vie dans TianGong LCA, la mise à l'échelle linéaire et le cumul des demandes par connexion, les quatre formes d'allocation multi-produits et leurs règles de rejet, la résolution matricielle avec boucles, la politique à résultat principal unique ainsi que les graphes d'édition, de calcul et l'inventaire de résultats."
+description: "Détaille les huit concepts fondamentaux d’un modèle de cycle de vie dans TianGong LCA, la mise à l’échelle linéaire et le cumul des demandes par connexion, les quatre formes d’allocation multi-produits et leurs règles de rejet, la résolution matricielle avec boucles, la politique à résultat principal unique ainsi que les graphes d’édition, de calcul et l’inventaire de résultats."
 ---
 
-Un modèle de cycle de vie relie des processus pour représenter une chaîne d'approvisionnement, fixe l'objet et l'échelle d'une étude par l'unité fonctionnelle, puis résout un système d'équations linéaires afin d'obtenir les niveaux d'activité, l'inventaire du cycle de vie agrégé et les impacts environnementaux. Fondée sur les contrats réels de modélisation de la plateforme et du solveur d'arrière-plan, cette page documente les huit concepts fondamentaux, la mise à l'échelle linéaire et la demande par connexion, l'allocation multi-produits, la résolution matricielle, la politique d'enregistrement à résultat principal unique ainsi que les règles d'édition, d'enregistrement, de recalcul et de soumission en revue.
+Un modèle de cycle de vie relie des processus pour représenter une chaîne d’approvisionnement, fixe l’objet et l’échelle d’une étude par l’unité fonctionnelle, puis résout un système d’équations linéaires afin d’obtenir les niveaux d’activité, l’inventaire du cycle de vie agrégé et les impacts environnementaux. Fondée sur les contrats réels de modélisation de la plateforme et du solveur d’arrière-plan, cette page documente les huit concepts fondamentaux, la mise à l’échelle linéaire et la demande par connexion, l’allocation multi-produits, la résolution matricielle, la politique d’enregistrement à résultat principal unique ainsi que les règles d’édition, d’enregistrement, de recalcul et de soumission en revue.
 
-## Huit concepts fondamentaux d'un modèle
+## Huit concepts fondamentaux d’un modèle
 
 | Concept | Signification | Exemple |
 | --- | --- | --- |
-| **Flux** | Objet échangé doté d'une identité unique, d'une version exacte et de propriétés de flux | Ammoniac, électricité, dioxyde de carbone |
-| **Processus** | Unité d'activité consignant les intrants et les extrants à une échelle de référence définie | Matières premières, énergie et émissions pour `100 kg` de produit |
-| **Instance de processus** | Utilisation distincte d'un jeu de données de processus au sein d'un modèle précis | Deux unités d'usine référençant le même processus d'électricité réseau |
-| **Échange** | Ligne unique d'intrant ou d'extrant à l'intérieur d'un processus | Intrant de `50 kg` de matière première ; extrant de `100 kg` de produit |
-| **Connexion** | Liaison explicite indiquant quel processus amont fournit un intrant aval | Extrant d'ammoniac de la synthèse relié à l'intrant d'ammoniac d'une unité aval |
-| **Référence quantitative** | Extrant de produit ou intrant de traitement de déchets fixant la base d'échelle d'un processus | Extrant de produit de `100 kg`, ou intrant de traitement de déchets de `1 kg` |
-| **Unité fonctionnelle** | Produit ou service cible et échelle délivrés par l'étude | Fourniture de `1 t` de produit fini conforme aux spécifications |
-| **Niveau d'activité** | Ampleur d'exécution cumulée requise pour satisfaire la demande finale et les boucles d'approvisionnement | Niveau d'activité correspondant à `10 000 kg` de produit |
+| **Flux** | Objet échangé doté d’une identité unique, d’une version exacte et de propriétés de flux | Ammoniac, électricité, dioxyde de carbone |
+| **Processus** | Unité d’activité consignant les intrants et les extrants à une échelle de référence définie | Matières premières, énergie et émissions pour `100 kg` de produit |
+| **Instance de processus** | Utilisation distincte d’un jeu de données de processus au sein d’un modèle précis | Deux unités d’usine référençant le même processus d’électricité réseau |
+| **Échange** | Ligne unique d’intrant ou d’extrant à l’intérieur d’un processus | Intrant de `50 kg` de matière première ; extrant de `100 kg` de produit |
+| **Connexion** | Liaison explicite indiquant quel processus amont fournit un intrant aval | Extrant d’ammoniac de la synthèse relié à l’intrant d’ammoniac d’une unité aval |
+| **Référence quantitative** | Extrant de produit ou intrant de traitement de déchets fixant la base d’échelle d’un processus | Extrant de produit de `100 kg`, ou intrant de traitement de déchets de `1 kg` |
+| **Unité fonctionnelle** | Produit ou service cible et échelle délivrés par l’étude | Fourniture de `1 t` de produit fini conforme aux spécifications |
+| **Niveau d’activité** | Ampleur d’exécution cumulée requise pour satisfaire la demande finale et les boucles d’approvisionnement | Niveau d’activité correspondant à `10 000 kg` de produit |
 
-Les processus, les flux et leurs références lient tous des versions exactes. Lorsque plusieurs nœuds d'un modèle référencent un même processus, chaque instance participe séparément au calcul ; l'identité du flux, sa version et ses propriétés de flux définissent conjointement la sémantique quantitative aux deux extrémités d'une connexion.
+Les processus, les flux et leurs références lient tous des versions exactes. Lorsque plusieurs nœuds d’un modèle référencent un même processus, chaque instance participe séparément au calcul ; l’identité du flux, sa version et ses propriétés de flux définissent conjointement la sémantique quantitative aux deux extrémités d’une connexion.
 
-## Mise à l'échelle linéaire, demande par connexion et frontières du système
+## Mise à l’échelle linéaire, demande par connexion et frontières du système
 
-### Facteur d'échelle d'un processus et base de référence
+### Facteur d’échelle d’un processus et base de référence
 
-Chaque inventaire de processus décrit des intrants et des émissions proportionnels à sa quantité de référence. Cette quantité de produit de référence constitue la base de mise à l'échelle de l'inventaire (les stocks, capacités d'installation et calendriers d'exploitation relèvent de la planification opérationnelle et non de la mise à l'échelle de l'inventaire). Considérons un processus enregistrant :
+Chaque inventaire de processus décrit des intrants et des émissions proportionnels à sa quantité de référence. Cette quantité de produit de référence constitue la base de mise à l’échelle de l’inventaire (les stocks, capacités d’installation et calendriers d’exploitation relèvent de la planification opérationnelle et non de la mise à l’échelle de l’inventaire). Considérons un processus enregistrant :
 
-| Échange | Quantité de l'inventaire de référence |
+| Échange | Quantité de l’inventaire de référence |
 | --- | ---: |
 | Extrant de produit (référence quantitative) | `100 kg` |
 | Intrant de matière première | `50 kg` |
 | Émission directe en extrant | `20 kg` |
 
-Lorsque l'étude requiert `10 000 kg` de produit, le facteur d'échelle du processus vaut :
+Lorsque l’étude requiert `10 000 kg` de produit, le facteur d’échelle du processus vaut :
 
 ```text
 Facteur d'échelle du processus = Quantité de produit requise / Produit de référence de l'inventaire
@@ -40,11 +40,11 @@ Facteur d'échelle du processus = Quantité de produit requise / Produit de réf
                                = 100
 ```
 
-Mis à l'échelle selon ce facteur, l'intrant de matière première atteint `5 000 kg` et les émissions directes s'élèvent à `2 000 kg`. Plus généralement, pour une production de référence `q` et un niveau d'activité résolu `x`, le facteur d'échelle de l'instance de processus dans le graphe de calcul vaut `x / q`. Un processus référencé sur `1 kg` fournissant `100 kg` reçoit un facteur de `100`, tandis qu'un processus référencé sur `100 kg` fournissant `100 kg` reçoit un facteur de `1` : les deux expressions correspondent exactement aux mêmes échanges physiques.
+Mis à l’échelle selon ce facteur, l’intrant de matière première atteint `5 000 kg` et les émissions directes s’élèvent à `2 000 kg`. Plus généralement, pour une production de référence `q` et un niveau d’activité résolu `x`, le facteur d’échelle de l’instance de processus dans le graphe de calcul vaut `x / q`. Un processus référencé sur `1 kg` fournissant `100 kg` reçoit un facteur de `100`, tandis qu’un processus référencé sur `100 kg` fournissant `100 kg` reçoit un facteur de `1` : les deux expressions correspondent exactement aux mêmes échanges physiques.
 
-### Cumul de la demande par connexion et règle d'un fournisseur unique par intrant
+### Cumul de la demande par connexion et règle d’un fournisseur unique par intrant
 
-Une connexion répond à la question « quel processus amont fournit cet intrant ? », tandis que la table d'échanges répond à « quelle quantité d'intrant exige une unité d'activité aval ? ». Par exemple, si un processus aval nécessite `2 kg` d'ammoniac par `1 kg` de produit fini et que l'unité fonctionnelle demande `500 kg` de produit fini, la demande en ammoniac atteint `1 000 kg` ; si l'unité de synthèse d'ammoniac a une production de référence de `100 kg`, son facteur d'échelle vaut `10`.
+Une connexion répond à la question « quel processus amont fournit cet intrant ? », tandis que la table d’échanges répond à « quelle quantité d’intrant exige une unité d’activité aval ? ». Par exemple, si un processus aval nécessite `2 kg` d’ammoniac par `1 kg` de produit fini et que l’unité fonctionnelle demande `500 kg` de produit fini, la demande en ammoniac atteint `1 000 kg` ; si l’unité de synthèse d’ammoniac a une production de référence de `100 kg`, son facteur d’échelle vaut `10`.
 
 Sur le canevas du modèle, un même extrant de produit amont peut alimenter plusieurs consommateurs aval, en additionnant toutes les demandes intermédiaires et toute demande finale directe :
 
@@ -52,32 +52,32 @@ Sur le canevas du modèle, un même extrant de produit amont peut alimenter plus
 Demande totale auprès du fournisseur = Demande du consommateur A + Demande du consommateur B + Demande finale directe
 ```
 
-À l'inverse, **un même échange entrant d'un nœud donné ne peut être relié explicitement qu'à un seul fournisseur amont sur le canevas du modèle** ; relier deux fournisseurs au même intrant déclenche une erreur de validation pour fournisseurs multiples. Pour combiner plusieurs fournisseurs selon des parts fixes, rédigez un processus de mélange explicite ou laissez l'échange non relié afin que le solveur applique le mix d'approvisionnement régional implicite lors de la construction de l'instantané (voir [Liaison d'approvisionnement et mécanisme de marché](/fr/docs/database/supply-markets/)).
+À l’inverse, **un même échange entrant d’un nœud donné ne peut être relié explicitement qu’à un seul fournisseur amont sur le canevas du modèle** ; relier deux fournisseurs au même intrant déclenche une erreur de validation pour fournisseurs multiples. Pour combiner plusieurs fournisseurs selon des parts fixes, rédigez un processus de mélange explicite ou laissez l’échange non relié afin que le solveur applique le mix d’approvisionnement régional implicite lors de la construction de l’instantané (voir [Liaison d’approvisionnement et mécanisme de marché](/fr/docs/database/supply-markets/)).
 
-Les arêtes internes s'annulent par paires lors de l'agrégation ; les flux de produit et flux de déchets non reliés subsistent sur la frontière du système, les flux élémentaires alimentent l'inventaire de la biosphère et les processus de traitement de déchets ayant un intrant de déchets pour référence quantitative entrent dans l'inventaire proportionnellement à la quantité traitée.
+Les arêtes internes s’annulent par paires lors de l’agrégation ; les flux de produit et flux de déchets non reliés subsistent sur la frontière du système, les flux élémentaires alimentent l’inventaire de la biosphère et les processus de traitement de déchets ayant un intrant de déchets pour référence quantitative entrent dans l’inventaire proportionnellement à la quantité traitée.
 
-## Processus multi-produits et règles de calcul d'allocation
+## Processus multi-produits et règles de calcul d’allocation
 
-Un même processus peut délivrer simultanément plusieurs produits. L'allocation répartit les intrants et les émissions entre les inventaires propres à chaque produit (selon la masse, la valeur économique ou la causalité physique, de manière uniforme sur les échanges applicables ou échange par échange). Pour un produit `p` de production de référence `q_p`, un échange de quantité `b_e` et une part d'allocation décimale `α_{e,p}` (par exemple 80 % noté `0,8`), la quantité attribuée par unité de produit `p` vaut :
+Un même processus peut délivrer simultanément plusieurs produits. L’allocation répartit les intrants et les émissions entre les inventaires propres à chaque produit (selon la masse, la valeur économique ou la causalité physique, de manière uniforme sur les échanges applicables ou échange par échange). Pour un produit `p` de production de référence `q_p`, un échange de quantité `b_e` et une part d’allocation décimale `α_{e,p}` (par exemple 80 % noté `0,8`), la quantité attribuée par unité de produit `p` vaut :
 
 ```text
 Échange par unité de produit p = b_e × α_{e,p} / q_p
 ```
 
-### Quatre formes d'allocation prises en charge et limites strictes de rejet
+### Quatre formes d’allocation prises en charge et limites strictes de rejet
 
-L'échange de référence quantitative n'est jamais multiplié par une part d'allocation. Pour les échanges hors référence, la plateforme et le solveur interprètent de manière déterministe quatre formes de données et rejettent en échec sécurisé toute forme mal formée :
+L’échange de référence quantitative n’est jamais multiplié par une part d’allocation. Pour les échanges hors référence, la plateforme et le solveur interprètent de manière déterministe quatre formes de données et rejettent en échec sécurisé toute forme mal formée :
 
-| Forme d'allocation | Interprétation par le solveur | Limites de compatibilité et règles de rejet |
+| Forme d’allocation | Interprétation par le solveur | Limites de compatibilité et règles de rejet |
 | --- | --- | --- |
-| **Allocation cible standard (par échange)** | Chaque échange vise explicitement un ou plusieurs échanges de produit ou de déchets dont les parts déclarées doivent totaliser 100 %. Les coproduits omis reçoivent 0 % par parcimonie (par exemple, déclarer `P = 100 %` attribue 0 % à `Q` sur cet échange, tout en laissant `Q` recevoir une part non nulle sur un autre échange) ; un échange sans aucune déclaration d'allocation revient à 100 % à la référence quantitative | Chaque cible doit désigner de façon unique un flux de produit ou de déchets dans le même processus par UUID et version exacte ; toute version manquante, version modifiée, type inconnu, cible de flux élémentaire, cible dupliquée, part hors bornes ou somme non fermée est rejetée |
-| **Allocation non déclarée (y compris objet vide hérité)** | Tous les échanges hors référence reviennent à 100 % à la référence quantitative ; un objet vide scalaire hérité est traité à l'identique et comptabilisé côté serveur | Relier un coproduit non référent dans un modèle impose de déclarer l'allocation dans le processus source ou de recourir à un processus déjà alloué ; les tableaux vides, tableaux d'objets vides et structures incomplètes sont rejetés |
-| **Parts de sortie uniformes héritées** | Compatibilité pour les anciens enregistrements déclarant des parts sans cible sur chaque extrant : lorsque les parts déclarées totalisent 100 %, les extrants non référents non déclarés reçoivent 0 % (par exemple `P = 50 %` et `Q = 50 %` laisse à un troisième produit non référent `R` relié 0 % des intrants et émissions, ce qui équivaut à déclarer `R = 0 %`) | Les suffixes de pourcentage historiques sont tolérés ; les intrants ne peuvent pas porter de part ; si l'extrant de référence quantitative ne porte pas de part, son attribution (y compris 0 %) doit être déclarée explicitement pour fermer la somme à 100 % |
-| **Allocation intégrale historique sur référence unique** | En l'absence de vecteur de sortie ou de cibles explicites, une déclaration unique à 100 % sur un intrant ou un échange de traitement (`100` ou chaîne exacte « `100%` ») est attribuée par inférence à l'unique référence quantitative identifiable | La direction n'intervient pas dans cette inférence ; mélanger des cibles explicites et des entrées sans cible, ou cumuler plusieurs entrées sans cible ambiguës sur un même échange, entraîne un rejet |
+| **Allocation cible standard (par échange)** | Chaque échange vise explicitement un ou plusieurs échanges de produit ou de déchets dont les parts déclarées doivent totaliser 100 %. Les coproduits omis reçoivent 0 % par parcimonie (par exemple, déclarer `P = 100 %` attribue 0 % à `Q` sur cet échange, tout en laissant `Q` recevoir une part non nulle sur un autre échange) ; un échange sans aucune déclaration d’allocation revient à 100 % à la référence quantitative | Chaque cible doit désigner de façon unique un flux de produit ou de déchets dans le même processus par UUID et version exacte ; toute version manquante, version modifiée, type inconnu, cible de flux élémentaire, cible dupliquée, part hors bornes ou somme non fermée est rejetée |
+| **Allocation non déclarée (y compris objet vide hérité)** | Tous les échanges hors référence reviennent à 100 % à la référence quantitative ; un objet vide scalaire hérité est traité à l’identique et comptabilisé côté serveur | Relier un coproduit non référent dans un modèle impose de déclarer l’allocation dans le processus source ou de recourir à un processus déjà alloué ; les tableaux vides, tableaux d’objets vides et structures incomplètes sont rejetés |
+| **Parts de sortie uniformes héritées** | Compatibilité pour les anciens enregistrements déclarant des parts sans cible sur chaque extrant : lorsque les parts déclarées totalisent 100 %, les extrants non référents non déclarés reçoivent 0 % (par exemple `P = 50 %` et `Q = 50 %` laisse à un troisième produit non référent `R` relié 0 % des intrants et émissions, ce qui équivaut à déclarer `R = 0 %`) | Les suffixes de pourcentage historiques sont tolérés ; les intrants ne peuvent pas porter de part ; si l’extrant de référence quantitative ne porte pas de part, son attribution (y compris 0 %) doit être déclarée explicitement pour fermer la somme à 100 % |
+| **Allocation intégrale historique sur référence unique** | En l’absence de vecteur de sortie ou de cibles explicites, une déclaration unique à 100 % sur un intrant ou un échange de traitement (`100` ou chaîne exacte « `100%` ») est attribuée par inférence à l’unique référence quantitative identifiable | La direction n’intervient pas dans cette inférence ; mélanger des cibles explicites et des entrées sans cible, ou cumuler plusieurs entrées sans cible ambiguës sur un même échange, entraîne un rejet |
 
-### Exemple chiffré complet d'allocation multi-produits
+### Exemple chiffré complet d’allocation multi-produits
 
-Supposons qu'une unité chimique produise simultanément les produits P et Q, et répartisse l'intrant de matière première ainsi que les émissions de dioxyde de carbone à hauteur de 80 % pour P et 20 % pour Q :
+Supposons qu’une unité chimique produise simultanément les produits P et Q, et répartisse l’intrant de matière première ainsi que les émissions de dioxyde de carbone à hauteur de 80 % pour P et 20 % pour Q :
 
 | Échange | Quantité brute du processus |
 | --- | ---: |
@@ -93,7 +93,7 @@ Les inventaires alloués par unité de produit obtenus par la formule précéden
 | Produit P | `1 kg` | `50 × 0,8 / 100 = 0,4 kg` | `100 × 0,8 / 100 = 0,8 kg` |
 | Produit Q | `1 kg` | `50 × 0,2 / 20 = 0,5 kg` | `100 × 0,2 / 20 = 1,0 kg` |
 
-Différentes études appelant des combinaisons distinctes de P et Q s'agrègent linéairement :
+Différentes études appelant des combinaisons distinctes de P et Q s’agrègent linéairement :
 
 | Demande en P | Demande en Q | Total de matière première attribué | Total de CO2 attribué |
 | ---: | ---: | ---: | ---: |
@@ -101,11 +101,11 @@ Différentes études appelant des combinaisons distinctes de P et Q s'agrègent 
 | `100 kg` | `20 kg` | `100 × 0,4 + 20 × 0,5 = 50 kg` | `100 × 0,8 + 20 × 1,0 = 100 kg` |
 | `100 kg` | `30 kg` | `100 × 0,4 + 30 × 0,5 = 55 kg` | `100 × 0,8 + 30 × 1,0 = 110 kg` |
 
-Ces totaux expriment l'inventaire attribué aux produits demandés par l'étude, tandis que la coproduction physique conjointe demeure intégralement documentée dans le processus élémentaire d'origine.
+Ces totaux expriment l’inventaire attribué aux produits demandés par l’étude, tandis que la coproduction physique conjointe demeure intégralement documentée dans le processus élémentaire d’origine.
 
 ## Résolution matricielle, boucles circulaires et calcul des impacts
 
-La normalisation de chaque activité attribuée par sa production de référence définit la matrice de la technosphère `A` (`a_{ij}` désigne la quantité d'activité `i` requise par unité d'activité `j`), le vecteur de demande finale `y` issu de l'unité fonctionnelle et le vecteur inconnu des niveaux d'activité `x` :
+La normalisation de chaque activité attribuée par sa production de référence définit la matrice de la technosphère `A` (`a_{ij}` désigne la quantité d’activité `i` requise par unité d’activité `j`), le vecteur de demande finale `y` issu de l’unité fonctionnelle et le vecteur inconnu des niveaux d’activité `x` :
 
 ```text
 x_i = Σ_j (a_{ij} × x_j) + y_i
@@ -113,54 +113,54 @@ x = A x + y
 (I − A) x = y
 ```
 
-- **Résolution simultanée des boucles** : les boucles sur soi et les boucles mutuelles d'approvisionnement (comme l'extraction de charbon qui consomme de l'électricité pendant que les centrales au charbon consomment du charbon) se résolvent simultanément et exactement, sans troncature manuelle. Par exemple, si produire `1` unité nécessite de recycler en interne `0,2` unité du même produit pour une demande finale `y = 1` :
+- **Résolution simultanée des boucles** : les boucles sur soi et les boucles mutuelles d’approvisionnement (comme l’extraction de charbon qui consomme de l’électricité pendant que les centrales au charbon consomment du charbon) se résolvent simultanément et exactement, sans troncature manuelle. Par exemple, si produire `1` unité nécessite de recycler en interne `0,2` unité du même produit pour une demande finale `y = 1` :
 
 ```text
 x = 0,2 x + 1
 x = 1,25
 ```
 
-La production brute vaut `1,25` (`0,25` de recyclage interne et `1,0` de livraison nette). Les activités qui ne sont pas appelées par l'unité fonctionnelle reçoivent un niveau d'activité nul (`0`).
+La production brute vaut `1,25` (`0,25` de recyclage interne et `1,0` de livraison nette). Les activités qui ne sont pas appelées par l’unité fonctionnelle reçoivent un niveau d’activité nul (`0`).
 
-- **Inventaire élémentaire et calcul des scores ÉICV** : multiplier les niveaux d'activité `x` par la matrice de la biosphère `B` donne l'inventaire du cycle de vie `g = B x` ; multiplier `g` par la matrice de caractérisation `C` du paquet statique de 25 méthodes ÉICV donne les scores d'impact `h = C g` (par exemple, `20 kg` d'une émission dotée d'un facteur de `3` unités d'impact par `kg` contribuent pour `60` unités d'impact).
-- **Priorité de lecture des quantités d'échange effectives** : sur les processus sources ordinaires, le frontal et l'arrière-plan privilégient la quantité résultante effective issue de l'évaluation des paramètres, avec repli sur la quantité moyenne pour les anciens enregistrements non paramétrés (le frontal bascule en échec sécurisé et signale l'échange source si les valeurs d'un enregistrement non paramétré entrent en conflit ; l'arrière-plan accepte aussi les anciens champs de valeur moyenne). Les processus de résultat archivés isolés affichent toujours leurs quantités résultantes figées plutôt que des valeurs sources en direct.
+- **Inventaire élémentaire et calcul des scores ÉICV** : multiplier les niveaux d’activité `x` par la matrice de la biosphère `B` donne l’inventaire du cycle de vie `g = B x` ; multiplier `g` par la matrice de caractérisation `C` du paquet statique de 25 méthodes ÉICV donne les scores d’impact `h = C g` (par exemple, `20 kg` d’une émission dotée d’un facteur de `3` unités d’impact par `kg` contribuent pour `60` unités d’impact).
+- **Priorité de lecture des quantités d’échange effectives** : sur les processus sources ordinaires, le frontal et l’arrière-plan privilégient la quantité résultante effective issue de l’évaluation des paramètres, avec repli sur la quantité moyenne pour les anciens enregistrements non paramétrés (le frontal bascule en échec sécurisé et signale l’échange source si les valeurs d’un enregistrement non paramétré entrent en conflit ; l’arrière-plan accepte aussi les anciens champs de valeur moyenne). Les processus de résultat archivés isolés affichent toujours leurs quantités résultantes figées plutôt que des valeurs sources en direct.
 
-## Politique d'enregistrement à résultat principal unique et compatibilité avec les anciens modèles multi-résultats
+## Politique d’enregistrement à résultat principal unique et compatibilité avec les anciens modèles multi-résultats
 
-Créer un nouveau modèle ou utiliser **Créer une version**{/*ui:pages.button.createVersion*/} sur un modèle existant active la **politique d'enregistrement à résultat principal unique** :
+Créer un nouveau modèle ou utiliser **Créer une version**{/*ui:pages.button.createVersion*/} sur un modèle existant active la **politique d’enregistrement à résultat principal unique** :
 
-- **Un seul processus de résultat principal par nouvelle version de modèle** : il correspond strictement à l'unité fonctionnelle choisie. Si des échanges externes de produit ou de déchets subsistent ouverts après annulation interne, le résultat est typé comme système partiellement terminé ; une fermeture complète produit un résultat d'ICV complet.
-- **Nouvelle version obligatoire pour changer de produit principal ou de direction** : remplacer le produit principal du modèle par un autre coproduit ou basculer l'échange de référence entre fourniture de produit et traitement de déchets impose d'utiliser **Créer une version**{/*ui:pages.button.createVersion*/} plutôt que de modifier l'identité de la version existante sur place.
-- **Compatibilité maintenue pour les versions historiques multi-résultats** : les versions enregistrées avant la politique à résultat principal unique conservent leurs références de résultat principal et de résultats secondaires ; éditer une ancienne version ne convertit ni ne supprime silencieusement les résultats secondaires déjà référencés en aval, et l'interface n'affiche les zones de résultats secondaires que lorsqu'ils existent.
-- **Dépendances internes allouées préservées** : les processus élémentaires alloués issus de nœuds multi-produits restent enregistrés comme dépendances du modèle et dans le graphe de calcul, séparant clairement la modélisation de l'approvisionnement monoproduit de la restitution agrégée de la chaîne d'approvisionnement.
+- **Un seul processus de résultat principal par nouvelle version de modèle** : il correspond strictement à l’unité fonctionnelle choisie. Si des échanges externes de produit ou de déchets subsistent ouverts après annulation interne, le résultat est typé comme système partiellement terminé ; une fermeture complète produit un résultat d’ICV complet.
+- **Nouvelle version obligatoire pour changer de produit principal ou de direction** : remplacer le produit principal du modèle par un autre coproduit ou basculer l’échange de référence entre fourniture de produit et traitement de déchets impose d’utiliser **Créer une version**{/*ui:pages.button.createVersion*/} plutôt que de modifier l’identité de la version existante sur place.
+- **Compatibilité maintenue pour les versions historiques multi-résultats** : les versions enregistrées avant la politique à résultat principal unique conservent leurs références de résultat principal et de résultats secondaires ; éditer une ancienne version ne convertit ni ne supprime silencieusement les résultats secondaires déjà référencés en aval, et l’interface n’affiche les zones de résultats secondaires que lorsqu’ils existent.
+- **Dépendances internes allouées préservées** : les processus élémentaires alloués issus de nœuds multi-produits restent enregistrés comme dépendances du modèle et dans le graphe de calcul, séparant clairement la modélisation de l’approvisionnement monoproduit de la restitution agrégée de la chaîne d’approvisionnement.
 
-## Trois représentations : graphe d'édition, graphe de calcul et inventaire de résultats
+## Trois représentations : graphe d’édition, graphe de calcul et inventaire de résultats
 
 Chaque modèle de cycle de vie TianGong maintient trois représentations liées entre elles :
 
 | Représentation | Contenu | Rôle principal |
 | --- | --- | --- |
-| **Graphe d'édition** | Nœuds d'installation sur le canevas, références de version exactes des processus sources, arêtes, mise en page et cible de référence | Modélisation visuelle web et édition interactive |
-| **Graphe de calcul** | Instances de processus attribuées, connexions d'approvisionnement et facteurs d'échelle | Résolution matricielle déterministe et échange de paquets TIDAS/eILCD |
-| **Inventaire de résultats (processus de résultat)** | Intrants et extrants agrégés et scores ÉICV sur 25 méthodes pour l'unité fonctionnelle | Consultation, comparaison et réutilisation comme processus d'arrière-plan |
+| **Graphe d’édition** | Nœuds d’installation sur le canevas, références de version exactes des processus sources, arêtes, mise en page et cible de référence | Modélisation visuelle web et édition interactive |
+| **Graphe de calcul** | Instances de processus attribuées, connexions d’approvisionnement et facteurs d’échelle | Résolution matricielle déterministe et échange de paquets TIDAS/eILCD |
+| **Inventaire de résultats (processus de résultat)** | Intrants et extrants agrégés et scores ÉICV sur 25 méthodes pour l’unité fonctionnelle | Consultation, comparaison et réutilisation comme processus d’arrière-plan |
 
-Les nœuds multi-produits du graphe d'édition se projettent sur des instances de processus de produit allouées dans le graphe de calcul afin d'assurer une traçabilité intégrale. L'édition, la vérification, le recalcul et la soumission en revue obéissent à cinq règles opérationnelles :
+Les nœuds multi-produits du graphe d’édition se projettent sur des instances de processus de produit allouées dans le graphe de calcul afin d’assurer une traçabilité intégrale. L’édition, la vérification, le recalcul et la soumission en revue obéissent à cinq règles opérationnelles :
 
-1. **La vérification n'enregistre pas ; la soumission exige un enregistrement explicite** : cliquer sur **Vérifier les données**{/*ui:pages.button.check*/} contrôle uniquement le brouillon en cours sans enregistrer ni écraser les résultats existants. Avant de soumettre un modèle en revue, vous devez cliquer explicitement sur **Enregistrer**{/*ui:pages.button.save*/} : la soumission ne déclenche jamais d'enregistrement ni de recalcul implicite.
-2. **Un recalcul en échec préserve les résultats précédemment enregistrés** : lorsqu'une allocation manquante sur un produit non référent, une part de référence omise dans une allocation uniforme héritée ou une référence manquante fait échouer le recalcul, les diagnostics désignent le processus, le produit et le nœud concernés sur le canevas tout en laissant intacts le dernier modèle et le dernier résultat enregistrés jusqu'à correction et nouvel enregistrement réussi.
-3. **Les processus de résultat conservent des identifiants et versions indépendants** : réenregistrer ou recalculer réutilise l'identifiant et la version propres du processus de résultat existant ; son identité n'a pas à coïncider avec l'identifiant ni avec la version du modèle.
+1. **La vérification n’enregistre pas ; la soumission exige un enregistrement explicite** : cliquer sur **Vérifier les données**{/*ui:pages.button.check*/} contrôle uniquement le brouillon en cours sans enregistrer ni écraser les résultats existants. Avant de soumettre un modèle en revue, vous devez cliquer explicitement sur **Enregistrer**{/*ui:pages.button.save*/} : la soumission ne déclenche jamais d’enregistrement ni de recalcul implicite.
+2. **Un recalcul en échec préserve les résultats précédemment enregistrés** : lorsqu’une allocation manquante sur un produit non référent, une part de référence omise dans une allocation uniforme héritée ou une référence manquante fait échouer le recalcul, les diagnostics désignent le processus, le produit et le nœud concernés sur le canevas tout en laissant intacts le dernier modèle et le dernier résultat enregistrés jusqu’à correction et nouvel enregistrement réussi.
+3. **Les processus de résultat conservent des identifiants et versions indépendants** : réenregistrer ou recalculer réutilise l’identifiant et la version propres du processus de résultat existant ; son identité n’a pas à coïncider avec l’identifiant ni avec la version du modèle.
 4. **Résolution explicite des rôles** : le panneau des résultats lit les entrées principales et secondaires selon leur rôle explicite et leur référence exacte. Une unique référence standard de résultat sans métadonnées de rôle supplémentaires peut être affichée comme résultat principal, mais face à plusieurs références dépourvues de rôles explicites, la plateforme ne devine jamais lequel est principal.
-5. **Restitution autonome des paquets** : l'export d'un paquet de modèle embarque les processus et dépendances référencés par les instances de calcul afin que le destinataire puisse reconstruire proprement les liens d'approvisionnement et les quantités mises à l'échelle.
+5. **Restitution autonome des paquets** : l’export d’un paquet de modèle embarque les processus et dépendances référencés par les instances de calcul afin que le destinataire puisse reconstruire proprement les liens d’approvisionnement et les quantités mises à l’échelle.
 
 ## Référence technique
 
-| Identifiant | Signification claire | Où l'utilisateur peut le rencontrer |
+| Identifiant | Signification simple | Où l’utilisateur peut le rencontrer |
 | --- | --- | --- |
-| `@multiplicationFactor` | Facteur d'échelle `x / q` enregistré sur chaque instance de processus d'un graphe de calcul standard | JSON TIDAS/eILCD exporté d'un modèle de cycle de vie |
-| `processInstance` | Nœud individuel d'instance de processus dans un graphe de calcul standard | Source JSON exportée d'un modèle de cycle de vie |
-| `json_tg.xflow` | Extension de plateforme stockant le graphe d'édition visuel du canevas (nœuds, arêtes, mise en page) | JSON d'enregistrement de modèle de la plateforme |
-| `MULTIPLE_PROVIDERS` | Code d'erreur de validation du canevas lorsqu'un même intrant est relié à plusieurs fournisseurs amont | Messages d'enregistrement ou de validation de l'éditeur de modèle |
-| `single-primary-v1` | Politique d'enregistrement à résultat principal unique sur les nouveaux modèles et nouvelles versions (`json_tg.resultPolicy`) | Métadonnées étendues du modèle et contrat de modélisation |
+| `@multiplicationFactor` | Facteur d’échelle `x / q` enregistré sur chaque instance de processus d’un graphe de calcul standard | JSON TIDAS/eILCD exporté d’un modèle de cycle de vie |
+| `processInstance` | Nœud individuel d’instance de processus dans un graphe de calcul standard | Source JSON exportée d’un modèle de cycle de vie |
+| `json_tg.xflow` | Extension de plateforme stockant le graphe d’édition visuel du canevas (nœuds, arêtes, mise en page) | JSON d’enregistrement de modèle de la plateforme |
+| `MULTIPLE_PROVIDERS` | Code d’erreur de validation du canevas lorsqu’un même intrant est relié à plusieurs fournisseurs amont | Messages d’enregistrement ou de validation de l’éditeur de modèle |
+| `single-primary-v1` | Politique d’enregistrement à résultat principal unique sur les nouveaux modèles et nouvelles versions (`json_tg.resultPolicy`) | Métadonnées étendues du modèle et contrat de modélisation |
 | `primary` / `secondary` / `allocated` | Rôles de stockage des processus liés au modèle (résultat principal, résultat secondaire historique, dépendance interne allouée) | Lecteurs de résultats de modèle et structures de paquets |
 | `meanAmount` / `resultingAmount` / `meanValue` | Champs de quantité moyenne, de quantité résultante effective et de valeur moyenne historique sur les échanges | JSON TIDAS/ILCD exporté et contrats du Worker |
-| `tidas-reference-allocation-v5` | Contrainte de version des règles d'allocation du Worker (incluant `legacy_empty_allocation_as_undeclared_count`) | Configuration de construction d'instantané et contrats de validation de publication |
+| `tidas-reference-allocation-v5` | Contrainte de version des règles d’allocation du Worker (incluant `legacy_empty_allocation_as_undeclared_count`) | Configuration de construction d’instantané et contrats de validation de publication |

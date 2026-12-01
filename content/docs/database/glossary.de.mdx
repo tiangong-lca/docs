@@ -29,7 +29,7 @@ Beim Lesen von Ökobilanz-Datenbankdokumentation, Berechnungsnachweisen oder dat
 | **Allokation** | Regel zur Aufteilung von Inputs und Emissionen auf Kopplungsprodukte mit standardmäßiger zielbezogener Allokation je Austausch (Summe `100 %`) sowie Kompatibilität für historische Output-Anteile | [Modellierungs- und Berechnungskonventionen](/de/docs/database/modeling/) |
 | **Einzel-Hauptergebnis-Richtlinie** | Richtlinie, nach der neue Modelle und neue Modellversionen genau einen Hauptergebnisprozess samt internen allokierten Abhängigkeiten materialisieren, während historische Mehrergebnis-Versionen Nebenergebnisse behalten | [Modellierungs- und Berechnungskonventionen](/de/docs/database/modeling/) |
 | **Priorität effektiver Berechnungsmengen** | Backend und Frontend verwenden vorrangig parameterausgewertete effektive Ergebnismengen und greifen bei unparametrisierten Alt-Datensätzen auf Mittelwerte zurück; archivierte Ergebnisprozesse zeigen stets eingefrorene Ergebnismengen | [Modellierungs- und Berechnungskonventionen](/de/docs/database/modeling/) |
-| **Teilweise abgeschlossenes System versus vollständiges LCI-Ergebnis** | Ein Prozess mit intern ausgeglichenen Flüssen, aber noch offenen externen Technosphärenaustauschen ist ein teilweise abgeschlossenes System; vollständige Schließung ergibt ein vollständiges LCI-Ergebnis | [Inhalte & Abdeckung](/de/docs/database/content-coverage/) |
+| **Teilweise abgeschlossenes System versus vollständiges Sachbilanzergebnis** | Ein Prozess mit intern ausgeglichenen Flüssen, aber noch offenen externen Technosphärenaustauschen ist ein teilweise abgeschlossenes System; vollständige Schließung ergibt ein vollständiges Sachbilanzergebnis | [Inhalte & Abdeckung](/de/docs/database/content-coverage/) |
 
 ## Versorgungsverknüpfung, Systemgrenzenrichtlinien und Matrixbereitschaft
 
@@ -37,7 +37,7 @@ Beim Lesen von Ökobilanz-Datenbankdokumentation, Berechnungsnachweisen oder dat
 | --- | --- | --- |
 | **Explizite Verknüpfung** | Manuell auf der Modell-Zeichenfläche gezogene Kante von einem vorgelagerten Output zu einem nachgelagerten Input; ein einzelner Input darf nicht gleichzeitig mit mehreren vorgelagerten Anbietern verbunden werden | [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/) |
 | **Impliziter regionaler Versorgungsmix** | Dynamische Regel beim Aufbau des Solver-Snapshots, die unverknüpfte Technosphärenaustausche offenen Referenzprozessen zuordnet, ohne eigenständige Marktdatensätze zu persistieren | [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/) |
-| **Fünfstufige Geografieleiter** | Geordnete regionale Rückfallkette (selbe subnationale Region → selbes Land → selbe länderübergreifende Region → global → sonstige), die bei der ersten nicht leeren Ebene sperrt | [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/) |
+| **Fünfstufige Geografieleiter** | Geordnete regionale Rückfallkette (selbe subnationale Region → selbes Land → selbe länderübergreifende Region → global → sonstige), die die erste nicht leere Ebene sofort sperrt | [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/) |
 | **Jährliches Produktionsvolumen und Ausweichgewicht (`1,0`)** | Normiert die Kandidatenanteile innerhalb der gewählten Geografieebene; fehlende oder ungültige Werte erhalten das feste positive Gewicht `1,0` und erhöhen einen Diagnosezähler (behaupten niemals ein deklariertes Volumen von `1`) | [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/) |
 | **Geschlossene Systemgrenzenrichtlinie** | Standardrichtlinie für Snapshots, die für jeden Technosphärenaustausch ungleich null einen Anbieter mit entgegengesetztem Vorzeichen verlangt; jede ungelöste Kante blockiert die Matrixbereitschaft | [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/) |
 | **Offene Systemgrenzenrichtlinie** | Belässt ungelöste Technosphärenaustausche ohne Berechnungsblockade an der Systemgrenze und protokolliert Warnungen sowie kantenbezogene Nachweise | [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/) |
@@ -71,7 +71,7 @@ Beim Lesen von Ökobilanz-Datenbankdokumentation, Berechnungsnachweisen oder dat
 
 ## Technische Referenz
 
-| Bezeichner | Einfache Bedeutung | Wo Nutzer darauf stoßen |
+| Bezeichner | Verständliche Bedeutung | Wo Nutzende ihm begegnen können |
 | --- | --- | --- |
 | `state_code` | Maßgeblicher Laufzeit-Statuscode (`0` Entwurf, `20` in Prüfung, `100` Offene Daten, `120` isolierte archivierte Ergebnisse, `200` kommerzielle Metadaten, `-1` kuratierte Beispiele) | CLI-Ausgaben, Prüfdiagnosen und Datenbankverträge |
 | `common:workflowAndPublicationStatus` | Bibliografisches TIDAS-/ILCD-Veröffentlichungsstatusfeld im JSON (nicht gleichbedeutend mit Laufzeitrechten) | Exportierte JSON-/XML-Datensätze |
@@ -87,6 +87,6 @@ Beim Lesen von Ökobilanz-Datenbankdokumentation, Berechnungsnachweisen oder dat
 | `data_product_manager` | Rollenkennung mit Berechtigung für die Datenverarbeitung und Release-Umfangserklärungen | Rollenkonfiguration und CLI-Release-Leitfäden |
 | `tiangong.calculation-bundle.v1/v2` / `lca.calculation_evidence.v2` | Schemakennungen für private Calculation Bundles und LCIA-Abdeckungsnachweise der zweiten Generation | Aus der Datenverarbeitung exportierte Manifeste und Prüf-JSONs |
 | `lcia.static_cache_bundle.v1` | Manifest-Schemakennung für das statische 25-Methoden-LCIA-Paket (`bundle_version = 1.2.4`) | Statisches Plattformmanifest und Berechnungsnachweis-JSON |
-| `resolved-one-hop-aggregated-background.v1` | Kennung der Strategie für einstufig aggregierten Hintergrund bei Release-materialisierten Lebenszyklusmodellen `M(P)` | Materialisierungsmanifest von `release-workflows` |
+| `resolved-one-hop-aggregated-background.v1` | Kennung der Strategie für einstufig aggregierten Hintergrund bei Release-materialisierten Lebenszyklusmodellen `M(P)` | Formelle Release-Materialisierungsmanifeste und Hinweise zu Release Candidates |
 | `canonicalContentHash` / `contentSha256` | Kanonischer JSON-Inhaltshash und gespeicherter UTF-8-Byte-Hash, die bei der unabhängigen Release-Rückleseprüfung verifiziert werden | Release-Rückleseberichte und Kandidatenmanifeste |
 | `managerAttestation` / `not_machine_verified` | Umfangserklärung des Datenproduktmanagers und Markierung für nicht maschinell geprüfte Abstammung | Formelle Release-Freigabebelege |

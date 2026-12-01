@@ -3,7 +3,7 @@ title: "Datenmodellierungsregeln"
 description: "Fasst die Themenabdeckung der TIDAS-/EF-Prozessmethodik (G/A/E) in TianGong LCA, vier semantische Abgrenzungen für Nutzende, zentrale PCR-Regeln, Schreibmuster für drei wissenschaftliche Textfelder sowie Regeln zu Systemgrenzen, Allokation, Recycling, Energie, Kohlenstoff-/Wasserbilanzen und doppelten Flüssen zusammen."
 ---
 
-Eine Schemaprüfung stellt lediglich sicher, dass ein Datensatz vollständige Felder und gültige Syntax aufweist – sie garantiert nicht, dass von verschiedenen Teams erstellte Datensätze vergleichbare Systemgrenzen, Allokationsregeln, Energievorgaben oder Kohlenstoffbilanzen anwenden. Auf Basis der in `tidas-spec` referenzierten Prozessmethodik zum Europäischen Umweltfußabdruck (EF 3.1), der Kernmodule im Repository `pcr` sowie der Berechnungsregeln der Plattform fasst diese Seite die Modellierungskonventionen und Konformitätsgrenzen in TianGong LCA zusammen.
+Eine Schemaprüfung stellt lediglich sicher, dass ein Datensatz vollständige Felder und gültige Syntax aufweist – sie garantiert nicht, dass von verschiedenen Teams erstellte Datensätze vergleichbare Systemgrenzen, Allokationsregeln, Energievorgaben oder Kohlenstoffbilanzen anwenden. Auf Basis der in der TIDAS-Spezifikation referenzierten Prozessmethodik zum Europäischen Umweltfußabdruck (EF 3.1), der Kernmodule der TianGong-PCR-Bibliothek sowie der Berechnungsregeln der Plattform fasst diese Seite die Modellierungskonventionen und Konformitätsgrenzen in TianGong LCA zusammen.
 
 ## Methodische Grundlage und Regelhierarchie
 
@@ -16,7 +16,7 @@ Die Modellierungsleitlinien im TianGong-Ökosystem wirken auf vier aufeinander a
 
 ## Themenabdeckung der EF-Prozessmethodik (G / A / E)
 
-Die folgende Übersicht ordnet die in `tidas-spec` abgedeckten zentralen EF- und eILCD-Prozessmethodikthemen ihren jeweiligen Basisabschnitten zu, damit Datensatzautorinnen und -autoren jede Konvention direkt zurückverfolgen können:
+Die folgende Übersicht ordnet die in der TIDAS-Spezifikation abgedeckten zentralen EF- und eILCD-Prozessmethodikthemen ihren jeweiligen Basisabschnitten zu, damit Datensatzautorinnen und -autoren jede Konvention direkt zurückverfolgen können:
 
 | Themenbereich | Basisabschnitte | Zentrale Anforderung und Geltungsgrenze |
 | --- | --- | --- |
@@ -27,17 +27,17 @@ Die folgende Übersicht ordnet die in `tidas-spec` abgedeckten zentralen EF- und
 | **Landwirtschaftliche Prozesse** | G 6.2 | Bedingte mehrjährige Mittelwerte für witterungsempfindliche Kulturen anwenden sowie landwirtschaftliche Allokation, Feldeinträge und Emissionsmodelle dokumentieren; neuere Methoden- oder Kategorieregelungen gesondert prüfen |
 | **Kohlenstoffmodellierung, Kompensationen und Zeitbezug** | G 6.3 | Fossile, biogene und durch Landnutzungsänderung (LULUC) bedingte Kohlenstoffflüsse trennen sowie den Produktkohlenstoffgehalt erfassen; Kohlenstoffkompensationen niemals direkt von physischen Sachbilanzemissionen abziehen |
 | **Alle 16 EF-Wirkungskategorien und LCIA-Ergebnisse** | G 5.2.16; A Einleitung | Alle 16 EF-Wirkungskategorien abdecken (in TianGong in 25 statische Methoden mit Teilindikatoren aufgefächert), konsistent serialisieren und Charakterisierungsfaktoren unverändert belassen |
-| **Numerische EF-Datenqualitätsbewertung (DQR)** | G 5.2.17; Tabelle 2 | Für Sekundärdatensätze die relevantesten Teilprozesse und direkten Vordergrund-Elementarflüsse mit mindestens 80 % Anteil am gewichteten Gesamtpunktwert auswählen, beitragsgewichtete Bewertungen für technologische (TeR), geografische (GR), zeitliche (TiR) Repräsentativität sowie Präzision (P) bestimmen und `DQR = (TeR + GR + TiR + P) / 4` berechnen; **kein Einzelkriterium darf 3,0 überschreiten** (nicht bloß der Gesamtdurchschnitt), auf eine Nachkommastelle runden sowie methodische Eignung und Vollständigkeit auf „Nicht anwendbar“ setzen |
+| **Numerische EF-Datenqualitätsbewertung (DQR)** | G 5.2.17; Tabelle 2 | Für Sekundärdatensätze die relevantesten Teilprozesse und direkten Vordergrund-Elementarflüsse mit mindestens 80 % Anteil am gewichteten Gesamtpunktwert auswählen, beitragsgewichtete Bewertungen für technologische (TeR), geografische (GR), zeitliche (TiR) Repräsentativität sowie Präzision (P) bestimmen, `DQR = (TeR + GR + TiR + P) / 4` berechnen, auf eine Nachkommastelle runden sowie methodische Eignung und Vollständigkeit auf „Nicht anwendbar“ setzen. **Kein Einzelkriterium darf 3,0 überschreiten** (nicht bloß der Gesamtdurchschnitt). |
 | **Konformitätserklärungen** | A 5.2.15 (ersetzt G 5.2.15) | Die fünf erforderlichen Konformitätssysteme erklären (anwendbare PEF-/OEF-Methode, ILCD-Einstiegsniveau, ISO 14040, ISO 14044, Referenzpaket-Nomenklatur) sowie gegebenenfalls eine anwendbare PEFCR als sechstes System; „Vollständig konform“ nur mit belastbarem Nachweis auswählen – eine reine Nomenklaturerklärung belegt niemals die gesamte EF-Konformität |
 | **Interoperabilitätsregeln für eILCD-Modelle** | E 2.1–2.5 | Parameter-Gültigkeitsbereiche, Benennung und sichere Ausdrücke begrenzen; Stufenverbindungen, Referenzskalierung, Einmaligkeit von Flüssen je Seite sowie konsistente gegenseitige Verweise zwischen Modellen und aggregierten Ergebnissen festlegen |
 
 ## Vier semantische Abgrenzungen, die Nutzende und Systeme bewahren müssen
 
-Gemäß der Prozessmethodik in `tidas-spec` müssen sowohl Autorinnen und Autoren als auch nachgelagerte Werkzeuge vier Abgrenzungen unverfälscht erhalten:
+Gemäß der Prozessmethodik der TIDAS-Spezifikation müssen sowohl Autorinnen und Autoren als auch nachgelagerte Werkzeuge vier Abgrenzungen unverfälscht erhalten:
 
 1. **Flussidentität und unterschiedliche Regeln für gleichseitige Duplikate**: Leitfaden **G** untersagt doppelte Produkt- oder Abfallflüsse auf derselben Seite eines Prozesses, lässt jedoch begründete doppelte Elementarflüsse zu; das Schnittstellenpapier **E** verbietet im eILCD-Modellaustausch jede Wiederholung eines beliebigen Flusses auf derselben Seite. Zwei Austausche mit unterschiedlichen Mengen oder Standorten verweisen weiterhin auf denselben Fluss, während das einmalige Auftreten als Input und einmalige Auftreten als Output kein gleichseitiges Duplikat darstellt. Keine der beiden Quellen definiert eine universelle „Ein Land, ein Fluss“-Regel.
 2. **Datensatzrollen dürfen nicht durch Umbenennen vorgetäuscht werden**: Ein nicht-primärer unterstützender Teildatensatz ist nur deshalb von gesonderter DQR und Einzelprüfung befreit, weil er im übergeordneten zentralen Modell eine verbindliche Nutzungsbeschränkung trägt. Ein beliebiger unvollständiger eigenständiger Datensatz kann diese Ausnahme nicht einfach durch Ändern eines Kennzeichens beanspruchen.
-3. **Formatdarstellung versus wissenschaftliche Anerkennung**: EF schreibt dreiteilige Versionsnummern vor, während allgemeines TIDAS zwei- oder dreiteilige Nummern zulässt; die EF-Forderung nach einem gemeinsam abgestimmten Prüfbericht hebt nicht die TIDAS-Fähigkeit auf, mehrere Prüfeinträge auf genau diesen Bericht verweisen zu lassen; wissenschaftliche XML-Notation ist eine Exportanforderung und kein neuer JSON-Zahlentyp; wenn ein qualitatives Zielfeld keine numerischen DQR-Werte aufnehmen kann, bewahren Sie die Originalzahlen in der Prüfdokumentation auf und legen die Darstellungslücke offen, statt sie durch ein qualitatives Etikett zu ersetzen und gleichwertige Konformität zu behaupten.
+3. **Formatdarstellung versus wissenschaftliche Anerkennung**: EF schreibt dreiteilige Versionsnummern vor, während allgemeines TIDAS zwei- oder dreiteilige Nummern zulässt. Die EF-Forderung nach einem gemeinsam abgestimmten Prüfbericht hebt nicht die TIDAS-Fähigkeit auf, mehrere Prüfeinträge auf genau diesen Bericht verweisen zu lassen. Die Exponentialschreibweise (wissenschaftliche Notation) in XML ist eine Exportanforderung und kein neuer JSON-Zahlentyp. Wenn ein qualitatives Zielfeld keine numerischen DQR-Werte aufnehmen kann, bewahren Sie die Originalzahlen in der Prüfdokumentation auf und legen die Darstellungslücke offen, statt sie durch ein qualitatives Etikett zu ersetzen und gleichwertige Konformität zu behaupten.
 4. **Dateiübergreifende Pflichten bleiben in ihren zuständigen Entitäten**: Modellkanten, Referenz-/Ergebnisprozesspaare, Modellparameter, Produktflusseigenschaften, Quellendatensätze und Knotenveröffentlichungsabläufe erstrecken sich über getrennte Entitäten und dürfen nicht in erfundene Prozessfelder gezwängt werden.
 
 ## Systemgrenzen und Cut-off-Regeln
@@ -59,7 +59,7 @@ Erzeugt ein Einheitsprozess zwei oder mehr Kopplungsprodukte oder verbindet er A
 
 Beim Eintragen von Allokationsanteilen in TianGong müssen die Abschlussregeln des Solvers eingehalten werden:
 
-- Bei standardmäßiger zielbezogener Allokation müssen die deklarierten Kopplungsproduktanteile eines Austauschs genau `100 %` ergeben; nicht aufgeführte Kopplungsprodukte erhalten für diesen Austausch `0 %`; Austausche ohne Allokationsangabe gehören zu `100 %` dem Produkt des quantitativen Bezugs.
+- Bei standardmäßiger zielbezogener Allokation müssen die deklarierten Kopplungsproduktanteile eines Austauschs genau `100 %` ergeben; nicht aufgeführte Kopplungsprodukte erhalten für diesen Austausch `0 %`; Austausche ohne Allokationsangabe werden zu `100 %` dem Produkt des quantitativen Bezugs zugeordnet.
 - Nur als **quantitativer Bezug** festgelegte Austausche können bei der Hintergrundberechnung automatisch andere Prozesse beliefern. Soll ein Kopplungsprodukt datenbankweit automatisch verknüpfbar sein, veröffentlichen Sie einen eigenen allokierten Einheitsprozess mit diesem Kopplungsprodukt als quantitativem Bezug oder verknüpfen Sie es explizit in einem Modell.
 
 ## Abfallmodellierung und Recycling (einschließlich CFF-Leitlinien)
@@ -82,12 +82,12 @@ Im Einklang mit EF 3.1 und den 25 integrierten LCIA-Methoden von TianGong müsse
   - **Biogener Kohlenstoff**: CO₂-Aufnahme beim Biomassewachstum sowie biogenes CO₂ oder CH₄ aus Verbrennung, Vergärung oder Abbau – verwenden Sie biogene Elementarflüsse und prüfen Sie die Kohlenstoffbilanz auf Abschluss;
   - **Landnutzung und Landnutzungsänderung (LULUC)**: Emissionen aus Entwaldung, Landumwandlung oder Moorbodenentwässerung – verwenden Sie dedizierte LULUC-Elementarflüsse, damit die Klimawandel-Teilindikatoren korrekt zugeordnet werden.
 - **Kohlenstoffkompensationen und verzögerte Emissionen**: Ziehen Sie Kohlenstoffkompensationen niemals von physischen Sachbilanzemissionen ab; legen Sie sie bei Bedarf ausschließlich als gesonderte Zusatzinformation offen.
-- **Wasserbilanz**: Bilanzieren Sie Wasserentnahmen (Oberflächen-, Grund-, Meerwasser) und Ableitungen (Rückführungen in Oberflächengewässer, Grundwasser, Meer, Verdunstung in die Luft oder kommunale Abwasserbehandlung) konsistent und trennen Sie Wasserverbrauch von Wasserrückflüssen, damit AWARE-Wasserverbrauchsindikatoren korrekt arbeiten.
+- **Wasserbilanz**: Bilanzieren Sie Wasserentnahmen (Oberflächen-, Grund-, Meerwasser) und Ableitungen (Rückführungen in Oberflächengewässer, Grundwasser, Meer, Verdunstung in die Luft oder kommunale Abwasserbehandlung) konsistent und trennen Sie Wasserverbrauch von Wasserrückflüssen, damit AWARE-Wasserverbrauchsindikatoren physikalisch konsistent berechnet werden.
 - **Mehrjährige Mittelung in der Landwirtschaft**: Wenden Sie für witterungsempfindliche Kulturen entsprechend dem EF-Leitfaden mehrjährige Durchschnittswerte (typischerweise drei Jahre) für Erträge und Betriebsmittel an und dokumentieren Sie Fruchtfolge, Düngemittelformen sowie Feldemissionsmodelle für NH₃, N₂O und NO₃⁻.
 
 ## Schreibrichtlinien für drei wissenschaftliche Textfelder
 
-Auf Grundlage der Dokumentation zu ILCD Format 1.1 sowie der informativen zweisprachigen Schreibhinweise in `tidas-spec` (beratende Hinweise ohne zusätzliche Schemasperre) beantworten drei häufig fehlgenutzte Prozesstextfelder jeweils eine eigene Frage:
+Auf Grundlage der Dokumentation zu ILCD Format 1.1 sowie der informativen zweisprachigen Schreibhinweise der TIDAS-Spezifikation (beratende Hinweise ohne zusätzliche Schemasperre) beantworten drei häufig fehlgenutzte Prozesstextfelder jeweils eine eigene Frage:
 
 | Plattformfeld | Frage, die der Text beantworten muss | Empfohlenes Schreibmuster und Negativbeispiele |
 | --- | --- | --- |
@@ -99,9 +99,9 @@ Auf Grundlage der Dokumentation zu ILCD Format 1.1 sowie der informativen zweisp
 
 | Bezeichner | Verständliche Bedeutung | Wo Nutzende ihm begegnen können |
 | --- | --- | --- |
-| `ef.boundary-and-cutoff` / `ef.cff` | Methodikeinträge für Systemgrenzen/Cut-off und die Circular Footprint Formula im TIDAS-Prozess-YAML | Prozessmethodik-Spezifikation in `tidas-spec` und Validierungsrückverfolgung |
-| `ef.carbon-modelling` / `ef.water-balance` | Methodikeinträge für die Kohlenstoff-Teilkategorienmodellierung und die Wasserbilanz im TIDAS-Prozess-YAML | Prozessmethodik-Spezifikation in `tidas-spec` |
-| `ef.dqr` / `ef.compliance-declarations` | Einträge für die numerische EF-Vierkriterien-DQR und die fünf bzw. sechs Konformitätserklärungen | Prozessmethodik-Spezifikation in `tidas-spec` |
+| `ef.boundary-and-cutoff` / `ef.cff` | Methodikeinträge für Systemgrenzen/Cut-off und die Circular Footprint Formula im TIDAS-Prozess-YAML | Öffentliches Paket `@tiangong-lca/tidas-spec` (Prozessmethodik-Assets) und TIDAS-Spezifikationswebsite (tidas.tiangong.earth); Validierungsrückverfolgung |
+| `ef.carbon-modelling` / `ef.water-balance` | Methodikeinträge für die Kohlenstoff-Teilkategorienmodellierung und die Wasserbilanz im TIDAS-Prozess-YAML | Öffentliches Paket `@tiangong-lca/tidas-spec` (Prozessmethodik-Assets) und TIDAS-Spezifikationswebsite (tidas.tiangong.earth) |
+| `ef.dqr` / `ef.compliance-declarations` | Einträge für die numerische EF-Vierkriterien-DQR und die fünf bzw. sechs Konformitätserklärungen | Öffentliches Paket `@tiangong-lca/tidas-spec` (Prozessmethodik-Assets) und TIDAS-Spezifikationswebsite (tidas.tiangong.earth) |
 | `common:intendedApplications` | ILCD-/TIDAS-Feld zur Beschreibung von Studienzweck, Entscheidungskontext und Detailgrad | Exportierte TIDAS-/ILCD-JSON- und XML-Dateien |
 | `useAdviceForDataSet` | Prozess-Metadatenfeld zur Dokumentation methodischer Annahmen und Grenzen | Registerkarte **Modellierung und Validierung**{/*ui:pages.process.view.modellingAndValidation*/} des Prozesses und JSON-Export |
 | `technologicalApplicability` | Prozess-Metadatenfeld zur realen technischen Anwendbarkeit | Registerkarte **Prozessinformationen**{/*ui:pages.process.view.processInformation*/} des Prozesses und JSON-Export |

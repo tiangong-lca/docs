@@ -15,15 +15,17 @@ The web frontend and backend Worker consume the exact same immutable static LCIA
 
 ## Complete inventory of all 25 built-in LCIA methods
 
-| Impact domain | Chinese label | Standard English name | Reference unit | Version | Raw entries | Unique flow-dir keys | Regionalized duplicates |
+The table below lists all 25 evaluation methods in bundle `1.2.4` with their shipped Chinese and English labels (`list.json`), exact versions, reference units, and factor-entry statistics:
+
+| Impact domain | Chinese label (bundle) | Standard English name | Reference unit | Version | Raw entries | Unique flow-dir keys (per method) | Regionalized duplicates |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: |
-| Climate change | 气候变化（总计） | Climate change | `kg CO2 Equivalents` | `01.00.000` | 1,099 | 1,099 | 0 |
+| Climate change | 气候变化 (total) | Climate change | `kg CO2 Equivalents` | `01.00.000` | 1,099 | 1,099 | 0 |
 | Climate change | 气候变化-生物源 | Climate change-Biogenic | `kg CO2-Equivalents` | `01.00.000` | 13 | 13 | 0 |
 | Climate change | 气候变化-化石源 | Climate change-Fossil | `kg CO2 Equivalents` | `01.00.000` | 1,074 | 1,074 | 0 |
 | Climate change | 气候变化-土地利用和土地利用改变 | Climate change-Land use and land use change | `kg CO2-Equivalents` | `01.00.000` | 12 | 12 | 0 |
 | Human toxicity | 人类毒性，致癌 | Human toxicity, cancer | `CTUh` | `01.01.000` | 13,717 | 13,717 | 0 |
 | Human toxicity | 人类毒性，致癌-无机物 | Human toxicity, cancer_inorganics | `CTUh` | `01.00.000` | 398 | 398 | 0 |
-| Human toxicity | 人类毒性，致癌-有机物（含验证别名） | Human toxicity, cancer_organics | `CTUh` | `01.01.000` | 13,319 | 13,319 | 0 |
+| Human toxicity | 人类毒性，致癌-有机物 (verified alias) | Human toxicity, cancer_organics | `CTUh` | `01.01.000` | 13,319 | 13,319 | 0 |
 | Human toxicity | 人类毒性，非致癌 | Human toxicity, non-cancer | `CTUh` | `01.00.000` | 43,816 | 43,636 | 180 |
 | Human toxicity | 人类毒性，非致癌-无机物 | Human toxicity, non-cancer_inorganics | `CTUh` | `01.00.000` | 4,317 | 4,137 | 180 |
 | Human toxicity | 人类毒性，非致癌-有机物 | Human toxicity, non-cancer_organics | `CTUh` | `01.00.000` | 39,499 | 39,499 | 0 |
@@ -37,7 +39,7 @@ The web frontend and backend Worker consume the exact same immutable static LCIA
 | Resource use | 资源消耗，矿物和金属 | Resource use, minerals and metals | `kg Sb equivalents` | `01.00.010` | 48 | 48 | 0 |
 | Water use | 水资源消耗 | Water use | `m3-world equivalents` | `03.00.014` | 2,310 | 11 | 2,299 |
 | Land use | 土地利用 | Land use | `dimensionless (pt)` | `01.00.010` | 36,423 | 171 | 36,252 |
-| Acidification | 酸雨（酸化） | Acidification | `mol H+ equivalents` | `01.04.000` | 935 | 35 | 900 |
+| Acidification | 酸雨 (acidification) | Acidification | `mol H+ equivalents` | `01.04.000` | 935 | 35 | 900 |
 | Ozone depletion | 臭氧消耗 | Ozone depletion | `kg CFC11 equivalents` | `02.00.012` | 124 | 124 | 0 |
 | Ionising radiation | 电离辐射，人类健康 | Ionising radiation, human health | `kBq U235 equivalents` | `01.00.011` | 189 | 189 | 0 |
 | Photochemical ozone | 光化学烟雾，人类健康 | Photochemical ozone formation - human health | `kg NMVOC equivalents` | `02.01.000` | 1,401 | 681 | 720 |
@@ -59,7 +61,7 @@ Browser-side single-process LCIA establishes an end-to-end raw-byte trust chain 
 1. **Raw-byte checks before parsing**: Both the method list and gzipped factor index are read as raw bytes; byte length and SHA-256 must match the reviewed manifest before JSON parsing or writing to IndexedDB (browser-cache metadata has its own schema version separate from LCIA bundle version `1.2.4`).
 2. **Single eviction retry, then fail closed**: Any cached entry with a missing or mismatched digest is evicted and downloaded once; if the replacement still fails verification, or if SHA-256 is unavailable or an unknown method identity appears, calculation fails closed and returns no trusted numeric score.
 3. **Frontend evidence persistence**: Browser-computed coverage evidence is persisted inside the process LCIA extension container and preserved across ordered/unordered data transformations.
-4. **Query/transport state kept separate from evidence state**: Pending or failed backend queries display transport/calculation status only—never substituting stale static process evidence or mislabelling network failures as method-source drift. Conversely, a successful numerical response lacking valid evidence still fails closed as a trust failure.
+4. **Query/transport state kept separate from evidence state**: Pending or failed backend queries display transport/calculation status only—never substituting stale static process evidence or mislabeling network failures as method-source drift. Conversely, a successful numerical response lacking valid evidence still fails closed as a trust failure.
 
 ## Matching semantics, non-regional defaults, and v2 evidence completeness
 
@@ -74,7 +76,7 @@ Frontend and backend enforce five shared calculation and validation rules:
    - The single embedded coverage matrix counts `exchange × method` pairs across **exactly 25 unique method rows**, each carrying the same non-empty exchange observation count;
    - Every count is a non-negative safe integer, global counts equal the sum of method rows, and **global pair total equals per-method observation count × 25**;
    - Any unmatched, invalid, or unsupported pair requires an accompanying external uncharacterized-flow artifact; parallel coverage matrices or missing identity hashes fail closed;
-   - Legacy v1 evidence remains displayable but can never be labelled complete. Under current UI policy, the process result screen retains failure and source-mismatch notices without rendering an inline incomplete-coverage banner, gap counter, or replacement warning; audit coverage via exported calculation evidence JSON or **Data Processing**{/*ui:menu.dataProcessing*/} audit packages.
+   - Legacy v1 evidence remains displayable but can never be labeled complete. Under current UI policy, the process result screen retains failure and source-mismatch notices without rendering an inline incomplete-coverage banner, gap counter, or replacement warning; audit coverage via exported calculation evidence JSON or **Data Processing**{/*ui:menu.dataProcessing*/} audit packages.
 
 ## Frozen metadata rules on published numerical results
 
@@ -88,7 +90,7 @@ When viewing formally published numerical results under **LCIA Results**{/*ui:pa
 
 | Identifier | Plain meaning | Where a user can encounter it |
 | --- | --- | --- |
-| `lcia.static_cache_bundle.v1` | Manifest schema identifier of the 25-method static LCIA bundle (`bundle_version = 1.2.4`) | `platform/public/lciamethods/cache_manifest.json` and evidence files |
+| `lcia.static_cache_bundle.v1` | Manifest schema identifier of the 25-method static LCIA bundle (`bundle_version = 1.2.4`) | Static site asset `/lciamethods/cache_manifest.json` and exported calculation evidence JSON |
 | `nonregional_defaults.json` | XML-verified, byte-locked non-regional default factor mapping | Shared platform/Worker static assets and validation logs |
 | `lca.calculation_evidence.v2` / `lca.method_factor_source.snapshot.v2` | Authoritative v2 calculation-evidence and method-source snapshot schemas | Audit evidence JSON exported from Data Processing |
 | `lcia.method_factor_coverage.matrix.v1` | Embedded 25-row coverage matrix schema (`count_unit = exchange_method_pair`) | Embedded coverage object in `lca.calculation_evidence.v2` |

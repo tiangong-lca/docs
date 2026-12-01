@@ -7,7 +7,7 @@ In LCA practice, the most deceptive errors rarely come from matrix algebra—the
 
 ## Why elementary flow mapping drives LCIA accuracy
 
-After matrix solving produces the elementary inventory `g = B x`, impact scoring computes `h = C g`. Only elementary flows matching an exact characterization factor contribute numerically to the 25 impact categories. Unmatched flows are never silently scored as zero (they are logged in coverage evidence), yet they contribute nothing to category totals—so mis-mapping a major fossil carbon dioxide or methane flow can severely understate a carbon footprint.
+After matrix solving produces the elementary inventory `g = B x`, impact scoring computes `h = C g`. Only elementary flows matching an exact characterization factor contribute numerically to the 25 built-in LCIA methods. Unmatched flows are never silently scored as zero (they are logged in coverage evidence), yet they contribute nothing to category totals—so mis-mapping a major fossil carbon dioxide or methane flow can severely understate a carbon footprint.
 
 ## Five-tuple exact matching and off-axis factor isolation
 
@@ -17,7 +17,7 @@ Frontend and backend apply the same **exact five-tuple key** across all 25 built
 2. **Method version**: For example `01.00.000` for Climate change or `03.00.014` for Water use.
 3. **Elementary flow UUID**: Uniquely identifies substance, source origin (fossil, biogenic, LULUC), and chemical speciation.
 4. **Exact elementary flow version**: Must match the indexed version in the factor bundle; other versions of the same UUID never fall back automatically.
-5. **Exchange direction (Input / Output)**: Natural resource extractions (coal, freshwater withdrawal, land occupation) match **Input**; environmental emissions (greenhouse gases, nutrients, heavy metals) match **Output**.
+5. **Exchange direction**{/*ui:pages.process.view.exchange.exchangeDirection*/} (**Input**{/*ui:pages.process.exchange.input*/} / **Output**{/*ui:pages.process.exchange.output*/}): Natural resource extractions (coal, freshwater withdrawal, land occupation) match **Input**{/*ui:pages.process.exchange.input*/}; environmental emissions (greenhouse gases, nutrients, heavy metals) match **Output**{/*ui:pages.process.exchange.output*/}.
 
 The backend solver also enforces two architectural isolation rules:
 
@@ -28,14 +28,16 @@ The backend solver also enforces two architectural isolation rules:
 
 ## 56 environmental compartments and flow selection rules
 
-TianGong bundles **56 ILCD Format 1.1 / EF 3.1 elementary flow compartments** (with project extensions) across four major paths:
+TianGong bundles **56 ILCD Format 1.1 / EF 3.1 elementary flow compartments** (with project extensions) organized into four top-level ILCD branches—`1 Emissions` (18 nodes), `2 Resources` (34 nodes), `3 Land use` (3 nodes), and `4 Other elementary flows` (1 node):
 
-| Compartment group | Representative sub-compartments | Selection cautions |
+| Compartment group (ILCD branch) | Representative sub-compartments | Selection cautions |
 | --- | --- | --- |
-| **Emissions to air** | Unspecified air, urban air close to ground, non-urban/low-population air, high stack, stratosphere | Particulate matter, photochemical ozone, and human toxicity factors are highly sensitive to release height and population density; avoid confusing urban ground-level emissions with stratosphere |
-| **Emissions to water** | Freshwater, seawater, groundwater, unspecified water | Eutrophication depends on limiting nutrients by receiving water (`kg P eq` for freshwater, `kg N eq` for marine); wrong compartments miss factors |
-| **Emissions to soil** | Agricultural soil, industrial soil, unspecified soil | Distinguish agricultural vs. industrial soil for fertilizers and heavy-metal deposition |
-| **Natural resources (inputs)** | Ground/air/mineral/fossil resources, land occupation and transformation, surface/ground/sea water withdrawal, biotic energy | Must use **Input** direction; verify volumetric (`m³`) and area-time (`m²·a`) units and unit groups |
+| **Emissions to air (`1.3 Emissions to air`)** | Urban air close to ground, non-urban air or high stacks, lower stratosphere and upper troposphere, air unspecified, air unspecified (long-term), indoor | Particulate matter, photochemical ozone, and human toxicity factors are highly sensitive to release height, indoor/outdoor context, and population density; avoid confusing urban ground-level emissions with stratosphere |
+| **Emissions to water (`1.1 Emissions to water`)** | Fresh water, sea water, water unspecified, water unspecified (long-term) | Eutrophication depends on limiting nutrients by receiving water (`kg P eq` for freshwater, `kg N eq` for marine); wrong compartments miss factors |
+| **Emissions to soil (`1.2 Emissions to soil`)** | Agricultural soil, non-agricultural soil, soil unspecified, soil unspecified (long-term) | Distinguish agricultural vs. non-agricultural soil for fertilizers and heavy-metal deposition, and note long-term emissions |
+| **Resources (`2 Resources`)** | Renewable and non-renewable material, element, energy, and genetic resources from ground, water, air, and biosphere | Must use **Input**{/*ui:pages.process.exchange.input*/} direction; verify mass (`kg`), volumetric (`m³`), or energy (`MJ`) units and corresponding unit groups |
+| **Land use (`3 Land use`)** | Land occupation (`3.1 Land occupation`), land transformation (`3.2 Land transformation`) | Distinguish occupation (area-time `m²·a`) from transformation (area `m²`) and land-cover types rather than folding land use into `Resources` |
+| **Other elementary flows (`4 Other elementary flows`)** | Elementary flows outside the emissions, resources, and land-use branches above | Check whether target LCIA methods publish characterization factors for the chosen flow before use |
 
 ## Deterministic convergence of regionalized duplicate factors
 
@@ -56,7 +58,7 @@ Unmatched elementary flows are recorded in separate frontend and backend formats
 | Origin | Gap-evidence format | Web UI visibility and download policy |
 | --- | --- | --- |
 | **Frontend browser single-process LCIA** | Inline v1 uncharacterized JSONL evidence | Embedded inside browser-generated process LCIA coverage evidence and exportable directly |
-| **Backend Worker calculation service** | External v2 uncharacterized JSONL artifact | Raw Worker/S3 artifact URLs are **never treated as trusted browser download links**. Until an authenticated or signed Edge projection is issued, production UI hides the raw URL, displays immutable artifact hash and gap count, and permits downloading the full evidence JSON (explicit local loopback URLs remain clickable only in development) |
+| **Backend Worker calculation service** | External v2 uncharacterized JSONL artifact | Raw Worker or object-storage artifact URLs are **never treated as trusted browser download links**. The production UI hides raw storage URLs, displays the immutable artifact hash and gap count, and lets users download the full calculation evidence JSON for auditing (explicit local loopback URLs remain clickable only in development) |
 
 ## Release handoff boundary for private third-party flow properties and unit groups
 
@@ -83,7 +85,7 @@ Migrating packages between TianGong (TIDAS/EF 3.1) and ecoinvent, openLCA, USLCI
 ## Four-step flow-mapping verification checklist
 
 1. **Reuse standard elementary flows first**: When adding emissions or resource inputs under **Inputs and Outputs**{/*ui:pages.process.view.exchanges*/}, search **Open Data**{/*ui:menu.tgdata*/} → **Flows**{/*ui:menu.tgdata.flows*/} by standard English chemical name or CAS number before creating anything new.
-2. **Verify compartment, direction, and unit**: Confirm every elementary flow matches its intended compartment (air/water/soil/resource), direction (resource input, emission output), and standard unit.
+2. **Verify compartment, direction, and unit**: Confirm every elementary flow matches its intended compartment branch (emissions, resources, land use, or other elementary flows), direction (resource input, emission output), and standard unit.
 3. **Inspect uncharacterized-flow evidence**: Run LCIA or export calculation evidence JSON in **Data Processing**{/*ui:menu.dataProcessing*/} and verify that major greenhouse gases, acidifying gases, and key process pollutants are not listed as uncharacterized.
 4. **Separate true method gaps from mis-selected flows**: Specialty substances genuinely outside EF 3.1 coverage should be disclosed transparently; common pollutants appearing as unmatched indicate wrong UUID, version, or direction and should be corrected immediately.
 
@@ -93,6 +95,6 @@ Migrating packages between TianGong (TIDAS/EF 3.1) and ecoinvent, openLCA, USLCI
 | --- | --- | --- |
 | `flow_factors.json.gz` | SHA-256-locked compressed characterization-factor index (319,575 raw entries) | Platform static manifest `cache_manifest.json` |
 | `nonregional_defaults.json` | Byte-locked default factor table resolving 42,871 regionalized duplicates | Platform and Worker validation contracts |
-| `lcia.factor_index_summary.v1` | Factor index summary object in the manifest (89,070 unique flow-dir keys, 276,704 method-flow-dir keys) | `platform/public/lciamethods/cache_manifest.json` |
+| `lcia.factor_index_summary.v1` | Factor index summary object in the manifest (89,070 unique flow-dir keys, 276,704 method-flow-dir keys) | Static site asset `/lciamethods/cache_manifest.json` and exported calculation evidence JSON |
 | `lcia-uncharacterized-jsonl:v1` / `v2` | Inline frontend and external backend formats logging uncharacterized elementary flow pairs | Calculation evidence downloads and audit archives |
 | `elementaryFlowCategorization` | 56-compartment environmental hierarchy container on elementary flow objects | Exported TIDAS/ILCD flow JSON and XML |

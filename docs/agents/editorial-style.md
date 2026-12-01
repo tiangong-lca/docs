@@ -106,7 +106,11 @@ The automated editorial checker (`scripts/check-editorial.mjs`, configured by `s
   - `en`: `## Technical reference`
   - `de`: `## Technische Referenz`
   - `fr`: `## Référence technique`
-- Format the appendix as a three-column table (`identifier | plain meaning | where a user can encounter it`, localized per language).
+- Format the appendix as a three-column table using the canonical locale headers and naming only user-accessible surfaces (UI screens, exported files/JSON/ZIP, calculation evidence reports, CLI output/help — never internal private repository paths) in column 3:
+  - `zh`: `| 标识符 | 通俗含义 | 用户可能在何处看到 |`
+  - `en`: `| Identifier | Plain meaning | Where a user can encounter it |`
+  - `de`: `| Bezeichner | Verständliche Bedeutung | Wo Nutzende ihm begegnen können |`
+  - `fr`: `| Identifiant | Signification simple | Où l’utilisateur peut le rencontrer |`
 
 ## 7. Fact Traceability and Drift Governance
 

@@ -3,24 +3,24 @@ title: "Database overview"
 description: "Explains TianGong LCA's eight core dataset types, reference dependency graph and specification identities, four workspaces, 25 built-in LCIA methods, current data quality and uncertainty boundaries, and ecosystem documentation roles."
 ---
 
-Before searching, modelling with, or citing TianGong LCA datasets, practitioners usually need clear answers to six foundational questions: how TianGong's sibling documentation sites divide responsibilities, what the eight dataset types and their version dependencies are, how access and calculation permissions differ across workspaces, why there are no ecoinvent-style market datasets, what rules govern the built-in impact assessment methods, and where data quality and uncertainty stand today. This page gives the full map and routes you to each deeper guide.
+Before searching, modeling with, or citing TianGong LCA datasets, practitioners usually need clear answers to six foundational questions: how TianGong's sibling documentation sites divide responsibilities, what the eight dataset types and their version dependencies are, how access and calculation permissions differ across workspaces, why there are no ecoinvent-style market datasets, what rules govern the built-in LCIA methods, and where data quality and uncertainty stand today. This page gives the full map and routes you to each deeper guide.
 
 ## Division of responsibilities across the TianGong documentation ecosystem
 
-TianGong separates platform database facts, live public catalog counts, data format specifications, product category rules, and general LCA theory into dedicated authoritative sites so facts never drift across duplicate copies.
+TianGong separates platform database facts, live public catalog counts, data format specifications, product category rules, and general LCA theory into dedicated authoritative sites so that duplicated copies do not silently drift apart.
 
 | Reader need | Authoritative site and entry point | Scope owned |
 | --- | --- | --- |
-| TianGong database composition, production pipeline, supply linking, LCIA implementation, versions, licensing, citation, and cross-database differences | This section (Database & Methodology) | Platform database facts, modelling conventions, calculation rules, and usage boundaries |
+| TianGong database composition, production pipeline, supply linking, LCIA implementation, versions, licensing, citation, and cross-database differences | This section (Database & Methodology) | Platform database facts, modeling conventions, calculation rules, and usage boundaries |
 | Live public catalog totals, per-version search, and inventory/LCIA public visibility flags | [TianGong LCA Public Data Catalog](https://www.tiangong.earth/en/lca-database) and [Portal Methodology](https://www.tiangong.earth/en/methodology) | Anonymous public catalog, live deduplicated counts, version-level visibility badges, and summary guidance |
-| JSON Schemas, field semantics, and controlled vocabularies for the eight dataset types | [TIDAS Specification Site](https://tidas.tiangong.earth/) | Open data-structure specification, core entity relations, and public validation rules |
+| JSON Schemas, field semantics, and controlled vocabularies for the eight dataset types | [TIDAS Specification Site](https://tidas.tiangong.earth/en/) | Open data-structure specification, core entity relations, and public validation rules |
 | Attributional vs. consequential LCA, allocation theory, market response, fitness for purpose, and uncertainty theory | [TianGong LCA Knowledge Base](https://prism.tiangong.earth/en/docs/book/lca-database-landscape-and-history/) | General LCA reference monographs, scientific background, and cross-framework conceptual comparisons |
-| Product-specific boundaries, functional units, and authoring rules (for example, construction, chemicals, energy) | [TianGong PCR Library](https://pcr.tiangong.earth/) | Product Category Rules (PCR), CPC classification mappings, and sector authoring rules |
+| Product-specific boundaries, functional units, and authoring rules (for example, construction, chemicals, energy) | [TianGong PCR Library](https://pcr.tiangong.earth/en/) | Product Category Rules (PCR), CPC classification mappings, and sector authoring rules |
 | Connecting public datasets in ILCD format to desktop tools such as openLCA | [TianGong Life Cycle Data Network (LCDN)](https://lcdn.tiangong.earth/) | ILCD-protocol network distribution and external software access |
 
 ## Eight core dataset types
 
-TianGong LCA organizes eight standard dataset types under the open [TIDAS Data Specification](https://tidas.tiangong.earth/) (compatible with EU ILCD/eILCD). Using "producing 1 tonne of methanol" as a concrete anchor, each object plays a distinct role:
+TianGong LCA organizes eight standard dataset types under the open [TIDAS Data Specification](https://tidas.tiangong.earth/en/) (compatible with EU ILCD/eILCD). Using "producing 1 tonne of methanol" as a concrete anchor, each object plays a distinct role:
 
 | Dataset type | Core question answered | Primary platform role and forms |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ TianGong LCA organizes eight standard dataset types under the open [TIDAS Data S
 | **Contact** | Who authored, reviewed, or owns the dataset? | Records responsible individuals, organizations, and contact points for ownership verification and compliance |
 | **LCIA method** | How much environmental impact corresponds to one unit of an elementary flow? | Supplies characterization factors translating elementary inventories into climate change, acidification, water use, and other indicators |
 
-Every record is addressed by an immutable **global UUID + three-segment version** (for example `<UUID>@01.01.000`). Identical names or multiple revisions of the same UUID are never treated as interchangeable; see [Versions, changes, and status](/en/docs/database/versions-citation/) and [Licensing and citation](/en/docs/database/licensing-citation/).
+Every record is addressed by an immutable **global UUID + version** pair: the TIDAS specification accepts two-segment (`NN.NN`) or three-segment (`NN.NN.NNN`) versions, and platform datasets typically use three segments (for example `<UUID>@01.01.000`). Identical names or multiple revisions of the same UUID are never treated as interchangeable; see [Versions, changes, and status](/en/docs/database/versions-citation/) and [Licensing and citation](/en/docs/database/licensing-citation/).
 
 ## Entity dependency graph and specification identities
 
@@ -56,17 +56,17 @@ At the specification governance layer, the published TIDAS package (`@tiangong-l
 
 Keeping these four identities separate ensures downstream consumers (SDK, CLI, toolkit, and platform) bind exact reviewed archives rather than mistaking an in-repo version bump for an official release.
 
-## Four workspaces and the quarantined release archive
+## Four workspaces and the isolated release archive
 
 After sign-in, datasets live in four workspaces according to purpose, review stage, and permissions, while formally released result archives stay isolated underneath (see [Data Platform Introduction](/en/docs/user-guide/data/) and [Permissions and Data Scopes](/en/docs/user-guide/permissions-and-data-scopes/)):
 
 | Workspace or partition | Platform entry | Audience | Read/write and calculation eligibility |
 | --- | --- | --- | --- |
-| **Open Data** | **Open Data**{/*ui:menu.tgdata*/} | All signed-in users (public summaries mirror to Portal) | Read-only; admitted after multi-role [Data Review](/en/docs/user-guide/data-review/), searchable, linkable, exportable as JSON, copyable to My Data, and the sole public pool accepted by ordinary public calculations |
+| **Open Data** | **Open Data**{/*ui:menu.tgdata*/} | All signed-in users (public summaries mirror to Portal) | Read-only; admitted after multi-role [Data Review](/en/docs/user-guide/data-review/), searchable, linkable, exportable as JSON, copyable to **My Data**{/*ui:menu.mydata*/}, and the sole public pool accepted by ordinary public calculations |
 | **My Data** | **My Data**{/*ui:menu.mydata*/} | Dataset authors and maintainers | Read-write workspace (base unit groups and flow properties remain system-admin managed); used for drafting, importing, checking, contributing to teams, or submitting for review; owners may include their own drafts in owner-draft analysis scope |
 | **Team Data** | **Team Data**{/*ui:menu.tedata*/} | Members of the same team | Member read-only shared view preventing concurrent overwrites; copy to **My Data**{/*ui:menu.mydata*/} to revise and re-contribute |
 | **Commercial Data** | **Commercial Data**{/*ui:menu.codata*/} | Users evaluating licensed third-party databases | Displays scope summaries, metadata, and provider contact channels for third-party libraries (such as HiQLCD) without hosting full input/output inventories; cannot be dragged into models (see [Data sources and providers](/en/docs/database/sources-providers/)) |
-| **Quarantined archived result processes** | Viewed through published-release read panels | Readers and auditors of formal releases | Read-only result processes produced by the formal release pipeline; kept separate from ordinary Open Data lists, standard exports, and automatic background supplier linking (see [Generated data and release artifacts](/en/docs/database/generated-data/)) |
+| **Isolated archived result processes** | Viewed through published-release read panels | Readers and auditors of formal releases | Read-only result processes produced by the formal release pipeline; kept separate from ordinary Open Data lists, standard exports, and automatic background supplier linking (see [Generated data and release artifacts](/en/docs/database/generated-data/)) |
 
 The platform also provides read-only featured example datasets for onboarding; featured examples are excluded from public catalog coverage counts and ordinary public background calculations. For owner-draft analysis scope, the exact inclusion predicate is all Open Data plus all drafts owned by the authenticated user regardless of team or review workflow metadata—and holding read access to a private draft never publishes it or makes its factors canonical.
 
@@ -82,14 +82,14 @@ See [Supply linking and market mechanisms](/en/docs/database/supply-markets/) fo
 
 ## Summary of the 25 built-in LCIA methods
 
-The web frontend and backend solver share one SHA-256-locked static LCIA method bundle (bundle version `1.2.4`) containing **25 method identities** aligned with the EU Environmental Footprint (EF 3.1) framework and models including IPCC, USEtox, AWARE, and LOTOS-EUROS across **12 impact domains** (13 groupings when human toxicity cancer and non-cancer are listed separately):
+The web frontend and backend solver share one SHA-256-locked static LCIA method bundle (bundle version `1.2.4`) containing **25 method identities** aligned with the EU Environmental Footprint (EF 3.1) framework and with impact models such as IPCC, USEtox, AWARE, and LOTOS-EUROS across **12 impact categories** (13 groupings when human toxicity cancer and non-cancer are listed separately):
 
 - **Climate change (4)**: total, biogenic, fossil, and land use and land use change (`kg CO2 eq`).
 - **Human toxicity (6: 3 cancer + 3 non-cancer)**: cancer total/inorganics/organics and non-cancer total/inorganics/organics (`CTUh`).
 - **Ecotoxicity, freshwater (3)**: total, inorganics, organics (`CTUe`).
 - **Eutrophication (3)**: freshwater (`kg P eq`), marine (`kg N eq`), terrestrial (`mol N eq`).
 - **Resource use (2)**: fossils (`MJ`), minerals and metals (`kg Sb eq`).
-- **Seven single-indicator domains**: water use (`m3-world eq`), land use (dimensionless `pt`), acidification (`mol H+ eq`), ozone depletion (`kg CFC11 eq`), ionizing radiation (`kBq U235 eq`), photochemical ozone formation (`kg NMVOC eq`), and particulate matter (`disease incidence`).
+- **Seven single-indicator categories**: water use (`m3-world eq`), land use (dimensionless `pt`), acidification (`mol H+ eq`), ozone depletion (`kg CFC11 eq`), ionizing radiation (`kBq U235 eq`), photochemical ozone formation (`kg NMVOC eq`), and particulate matter (`disease incidence`).
 
 Three calculation rules apply everywhere (see [LCIA method implementation](/en/docs/database/lcia-methods/) for the full 25-method table, versions, and factor counts):
 
@@ -109,16 +109,16 @@ TianGong documents both supported quality mechanisms and capabilities not yet en
 
 | Reader role or immediate task | Recommended reading path | What to focus on |
 | --- | --- | --- |
-| **LCA modellers and researchers** | [Content and coverage](/en/docs/database/content-coverage/) → [Platform modelling and calculation conventions](/en/docs/database/modeling/) → [Supply linking and market mechanisms](/en/docs/database/supply-markets/) → [Worked end-to-end example](/en/docs/database/worked-example/) | Explicit linking vs. implicit supply mixing, allocation equations, single-primary saving, and hand verification |
+| **LCA modelers and researchers** | [Content and coverage](/en/docs/database/content-coverage/) → [Platform modeling and calculation conventions](/en/docs/database/modeling/) → [Supply linking and market mechanisms](/en/docs/database/supply-markets/) → [Worked end-to-end example](/en/docs/database/worked-example/) | Explicit linking vs. implicit supply mixing, allocation equations, single-primary saving, and hand verification |
 | **PCF / EPD authors and third-party reviewers** | [How to read a dataset](/en/docs/database/reading-a-dataset/) → [Data quality and review](/en/docs/database/data-quality/) → [LCIA method implementation](/en/docs/database/lcia-methods/) → [Licensing and citation](/en/docs/database/licensing-citation/) | Provenance audits, DQI vs. certification boundaries, 25 non-regionalized methods, uncharacterized-flow evidence, and dual-attribution citations |
-| **Dataset authors, reviewers, and data product managers** | [Data production and release pipeline](/en/docs/database/production/) → [Naming, classification, and geography](/en/docs/database/naming-classification/) → [Data modelling rules](/en/docs/database/modeling-rules/) → [Generated data and release artifacts](/en/docs/database/generated-data/) | Four-part naming, EF process rules, review role matrix, calculation bundles, and immutable candidate readback |
+| **Dataset authors, reviewers, and data product managers** | [Data production and release pipeline](/en/docs/database/production/) → [Naming, classification, and geography](/en/docs/database/naming-classification/) → [Data modeling rules](/en/docs/database/modeling-rules/) → [Generated data and release artifacts](/en/docs/database/generated-data/) | Four-part naming, EF process rules, review role matrix, calculation bundles, and immutable candidate readback |
 | **Software engineers and cross-database integrators** | [Elementary flow and factor mapping](/en/docs/database/flow-mapping/) → [Versions, changes, and status](/en/docs/database/versions-citation/) → [Cross-database comparison and interoperability](/en/docs/database/comparison/) → [Core terminology and concept glossary](/en/docs/database/glossary/) | Exact five-tuple matching, seven-point conversion-loss checklist, runtime status codes, and CLI/OpenAPI interoperability |
 
 ## Technical reference
 
 | Identifier | Plain meaning | Where a user can encounter it |
 | --- | --- | --- |
-| `state_code` | Database runtime permission and eligibility code (`0` draft, `20` under review, `100` Open Data, `120` quarantined archived results, `200` commercial metadata) | CLI output, exported diagnostics, and database API contracts |
+| `state_code` | Database runtime permission and eligibility code (`0` draft, `20` under review, `100` Open Data, `120` isolated archived results, `200` commercial metadata) | CLI output, exported diagnostics, and database API contracts |
 | `lcia.static_cache_bundle.v1` | Manifest schema identifier of the shared 25-method static LCIA bundle (current bundle version `1.2.4`) | Calculation-bundle evidence files and platform manifest |
 | `lca.calculation_evidence.v2` | Standardized backend LCIA coverage and method-provenance evidence structure | Audit files exported from Data Processing |
 | `public_plus_owner_draft` | Calculation eligibility scope combining all Open Data with the authenticated user's own drafts | Backend analysis contracts and advanced task logs |

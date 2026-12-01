@@ -3,7 +3,7 @@ title: "Datenbankvergleich & Interoperabilität"
 description: "Trennt Softwarewerkzeuge, Hintergrunddatenbanken und Austauschformate bzw. Netzwerke klar voneinander, vergleicht TianGong LCA systematisch mit ecoinvent v3, openLCA, SimaPro, GaBi/LCA for Experts, USLCI und BAFU, listet typische Konvertierungsverluste auf und erläutert Exportumfänge sowie Kompatibilitätsaliasse."
 ---
 
-Bei der Einordnung von TianGong LCA im Vergleich zu internationalen Ökobilanz-Werkzeugen und Datenbanken entsteht die häufigste Verwirrung dadurch, dass Desktop-Modellierungssoftware, Hintergrund-Sachbilanzdatenbanken und Datenaustauschformate bzw. Verteilnetzwerke vermischt werden. Diese Seite trennt diese drei Architekturebenen klar voneinander, vergleicht TianGong LCA im Detail mit ecoinvent v3, führenden Ökobilanz-Softwareplattformen sowie öffentlichen und staatlichen Datenbanken und schließt mit einer praxisorientierten **Checkliste zu semantischer Zuordnung und Konvertierungsverlusten** für die datenbankübergreifende Migration (zur internationalen Datenbankgeschichte und allgemeinen Methodik siehe [TianGong-LCA-Wissensdatenbank: Datenbanklandschaft](https://prism.tiangong.earth/en/docs/book/lca-database-landscape-and-history/)).
+Bei der Einordnung von TianGong LCA im Vergleich zu internationalen Ökobilanz-Werkzeugen und Datenbanken entsteht eine häufige Verwirrung dadurch, dass Desktop-Modellierungssoftware, Hintergrund-Sachbilanzdatenbanken und Datenaustauschformate bzw. Verteilnetzwerke vermischt werden. Diese Seite trennt diese drei Architekturebenen klar voneinander, vergleicht TianGong LCA im Detail mit ecoinvent v3, führenden Ökobilanz-Softwareplattformen sowie öffentlichen und staatlichen Datenbanken und schließt mit einer praxisorientierten **Checkliste zu semantischer Zuordnung und Konvertierungsverlusten** für die datenbankübergreifende Migration (zur internationalen Datenbankgeschichte und allgemeinen Methodik siehe [TianGong-LCA-Wissensdatenbank: Datenbanklandschaft](https://prism.tiangong.earth/en/docs/book/lca-database-landscape-and-history/)).
 
 ## Drei Ebenen klar trennen: Softwarewerkzeuge, Hintergrunddatenbanken und Austauschnetzwerke
 
@@ -35,18 +35,18 @@ ecoinvent v3 gehört zu den am umfassendsten dokumentierten kommerziellen Hinter
 | **Bereitstellung und Bauform** | Open-Source-Cloud-Webplattform + CLI + MCP + OpenAPI | Open-Source-Desktopanwendung (mit Derby / Collaboration Server) | Kommerzielle Desktop- / Cloud-Lösung (Flow) | Kommerzielle Desktop- und Enterprise-Suite | Open-Source-Python-Framework |
 | **Natives Datenformat** | TIDAS-JSON (kompatibel zu ILCD/eILCD) | openLCA JSON-LD, ILCD, ecoSpold | SimaPro CSV / proprietäres Format | Proprietäres Format + ILCD-Export | Python / dünnbesetzte Matrizen / Multi-Importer |
 | **Modus der Versorgungsverknüpfung** | Explizite Modellkanten + implizite regionale Versorgungsmixe zur Berechnungszeit | Explizite Anbieterverknüpfung + automatische Verknüpfungsregeln im Produktsystem | Explizite Verknüpfungen zu Datenbankaktivitäten (einschließlich Märkten) | Explizite Pläne und parametrisierte Verbindungen | Explizite Datenbankkanten aus importierten Bibliotheken |
-| **Integrierte LCIA-Methoden** | 25 über SHA-256 fixierte statische Methoden (EF-3.1-nah, nicht-regionalisierter Standard) | Nutzer importieren Methodenpakete frei über Nexus | Vorinstallierte Methodenpakete (ReCiPe, EF, IPCC u. a.) | Vorinstallierte Methodenpakete (einschließlich kommerzieller Erweiterungen) | Offene Importe mit programmierbaren regionalisierten Matrizen |
+| **Integrierte LCIA-Methoden** | 25 über SHA-256 fixierte statische Methoden (EF-3.1-nah, nicht-regionalisierter Standard) | Nutzende importieren Methodenpakete frei über Nexus | Vorinstallierte Methodenpakete (ReCiPe, EF, IPCC u. a.) | Vorinstallierte Methodenpakete (einschließlich kommerzieller Erweiterungen) | Offene Importe mit programmierbaren regionalisierten Matrizen |
 | **Zusammenarbeit und KI-Integration** | Integrierte Teambereiche, mehrstufige Prüfung, CLI, MCP und Data Foundry | openLCA Collaboration Server | Cloud-Kollaborationsedition | Unternehmensweite Datenbank-Kollaboration | Individuelle Workflows über Git und das Python-Ökosystem |
 
 ## Vergleich mit öffentlichen und staatlichen Datenbanken (ILCD/EF, USLCI, BAFU)
 
-- **EU-EF-3.1- / ILCD-Knoten-Datenbanken**: In Datenstruktur und den 25 integrierten LCIA-Kategorien am nächsten an TianGong. Wesentliche Unterschiede liegen darin, dass offizielle EU-EF-Knoten (und kommerzielle EF-Knoten) eigene Konformitäts-Toolchains für regionalisierte Charakterisierungsfaktoren und vierdimensionale numerische DQR betreiben, während TianGong ein nicht-regionalisiertes Standardprofil anwendet und sieben qualitative DQI speichert.
-- **US Federal LCA Commons (USLCI)**: Öffentlich und kostenfrei zugänglich mit Schwerpunkt auf nordamerikanischen Energie- und Industriedatensätzen, breit verteilt in openLCA JSON-LD und ILCD, häufig mit Einheitsprozessen, deren Hintergrundschließung von Nutzern vervollständigt werden muss. Prüfen Sie bei der Migration von USLCI-Datensätzen nach TianGong die Elementarfluss-UUIDs und US-Teilregionszuordnungen besonders sorgfältig.
+- **EU-EF-3.1- / ILCD-Knoten-Datenbanken**: In Datenstruktur und den 25 integrierten LCIA-Methoden (über 12 Wirkungskategorien) am nächsten an TianGong. Wesentliche Unterschiede liegen darin, dass offizielle EU-EF-Knoten (und kommerzielle EF-Knoten) eigene Konformitäts-Toolchains für regionalisierte Charakterisierungsfaktoren und vierdimensionale numerische DQR betreiben, während TianGong ein nicht-regionalisiertes Standardprofil anwendet und sieben qualitative DQI speichert.
+- **US Federal LCA Commons (USLCI)**: Öffentlich und kostenfrei zugänglich mit Schwerpunkt auf nordamerikanischen Energie- und Industriedatensätzen, breit verteilt in openLCA JSON-LD und ILCD, häufig mit Einheitsprozessen, deren Hintergrundschließung von Nutzenden vervollständigt werden muss. Prüfen Sie bei der Migration von USLCI-Datensätzen nach TianGong die Elementarfluss-UUIDs und US-Teilregionszuordnungen besonders sorgfältig.
 - **Schweizer BAFU-Hintergrunddatenbank (Bundesamt für Umwelt)**: Weit verbreitet in europäischen Bau- und Politikstudien, mit einzelnen Flusseigenschafts- und Einheitengruppendefinitionen, die leicht von Standard-ILCD-Konventionen abweichen. Gleichen Sie Einheitengruppen und Flusseigenschaften vor einem Cross-Import stets ab, damit Mengen niemals ohne geprüfte Einheitenumrechnung vermischt werden.
 
 ## Checkliste für Formatmigration und Konvertierungsverluste zwischen Datenbanken
 
-Die Konvertierung von Datensätzen zwischen Formaten (`TIDAS JSON ↔ eILCD XML ↔ openLCA JSON-LD ↔ ecoSpold2`) **erhält fast nie `100 %` der ursprünglichen Semantik**. Prüfen Sie vor und nach jeder Migration die folgenden sieben risikoreichen Verlustpunkte:
+Die Konvertierung von Datensätzen zwischen Formaten (`TIDAS JSON ↔ eILCD XML ↔ openLCA JSON-LD ↔ ecoSpold2`) **bewahrt fast nie `100 %` der ursprünglichen Semantik**. Prüfen Sie vor und nach jeder Migration die folgenden sieben risikoreichen Verlustpunkte:
 
 | Möglicher Konvertierungsverlust | Ursache | Prüf- und Abhilfeschritte |
 | --- | --- | --- |
@@ -64,9 +64,9 @@ Beim Austausch vollständiger Datensatzpakete mit Desktop-Werkzeugen wie openLCA
 
 | Asynchroner Paket-Exportumfang | Im Paket enthaltene Datensätze | Typischer Einsatz |
 | --- | --- | --- |
-| **Nur aktueller Nutzer** | Private Datensätze, die im Arbeitsbereich des angemeldeten Nutzers erstellt oder überarbeitet wurden | Interne Teamsicherung oder private Migration |
+| **Nur aktuell angemeldete Person** | Private Datensätze, die im Arbeitsbereich der angemeldeten Person erstellt oder überarbeitet wurden | Interne Teamsicherung oder private Migration |
 | **Nur Offene Daten** | Geprüfte öffentliche Katalogdatensätze | Sauberes Abbild öffentlicher Hintergrunddaten |
-| **Aktueller Nutzer + Offene Daten** | Kombiniert private Vordergrundprozesse mit benötigten Open-Data-Abhängigkeiten | Eigenständiges Forschungspaket für Monte-Carlo-Analysen in openLCA oder externe Prüfungen |
+| **Aktuell angemeldete Person + Offene Daten** | Kombiniert private Vordergrundprozesse mit benötigten Open-Data-Abhängigkeiten | Eigenständiges Forschungspaket für Monte-Carlo-Analysen in openLCA oder externe Prüfungen |
 | **Ausgewählte Wurzeldatensätze** | Abhängigkeitsabschluss ausschließlich ausgehend von explizit ausgewählten Wurzelprozessen oder -modellen | Minimales reproduzierbares Paket für Zeitschriften-Begleitmaterialien oder Lieferketten-Offenlegungen |
 
 Beim Einlesen historischer ILCD-/eILCD-Dateien akzeptieren die TIDAS-Konformitätsschemas zudem fünf explizite historische Eingabealiasse (eine historische Schreibvariante für LCIA-Interventions-Teilstandorte, mit Namensraum-Präfix versehene Prüfumfangs- und Prüfmethodenfelder, direkte oder doppelt geschachtelte LCIA-Faktor-Quellenverweise, pluralisierte Skalierungsfaktor-Schlüssel an Lebenszyklus-Prozessinstanzen sowie ältere Schlüsselformen für Modellparameter). Beachten Sie dabei zwei Grenzen:
@@ -82,11 +82,11 @@ Einstiegspunkte für die tägliche Interoperabilität:
 
 ## Technische Referenz
 
-| Bezeichner | Einfache Bedeutung | Wo Nutzer darauf stoßen |
+| Bezeichner | Verständliche Bedeutung | Wo Nutzende ihm begegnen können |
 | --- | --- | --- |
 | `split_by_process_volume` | Standardstrategie des TianGong-Backends für implizite regionale Versorgungsmixe (im Unterschied zu statischen ecoinvent-Marktaktivitäten) | Worker-Snapshot-Konfiguration und Exporte der Entscheidungsdiagnose |
 | `lcia.static_cache_bundle.v1` | Kennung des statischen 25-Methoden-LCIA-Pakets von TianGong (`1.2.4`, nicht-regionalisiertes Standardprofil) | Berechnungsnachweisdateien und Plattformmanifest |
 | `Partly terminated system` / `LCI result` | Prozesstypwerte in exportierten eILCD-/TIDAS-Datensätzen zur Angabe, ob die Systemgrenzen vollständig geschlossen sind | Werkzeugübergreifend exportierte Prozessmetadaten |
 | `tidas-toolkit` | Offizielles natives Repository für Validierungs- und Konvertierungswerkzeuge zwischen TIDAS-JSON und eILCD-/ILCD-XML | [Lokale tidas-Werkzeuge](/de/docs/integration/tidas/) und Release-Pakete |
 | `current_user` / `open_data` / `current_user_and_open_data` / `selected_roots` | Vier unterstützte Umfangswerte für asynchrone TIDAS-Paketexportaufträge | Worker-Paketvertrag und OpenAPI-Dokumentation |
-| `intervensionSubLocation` / `scalingFactors` | Beispiele historischer ILCD-Feldaliasse, die beim Import akzeptiert, neben kanonischen Schlüsseln jedoch abgewiesen werden | Kompatibilitätsreferenz der `tidas-spec`-Spezifikation |
+| `intervensionSubLocation` / `scalingFactors` | Beispiele historischer ILCD-Feldaliasse, die beim Import akzeptiert, neben kanonischen Schlüsseln jedoch abgewiesen werden | Kompatibilitätsreferenz der TIDAS-Spezifikation |

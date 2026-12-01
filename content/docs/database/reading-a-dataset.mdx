@@ -10,7 +10,7 @@ description: "逐标签页、逐字段讲解如何在 TianGong LCA 平台与公�
 打开任意一条过程记录前，先在列表行或详情页顶部确认四项不可混淆的身份要素：
 
 1. **名称四段结构**：对照 **基本名称**{/*ui:pages.process.view.processInformation.baseName*/}、**处理、标准、路线**{/*ui:pages.process.view.processInformation.treatmentStandardsRoutes*/}、**混合和位置类型**{/*ui:pages.process.view.processInformation.mixAndLocationTypes*/} 与 **定量产品或过程属性**{/*ui:pages.process.view.processInformation.functionalUnitFlowProperties*/}，确认该记录描述的是单厂工艺、区域生产平均还是消费组合。
-2. **精确 UUID 与版本号**：在 **管理信息**{/*ui:pages.process.view.administrativeInformation*/} 中核对 **数据集版本**{/*ui:pages.process.view.administrativeInformation.dataSetVersion*/}（三段式 `XX.XX.XXX`），以及必要时通过 **所有版本**{/*ui:pages.button.allVersion*/} 确认您阅读的是否为最新修订版。
+2. **精确 UUID 与版本号**：在 **管理信息**{/*ui:pages.process.view.administrativeInformation*/} 中核对 **数据集版本**{/*ui:pages.process.view.administrativeInformation.dataSetVersion*/}（三段式 `XX.XX.XXX`），以及必要时通过 **所有版本**{/*ui:pages.button.allVersion*/} 确认当前阅读的是否为最新修订版。
 3. **所在数据空间**：确认该记录位于 **开放数据**{/*ui:menu.tgdata*/}、**团队数据**{/*ui:menu.tedata*/}、**我的数据**{/*ui:menu.mydata*/} 还是 **商业数据**{/*ui:menu.codata*/}（后者仅含目录摘要，不含可计算清单）。
 4. **过程边界形态**：查看其属于**单元过程**（单工序直接投入排放）、**部分终止系统**（已汇总部分上游但边界仍有开放产品/废物流）还是**完整 LCI 结果**。
 
@@ -21,10 +21,10 @@ description: "逐标签页、逐字段讲解如何在 TianGong LCA 平台与公�
 | 子区块或关键字段 | 回答的核心问题 | 读者核对要点 |
 | --- | --- | --- |
 | **名称与分类**（**分类**{/*ui:pages.process.view.processInformation.classification*/}） | 属于哪个行业与产品类别 | 核对挂载的 ISIC Rev. 5、CPC 3.0 或 ILCD 分类路径是否与研究对象匹配 |
-| **定量参考**（**定量参考**{/*ui:pages.process.exchange.quantitativeReference*/}） | 整份清单以多少产出或处理量为计量基准 | 核对参考流名称、精确版本、方向（产品输出或废物处理输入）与参考数量（如 `1 kg` 或 `1,000 kWh`）；**只有定量参考交换能作为自动供应端口** |
-| **时间代表性**（**时间代表性**{/*ui:pages.process.view.processInformation.time*/}） | 清单代表哪一年份、有效期到何时 | 核对 **参考年份**{/*ui:pages.process.view.processInformation.referenceYear*/} 与 **数据集有效期至:**{/*ui:pages.process.view.processInformation.dataSetValidUntil*/}，评估是否存在技术老化或电网结构过时 |
+| **定量参考**{/*ui:pages.process.exchange.quantitativeReference*/} | 整份清单以多少产出或处理量为计量基准 | 核对参考流名称、精确版本、方向（产品输出或废物处理输入）与参考数量（如 `1 kg` 或 `1,000 kWh`）；**只有定量参考交换能作为自动供应端口** |
+| **时间代表性**{/*ui:pages.process.view.processInformation.time*/} | 清单代表哪一年份、有效期到何时 | 核对 **参考年份**{/*ui:pages.process.view.processInformation.referenceYear*/} 与 **数据集有效期至:**{/*ui:pages.process.view.processInformation.dataSetValidUntil*/}，评估是否存在技术老化或电网结构过时 |
 | **地理代表性**（**运营、供应或生产地点**{/*ui:pages.process.view.processInformation.locationOfOperationSupplyOrProduction*/}） | 工艺发生在哪个省份、国家或区域 | 核对地点编码与子地点说明，判断该地点的能源结构与排放标准是否贴合目标区域 |
-| **技术代表性**（**技术代表性**{/*ui:pages.process.view.processInformation.technology*/}） | 具体工艺路线、包含哪些工序及适用范围 | 细读 **技术描述及背景系统**{/*ui:pages.process.view.processInformation.technologyDescriptionAndIncludedProcesses*/} 与 **产品或工艺的技术用途**{/*ui:pages.process.view.processInformation.technologicalApplicability*/}，确认边界起止点 |
+| **技术代表性**{/*ui:pages.process.view.processInformation.technology*/} | 具体工艺路线、包含哪些工序及适用范围 | 细读 **技术描述及背景系统**{/*ui:pages.process.view.processInformation.technologyDescriptionAndIncludedProcesses*/} 与 **产品或工艺的技术用途**{/*ui:pages.process.view.processInformation.technologicalApplicability*/}，确认边界起止点 |
 
 若该过程包含参数化公式，还可展开 **数学模型**{/*ui:pages.process.view.processInformation.mathematicalRelations*/} 查看 **变量/参数**{/*ui:pages.process.view.processInformation.variableParameter*/} 的基准值、公式表达式与不确定性参数。
 
@@ -33,7 +33,7 @@ description: "逐标签页、逐字段讲解如何在 TianGong LCA 平台与公�
 切换到 **建模和验证**{/*ui:pages.process.view.modellingAndValidation*/} 标签页，判断数据背后的科学依据与局限性：
 
 1. **建模方法、截断与使用建议**：重点阅读 **数据切断和完整性原则**{/*ui:pages.process.view.modellingAndValidation.dataCutOffAndCompletenessPrinciples*/} 与 **数据集使用建议**{/*ui:pages.process.view.modellingAndValidation.useAdviceForDataSet*/}，核查作者声明的系统边界截断、资本货物取舍、回收分摊口径及多产品分配依据。
-2. **数据来源与代表性**：在 **数据来源、处理和代表性**{/*ui:pages.process.view.modellingAndValidation.dataSourcesTreatmentAndRepresentativeness*/} 中检查关联的 **来源**{/*ui:menu.tgdata.sources*/} 题录、年份、DOI/URL 与年产量字段（若该过程参与后台隐式区域供应混合，年产量将决定其在同地理层级中的权重）。
+2. **数据来源与代表性**：在 **数据来源、处理和代表性**{/*ui:pages.process.view.modellingAndValidation.dataSourcesTreatmentAndRepresentativeness*/} 中检查关联的 **来源**{/*ui:menu.tgdata.sources*/} 题录、年份、DOI/URL 与年产量字段（若该过程参与后台隐式区域供应组合，年产量将决定其在同地理层级中的权重）。
 3. **完整性与验证审查**：核查 **完整性**{/*ui:pages.process.view.modellingAndValidation.completeness*/} 与 **验证审查**{/*ui:pages.process.validation*/} 区块——确认审核独立性级别、审核者 **联系人**{/*ui:menu.tgdata.contacts*/}、核查方法（如质量/能量平衡）以及七项定性数据质量指标（**数据质量指标**{/*ui:pages.process.modellingAndValidation.validation.review.dataQualityIndicators*/}，评级定义见[数据质量与评审](/zh/docs/database/data-quality/)）。
 4. **合规声明**：查看 **合规性声明**{/*ui:pages.process.complianceDeclarations*/}，留意该数据集声明遵循的体系（如 ILCD、EF 或 TIDAS），同时记住格式合规声明不自动等同于第三方科学认证。
 
@@ -84,7 +84,7 @@ description: "逐标签页、逐字段讲解如何在 TianGong LCA 平台与公�
 1. **区分输入与输出以及四类流**：产品流与废物流属于技术圈交换（决定上下游供应链连接），基本流属于生物圈交换（直接贡献 LCIA 指标），其他流仅作说明。
 2. **识别定量参考行**：确认标有定量参考标记的那一行，所有其他行的数值都以该参考行的数量为基准。
 3. **核对有效数值与分配比例**：查看每笔交换的数值与单位；若过程产出多种联产品，检查是否填写了合计 `100%` 的分配比例，以免把未分配的副产品误作独立背景过程。
-4. **核对单笔交换地点与数据派生状态**：若某笔产品输入单独标注了地点编码，后台隐式区域供应连接将优先按该交换地点而非过程总体地点匹配上游供应商；同时检查数据派生状态（实测、计算、估算或缺失重要项）与不确定性字段。
+4. **核对单笔交换地点与数据派生状态**：若某笔产品输入单独标注了地点编码，后台隐式区域供应连接将优先按该交换地点而非过程总体地点匹配上游供应商；同时检查数据派生状态（**测量**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.measured*/}、**计算**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.calculated*/}、**估算**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.estimated*/} 或 **缺失重要数据**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.missingImportant*/}）与不确定性字段。
 5. **做一次快速量级核验**：对照常识检查质量守恒（主产品 + 副产品 + 废物 + 排放是否与主要原料投入量级匹配）与能耗合理性。
 
 ### LCIA 结果与已发布结果
@@ -107,7 +107,7 @@ description: "逐标签页、逐字段讲解如何在 TianGong LCA 平台与公�
 
 ## 技术参考
 
-| 标识符 | 简明含义 | 用户可能在何处看到 |
+| 标识符 | 通俗含义 | 用户可能在何处看到 |
 | --- | --- | --- |
 | `quantitativeReference` | 过程 JSON 中指向定量参考交换编号的结构块 | 导出 TIDAS/ILCD JSON 与校验错误提示 |
 | `exchange.location` | 过程单笔交换上覆盖过程默认地点的供应区域地点字段 | 导出 JSON 与 Worker 供应链接诊断 |

@@ -15,9 +15,9 @@ Web-Frontend und Hintergrund-Worker verarbeiten strikt dasselbe unveränderliche
 
 ## Vollständiger Katalog aller 25 integrierten LCIA-Methoden
 
-Die folgende Tabelle führt alle 25 Bewertungsmethoden des Pakets `1.2.4` samt exakter Version, Referenzeinheit und Faktorstatistik auf:
+Die folgende Tabelle führt alle 25 Bewertungsmethoden des Pakets `1.2.4` samt exakter Version, Referenzeinheit und Faktorstatistik auf. Die deutschen Bezeichnungen in Spalte 2 sind erläuternde Übersetzungen; das ausgelieferte statische Paket (`list.json`) und die Benutzeroberfläche führen die englischen Standardnamen (Spalte 3) sowie chinesische Bezeichnungen:
 
-| Wirkungsbereich | Methodenname (DE) | Methodenname (EN-Standard) | Referenzeinheit | Version | Rohfaktoreinträge | Eindeutige Fluss-Richtungs-Schlüssel | Regionalisierte Doppeleinträge |
+| Wirkungsbereich | Methodenname (erläuternde Übersetzung) | Methodenname (EN-Standard) | Referenzeinheit | Version | Rohfaktoreinträge | Eindeutige Fluss-Richtungs-Schlüssel (je Methode) | Regionalisierte Doppeleinträge |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: |
 | Klimawandel | Klimawandel (gesamt) | Climate change | `kg CO2 Equivalents` | `01.00.000` | 1.099 | 1.099 | 0 |
 | Klimawandel | Klimawandel – biogen | Climate change-Biogenic | `kg CO2-Equivalents` | `01.00.000` | 13 | 13 | 0 |
@@ -83,14 +83,14 @@ Frontend und Backend setzen fünf gemeinsame Berechnungs- und Prüfregeln durch:
 Beim Prüfen formell veröffentlichter numerischer Ergebnisse unter **LCIA-Ergebnisse**{/*ui:pages.process.view.lciaresults*/} liest die Ansicht exakt das an das jeweilige Release gebundene Abfragepaket – Methodennamen, Versionen, Einheiten und Referenzmengen stammen aus **eingefrorenen Artefakt-Metadaten** und werden niemals über den aktuellen statischen Methodenkatalog neu interpretiert:
 
 - **Nullwerte, negative Werte und sehr kleine endliche Werte bleiben erhalten**: Nullwerte, negative LCIA-Werte (etwa biogene Kohlenstoffaufnahme) und sehr kleine endliche Gleitkommazahlen werden numerisch exakt wie gespeichert dargestellt; fehlende LCIA-Artefakte werden als nicht verfügbar ausgewiesen statt durch künstliche Nullwerte ersetzt.
-- **Dünnbesetzte Sachbilanz blendet nur exakte Nullwerte aus**: Die dünnbesetzte Sachbilanzansicht lässt ausschließlich exakt nullwertige Zeilen zur Speicher- und Seitenumbrucheffizienz weg, ohne Filterung mit wissenschaftlicher Abwesenheit zu verwechseln.
+- **Dünnbesetzte Sachbilanz blendet nur exakte Nullwerte aus**: Die dünnbesetzte Sachbilanzansicht lässt ausschließlich exakt nullwertige Zeilen zur Speicher- und Seitenumbrucheffizienz weg, ohne diese Filterung mit wissenschaftlicher Abwesenheit zu verwechseln.
 - **Direkte Abstammung und an die Veröffentlichung gebundene Paginierung**: Ein Originalprozess zeigt nur direkt zugeordnete veröffentlichte Ergebnisse an (Abstammung verleiht niemals zusätzliche Zugriffsrechte). Die Ergebnisansicht zeigt stets ihre eigene eingefrorene Referenzmenge statt Werten aus dem übergeordneten Calculation Bundle oder aktuellen Quelldaten, bewahrt vollständige Flusseigenschafts-, Einheitengruppen- und Einheitskennungen auch bei identischen Anzeigetexten und bindet die Paginierung an die aktive Veröffentlichung, sodass Veröffentlichungswechsel während des Blätterns niemals Datensätze vermischen.
 
 ## Technische Referenz
 
 | Bezeichner | Verständliche Bedeutung | Wo Nutzende ihm begegnen können |
 | --- | --- | --- |
-| `lcia.static_cache_bundle.v1` | Manifest-Schemakennung des statischen 25-Methoden-LCIA-Pakets (`bundle_version = 1.2.4`) | `platform/public/lciamethods/cache_manifest.json` und Nachweisdateien |
+| `lcia.static_cache_bundle.v1` | Manifest-Schemakennung des statischen 25-Methoden-LCIA-Pakets (`bundle_version = 1.2.4`) | Statische Website-Ressource `/lciamethods/cache_manifest.json` und exportiertes Berechnungsnachweis-JSON |
 | `nonregional_defaults.json` | Gegen XML-Quellen geprüfte, bytegenau fixierte Zuordnungstabelle für nicht-regionalisierte Standardfaktoren | Gemeinsame statische Ressourcen von Plattform und Worker sowie Prüfprotokolle |
 | `lca.calculation_evidence.v2` / `lca.method_factor_source.snapshot.v2` | Maßgebliche Schemas der zweiten Generation für Berechnungsnachweise und Methodenfaktor-Quellschnappschüsse | Aus dem Arbeitsbereich Datenverarbeitung exportiertes Prüf-JSON |
 | `lcia.method_factor_coverage.matrix.v1` | Schema der eingebetteten 25-zeiligen Abdeckungsmatrix (`count_unit = exchange_method_pair`) | Eingebettetes Abdeckungsobjekt in `lca.calculation_evidence.v2` |

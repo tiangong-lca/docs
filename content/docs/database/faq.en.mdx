@@ -3,7 +3,7 @@ title: "Database and methodology FAQ"
 description: "Answers twelve high-frequency questions about the TianGong LCA database: no standalone market datasets, why co-products cannot auto-supply, partly terminated systems, Monte Carlo status, missing LCIA factors, tracing suppliers, disabled Approve Review button, diagnostic Not evaluable, Open vs. Commercial Data, citations, live counts, and certification."
 ---
 
-This page answers the twelve practical questions users ask most often when searching, modelling, reviewing, calculating, and citing TianGong LCA data. Each answer reflects the verified current behavior of the platform and backend solver and links to its deeper topic page.
+This page answers twelve common practical questions raised when searching, modelling, reviewing, calculating, and citing TianGong LCA data. Each answer reflects the current behavior of the platform and backend solver and links to its deeper topic page.
 
 ## Why are there no ecoinvent-style market datasets in Open Data?
 
@@ -23,7 +23,7 @@ During backend solve-snapshot construction, each complete TIDAS process version 
 
 ## Why is my saved life cycle model result typed as a "Partly terminated system"?
 
-When you click **Save**{/*ui:pages.button.save*/} to materialize a model's primary result process, the platform cancels internal deliveries and consumptions drawn explicitly on the canvas. If the aggregated inventory still contains **non-zero unlinked external product or waste flows** alongside its quantitative reference and elementary flows (such as purchased grid electricity or external waste treatment), the saved primary result is typed as a **Partly terminated system**; only when every technosphere exchange at the boundary is closed does it become a complete LCI result.
+When you click **Save**{/*ui:pages.button.save*/} to materialize a model's primary result process, the platform cancels internal deliveries and consumptions drawn explicitly on the canvas. If the aggregated inventory still contains **non-zero unlinked external product or waste flows** alongside its quantitative reference and elementary flows (such as purchased grid electricity or external waste treatment), the saved primary result is typed as a **Partly terminated system**. It becomes a complete LCI result only when every technosphere exchange at the boundary is closed.
 
 "Partly terminated system" is a normal boundary classification rather than an error: downstream snapshots and calculation bundles still link its remaining open exchanges under the active closed, open, or cutoff boundary policy. See [Content and coverage](/en/docs/database/content-coverage/) and [Platform modelling and calculation conventions](/en/docs/database/modeling/).
 
@@ -31,7 +31,7 @@ When you click **Save**{/*ui:pages.button.save*/} to materialize a model's prima
 
 Distinguish between **data storage** and **hosted calculation**:
 
-- **Data schema supports storage**: Process exchanges, flow properties, and variable parameters allow storing uncertainty distribution types (log-normal, normal, triangular, uniform, undefined), 95% relative standard deviation, minimum/maximum bounds, and data derivation status (measured, calculated, estimated, missing important, and more).
+- **Data schema supports storage**: Process exchanges, flow properties, and variable parameters allow storing uncertainty distribution types (log-normal, normal, triangular, uniform, undefined), 95% relative standard deviation, minimum/maximum bounds, and all six data derivation statuses (**Measured**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.measured*/}, **Calculated**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.calculated*/}, **Estimated**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.estimated*/}, **Unknown derivation**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.unknownDerivation*/}, **Missing important**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.missingImportant*/}, and **Missing unimportant**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.missingUnimportant*/}).
 - **Hosted calculations are currently deterministic point solves**: Web model saves, single-process LCIA, and full-database calculation bundles built in Data Processing all solve using deterministic effective amounts and **do not run database-wide Monte Carlo sampling or pedigree-variance propagation** (an experimental bounded study-uncertainty configuration in Worker code is not operationally admitted as a hosted job).
 
 To report robustness today, run scenario sensitivity across multiple model versions or export eILCD packages to desktop software such as openLCA for Monte Carlo sampling. See [Uncertainty](/en/docs/database/uncertainty/).
@@ -57,12 +57,11 @@ Unlike older descriptions, **the current default strategy no longer prioritizes 
 
 ## Why is the "Approve Review" button disabled for a Review Admin?
 
-Inside **Review Management**{/*ui:menu.review*/}, final **Approve Review**{/*ui:pages.review.ReviewProcessDetail.assigned.save*/} enforces four mandatory preconditions and stays disabled if any one fails:
+Inside **Review Management**{/*ui:menu.review*/}, final **Approve Review**{/*ui:pages.review.ReviewProcessDetail.assigned.save*/} enforces two mandatory preconditions (plus a technical availability check) and stays disabled if any check fails:
 
 1. **No reviewers assigned**: At least one reviewer must be assigned before final approval;
-2. **No approval opinion yet**: At least one currently assigned reviewer must have submitted an approval opinion;
-3. **Pending opinions remain**: If any assigned reviewer has not yet submitted an opinion, approval remains disabled;
-4. **All reviewers rejected**: Final approval is blocked when every assigned reviewer rejected the submission (or if opinion state temporarily cannot be verified, refresh and retry).
+2. **No approval opinion from a currently assigned reviewer**: At least one currently assigned reviewer must have submitted an approval opinion (if all reviewers have rejected or none have approved yet, approval stays disabled; conversely, once at least one currently assigned reviewer has approved, remaining pending or rejected opinions from other reviewers do **not** disable final approval);
+3. **Unable to verify opinion state (technical check)**: If the frontend temporarily cannot load reviewer opinion counts, the button stays disabled until you refresh and retry.
 
 In addition, reviewers entering Review Management for the first time must complete and publish a valid public Contact record under **Reviewer profile**{/*ui:pages.review.tabs.reviewerProfile*/} before their task tabs unlock. See [Data production and release pipeline](/en/docs/database/production/).
 
@@ -111,5 +110,5 @@ Because this documentation site is built statically without querying the product
 | `Partly terminated system` | Primary result process type when unlinked external technosphere exchanges remain after saving a model | Exported TIDAS/ILCD JSON and model metadata |
 | `review.quality_diagnostic` | Manual, non-blocking joint pending-review quality diagnostic Worker job | Backend job logs and Worker contract |
 | `lcia.static_cache_bundle.v1` | Identifier of the 25-method static LCIA bundle (version `1.2.4`) | Calculation evidence JSON and citation disclosures |
-| `state_code` | Authoritative database runtime-partition code (`100` Open Data, `200` Commercial metadata, `120` quarantined archived results) | CLI queries and backend API contracts |
+| `state_code` | Authoritative database runtime-partition code (`100` Open Data, `200` Commercial metadata, `120` isolated archived results) | CLI queries and backend API contracts |
 | `common:permanentDataSetURI` | Permanent dataset URI generated by entity type (not an external DOI) | Exported TIDAS/ILCD JSON and XML |

@@ -7,7 +7,7 @@ Public visibility does not automatically grant unrestricted rights for commercia
 
 ## Five standard license types and usage boundaries
 
-Following the ILCD and TIDAS specifications, every process, flow, and life cycle model declares its **License type**{/*ui:pages.process.view.administrativeInformation.licenseType*/} and **Access and use restrictions**{/*ui:pages.process.view.administrativeInformation.accessRestrictions*/} under **Administrative information**{/*ui:pages.process.view.administrativeInformation*/} → **Publication and ownership**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/}. The platform provides five standard license options:
+Following the ILCD and TIDAS specifications, every process and life cycle model declares its **License type**{/*ui:pages.process.view.administrativeInformation.licenseType*/} and **Access and use restrictions**{/*ui:pages.process.view.administrativeInformation.accessRestrictions*/} under **Administrative information**{/*ui:pages.process.view.administrativeInformation*/} → **Publication and ownership**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/} (flow datasets carry only dataset version, preceding version, permanent dataset URI, and ownership contact in that block and declare neither field). The five standard license options below apply to processes and life cycle models:
 
 | Platform UI license type | Core meaning | Verification and usage notes |
 | --- | --- | --- |
@@ -63,7 +63,7 @@ TianGong LCA Team (<Year>). TianGong LCA Platform and Open Database Documentatio
 
 ### Citing an official full-database release archive (with verification code)
 
-When citing an authorized `.7z` archive or published numerical release view produced by the release control plane, record the release identifier, exact archive filename, and publication verification hash (every dataset page on the public Portal also provides one-click version citation copy and verification code inspection):
+When citing an authorized `.7z` archive or published numerical release view produced by the release control plane, record the release identifier, exact archive filename, and publication verification hash (every dataset detail page on the public Portal provides one-click exact-version citation copy, while published processes expose the publication verification hash under Release and verification details in the Process LCIA view):
 
 ```text
 TianGong LCA Team (<Year>). TianGong LCA Official Database Release <Release-ID> (Archive: <Archive-Filename.7z>, SHA-256: <Verification-Hash>, LCIA static bundle v1.2.4). Available at: https://www.tiangong.earth/en/lca-database (Accessed: <YYYY-MM-DD>).
@@ -106,7 +106,7 @@ Whenever an Open Data record's license permits exporting into external packages,
 | --- | --- | --- |
 | **Exact UUID and three-segment version** | **Data set version**{/*ui:pages.process.view.administrativeInformation.dataSetVersion*/} | Breaks version traceability and conflates distinct revisions |
 | **Permanent dataset URI** | **Permanent data set URI**{/*ui:pages.process.view.administrativeInformation.permanentDataSetURI*/} | Loses canonical cross-node addressing across LCDN and external tools |
-| **Data generator and ownership contact** | **Publication and ownership**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/} | Violates attribution clauses or removes legal rightsholder identity |
+| **Data generator and ownership contact** | **Administrative information**{/*ui:pages.process.view.administrativeInformation*/} → **Data set generator / modeller**{/*ui:pages.process.view.administrativeInformation.RreferenceToPersonOrEntityGeneratingTheDataSet*/} and **Publication and ownership**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/} → **Owner of data set**{/*ui:pages.process.view.administrativeInformation.referenceToOwnershipOfDataSet*/} | Violates attribution clauses or removes legal rightsholder identity |
 | **Verbatim license type and access restrictions** | **License type**{/*ui:pages.process.view.administrativeInformation.licenseType*/} and **Access and use restrictions**{/*ui:pages.process.view.administrativeInformation.accessRestrictions*/} | Downstream recipients cannot verify commercial or redistribution permissions |
 | **Linked Source and Validation records** | **Modelling and validation**{/*ui:pages.process.view.modellingAndValidation*/} and **Validation**{/*ui:pages.process.validation*/} | Strips primary scientific citations and review quality evidence |
 | **LCIA method bundle version and profile** | Reported alongside calculated results (`1.2.4`, non-regionalized default) | Reviewers cannot verify factor bundle provenance or coverage limits |

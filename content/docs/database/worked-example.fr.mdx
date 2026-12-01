@@ -1,19 +1,19 @@
 ---
 title: "Exemple détaillé de bout en bout"
-description: "Déroule un exemple synthétique vérifiable à la main (hors catalogue en direct) reliant la rédaction de processus élémentaires, l'allocation entre coproduits, la liaison explicite de modèle, les mix d'approvisionnement régionaux implicites, l'agrégation des flux élémentaires et le calcul ÉICV."
+description: "Déroule un exemple synthétique vérifiable à la main (hors catalogue en direct) reliant la rédaction de processus élémentaires, l’allocation entre coproduits, la liaison explicite de modèle, les mix d’approvisionnement régionaux implicites, l’agrégation des flux élémentaires et le calcul ÉICV."
 ---
 
-> **Avis sur le caractère illustratif** : toutes les quantités de flux, volumes de production annuels et émissions figurant sur cette page forment un **exemple pédagogique synthétique** conçu pour vous permettre de vérifier chaque étape à la main. Ces valeurs **ne représentent pas des inventaires réels d'entreprises ou de filières issus du catalogue public**. Pour réaliser de véritables calculs d'empreinte carbone, recherchez dans le [Catalogue public TianGong LCA](https://www.tiangong.earth/fr/lca-database) ou suivez les conseils de collecte de données primaires dans [Études de cas de collecte](/fr/docs/data-collection/case-introduction/).
+> **Avis sur le caractère illustratif** : toutes les quantités de flux, volumes de production annuels et émissions figurant sur cette page forment un **exemple pédagogique synthétique** conçu pour vous permettre de vérifier chaque étape à la main. Ces valeurs **ne représentent pas des inventaires réels d’entreprises ou de filières issus du catalogue public**. Pour réaliser de véritables calculs d’empreinte carbone, recherchez dans le [Catalogue public TianGong LCA](https://www.tiangong.earth/fr/lca-database) ou suivez les conseils de collecte de données primaires dans [Études de cas de collecte](/fr/docs/data-collection/case-introduction/).
 
-Cet exemple suit l'unité fonctionnelle consistant à livrer **`1 000 kg` de méthanol raffiné** au Shandong, en Chine (`CN-SD`), en réunissant six règles présentées dans les pages précédentes au sein d'un unique calcul vérifiable à la main : allocation multi-produits, liaison explicite de modèle, boucle d'approvisionnement interne, mix d'approvisionnement régional implicite, appariement exact des flux élémentaires et enregistrement à résultat principal unique.
+Cet exemple suit l’unité fonctionnelle consistant à livrer **`1 000 kg` de méthanol raffiné** au Shandong, en Chine (`CN-SD`), en réunissant six règles présentées dans les pages précédentes au sein d’un unique calcul vérifiable à la main : allocation multi-produits, liaison explicite de modèle, boucle d’approvisionnement interne, mix d’approvisionnement régional implicite, appariement exact des flux élémentaires et enregistrement à résultat principal unique.
 
-## Définition du scénario et inventaires des processus d'entrée
+## Définition du scénario et inventaires des processus d’entrée
 
-Supposons que nous rédigions trois processus élémentaires dans **Mes données**{/*ui:menu.mydata*/} et que nous laissions l'électricité résiduelle ouverte afin qu'elle se relie automatiquement à **Données ouvertes**{/*ui:menu.tgdata*/} :
+Supposons que nous rédigions deux processus élémentaires dans **Mes données**{/*ui:menu.mydata*/} et que nous laissions l’électricité résiduelle ouverte afin qu’elle se relie automatiquement à **Données ouvertes**{/*ui:menu.tgdata*/} :
 
 ### Processus 1 : synthèse du méthanol avec coproduction de vapeur (`CN-SD`, processus élémentaire)
 
-Cette unité délivre à la fois le produit principal « Méthanol raffiné » et le coproduit « Vapeur industrielle ». Dans les intrants et extrants du processus, l'allocation cible standard par échange attribue **`80 %` au méthanol raffiné et `20 %` à la vapeur industrielle** (somme fermée à `100 %`) pour la charge d'alimentation, l'électricité, les émissions directes de dioxyde de carbone fossile et la volatilisation trace d'un additif spécial :
+Cette unité délivre à la fois le produit principal « Méthanol raffiné » et le coproduit « Vapeur industrielle ». Sous **Intrants et extrants**{/*ui:pages.process.view.exchanges*/}, l’allocation cible standard par échange attribue **`80 %` au méthanol raffiné et `20 %` à la vapeur industrielle** (somme fermée à `100 %`) pour la charge d’alimentation, l’électricité, les émissions directes de dioxyde de carbone fossile et des traces de vapeur d’additif organique spécial (sans facteur de caractérisation dans les 25 méthodes intégrées) :
 
 | Échange | Type de flux | Direction | Quantité brute (par lot de référence) | Allocation cible (méthanol / vapeur) | Référence quantitative |
 | --- | --- | --- | ---: | --- | --- |
@@ -21,109 +21,109 @@ Cette unité délivre à la fois le produit principal « Méthanol raffiné » e
 | Vapeur industrielle | Flux de produit | Extrant | `50 kg` | — | Non (coproduit non référent) |
 | Gaz de synthèse (relié explicitement) | Flux de produit | Intrant | `150 kg` | `80 % / 20 %` | Non |
 | Électricité industrielle (non reliée, localisation `CN-SD`) | Flux de produit | Intrant | `125 kWh` | `80 % / 20 %` | Non |
-| Dioxyde de carbone, fossile (émission dans l'air) | Flux élémentaire | Extrant | `100 kg` | `80 % / 20 %` | Non |
-| Vapeur d'additif organique spécial (sans facteur intégré) | Flux élémentaire | Extrant | `0,02 kg` | `80 % / 20 %` | Non |
+| Dioxyde de carbone, fossile (émission dans l’air) | Flux élémentaire | Extrant | `100 kg` | `80 % / 20 %` | Non |
+| Vapeur d’additif organique spécial (sans facteur intégré) | Flux élémentaire | Extrant | `0,02 kg` | `80 % / 20 %` | Non |
 
 ### Processus 2 : production de gaz de synthèse (`CN-SD`, processus élémentaire avec boucle interne)
 
-L'unité de gaz de synthèse délivre une référence de `100 kg` de gaz de synthèse tout en recyclant en interne `10 kg` de son propre gaz de synthèse pour le chauffage, en émettant `45 kg` de dioxyde de carbone fossile direct et sans autre intrant technosphérique non relié (afin de préserver la lisibilité du calcul manuel) :
+L’unité de gaz de synthèse délivre une référence de `100 kg` de gaz de synthèse tout en recyclant en interne `10 kg` de son propre gaz de synthèse pour le chauffage, en émettant `45 kg` de dioxyde de carbone fossile direct et sans autre intrant technosphérique non relié (afin de préserver la lisibilité du calcul manuel) :
 
 | Échange | Type de flux | Direction | Quantité brute | Référence quantitative |
 | --- | --- | --- | ---: | --- |
 | Gaz de synthèse | Flux de produit | Extrant | `100 kg` | **Oui (extrant de référence)** |
 | Gaz de synthèse (recyclage interne) | Flux de produit | Intrant | `10 kg` | Non |
-| Dioxyde de carbone, fossile (émission dans l'air) | Flux élémentaire | Extrant | `45 kg` | Non |
+| Dioxyde de carbone, fossile (émission dans l’air) | Flux élémentaire | Extrant | `45 kg` | Non |
 
-### Processus candidats d'arrière-plan (dans les Données ouvertes pour la liaison automatique de l'électricité)
+### Processus candidats d’arrière-plan (dans les Données ouvertes pour la liaison automatique de l’électricité)
 
-Les Données ouvertes comportent trois processus éligibles dont l'extrant de référence quantitative correspond exactement à la même version du flux « Électricité industrielle (`1 kWh`) » :
+Les Données ouvertes comportent trois processus éligibles dont l’extrant de référence quantitative correspond exactement à la même version du flux « Électricité industrielle (`1 kWh`) » :
 
-| Processus d'arrière-plan | Code de localisation | Volume de production annuel | CO₂ fossile par `1 kWh` |
+| Processus d’arrière-plan | Code de localisation | Volume de production annuel | CO₂ fossile par `1 kWh` |
 | --- | --- | ---: | ---: |
 | Centrale thermique du Shandong A | `CN-SD` | `300 000` | `0,85 kg` |
 | Parc éolien du Shandong B | `CN-SD` | `200 000` | `0,05 kg` |
 | Réseau électrique moyen chinois C | `CN` | `50 000 000` | `0,58 kg` |
 
-## Étape 1 : calculer l'inventaire unitaire alloué au méthanol raffiné (allocation entre coproduits)
+## Étape 1 : calculer l’inventaire unitaire alloué au méthanol raffiné (allocation entre coproduits)
 
-En appliquant la formule d'allocation `b_e × α_{e,p} / q_p` présentée dans [Conventions de modélisation et de calcul](/fr/docs/database/modeling/) avec un extrant de référence `q = 100 kg` et une part d'allocation `α = 0,8` :
+En appliquant la formule d’allocation `b_e × α_{e,p} / q_p` présentée dans [Conventions de modélisation et de calcul](/fr/docs/database/modeling/) avec un extrant de référence `q = 100 kg` et une part d’allocation `α = 0,8` :
 
 - Gaz de synthèse par kg de méthanol : `150 × 0,8 / 100 = 1,20 kg / kg de méthanol`
 - Électricité par kg de méthanol : `125 × 0,8 / 100 = 1,00 kWh / kg de méthanol`
 - CO₂ fossile direct par kg de méthanol : `100 × 0,8 / 100 = 0,80 kg / kg de méthanol`
-- Vapeur d'additif organique spécial par kg de méthanol : `0,02 × 0,8 / 100 = 0,00016 kg / kg de méthanol`
+- Vapeur d’additif organique spécial par kg de méthanol : `0,02 × 0,8 / 100 = 0,00016 kg / kg de méthanol`
 
-En mettant à l'échelle pour l'unité fonctionnelle de **`1 000 kg` de méthanol raffiné** (un facteur `1 000×` sur la base allouée de `1 kg`, correspondant à un facteur multiplicatif de `10×` sur le processus de référence brut de `100 kg`) :
+En mettant à l’échelle pour l’unité fonctionnelle de **`1 000 kg` de méthanol raffiné** (un facteur `1 000×` sur la base allouée de `1 kg`, correspondant à un facteur multiplicatif de `10×` sur le processus de référence brut de `100 kg`) :
 
 - Demande nette en gaz de synthèse = `1 200 kg`
 - Demande nette en électricité industrielle = `1 000 kWh`
 - CO₂ fossile direct du processus 1 = `800 kg`
-- Vapeur d'additif spécial du processus 1 = `0,16 kg`
+- Vapeur d’additif organique spécial du processus 1 = `0,16 kg`
 
 ## Étape 2 : liaison explicite et résolution matricielle avec boucle interne
 
-Sur le canevas du modèle de cycle de vie, reliez explicitement l'extrant du processus 2 (production de gaz de synthèse) à l'intrant de gaz de synthèse du processus 1. Comme le processus 2 recycle `0,1 kg` de gaz de synthèse par `1 kg` produit (`a_{2,2} = 0,1`), livrer `1 200 kg` nets au processus 1 nécessite de résoudre `(1 − 0,1) x_2 = 1 200` :
+Sur le canevas du modèle de cycle de vie, reliez explicitement l’extrant du processus 2 (production de gaz de synthèse) à l’intrant de gaz de synthèse du processus 1. Comme le processus 2 recycle `0,1 kg` de gaz de synthèse par `1 kg` produit (`a_{2,2} = 0,1`), livrer `1 200 kg` nets au processus 1 nécessite de résoudre `(1 − 0,1) x_2 = 1 200` :
 
 ```text
 x_2 = 1 200 / 0,9 = 1 333,33 kg de production brute de gaz de synthèse (133,33 kg de boucle interne + 1 200 kg de livraison nette)
 Facteur multiplicatif du processus 2 par rapport à sa référence de 100 kg = 1 333,33 / 100 = 13,3333
 ```
 
-L'émission directe de dioxyde de carbone fossile du processus 2 vaut donc :
+L’émission directe de dioxyde de carbone fossile du processus 2 vaut donc :
 
 ```text
 CO₂ fossile du processus 2 = 13,3333 × 45 kg = 600,00 kg
 ```
 
-Lorsque vous cliquez sur **Enregistrer**{/*ui:pages.button.save*/} sur le canevas du modèle, la plateforme applique la **politique à résultat principal unique** et matérialise un unique processus de résultat principal référencé sur `1 000 kg` de méthanol raffiné. Comme le gaz de synthèse s'annule en interne tandis que `1 000 kWh` d'électricité industrielle restent non reliés à la frontière, le processus de résultat principal enregistré reçoit le type **système partiellement terminé**.
+Lorsque vous cliquez sur **Enregistrer**{/*ui:pages.button.save*/} sur le canevas du modèle, la plateforme applique la **politique à résultat principal unique** et matérialise un unique processus de résultat principal référencé sur `1 000 kg` de méthanol raffiné. Comme le gaz de synthèse s’annule en interne tandis que `1 000 kWh` d’électricité industrielle restent non reliés à la frontière, le processus de résultat principal enregistré reçoit le type **système partiellement terminé**.
 
-## Étape 3 : mix d'approvisionnement régional implicite pour l'intrant d'électricité ouvert
+## Étape 3 : mix d’approvisionnement régional implicite pour l’intrant d’électricité ouvert
 
-Lorsque le moteur d'arrière-plan construit ensuite un instantané du solveur pour ce processus de résultat principal (ou un paquet de calcul couvrant toute la base), il résout les `1 000 kWh` restants d'électricité industrielle non reliés selon la règle par défaut détaillée dans [Liaison d'approvisionnement et mécanisme de marché](/fr/docs/database/supply-markets/) :
+Lorsque le moteur d’arrière-plan construit ensuite un instantané du solveur pour ce processus de résultat principal (ou un paquet de calcul couvrant toute la base), il résout les `1 000 kWh` restants d’électricité industrielle non reliés selon la règle par défaut détaillée dans [Liaison d’approvisionnement et mécanisme de marché](/fr/docs/database/supply-markets/) :
 
-1. **Ancre de région d'approvisionnement** : lecture de la localisation d'échange `CN-SD`.
-2. **Échelle géographique à cinq niveaux (le premier niveau l'emporte)** : le niveau 1 (même région infranationale `CN-SD`) sélectionne la centrale thermique du Shandong A et le parc éolien du Shandong B. Le solveur verrouille le niveau 1 et ignore le réseau moyen chinois C du niveau 2 (bien que le volume annuel de C soit supérieur de deux ordres de grandeur).
+1. **Ancre de région d’approvisionnement** : lecture de la localisation d’échange `CN-SD`.
+2. **Échelle géographique à cinq niveaux (le premier niveau l’emporte)** : le niveau 1 (même région infranationale `CN-SD`) sélectionne la centrale thermique du Shandong A et le parc éolien du Shandong B. Le solveur verrouille le niveau 1 et ignore le réseau moyen chinois C du niveau 2 (bien que le volume annuel de C soit supérieur de deux ordres de grandeur).
 3. **Pondération par volume annuel au sein du niveau** :
    - `w_A = 300 000 / (300 000 + 200 000) = 60 %` → prélève `600 kWh` auprès de la centrale thermique du Shandong A
    - `w_B = 200 000 / (300 000 + 200 000) = 40 %` → prélève `400 kWh` auprès du parc éolien du Shandong B
-4. **Émissions de l'électricité d'arrière-plan** :
+4. **Émissions de l’électricité d’arrière-plan** :
    - Centrale thermique du Shandong A : `600 × 0,85 = 510,00 kg` de CO₂ fossile
    - Parc éolien du Shandong B : `400 × 0,05 = 20,00 kg` de CO₂ fossile
    - Sous-total du mix électrique : `530,00 kg` de CO₂ fossile (facteur pondéré effectif de `0,53 kg CO2 / kWh`)
 
-> Si une installation réelle dispose d'un contrat d'approvisionnement direct à `100 %` en électricité éolienne, ne laissez pas l'électricité non reliée au mix d'approvisionnement régional implicite. Reliez plutôt explicitement le parc éolien du Shandong B au processus 1 sur le canevas du modèle ; les émissions liées à l'électricité tombent alors à `1 000 × 0,05 = 50,00 kg` au lieu des `530,00 kg` du mix régional.
+> Si une installation réelle dispose d’un contrat d’approvisionnement direct à `100 %` en électricité éolienne, ne laissez pas l’électricité non reliée au mix d’approvisionnement régional implicite. Reliez plutôt explicitement le parc éolien du Shandong B au processus 1 sur le canevas du modèle ; les émissions liées à l’électricité tombent alors à `1 000 × 0,05 = 50,00 kg` au lieu des `530,00 kg` du mix régional.
 
-## Étape 4 : agréger l'inventaire des flux élémentaires et vérifier les indicateurs ÉICV
+## Étape 4 : agréger l’inventaire des flux élémentaires et vérifier les indicateurs ÉICV
 
-La somme du premier plan (processus 1 + processus 2) et de l'arrière-plan (mix électrique implicite) fournit l'inventaire complet des flux élémentaires sur le cycle de vie `g = B x` :
+La somme du premier plan (processus 1 + processus 2) et de l’arrière-plan (mix électrique implicite) fournit l’inventaire complet des flux élémentaires sur le cycle de vie `g = B x` :
 
 | Flux élémentaire | Direction | Processus 1 (alloué) | Processus 2 (avec boucle) | Mix électrique implicite | Total sur le cycle de vie `g` |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Dioxyde de carbone, fossile (émission dans l'air) | Extrant | `800,00 kg` | `600,00 kg` | `530,00 kg` | **`1 930,00 kg`** |
-| Vapeur d'additif organique spécial | Extrant | `0,16 kg` | `0,00 kg` | `0,00 kg` | **`0,16 kg`** |
+| Dioxyde de carbone, fossile (émission dans l’air) | Extrant | `800,00 kg` | `600,00 kg` | `530,00 kg` | **`1 930,00 kg`** |
+| Vapeur d’additif organique spécial | Extrant | `0,16 kg` | `0,00 kg` | `0,00 kg` | **`0,16 kg`** |
 
 En calculant `h = C g` avec le paquet statique de 25 méthodes ÉICV (version `1.2.4`) :
 
-- **Changement climatique (total)** et **Changement climatique — fossile** : l'appariement exact sur cinq critères attribue `1,0 kg CO2 eq / kg` au dioxyde de carbone fossile (émission dans l'air, extrant), ce qui donne **`1 930,00 kg CO2 eq`** (`1,93 kg CO2 eq` par kg de méthanol raffiné).
-- **Changement climatique — biogénique** et **Changement climatique — utilisation des terres et changement d'affectation des terres** : les deux sous-indicateurs valent `0`, car cet exemple n'émet aucun flux de carbone biogénique ou LULUC.
-- **Enregistrement d'un écart de couverture** : les `0,16 kg` de vapeur d'additif organique spécial ne possèdent aucun facteur de caractérisation dans les 25 méthodes intégrées. La plateforme **ne les assimile jamais silencieusement à un impact nul (`0`)** ; elle consigne plutôt l'entrée `(méthode, UUID du flux, version, direction)` dans le journal des flux non caractérisés des preuves de calcul. Selon la politique actuelle de l'interface, la vue web des résultats de processus n'affiche pas de bandeau de couverture incomplète en ligne ; les auditeurs inspectent donc le fichier JSON des preuves de calcul exporté pour évaluer si cet écart est acceptable au regard de la frontière de l'étude.
+- **Changement climatique (total)** et **Changement climatique — fossile** : l’appariement exact sur cinq critères attribue `1,0 kg CO2 eq / kg` au dioxyde de carbone fossile (émission dans l’air, extrant), ce qui donne **`1 930,00 kg CO2 eq`** (`1,93 kg CO2 eq` par kg de méthanol raffiné).
+- **Changement climatique — biogénique** et **Changement climatique — utilisation des terres et changement d’affectation des terres** : les deux sous-indicateurs valent `0`, car cet exemple n’émet aucun flux de carbone biogénique ou LULUC.
+- **Enregistrement d’un écart de couverture** : les `0,16 kg` de vapeur d’additif organique spécial ne possèdent aucun facteur de caractérisation dans les 25 méthodes intégrées. La plateforme **ne les assimile jamais silencieusement à un impact nul (`0`)** ; elle consigne plutôt l’entrée `(UUID de méthode, version de méthode, UUID du flux, version du flux, direction)` dans le journal des flux non caractérisés des preuves de calcul. Selon la politique actuelle de l’interface, la vue web des résultats de processus n’affiche pas de bandeau de couverture incomplète intégré à l’écran ; les auditeurs inspectent donc le fichier JSON des preuves de calcul exporté pour évaluer si cet écart est acceptable au regard de la frontière de l’étude.
 
 ## Étape 5 : trois comparaisons de scénarios illustratives dérivées des mêmes formules
 
-L'application exactement des mêmes équations permet de vérifier à la main trois scénarios de frontière très fréquents (toutes les dérivations suivantes sont pédagogiques et synthétiques, hors catalogue en direct) :
+Appliquer exactement les mêmes équations permet de vérifier à la main trois scénarios de frontière très fréquents (toutes les dérivations suivantes sont pédagogiques et synthétiques, hors catalogue en direct) :
 
 ### Scénario A : électricité éolienne directe explicite face au mix électrique régional implicite
 
-Si l'usine de méthanol dispose d'un contrat d'approvisionnement direct vérifié à `100 %` avec le parc éolien du Shandong B et relie explicitement le processus B au processus 1 sur le canevas du modèle, la totalité des `1 000 kWh` contourne le mix régional implicite et les émissions liées à l'électricité passent de `530,00 kg` à `1 000 × 0,05 = 50,00 kg` de CO₂ fossile :
+Si l’usine de méthanol dispose d’un contrat d’approvisionnement direct vérifié à `100 %` avec le parc éolien du Shandong B et relie explicitement le processus B au processus 1 sur le canevas du modèle, la totalité des `1 000 kWh` contourne le mix régional implicite et les émissions liées à l’électricité passent de `530,00 kg` à `1 000 × 0,05 = 50,00 kg` de CO₂ fossile :
 
-| Configuration d'approvisionnement en électricité | Processus 1 direct | Processus 2 (avec boucle) | Arrière-plan électricité | Total (`1 000 kg` de méthanol) | Par kg de méthanol |
+| Configuration d’approvisionnement en électricité | Processus 1 direct | Processus 2 (avec boucle) | Arrière-plan électricité | Total (`1 000 kg` de méthanol) | Par kg de méthanol |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | **Mix régional implicite (60 % thermique / 40 % éolien)** | `800,00 kg` | `600,00 kg` | `530,00 kg` | **`1 930,00 kg CO2 eq`** | `1,93 kg CO2 eq/kg` |
 | **Liaison explicite vers 100 % éolien Shandong B** | `800,00 kg` | `600,00 kg` | `50,00 kg` | **`1 450,00 kg CO2 eq`** | `1,45 kg CO2 eq/kg` |
 
 ### Scénario B : volume annuel manquant provoquant un biais par poids de repli de `1,0`
 
-En reprenant le niveau `CN-SD` de l'étape 3, supposons que le parc éolien du Shandong B ait omis son volume de production annuel (recevant ainsi le poids de repli `1,0`), tandis que la centrale thermique du Shandong A déclare toujours `300 000` :
+En reprenant le niveau `CN-SD` de l’étape 3, supposons que le parc éolien du Shandong B ait omis son volume de production annuel (recevant ainsi le poids de repli `1,0`), tandis que la centrale thermique du Shandong A déclare toujours `300 000` :
 
 ```text
 Dénominateur = 300 000 + 1,0 = 300 001
@@ -132,11 +132,11 @@ w_B = 1,0 / 300 001     ≈  0,0003 %  →  prélève   0,003 kWh d'éolien Shan
 Émissions électriques d'arrière-plan ≈ 999,997 × 0,85 + 0,003 × 0,05 ≈ 850,00 kg de CO₂ fossile
 ```
 
-L'impact climatique total bondit de `1 930,00 kg` à **`2 250,00 kg CO2 eq`** (`+16,6 %`), tandis que les diagnostics d'arrière-plan incrémentent de `1` le compteur de replis. Cela montre pourquoi mélanger des fiches sans volume annuel avec de grands volumes numériques au sein d'un même niveau ne doit jamais être pris pour des parts de marché réelles.
+L’impact climatique total bondit de `1 930,00 kg` à **`2 250,00 kg CO2 eq`** (`+16,6 %`), tandis que les diagnostics d’arrière-plan incrémentent de `1` le compteur de replis. Cela montre pourquoi mélanger des fiches sans volume annuel avec de grands volumes numériques au sein d’un même niveau ne doit jamais être pris pour des parts de marché réelles.
 
 ### Scénario C : bilan signé pour un échange auxiliaire de traitement des déchets
 
-Supposons que le processus 1 génère en outre `20 kg` de catalyseur usé en extrant par lot brut de `100 kg` de méthanol (alloués à `80 % / 20 %` au méthanol et à la vapeur). Mis à l'échelle de `1 000 kg` de méthanol, l'extrant résiduel de déchets attribué au méthanol vaut `20 × 0,8 / 100 × 1 000 = +160 kg` (direction extrant `+1`, résidu `c_r = +160`).
+Supposons que le processus 1 génère en outre `20 kg` de catalyseur usé en extrant par lot brut de `100 kg` de méthanol (alloués à `80 % / 20 %` au méthanol et à la vapeur). Mis à l’échelle de `1 000 kg` de méthanol, l’extrant résiduel de déchets attribué au méthanol vaut `20 × 0,8 / 100 × 1 000 = +160 kg` (direction extrant `+1`, résidu `c_r = +160`).
 
 Avec un processus de traitement de catalyseur usé issu des Données ouvertes dont la référence quantitative consiste à recevoir `1 kg` de ce même flux de déchets en intrant (direction `−1`, coefficient normalisé `c_i = −1`) en émettant `0,25 kg` de CO₂ fossile par kg traité :
 
@@ -146,24 +146,24 @@ Bilan net de déchets             = +160 + (−1) × 160 = 0 (fermé)
 Émissions de traitement ajoutées = 160 × 0,25 = 40,00 kg de CO₂ fossile
 ```
 
-Si ce processus de traitement avait plutôt enregistré sa référence quantitative sous la forme d'un extrant négatif de déchets de `−1 kg`, son coefficient brut `(+1) × (−1) = −1` se normaliserait toujours à `c_i = −1`, produisant exactement le même résultat.
+Si ce processus de traitement avait plutôt enregistré sa référence quantitative sous la forme d’un extrant négatif de déchets de `−1 kg`, son coefficient brut `(+1) × (−1) = −1` se normaliserait toujours à `c_i = −1`, produisant exactement le même résultat.
 
 ## Étape 6 : liste de vérification et de déclaration
 
 Lorsque vous remettez ces résultats à un relecteur ou à un client, déclarez conjointement cinq éléments :
 
 1. **Unité fonctionnelle exacte et frontière du système** : `1 000 kg` de méthanol raffiné (du berceau à la porte), en précisant que le processus 1 applique une allocation cible de `80 % / 20 %` vis-à-vis de la vapeur coproduite.
-2. **Sources d'approvisionnement explicites et implicites** : indiquez que le gaz de synthèse est relié explicitement (avec résolution d'une boucle de recyclage interne de `10 %`) tandis que l'électricité est résolue via le mix d'approvisionnement implicite infranational `CN-SD` (`60 %` thermique / `40 %` éolien) sans pertes implicites de réseau supplémentaires.
+2. **Sources d’approvisionnement explicites et implicites** : indiquez que le gaz de synthèse est relié explicitement (avec résolution d’une boucle de recyclage interne de `10 %`) tandis que l’électricité est résolue via le mix d’approvisionnement implicite infranational `CN-SD` (`60 %` thermique / `40 %` éolien) sans pertes implicites de réseau supplémentaires.
 3. **Paquet de méthodes ÉICV et profil non régionalisé** : déclarez le paquet statique de méthodes TianGong `1.2.4` (25 méthodes alignées sur EF 3.1, profil par défaut non régionalisé).
-4. **Flux non caractérisés et périmètre déterministe** : signalez les `0,16 kg` de vapeur d'additif non caractérisés et précisez que le score constitue une estimation ponctuelle déterministe (sans propagation de Monte Carlo à l'échelle de la base).
-5. **Versions et citations** : listez le couple `<UUID>@<version>` de chaque processus référencé à l'aide des modèles figurant dans [Licences et citation](/fr/docs/database/licensing-citation/).
+4. **Flux non caractérisés et périmètre déterministe** : signalez les `0,16 kg` de vapeur d’additif organique spécial non caractérisés et précisez que le score constitue une estimation ponctuelle déterministe (sans propagation de Monte Carlo à l’échelle de la base).
+5. **Versions et citations** : listez le couple `<UUID>@<version>` de chaque processus référencé à l’aide des modèles figurant dans [Licences et citation](/fr/docs/database/licensing-citation/).
 
 ## Référence technique
 
 | Identifiant | Signification simple | Où l’utilisateur peut le rencontrer |
 | --- | --- | --- |
-| `single-primary-v1` | Identifiant de la politique générant un unique processus de résultat principal lors de l'enregistrement d'un modèle | Métadonnées du modèle et contrat de modélisation de la plateforme |
-| `Partly terminated system` | Type de frontière attribué au résultat des processus 1 et 2 parce que l'électricité demeure non reliée | Métadonnées JSON du résultat de modèle exporté |
-| `split_by_process_volume` | Stratégie par défaut d'arrière-plan appliquant l'échelle géographique à cinq niveaux et la pondération par volume annuel à l'électricité ouverte à l'étape 3 | Configuration d'instantané du Worker et diagnostics de décision |
-| `lcia.static_cache_bundle.v1` | Identifiant du paquet statique de 25 méthodes ÉICV (`1.2.4`) appliqué à l'étape 4 | JSON des preuves de calcul et manifeste de la plateforme |
-| `lcia-uncharacterized-jsonl:v2` | Format de preuve d'écart d'arrière-plan consignant la vapeur d'additif spécial non caractérisée à l'étape 4 | Fichiers d'audit exportés depuis Traitement des données |
+| `single-primary-v1` | Identifiant de la politique générant un unique processus de résultat principal lors de l’enregistrement d’un modèle | Métadonnées du modèle et contrat de modélisation de la plateforme |
+| `Partly terminated system` | Type de frontière attribué au résultat des processus 1 et 2 parce que l’électricité demeure non reliée | Métadonnées JSON du résultat de modèle exporté |
+| `split_by_process_volume` | Stratégie par défaut d’arrière-plan appliquant l’échelle géographique à cinq niveaux et la pondération par volume annuel à l’électricité ouverte à l’étape 3 | Configuration d’instantané du Worker et diagnostics de décision |
+| `lcia.static_cache_bundle.v1` | Identifiant du paquet statique de 25 méthodes ÉICV (`1.2.4`) appliqué à l’étape 4 | JSON des preuves de calcul et manifeste de la plateforme |
+| `lcia-uncharacterized-jsonl:v2` | Format de preuve d’écart d’arrière-plan consignant la vapeur d’additif organique spécial non caractérisée à l’étape 4 | Fichiers d’audit exportés depuis Traitement des données |

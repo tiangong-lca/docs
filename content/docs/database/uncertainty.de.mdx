@@ -3,7 +3,7 @@ title: "Unsicherheit"
 description: "Dokumentiert die in TianGong-LCA-Schemas gespeicherten Felder zu Unsicherheitsverteilungen und Datenherleitung, deterministische Parameterauswertung, den Unterschied zwischen numerischer Stabilität und statistischer Unsicherheit, gehostete Determinismusgrenzen versus nicht zugelassene Studienprofile sowie praktische Robustheitsworkflows."
 ---
 
-Viele Ökobilanz-Praktikerinnen und -Praktiker sind aus ecoinvent-Arbeitsabläufen mit openLCA oder Brightway an Lognormalverteilungen, die Pedigree-Matrix und Monte-Carlo-Stichproben zur Bestimmung von Ergebnis-Konfidenzintervallen gewöhnt. Auf Basis des aktuellen Quellcodes und der gültigen Verträge von TianGong LCA dokumentiert diese Seite transparent, **welche Unsicherheitsmetadaten die Plattform heute speichert, wie Parameterformeln deterministisch ausgewertet werden, worin sich numerische Stabilität von statistischer Unsicherheit unterscheidet, was aktuelle gehostete Berechnungen und nicht zugelassene experimentelle Profile leisten** und wie Teams heute fundierte Robustheitsanalysen umsetzen.
+Viele Ökobilanz-Praktikerinnen und -Praktiker sind aus ecoinvent-Arbeitsabläufen mit openLCA oder Brightway an Lognormalverteilungen, die Pedigree-Matrix und Monte-Carlo-Stichproben zur Bestimmung von Ergebnis-Konfidenzintervallen gewöhnt. Auf Basis des aktuellen Quellcodes und der gültigen Verträge von TianGong LCA dokumentiert diese Seite, **welche Unsicherheitsmetadaten die Plattform heute speichert, wie Parameterformeln deterministisch ausgewertet werden, worin sich numerische Stabilität von statistischer Unsicherheit unterscheidet, was aktuelle gehostete Berechnungen und nicht zugelassene experimentelle Profile leisten** und wie Teams heute fundierte Robustheitsanalysen umsetzen.
 
 ## Im Datenschema unterstützte Unsicherheitsmetadaten
 
@@ -15,10 +15,10 @@ Für jeden Input-/Output-Austausch eines Einheitsprozesses, jede Flusseigenschaf
 
 | Feldbezeichnung | Unterstützte Werte oder Einheit | Bedeutung und Erfassungshinweise |
 | --- | --- | --- |
-| **Art der Unsicherheitsverteilung** | `Nicht definiert`, `Lognormalverteilung`, `Normalverteilung`, `Dreiecksverteilung`, `Gleichverteilung` | Form der Parameterstreuung um den Mittelwert; Standardwert ist „Nicht definiert“ |
-| **Relative Standardabweichung (95 %) in %** | Prozentwert (`%`) | Vor allem für Normal- und Lognormalverteilungen zur Quantifizierung der 95-%-Streuung |
-| **Mindestmenge** | Zahlenwert in der Austauscheinheit | Untere Grenze, vor allem für Dreiecks- oder Gleichverteilungen |
-| **Höchstmenge** | Zahlenwert in der Austauscheinheit | Obere Grenze, vor allem für Dreiecks- oder Gleichverteilungen |
+| **Art der Unsicherheitsverteilung**{/*ui:processExchange.uncertaintyDistributionType*/} | `Nicht definiert`, `Lognormalverteilung`, `Normalverteilung`, `Dreiecksverteilung`, `Gleichverteilung` | Form der Parameterstreuung um den Mittelwert; Standardwert ist „Nicht definiert“ |
+| **Relative Standardabweichung (95 %) in %**{/*ui:pages.process.view.processInformation.variableParameter.relativeStandardDeviation95In*/} | Prozentwert (`%`) | Vor allem für Normal- und Lognormalverteilungen zur Quantifizierung der 95-%-Streuung |
+| **Mindestmenge**{/*ui:processExchange.minimumAmount*/} | Zahlenwert in der Austauscheinheit | Untere Grenze, vor allem für Dreiecks- oder Gleichverteilungen |
+| **Höchstmenge**{/*ui:processExchange.maximumAmount*/} | Zahlenwert in der Austauscheinheit | Obere Grenze, vor allem für Dreiecks- oder Gleichverteilungen |
 
 ### Datenherleitungsstatus auf Austauschebene
 
@@ -26,12 +26,12 @@ Neben den Wahrscheinlichkeitsparametern kann jeder Prozessaustausch angeben, wie
 
 | Herleitungsstatus | Standardwert | Bedeutung |
 | --- | --- | --- |
-| **Gemessen** | `Measured` | Direkte betriebliche Messung, kontinuierliche Emissionsüberwachung oder Laborprüfung |
-| **Berechnet** | `Calculated` | Abgeleitet aus Stöchiometrie, Thermodynamik, Massen-/Energiebilanzen oder technischen Berechnungsformeln |
-| **Geschätzt** | `Estimated` | Expertenurteil, Prozessanalogien oder empirische Literaturfaktoren |
-| **Unbekannte Herleitung** | `Unknown derivation` | Die Quelldokumentation gibt nicht an, ob die Werte gemessen, berechnet oder geschätzt wurden |
-| **Wichtig, aber fehlend** | `Missing important` | Der Fluss tritt bekanntermaßen auf und kann wesentlich sein, es liegt jedoch noch kein belastbarer Wert vor (zu unterscheiden von null) |
-| **Unwichtig und fehlend** | `Missing unimportant` | Nicht erfasster Fluss mit voraussichtlich vernachlässigbarem Einfluss auf die Ergebnisse |
+| **Gemessen**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.measured*/} | `Measured` | Direkte betriebliche Messung, kontinuierliche Emissionsüberwachung oder Laborprüfung |
+| **Berechnet**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.calculated*/} | `Calculated` | Abgeleitet aus Stöchiometrie, Thermodynamik, Massen-/Energiebilanzen oder technischen Berechnungsformeln |
+| **Geschätzt**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.estimated*/} | `Estimated` | Expertenurteil, Prozessanalogien oder empirische Literaturfaktoren |
+| **Unbekannte Herleitung**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.unknownDerivation*/} | `Unknown derivation` | Die Quelldokumentation gibt nicht an, ob die Werte gemessen, berechnet oder geschätzt wurden |
+| **Wichtig, aber fehlend**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.missingImportant*/} | `Missing important` | Der Fluss tritt bekanntermaßen auf und kann wesentlich sein, es liegt jedoch noch kein belastbarer Wert vor (zu unterscheiden von null) |
+| **Unwichtig und fehlend**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.missingUnimportant*/} | `Missing unimportant` | Nicht erfasster Fluss mit voraussichtlich vernachlässigbarem Einfluss auf die Ergebnisse |
 
 > Die Trennung zwischen „Wichtig, aber fehlend“ und einer ausdrücklichen numerischen `0` verhindert, dass eine nicht gemessene Emission als Nullwirkung fehlinterpretiert wird.
 
@@ -55,7 +55,7 @@ Beim Lesen von Matrixbereitschaftsberichten oder Prüfungs-Qualitätsdiagnosen w
 
 ## Klare Grenzen aktueller gehosteter Berechnungen
 
-Anders als Arbeitsabläufe, die Pedigree-Varianzen automatisch aufschlagen und bei jedem Rechenlauf 1.000 Monte-Carlo-Ziehungen ausführen, hält die derzeitige gehostete Plattform von TianGong drei klare Grenzen ein:
+Anders als Arbeitsabläufe, die Pedigree-Varianzen vorab befüllen und auf Abruf 1.000 Monte-Carlo-Ziehungen ausführen können, hält die derzeitige gehostete Plattform von TianGong drei klare Grenzen ein:
 
 1. **Standardmäßige gehostete Berechnungen sind deterministische Punktrechnungen**: Web-Modellberechnungen über **Speichern**{/*ui:pages.button.save*/}, Einzelprozess-LCIA-Berechnungen sowie katalogweite Calculation Bundles im Arbeitsbereich **Datenverarbeitung**{/*ui:menu.dataProcessing*/} lösen stets `(I − A)x = y`, `g = Bx` und `h = Cg` mit deterministischen Effektivmengen und liefern eine einzelne Punktschätzung.
 2. **Keine automatische katalogweite Monte-Carlo-Simulation und keine Pedigree-Varianzaufschläge**: Selbst wenn Austausche Verteilungsarten und relative Standardabweichungen (95 %) tragen, führt die gehostete Plattform **keine** automatische Monte-Carlo-Stichprobenziehung durch und überführt die sieben qualitativen DQI auch nicht über eine Pedigree-Matrix in geometrische Varianzen.
@@ -79,8 +79,8 @@ Unsicherheit in der Ökobilanz reicht weit über zufällige Messstreuung hinaus;
 Bis probabilistische Workflows im gehosteten Betrieb zugelassen sind, können Teams die Robustheit ihrer Ergebnisse gegenüber Fachgutachtenden, Kundschaft oder Prüfstellen mit vier konkreten, reproduzierbaren Schritten dokumentieren:
 
 1. **Strukturierte Unsicherheitsmetadaten sorgfältig pflegen**: Erfassen Sie beim Erstellen zentraler Vordergrundprozesse unter **Meine Daten**{/*ui:menu.mydata*/} Verteilungsarten, relative Standardabweichungen (95 %), Mindest-/Höchstgrenzen und Herleitungsstatus, um Transparenz für Prüfende, Desktop-Exporte und künftige Plattformfunktionen zu wahren.
-2. **Szenario- und Parametersensitivität mit mehreren Modellversionen durchführen**: Erstellen Sie für die 3–5 wichtigsten Wirkungsbeitragenden (etwa Strom-Kohlenstoffintensität, Rohstoffausbeute, Transportdistanz oder Allokationsanteile) gepaarte Modellversionen mit variierten Parametern (z. B. ±10 %, ±20 % oder alternative regionale Anbieterprozesse) und berichten Sie die resultierende Bandbreite quantitativ.
-3. **In kompatible Desktop-Werkzeuge exportieren, wenn Monte-Carlo-Verteilungen erforderlich sind**: Konvertieren Sie Prozesse und Modelle über [TIDAS-ZIP-Workflows](/de/docs/user-guide/tidas-zip-workflows/) oder den [TIDAS-Werkzeugleitfaden](/de/docs/integration/tidas/) in eILCD, importieren Sie die Daten für Monte-Carlo-Simulationen in openLCA und dokumentieren Sie die übernommenen Streuungsannahmen sowie die Stichprobenzahl transparent.
+2. **Szenario- und Parametersensitivität mit mehreren Modellversionen durchführen**: Erstellen Sie für die 3–5 Parameter mit dem größten Wirkungsbeitrag (etwa Strom-Kohlenstoffintensität, Rohstoffausbeute, Transportdistanz oder Allokationsanteile) gepaarte Modellversionen mit variierten Parametern (z. B. ±10 %, ±20 % oder alternative regionale Anbieterprozesse) und berichten Sie die resultierende Bandbreite quantitativ.
+3. **In kompatible Desktop-Werkzeuge exportieren, wenn Monte-Carlo-Verteilungen erforderlich sind**: Konvertieren Sie Prozesse und Modelle über [TIDAS-ZIP-Workflows](/de/docs/user-guide/tidas-zip-workflows/) oder [Lokale tidas-Werkzeuge](/de/docs/integration/tidas/) in eILCD, importieren Sie die Daten für Monte-Carlo-Simulationen in openLCA und dokumentieren Sie die übernommenen Streuungsannahmen sowie die Stichprobenzahl transparent.
 4. **Abdeckungslücken und nicht-regionalisierte Standardwerte stets offenlegen**: Fehlende Charakterisierungsfaktoren oder grobe regionale Näherungen wiegen häufig schwerer als reine Zufallsstreuung aus Stichproben; prüfen Sie zuerst die Abdeckung in den Berechnungsnachweisen sowie die geografische Repräsentativität.
 
 Für theoretische Grundlagen zu Pedigree-Matrizen, logarithmisch-normaler Varianzfortpflanzung und probabilistischen Vergleichen siehe die [TianGong-LCA-Wissensdatenbank: Datenqualität & Wahrscheinlichkeit](https://prism.tiangong.earth/en/docs/book/data-quality-and-probability/).

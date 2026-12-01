@@ -64,14 +64,14 @@ description: "按五大主题速查 TianGong LCA、TIDAS 与主流 LCA 数据库
 | --- | --- | --- |
 | **25 项内置静态 LCIA 方法包** | 前端与后台共享的 SHA-256 锁定方法包（版本 `1.2.4`），采用非区域化默认口径，覆盖 12 大影响领域 | [LCIA 方法实施](/zh/docs/database/lcia-methods/) |
 | **覆盖不完整（覆盖缺口）** | 基本流按五元组精确键未匹配到表征因子时的记录状态，不静默折算为 `0` 影响；明细写入计算证据文件 | [基本流与表征因子映射](/zh/docs/database/flow-mapping/) |
-| **七项定性数据质量指标（DQI）** | 技术、时间、地理代表性、完整性、精确度、方法适宜性与一致性、综合质量（五级定性评定，区别于欧盟 EF 数值 DQR） | [数据质量与评审](/zh/docs/database/data-quality/) |
+| **七项定性数据质量指标（DQI）** | 技术、时间、地理代表性、完整性、精度、方法适用性和一致性、总体质量（五级定性评定，区别于欧盟 EF 数值 DQR） | [数据质量与评审](/zh/docs/database/data-quality/) |
 | **不确定性字段与确定性点值边界** | 数据结构支持存储五类分布、95% 相对标准偏差与六类数据派生状态；托管平台当前执行确定性点值计算，不自动传播蒙特卡洛分布 | [不确定性](/zh/docs/database/uncertainty/) |
 | **五套内置参考目录** | 平台预置的四语 UNSD CPC 3.0（4,586）、ISIC Rev. 5（830）、ILCD 分类（243）、ILCD 基本流介质（56）与 ILCD 地点（647） | [命名、分类与地理编码](/zh/docs/database/naming-classification/) |
-| **天工生态分工** | [TIDAS](https://tidas.tiangong.earth/) 管数据规范；[LCDN](https://lcdn.tiangong.earth/) 管 ILCD 分发；[PCR](https://pcr.tiangong.earth/) 管品类规则；[天工 LCA 知识库](https://prism.tiangong.earth/zh/docs/book/lca-database-landscape-and-history/)管一般理论 | [跨库比较与格式互通](/zh/docs/database/comparison/) |
+| **天工生态分工** | [TIDAS](https://tidas.tiangong.earth/) 负责数据规范；[LCDN](https://lcdn.tiangong.earth/) 负责 ILCD 分发；[PCR](https://pcr.tiangong.earth/) 负责产品种类规则（PCR）；[天工 LCA 知识库](https://prism.tiangong.earth/zh/docs/book/lca-database-landscape-and-history/)负责一般理论 | [跨库比较与格式互通](/zh/docs/database/comparison/) |
 
 ## 技术参考
 
-| 标识符 | 简明含义 | 用户可能在何处看到 |
+| 标识符 | 通俗含义 | 用户可能在何处看到 |
 | --- | --- | --- |
 | `state_code` | 权威运行状态码（`0` 草稿、`20` 审核中、`100` 开放数据、`120` 隔离归档结果、`200` 商业元信息、`-1` 精选示例） | CLI 输出、审核诊断与数据库契约 |
 | `common:workflowAndPublicationStatus` | TIDAS/ILCD 内部书目出版状态字段（不等同于运行态权限） | 导出 JSON/XML 数据集 |
@@ -79,7 +79,7 @@ description: "按五大主题速查 TianGong LCA、TIDAS 与主流 LCA 数据库
 | `@multiplicationFactor` / `processInstance` | 标准计算图中的过程实例及其缩放倍率 `x / q` | 导出生命周期模型 JSON |
 | `meanAmount` / `resultingAmount` | 过程交换的平均数量与有效结果数量字段 | 导出 JSON 与计算校验逻辑 |
 | `MULTIPLE_PROVIDERS` | 模型画布同一输入连向多供应商时的前端错误码 | 模型编辑器保存/校验提示 |
-| `split_by_process_volume` | 后台默认隐式供应混合策略（当前绑定 `volume-lineage-evidence-v2`，不含同模型优先与防重算门禁） | Worker 快照配置与决策诊断 |
+| `split_by_process_volume` | 后台默认隐式区域供应组合策略（当前绑定 `volume-lineage-evidence-v2`，不含同模型优先与防重算门禁） | Worker 快照配置与决策诊断 |
 | `no_provider_candidates` / `no_opposite_sign_reference` / `rejected_non_reference_only` | 后台供应链接无候选、无相反符号参考或仅有非参考副产品时的诊断码 | Worker 决策诊断导出工件 |
 | `lineage_overlap_requires_binding` | 非默认显式链接策略下触发的血缘重叠诊断码（`version-exact-lineage-gate-v1`） | Worker 显式策略诊断报告 |
 | `matrix_readiness_report.v2` | 后台快照矩阵就绪报告第二代架构版本（含供应闭合、图就绪与求解稳定性指标） | Worker 就绪检查输出 JSON |
@@ -87,6 +87,6 @@ description: "按五大主题速查 TianGong LCA、TIDAS 与主流 LCA 数据库
 | `data_product_manager` | 具备数据处理工作区权限与发布范围声明签署权的角色标识 | 权限配置与 CLI 发布指南 |
 | `tiangong.calculation-bundle.v1/v2` / `lca.calculation_evidence.v2` | 私有计算包与第二代 LCIA 覆盖率证据架构标识 | 数据处理工作区导出的清单与审计 JSON |
 | `lcia.static_cache_bundle.v1` | 25 项静态 LCIA 方法包清单架构标识（`bundle_version = 1.2.4`） | 平台静态清单与计算证据 JSON |
-| `resolved-one-hop-aggregated-background.v1` | 发行物化生命周期模型 `M(P)` 的单跳聚合背景策略标识 | `release-workflows` 物化清单 |
+| `resolved-one-hop-aggregated-background.v1` | 发行物化生命周期模型 `M(P)` 的单跳聚合背景策略标识 | 正式发布物化清单与发行候选包说明 |
 | `canonicalContentHash` / `contentSha256` | 独立发布回读校验的规范 JSON 内容哈希与存储 UTF-8 字节哈希 | 发布回读报告与候选清单 |
 | `managerAttestation` / `not_machine_verified` | 数据产品经理发布范围声明及非机器校验血缘标识 | 正式发布审批回执 |

@@ -11,13 +11,13 @@ Following ILCD and TIDAS conventions, process review records provide seven quali
 
 | Data quality indicator | Core question assessed | Typical hallmark of high quality (`Very good` / `Good`) |
 | --- | --- | --- |
-| **Technological representativeness** | Does the inventory's technology, efficiency, and feedstock route match the target process? | Primary measurements or recent engineering data for the exact route rather than cross-technology proxies |
-| **Time representativeness** | Do data collection years and validity coverage match the declared reference year? | Collection period aligns closely with the reference year and remains within validity bounds |
-| **Geographical representativeness** | Does the sampled region (grid, feedstocks, climate, standards) match the declared location code? | Real national or sub-national regional samples rather than continental or global averages |
-| **Completeness** | Are key materials, energy, ancillaries, wastes, and major emissions included without material omissions? | Covers key process units and major impact-relevant elementary flows with no unexplained important gaps |
-| **Precision** | Were figures measured directly, derived from mass/energy balances, or estimated loosely from literature? | Predominantly metered plant measurements, continuous monitoring, or tight stoichiometric balances |
-| **Methodological appropriateness and consistency** | Do boundaries, functional units, allocation, and carbon/water balances align with ISO 14044, EF, or the governing PCR? | Documented basis for every boundary and allocation choice with zero contradiction against declared standards |
-| **Overall quality** | Holistic qualitative judgment combining the six criteria above | Balanced high performance across representativeness and completeness with no critical weakness |
+| **Technological representativeness**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.technologicalRepresentativeness*/} | Does the inventory's technology, efficiency, and feedstock route match the target process? | Primary measurements or recent engineering data for the exact route rather than cross-technology proxies |
+| **Time representativeness**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.timeRepresentativeness*/} | Do data collection years and validity coverage match the declared reference year? | Collection period aligns closely with the reference year and remains within validity bounds |
+| **Geographical representativeness**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.geographicalRepresentativeness*/} | Does the sampled region (grid, feedstocks, climate, standards) match the declared location code? | Real national or sub-national regional samples rather than continental or global averages |
+| **Completeness**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.completeness*/} | Are key materials, energy, ancillaries, wastes, and major emissions included without material omissions? | Covers key process units and major impact-relevant elementary flows with no unexplained important gaps |
+| **Precision**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.precision*/} | Were figures measured directly, derived from mass/energy balances, or estimated loosely from literature? | Predominantly metered plant measurements, continuous monitoring, or tight stoichiometric balances |
+| **Methodological appropriateness and consistency**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.methodologicalAppropriateness*/} | Do boundaries, functional units, allocation, and carbon/water balances align with ISO 14044, EF, or the governing PCR? | Documented basis for every boundary and allocation choice with zero contradiction against declared standards |
+| **Overall quality**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.overallQuality*/} | Holistic qualitative judgment combining the six criteria above | Balanced high performance across representativeness and completeness with no critical weakness |
 
 ### Five qualitative levels and two special states
 
@@ -25,13 +25,13 @@ Both the platform UI and TIDAS schemas provide seven standard ratings across all
 
 | Rating label | Standard value | Practical interpretation |
 | --- | --- | --- |
-| **Very good** | `Very good` | Primary measured data matching target technology, year, and geography, complete and rigorously verified |
-| **Good** | `Good` | High-quality measurements or authoritative industry statistics closely matching target conditions with minor approximations |
-| **Fair** | `Fair` | Moderate temporal lag, neighboring-region proxy, or partial estimation while core structure remains sound |
-| **Poor** | `Poor` | Cross-technology or broad-region proxy, notable missing flows, or large estimation uncertainty |
-| **Very poor** | `Very poor` | Severely outdated, unverified, or order-of-magnitude rough estimates unsuitable for material decisions |
-| **Not evaluated / unknown** | `Not evaluated / unknown` | Criterion has not been assessed or lacks supporting evidence (distinct from poor quality) |
-| **Not applicable** | `Not applicable` | Criterion does not apply to this record type |
+| **Very good**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.veryGood*/} | `Very good` | Primary measured data matching target technology, year, and geography, complete and rigorously verified |
+| **Good**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.good*/} | `Good` | High-quality measurements or authoritative industry statistics closely matching target conditions with minor approximations |
+| **Fair**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.fair*/} | `Fair` | Moderate temporal lag, neighboring-region proxy, or partial estimation while core structure remains sound |
+| **Poor**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.poor*/} | `Poor` | Cross-technology or broad-region proxy, notable missing flows, or large estimation uncertainty |
+| **Very poor**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.veryPoor*/} | `Very poor` | Severely outdated, unverified, or order-of-magnitude rough estimates unsuitable for material decisions |
+| **Not evaluated / unknown**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.notEvaluatedUnknown*/} | `Not evaluated / unknown` | Criterion has not been assessed or lacks supporting evidence (distinct from poor quality) |
+| **Not applicable**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.notApplicable*/} | `Not applicable` | Criterion does not apply to this record type |
 
 ## Relationship between qualitative DQI and EU EF 3.1 numeric DQR
 
@@ -45,7 +45,7 @@ Many practitioners also work with the EU Environmental Footprint (EF 3.1) numeri
 
 Alongside the seven DQIs, each validation record documents **review type**, **review scope**, and **review methods**:
 
-- **Common review independence levels**: Not reviewed, internal review (independent person within the same organization), independent external review, accredited third-party review, and independent review panel.
+- **Six review independence types**: Not reviewed, Dependent internal review (within the authoring or commissioning team), Independent internal review (independent person within the same organization), Independent external review, Accredited third party review, and Independent review panel.
 - **Typical verification methods**: Mass balance checks, energy balance checks, elemental balance checks (carbon/nitrogen/sulfur), cross-checks with independent data sources, literature traceability verification, and ISO 14040/14044 or sector-standard compliance checks.
 - **EF review-team and review-report rules (G 8.1–8.3)**:
   - **Eligible independent review team**: Requires at least two independent reviewers including at least one external reviewer—either Type 1 (at least three independent reviewers including one external) or Type 2 (two independent reviewers including one external). **A single external reviewer alone is not sufficient for EF compliance.**
@@ -67,9 +67,9 @@ Inside **Review Management**{/*ui:menu.review*/}, the **Pending-review quality d
 
 ### Scope and non-blocking guarantees
 
-- **Combined pending-plus-open exception**: The diagnostic reads all root and reference reviews in unassigned or in-progress states, deduplicates by table, ID, and version, and treats all pending processes as request roots in one joint snapshot build. Its candidate provider pool is the platform's sole numerical exception combining pending-review processes with Open Data processes (reserved release states and quarantined archived results remain excluded).
+- **Combined pending-plus-open exception**: The diagnostic reads all root and reference reviews in unassigned or in-progress states, deduplicates by table, ID, and version, and treats all pending processes as request roots in one joint snapshot build. Its candidate provider pool is the platform's sole numerical exception combining pending-review processes with Open Data processes (reserved release states and isolated archived results remain excluded).
 - **No-LCIA mode**: The check evaluates solvability of technosphere matrix `M = I − A` and does not depend on LCIA factor completeness.
-- **Strictly non-blocking boundary**: Reports are permanently labelled **Informational only**{/*ui:pages.review.qualityDiagnostic.informationalOnly*/}. The diagnostic never runs automatically on submission, assignment, or approval; submitters do not consume it; no waiver or risk-acceptance action exists; and neither findings nor runtime failures alter review states or disable assignment, approval, or rejection controls.
+- **Strictly non-blocking boundary**: Reports are permanently labeled **Informational only**{/*ui:pages.review.qualityDiagnostic.informationalOnly*/}. The diagnostic never runs automatically on submission, assignment, or approval; submitters do not receive or view it; no waiver or risk-acceptance action exists; and neither findings nor runtime failures alter review states or disable assignment, approval, or rejection controls.
 
 ### Interpreting outcomes, section statuses, and finding levels
 
@@ -96,9 +96,9 @@ For general theory on data applicability and scoring frameworks, see [TianGong L
 
 | Identifier | Plain meaning | Where a user can encounter it |
 | --- | --- | --- |
-| `dataQualityIndicators` | Process validation array storing the seven qualitative DQI names and ratings | Exported TIDAS/ILCD JSON and XML |
+| `common:dataQualityIndicators` | Process validation array storing the seven qualitative DQI names and ratings | Exported TIDAS/ILCD JSON and XML |
 | `review.quality_diagnostic` | Manual joint pending-review matrix diagnostic Worker job triggered by a Review Admin | Review diagnostic logs and Worker contract |
 | `review.quality_diagnostic.report.v1` | Report schema version for the joint quality diagnostic (`informationalOnly = true`, `affectsReviewState = false`, `blocker_codes = []`) | Backend diagnostic API responses and audit logs |
 | `workflowBlocking = false` | Fixed flag on diagnostic findings confirming that even `error`-level findings never disable review actions | Worker diagnostic report JSON |
-| `ef.review-team` / `ef.review-report` | `tidas-spec` process methodology entries defining EF independent review team thresholds and agreed review reports | `tidas-spec` process methodology YAML |
-| `state_code` | Dataset lifecycle status code (`0` draft, `20` under review, `100` Open Data, `120` quarantined archived results) | CLI output and database contracts |
+| `ef.review-team` / `ef.review-report` | TIDAS process methodology entries defining EF independent review team thresholds and agreed review reports | Public `@tiangong-lca/tidas-spec` methodology assets and TIDAS Specification Site (tidas.tiangong.earth) |
+| `state_code` | Dataset lifecycle status code (`0` draft, `20` under review, `100` Open Data, `120` isolated archived results) | CLI output and database contracts |

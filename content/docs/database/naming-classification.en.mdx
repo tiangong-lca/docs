@@ -7,11 +7,11 @@ Consistent naming, standardized industry classifications, and structured geograp
 
 ## Five bundled four-locale reference catalogs
 
-TianGong LCA bundles five validated reference classification and location catalogs providing synchronized labels in Chinese, English, German, and French. English labels follow the official standard structure, while Chinese, German, and French overlays are maintained and reviewed by the project for LCA terminology consistency (without claiming to be official UNSD or EU translations):
+TianGong LCA bundles five validated reference classification and location catalogs providing synchronized labels in Chinese, English, German, and French. English labels for UNSD CPC 3.0, ISIC Rev. 5, and the general ILCD Classification follow the official published standard structures; English labels for the project-extended ILCD Elementary Flow Categorization and the composite ILCD-Compatible Location Catalog (225 exact official-derived entries, 45 project-modified entries, and 377 project extensions), together with all Chinese, German, and French overlays, are maintained and reviewed by the project for LCA terminology consistency (without claiming to be official UNSD or EU releases):
 
 | Reference catalog | Authoritative baseline and version | Node count | Primary target entities and use |
 | --- | --- | ---: | --- |
-| **UNSD CPC 3.0** | UN Statistics Division Central Product Classification v3.0 (structure dated 2025-06-30) | 4,586 | Product flow categorization and sector product indexing; also serves as the external product-code input for the [TianGong PCR Library](https://pcr.tiangong.earth/) coverage index |
+| **UNSD CPC 3.0** | UN Statistics Division Central Product Classification v3.0 (structure dated 2025-06-30) | 4,586 | Product flow categorization and sector product indexing; also serves as the external product-code input for the [TianGong PCR Library](https://pcr.tiangong.earth/en/) coverage index |
 | **UNSD ISIC Rev. 5** | UN Statistics Division International Standard Industrial Classification Rev. 5 | 830 | Industry classification of processes (economic activities) |
 | **ILCD Classification** | EU Environmental Footprint reference package EF 3.1 / ILCD Format 1.1 (Tools Build 985) | 243 | Classic ILCD hierarchy for processes, sources, contacts, flow properties, unit groups, and LCIA methods |
 | **ILCD Elementary Flow Categorization** | ILCD Format 1.1 / EF 3.1 plus project extensions | 56 | Environmental compartment hierarchy for elementary flows (emissions to air, water, soil, and natural resource inputs) |
@@ -33,7 +33,7 @@ Following ILCD and TIDAS conventions, process and flow names are structured into
 1. **Matching base names does not prove flow compatibility**: Two processes may legitimately share the base name `Alternating current` while specifying coal vs. wind in **Treatment, standards, routes**{/*ui:pages.process.view.processInformation.treatmentStandardsRoutes*/}. Conversely, similar words such as `Electricity` and `Alternating current` are never automatic aliases—true compatibility depends on the flow's full qualifiers, flow properties, and exact version.
 2. **Distinguishing production mix, consumption mix, and enterprise procurement mix**: A production mix represents a documented weighted average of producers within a defined geographic and temporal scope; a consumption mix accounts for domestic supply plus trade. Only when standard terms are insufficient does TIDAS permit an optional enterprise procurement mix extension backed by explicit procurement scope and weighting evidence (it is neither an original ILCD enum nor a market-representativeness claim).
 3. **Transport-boundary meaning of `at` vs. `to`**: `at plant`, `at wholesale`, and `at point-of-sale` denote availability or handover at that node, whereas `to consumer` and `to wholesale` indicate a represented boundary that includes transport to that node. A flow label, delivery note, or loss proxy alone never proves a consumption mix or transport boundary.
-4. **Multilingual baseline rule**: Whenever a form field supports multiple languages, English is the required cross-locale baseline and Chinese, German, and French entries are added as needed while preserving identical semantics.
+4. **Multilingual baseline rule**: Whenever a form field supports multiple languages, English is the required cross-locale baseline and Chinese, German, and French entries are added as needed while preserving identical semantics. For Chinese entries, both established mix renderings (`生产组合`/`生产混合` for production mix and `消费组合`/`消费混合` for consumption mix) remain compliant without forced bulk renaming.
 
 ### Worked naming examples across four process archetypes
 
@@ -64,11 +64,11 @@ For **Classification**{/*ui:pages.process.view.processInformation.classification
 - **Pinned singleton form**: Retains traditional controlled taxonomy constraints.
 - **Named multi-system array**: Holds one or more independent classification paths, each identified by a classification system name and system URI; the offline schema validator validates syntax without fetching external URIs.
 
-When external product classifications (such as UNSD CPC 3.0) connect to the [TianGong PCR Library](https://pcr.tiangong.earth/), five governance rules apply:
+When external product classifications (such as UNSD CPC 3.0) connect to the [TianGong PCR Library](https://pcr.tiangong.earth/en/), five governance rules apply:
 
 1. **Classification leaves are not canonical PCR identities**: External product trees are coverage inputs; importing a classification creates zero PCR records. A canonical PCR is created only after a semantic product boundary and material methodology are reviewed, and PCR directory slugs must never be raw classification codes.
 2. **Four accepted positive mapping relations**: Current accepted mappings carry positive edges only, typed as `exact`, `broader`, `narrower`, or `proxy`, each bound to an acceptance status, decision maker, UTC timestamp, and durable decision reference.
-3. **Five coverage assessment states**: The derived coverage index labels every known leaf as mapped, unmapped, candidate suggestion, manual review, or unknown. Only mapped edges pointing to a material lifecycle PCR are selected automatically; candidate suggestions and manual-review records are assessment evidence, never accepted routing edges.
+3. **Five coverage assessment states**: The derived coverage index labels every known leaf as mapped, unmapped, candidate suggestion, manual review, or unknown. Only mapped edges pointing to an accepted, substantive PCR are selected automatically; candidate suggestions and manual-review records are assessment evidence, never accepted routing edges.
 4. **Many-to-one semantic convergence**: Multiple external product codes sharing the same semantic methodology map onto one canonical PCR rather than spawning empty duplicate scaffolds.
 5. **Alias-first redirection for retired legacy IDs**: Legacy leaf-derived PCR IDs retired during material-first migration are preserved in a SHA-256-locked alias registry evaluated before catalog lookup, returning an explicit redirect locator and decision reference rather than silently resolving or conflating retirement with ordinary not-found errors.
 
@@ -79,7 +79,7 @@ Both the process **Location**{/*ui:pages.process.view.processInformation.locatio
 - **Sub-national codes**: For example Chinese provinces (`CN-BJ`, `CN-SD`), provincial grids, or administrative subdivisions.
 - **Country codes**: Two-letter ISO 3166 country/region codes (`CN`, `DE`, `FR`, `US`).
 - **Multi-country regional codes**: Macro-regions such as `RER` (Europe), `RAS` (Asia), and `RNA` (North America).
-- **Global and rest-of-world codes**: `GLO` (global average) and `RoW` (rest of world).
+- **Global code and schema boundary**: The platform's 647-entry built-in location catalog includes `GLO` (global average); `RoW` (rest of world) is supported by the 648-code TIDAS location schema but is not included in the platform's 647-entry built-in catalog.
 
 During backend implicit regional supply mixing, geographic codes directly drive supplier selection: the solver takes the exchange's own location as the supply-region anchor (falling back to the process location, or unspecified if neither is present), then walks **same sub-national → same country → same region → global → other** and locks onto the first non-empty tier. See [Supply linking and market mechanisms](/en/docs/database/supply-markets/) for the full ladder and annual volume weighting rules.
 
@@ -90,7 +90,7 @@ During backend implicit regional supply mixing, geographic codes directly drive 
 | `baseName` / `treatmentStandardsRoutes` / `mixAndLocationTypes` / `functionalUnitFlowProperties` | Four structured TIDAS naming field keys for processes and flows | Exported JSON/XML and **Process information**{/*ui:pages.process.view.processInformation*/} |
 | `locationOfOperationSupplyOrProduction` | Process location code field in TIDAS datasets | TIDAS JSON source and validation error paths |
 | `exchange.location` | Optional per-exchange supply-region location code field | Process exchange JSON and Worker supply-linking diagnostics |
-| `classification` | Container holding one or more classification paths and system URIs | Exported JSON/XML and classification validation errors |
-| `elementaryFlowCategorization` | Compartment hierarchy container dedicated to elementary flows | Elementary flow JSON and flow-mapping verification scripts |
+| `common:classification` | Container holding one or more classification paths and system URIs | Exported JSON/XML and classification validation errors |
+| `common:elementaryFlowCategorization` | Compartment hierarchy container dedicated to elementary flows | Elementary flow JSON and flow-mapping verification scripts |
 | `manual_review` / `candidate_suggestion` | Assessment states in the PCR classification coverage index (not accepted positive edges) | PCR CLI `coverage` JSON output |
 | `PCR_LEGACY_ID_REDIRECT` | Explicit redirect error returned when querying a retired leaf-derived legacy PCR identifier | PCR CLI `resolve` and content lookup commands |

@@ -1,9 +1,9 @@
 ---
-title: "Platform modelling and calculation conventions"
+title: "Platform modeling and calculation conventions"
 description: "Details TianGong LCA's eight core model concepts, linear scaling and multi-downstream demand examples, four co-product allocation shapes and rejection rules, matrix solving with loops, single-primary saving, and the edit graph, calculation graph, and result inventory representations."
 ---
 
-A life cycle model connects processes to represent a product supply chain, binds a study's scope and scale through a functional unit, and solves linear equations to yield activity levels, aggregated life cycle inventories, and environmental impacts. Grounded in the platform and backend solver's actual modelling contracts, this page documents the eight core concepts, linear scaling and connection demand, multi-product allocation, matrix solving, the single-primary result policy, and edit, save, recalculate, and submission rules.
+A life cycle model connects processes to represent a product supply chain, binds a study's scope and scale through a functional unit, and solves linear equations to yield activity levels, aggregated life cycle inventories, and environmental impacts. Grounded in the platform and backend solver's actual modeling contracts, this page documents the eight core concepts, linear scaling and connection demand, multi-product allocation, matrix solving, the single-primary result policy, and edit, save, recalculate, and submission rules.
 
 ## Eight core concepts inside a model
 
@@ -66,13 +66,13 @@ Exchange per unit of product p = b_e × α_{e,p} / q_p
 
 ### Four supported allocation shapes and strict rejection boundaries
 
-The quantitative reference exchange itself is never multiplied by an allocation share. For non-reference exchanges, the platform and solver interpret four shapes deterministically and reject malformed shapes fail closed:
+The quantitative reference exchange itself is never multiplied by an allocation share. For non-reference exchanges, the platform and solver interpret each of the four allocation shapes deterministically and fail closed on malformed shapes:
 
 | Allocation shape | Solver interpretation | Compatibility and rejection rules |
 | --- | --- | --- |
 | **Standard target-based allocation (per exchange)** | Each exchange explicitly targets one or more product/waste exchanges whose declared fractions sum to `100%`. Omitted co-products receive sparse `0%` (for example, declaring `P = 100%` assigns `0%` to `Q` on that exchange while `Q` may still hold a non-zero share on another exchange); exchanges with no allocation declaration default `100%` to the quantitative reference | Targets must uniquely reference a product or waste flow in the same process by exact UUID and version; missing versions, changed versions, unknown types, elementary targets, duplicate targets, out-of-range shares, or unclosed sums are rejected |
 | **Undeclared allocation (including legacy empty scalar)** | All non-reference exchanges belong `100%` to the quantitative reference; legacy empty object scalar is treated identically and counted | Linking a non-reference co-product inside a model requires declaring allocation in the source process or using an allocated process; empty arrays, arrays of empty objects, and incomplete shapes are rejected |
-| **Legacy uniform output shares** | Compatibility for legacy records declaring targetless shares on each output: when declared shares sum to `100%`, undeclared non-reference outputs receive `0%` (for example, `P = 50%` and `Q = 50%` leaves a connected third non-reference product `R` with `0%` of inputs and emissions, identical to declaring `R = 0%`) | Legacy percent suffixes are tolerated; inputs cannot carry shares; if the quantitative reference output lacks a share, its attribution must be declared explicitly (may be `0%`) so totals close to `100%` |
+| **Legacy uniform output shares** | Compatibility for legacy records declaring targetless shares on each output: when declared shares sum to `100%`, undeclared non-reference outputs receive `0%` (for example, `P = 50%` and `Q = 50%` leaves a connected third non-reference product `R` with `0%` of inputs and emissions, identical to declaring `R = 0%`) | Legacy percent suffixes are tolerated; inputs cannot carry shares; if the quantitative reference output lacks a share, its attribution must be declared explicitly (may be `0%`) so the declared shares sum to `100%` |
 | **Legacy single-reference full allocation** | Without output vectors or explicit targets, a single full allocation on an input or treatment exchange (`100` or exact `"100%"`) is inferred onto a uniquely identifiable quantitative reference | Direction does not participate in inference; mixing explicit targets with targetless entries or multiple ambiguous targetless entries on one exchange is rejected |
 
 ### Complete worked co-product allocation example
@@ -123,7 +123,7 @@ x = 1.25
 Gross output is `1.25` (`0.25` internal recycle + `1.0` net delivery). Activities not demanded by the functional unit have activity level `0`.
 
 - **Elementary inventory and LCIA scoring**: Multiplying activity levels by biosphere matrix `B` yields `g = B x`; multiplying by the 25-method static characterization matrix `C` yields `h = C g` (for example, `20 kg` of an emission with factor `3` per kg contributes `60` impact units).
-- **Effective exchange amount precedence**: On ordinary source processes, both frontend and backend prioritize parameter-evaluated effective resulting amounts, falling back to mean amounts on unparameterized legacy records (the frontend fails closed and flags the exchange if unparameterized amounts conflict; the backend also accepts legacy mean-value fields). Quarantined archived result processes always display their frozen resulting amounts rather than live source values.
+- **Effective exchange amount precedence**: On ordinary source processes, both frontend and backend prioritize parameter-evaluated effective resulting amounts, falling back to mean amounts on unparameterized legacy records (the frontend fails closed and flags the exchange if unparameterized amounts conflict; the backend also accepts legacy mean-value fields). Isolated archived result processes always display their frozen resulting amounts rather than live source values.
 
 ## Single-primary result policy and legacy multi-result compatibility
 
@@ -132,7 +132,7 @@ Creating a new model or using **Create Version**{/*ui:pages.button.createVersion
 - **One primary result process per new model version**: Corresponds strictly to the chosen functional unit. If external product or waste exchanges remain open after internal cancellation, the result is typed as a partly terminated system; full closure yields a complete LCI result.
 - **New version required to change primary product or switch direction**: Changing the model's primary product or switching the reference exchange between supply and waste treatment requires **Create Version**{/*ui:pages.button.createVersion*/} rather than mutating the existing version in place.
 - **Historical multi-result versions remain compatible**: Legacy versions saved before the single-primary policy retain their primary and secondary result references; editing a legacy version does not silently delete secondary results already referenced downstream, and the UI renders secondary sections only when present.
-- **Internal allocated dependencies preserved**: Allocated unit processes split from multi-product nodes remain stored as model dependencies separating single-product supply modelling from aggregated result reporting.
+- **Internal allocated dependencies preserved**: Allocated unit processes split from multi-product nodes remain stored as model dependencies separating single-product supply modeling from aggregated result reporting.
 
 ## Three representations: edit graph, calculation graph, and result inventory
 
@@ -140,7 +140,7 @@ Every TianGong life cycle model maintains three linked representations:
 
 | Representation | Contents | Primary role |
 | --- | --- | --- |
-| **Edit graph** | Canvas plant nodes, exact source process version links, edges, layout, and reference target | Visual web modelling and interactive editing |
+| **Edit graph** | Canvas plant nodes, exact source process version links, edges, layout, and reference target | Visual web modeling and interactive editing |
 | **Calculation graph** | Attributed process instances, supply connections, and multiplication factors | Deterministic matrix solving and TIDAS/eILCD package exchange |
 | **Result inventory (result process)** | Aggregated inputs, outputs, and 25-method LCIA scores for the functional unit | Inspection, comparison, and reuse as a background process |
 
@@ -160,7 +160,7 @@ Multi-product nodes in the edit graph map onto allocated product instances in th
 | `processInstance` | Individual process-instance node inside a standard calculation graph | Exported life cycle model JSON source |
 | `json_tg.xflow` | Platform extension storing the visual canvas edit graph (nodes, edges, layout) | Platform model JSON |
 | `MULTIPLE_PROVIDERS` | Canvas validation error code when one input connects to multiple upstream suppliers | Model editor save or validation notices |
-| `single-primary-v1` | Single-primary result saving policy for new models and new versions (`json_tg.resultPolicy`) | Model extension metadata and modelling contract |
+| `single-primary-v1` | Single-primary result saving policy for new models and new versions (`json_tg.resultPolicy`) | Model extension metadata and modeling contract |
 | `primary` / `secondary` / `allocated` | Storage roles for model-linked processes (primary result, legacy secondary result, internal allocated dependency) | Model result readers and package structures |
 | `meanAmount` / `resultingAmount` / `meanValue` | Mean amount, effective resulting amount, and legacy mean-value fields on exchanges | Exported TIDAS/ILCD JSON and Worker contracts |
 | `tidas-reference-allocation-v5` | Worker allocation-semantics version constraint (including `legacy_empty_allocation_as_undeclared_count`) | Snapshot build config and release validation contracts |

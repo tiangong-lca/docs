@@ -9,11 +9,11 @@ Dieses Beispiel verfolgt die funktionelle Einheit der Bereitstellung von **`1.00
 
 ## Szenarioaufbau und Eingangs-Prozesssachbilanzen
 
-Angenommen, wir erstellen die folgenden Einheitsprozesse unter **Meine Daten**{/*ui:menu.mydata*/} und lassen den verbleibenden Strombedarf offen, sodass er automatisch gegen den **Open-Data-Katalog**{/*ui:menu.tgdata*/} verknüpft wird:
+Angenommen, wir erstellen zwei Einheitsprozesse unter **Meine Daten**{/*ui:menu.mydata*/} und lassen den verbleibenden Strombedarf offen, sodass er automatisch gegen den **Open-Data-Katalog**{/*ui:menu.tgdata*/} verknüpft wird:
 
 ### Prozess 1: Methanolsynthese mit gekoppeltem Dampf (`CN-SD`, Einheitsprozess)
 
-Diese Anlage erzeugt sowohl das Hauptprodukt „Raffiniertes Methanol“ als auch das Kopplungsprodukt „Industriedampf“. In den Prozess-Inputs und -Outputs weist die standardmäßige zielbezogene Allokation je Austausch **`80 %` dem raffinierten Methanol und `20 %` dem Industriedampf** zu (Summe `100 %`) – bezogen auf Einsatzstoff, Strom, direkte fossile Kohlendioxidemissionen sowie geringe flüchtige Emissionen eines Spezialadditivs:
+Diese Anlage erzeugt sowohl das Hauptprodukt „Raffiniertes Methanol“ als auch das Kopplungsprodukt „Industriedampf“. Unter **Inputs und Outputs**{/*ui:pages.process.view.exchanges*/} weist die standardmäßige zielbezogene Allokation je Austausch **`80 %` dem raffinierten Methanol und `20 %` dem Industriedampf** zu (Summe `100 %`) – bezogen auf Einsatzstoff, Strom, direkte fossile Kohlendioxidemissionen sowie geringe Mengen Dampf eines organischen Spezialadditivs (ohne Charakterisierungsfaktor in den 25 integrierten Methoden):
 
 | Austausch | Flusstyp | Richtung | Rohmenge (je Referenzlauf) | Zielallokation (Methanol / Dampf) | Quantitativer Bezug |
 | --- | --- | --- | ---: | --- | --- |
@@ -58,7 +58,7 @@ Skaliert auf die funktionelle Einheit von **`1.000 kg` raffiniertem Methanol** (
 - Netto-Synthesegasbedarf = `1.200 kg`
 - Netto-Industriestrombedarf = `1.000 kWh`
 - Direktes fossiles CO₂ aus Prozess 1 = `800 kg`
-- Spezialadditiv-Dampf aus Prozess 1 = `0,16 kg`
+- Dampf des organischen Spezialadditivs aus Prozess 1 = `0,16 kg`
 
 ## Schritt 2: Explizite Verknüpfung und Matrixlösung mit internem Kreislauf
 
@@ -106,7 +106,7 @@ Bei der Berechnung von `h = C g` mit dem statischen 25-Methoden-LCIA-Paket (Vers
 
 - **Klimawandel (gesamt)** und **Klimawandel – fossil**: Der exakte Fünf-Tupel-Abgleich ordnet fossilem Kohlendioxid (Emission in die Luft, Output) den Faktor `1,0 kg CO2-Äq. / kg` zu und liefert **`1.930,00 kg CO2-Äq.`** (`1,93 kg CO2-Äq.` je kg raffiniertes Methanol).
 - **Klimawandel – biogen** und **Klimawandel – Landnutzung und Landnutzungsänderung**: Beide Teilindikatoren sind `0`, da dieses Beispiel keine biogenen oder LULUC-Kohlenstoffflüsse emittiert.
-- **Protokollierung von Abdeckungslücken**: Die `0,16 kg` Dampf des organischen Spezialadditivs besitzen in den 25 integrierten Methoden keinen Charakterisierungsfaktor. Die Plattform **wertet sie niemals stillschweigend als Wirkung von `0`**, sondern schreibt den Eintrag `(Methode, Fluss-UUID, Version, Richtung)` in das Protokoll der nicht charakterisierten Flüsse innerhalb der Berechnungsnachweise. Gemäß der aktuellen Oberflächenrichtlinie zeigt die Web-Ergebnisansicht kein eingebettetes Banner für unvollständige Abdeckung an; Prüfende sichten daher die exportierte Nachweis-JSON-Datei, um zu bewerten, ob die Lücke für die Systemgrenze der Studie vertretbar ist.
+- **Protokollierung von Abdeckungslücken**: Die `0,16 kg` Dampf des organischen Spezialadditivs besitzen in den 25 integrierten Methoden keinen Charakterisierungsfaktor. Die Plattform **wertet sie niemals stillschweigend als Wirkung von `0`**, sondern schreibt den Eintrag `(Methoden-UUID, Methodenversion, Fluss-UUID, Flussversion, Richtung)` in das Protokoll der nicht charakterisierten Flüsse innerhalb der Berechnungsnachweise. Gemäß der aktuellen Oberflächenrichtlinie zeigt die Web-Ergebnisansicht kein eingebettetes Banner für unvollständige Abdeckung an; Prüfende sichten daher die exportierte Nachweis-JSON-Datei, um zu bewerten, ob die Lücke für die Systemgrenze der Studie vertretbar ist.
 
 ## Schritt 5: Drei anschauliche Szenariovergleiche auf Grundlage derselben Formeln
 
@@ -114,7 +114,7 @@ Mit exakt denselben Gleichungen lassen sich drei in der Praxis besonders häufig
 
 ### Szenario A: Expliziter Windstrom-Direktbezug versus impliziter regionaler Strommix
 
-Hat die Methanolanlage einen nachgewiesenen `100-%`-Direktliefervertrag mit dem Windkraftwerk Shandong B und wird Prozess B auf der Modell-Zeichenfläche explizit mit Prozess 1 verbunden, umgehen sämtliche `1.000 kWh` den impliziten regionalen Mix und die Stromemissionen sinken von `530,00 kg` auf `1.000 × 0,05 = 50,00 kg` fossiles CO₂:
+Hat die Methanolanlage einen nachgewiesenen `100 %`-Direktliefervertrag mit dem Windkraftwerk Shandong B und wird Prozess B auf der Modell-Zeichenfläche explizit mit Prozess 1 verbunden, umgehen sämtliche `1.000 kWh` den impliziten regionalen Mix und die Stromemissionen sinken von `530,00 kg` auf `1.000 × 0,05 = 50,00 kg` fossiles CO₂:
 
 | Stromversorgungskonfiguration | Prozess 1 direkt | Prozess 2 (mit Kreislauf) | Hintergrund Strom | Gesamt (`1.000 kg` Methanol) | Je kg Methanol |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -155,15 +155,15 @@ Wenn Sie diese Ergebnisse an Prüfende oder Auftraggeber übergeben, legen Sie f
 1. **Exakte funktionelle Einheit und Systemgrenze**: `1.000 kg` raffiniertes Methanol (Cradle-to-Gate) samt Hinweis, dass Prozess 1 eine Zielallokation von `80 % / 20 %` gegenüber dem gekoppelten Dampf angewendet hat.
 2. **Explizite versus implizite Versorgungsquellen**: Dokumentieren Sie, dass Synthesegas explizit verknüpft wurde (einschließlich Lösung der internen 10-%-Rückführung), während Strom über den subnationalen impliziten Versorgungsmix für `CN-SD` (`60 %` Wärmekraft / `40 %` Windkraft) ohne zusätzliche implizite Netzverluste aufgelöst wurde.
 3. **LCIA-Methodenpaket und nicht-regionalisiertes Profil**: Deklarieren Sie das statische TianGong-Methodenpaket `1.2.4` (25 an EF 3.1 ausgerichtete Methoden, nicht-regionalisiertes Standardprofil).
-4. **Nicht charakterisierte Flüsse und deterministischer Rahmen**: Legen Sie die `0,16 kg` nicht charakterisierten Additivdampfs offen und weisen Sie darauf hin, dass der Wert eine deterministische Punktschätzung darstellt (ohne datenbankweite Monte-Carlo-Fortpflanzung).
+4. **Nicht charakterisierte Flüsse und deterministischer Rahmen**: Legen Sie die `0,16 kg` nicht charakterisierten Dampfs des organischen Spezialadditivs offen und weisen Sie darauf hin, dass der Wert eine deterministische Punktschätzung darstellt (ohne datenbankweite Monte-Carlo-Fortpflanzung).
 5. **Versionen und Zitierung**: Führen Sie für jeden referenzierten Prozess die exakte Kennung `<UUID>@<version>` gemäß den Vorlagen unter [Lizenzen & Zitierung](/de/docs/database/licensing-citation/) auf.
 
 ## Technische Referenz
 
-| Bezeichner | Einfache Bedeutung | Wo Nutzer darauf stoßen |
+| Bezeichner | Verständliche Bedeutung | Wo Nutzende ihm begegnen können |
 | --- | --- | --- |
 | `single-primary-v1` | Richtlinienkennung für das Erzeugen genau eines Hauptergebnisprozesses beim Speichern eines Modells | Modellmetadaten und Modellierungsvertrag der Plattform |
 | `Partly terminated system` | Systemgrenzentyp des Ergebnisses aus Prozess 1 und Prozess 2, weil der Strominput unverknüpft bleibt | Exportierte JSON-Metadaten von Modellergebnissen |
 | `split_by_process_volume` | Standardstrategie des Backends, die in Schritt 3 die fünfstufige Geografieleiter und Volumen-Gewichtung auf den offenen Strominput anwendet | Worker-Snapshot-Konfiguration und Entscheidungsdiagnosen |
 | `lcia.static_cache_bundle.v1` | Kennung des in Schritt 4 verwendeten statischen 25-Methoden-LCIA-Pakets (`1.2.4`) | Berechnungsnachweis-JSON und Plattformmanifest |
-| `lcia-uncharacterized-jsonl:v2` | Nachweisformat des Backends, das in Schritt 4 den nicht charakterisierten Additivdampf protokolliert | Aus der Datenverarbeitung exportierte Prüfdateien |
+| `lcia-uncharacterized-jsonl:v2` | Nachweisformat des Backends, das in Schritt 4 den nicht charakterisierten Dampf des organischen Spezialadditivs protokolliert | Aus der Datenverarbeitung exportierte Prüfdateien |

@@ -7,7 +7,7 @@ Opening a Process dataset for the first time in TianGong LCA or the [TianGong LC
 
 ## Four top-level identity cues to check first
 
-Before reading individual exchanges, confirm four non-interchangeable identity properties from the list row or detail header:
+Before reading individual exchanges, confirm four distinct identity properties from the list row or detail header:
 
 1. **Four-part structured name**: Read **Base name**{/*ui:pages.process.view.processInformation.baseName*/}, **Treatment, standards, routes**{/*ui:pages.process.view.processInformation.treatmentStandardsRoutes*/}, **Mix and location types**{/*ui:pages.process.view.processInformation.mixAndLocationTypes*/}, and **Quantitative product or process properties**{/*ui:pages.process.view.processInformation.functionalUnitFlowProperties*/} to verify whether the record represents a single plant, regional production mix, or consumption mix.
 2. **Exact UUID and version**: Check **Data set version**{/*ui:pages.process.view.administrativeInformation.dataSetVersion*/} (`XX.XX.XXX`) under **Administrative information**{/*ui:pages.process.view.administrativeInformation*/}, and click **All Versions**{/*ui:pages.button.allVersion*/} when needed to see whether newer revisions exist.
@@ -20,11 +20,11 @@ Under **Process information**{/*ui:pages.process.view.processInformation*/}, ins
 
 | Sub-section or key field | Core question answered | What to verify |
 | --- | --- | --- |
-| **Name and classification** (**Classification**{/*ui:pages.process.view.processInformation.classification*/}) | Which sector and product category applies | Confirm attached ISIC Rev. 5, CPC 3.0, or ILCD paths match your study scope |
-| **Quantitative reference** (**Quantitative reference**{/*ui:pages.process.exchange.quantitativeReference*/}) | What output or treatment volume scales the entire inventory | Verify reference flow name, exact version, direction (product output or waste treatment input), and reference amount (`1 kg`, `1,000 kWh`); **only quantitative reference exchanges serve as automatic supply ports** |
-| **Time representativeness** (**Time representativeness**{/*ui:pages.process.view.processInformation.time*/}) | Which year the inventory represents and when validity ends | Check **Reference year**{/*ui:pages.process.view.processInformation.referenceYear*/} and **Data set valid until:**{/*ui:pages.process.view.processInformation.dataSetValidUntil*/} for technological or grid-mix aging |
+| **Name and classification** (**Classification**{/*ui:pages.process.view.processInformation.classification*/}) | Which sector and product category apply | Confirm attached ISIC Rev. 5, CPC 3.0, or ILCD paths match your study scope |
+| **Quantitative reference**{/*ui:pages.process.exchange.quantitativeReference*/} | What output or treatment volume scales the entire inventory | Verify reference flow name, exact version, direction (product output or waste treatment input), and reference amount (`1 kg`, `1,000 kWh`); **only quantitative reference exchanges serve as automatic supply ports** |
+| **Time representativeness**{/*ui:pages.process.view.processInformation.time*/} | Which year the inventory represents and when validity ends | Check **Reference year**{/*ui:pages.process.view.processInformation.referenceYear*/} and **Data set valid until:**{/*ui:pages.process.view.processInformation.dataSetValidUntil*/} for technological or grid-mix aging |
 | **Geographical representativeness** (**Location**{/*ui:pages.process.view.processInformation.locationOfOperationSupplyOrProduction*/}) | Which province, country, or region the process represents | Verify location code and sub-location notes against target energy mixes and emission standards |
-| **Technological representativeness** (**Technological representativeness**{/*ui:pages.process.view.processInformation.technology*/}) | Exact route, included units, and engineering scope | Read **Technology description including background system**{/*ui:pages.process.view.processInformation.technologyDescriptionAndIncludedProcesses*/} and **Technical purpose of product or process**{/*ui:pages.process.view.processInformation.technologicalApplicability*/} to confirm start and end boundaries |
+| **Technological representativeness**{/*ui:pages.process.view.processInformation.technology*/} | Exact route, included units, and engineering scope | Read **Technology description including background system**{/*ui:pages.process.view.processInformation.technologyDescriptionAndIncludedProcesses*/} and **Technical purpose of product or process**{/*ui:pages.process.view.processInformation.technologicalApplicability*/} to confirm start and end boundaries |
 
 If the process is parameterized, expand **Mathematical model**{/*ui:pages.process.view.processInformation.mathematicalRelations*/} to inspect **Variable / parameter**{/*ui:pages.process.view.processInformation.variableParameter*/} baselines, formulas, and uncertainty metadata.
 
@@ -84,7 +84,7 @@ Inspect **Inputs and Outputs**{/*ui:pages.process.view.exchanges*/} row by row u
 1. **Separate inputs, outputs, and the four flow types**: Product and waste flows belong to the technosphere (driving supply links), elementary flows belong to the biosphere (driving LCIA scores), and other flows are descriptive.
 2. **Locate the quantitative reference row**: Every other row is normalized to that single reference quantity.
 3. **Check effective amounts and allocation shares**: Confirm units and values; on multi-product processes, verify declared allocation shares sum to `100%` so unallocated by-products are not misused as standalone providers.
-4. **Inspect per-exchange locations and derivation status**: A per-exchange location overrides the process location as the supply-region anchor during implicit supply mixing; review derivation status (measured, calculated, estimated, missing important) and uncertainty metadata.
+4. **Inspect per-exchange locations and derivation status**: A per-exchange location overrides the process location as the supply-region anchor during implicit supply mixing; review derivation status (**Measured**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.measured*/}, **Calculated**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.calculated*/}, **Estimated**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.estimated*/}, **Missing important**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.missingImportant*/}) and uncertainty metadata.
 5. **Run a quick sanity balance**: Check whether mass of primary product + co-products + wastes + emissions aligns plausibly with feedstock mass and energy demand.
 
 ### LCIA Results and published releases

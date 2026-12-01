@@ -3,15 +3,16 @@ title: "Versorgungsverknüpfung & Marktmechanismus"
 description: "Erläutert, warum TianGong LCA keine eigenständigen Marktdatensätze führt, beschreibt vorzeichenbehafteten Referenz- und Abfallausgleich, den impliziten regionalen Versorgungsmix zur Berechnungszeit samt Volumenparsing, drei Rechenbeispiele, Entscheidungsprüfungen, explizite Alternativstrategien sowie Matrixbereitschafts-Blocker."
 ---
 
-Fachleute mit Erfahrung in ecoinvent fragen beim Einstieg in TianGong LCA häufig: „Warum gibt es im **Open-Data-Katalog**{/*ui:menu.tgdata*/} keine Datensätze wie `market for electricity` oder `market for steel`?“ Die Antwort liegt in einem grundlegenden Architekturunterschied bei der Hintergrundverknüpfung: ecoinvent kompiliert regionale Versorgungsmixe vorab als statische Marktaktivitäten, während TianGong LCA explizite Modellverknüpfungen mit **impliziten regionalen Versorgungsmixen zur Berechnungszeit** kombiniert, die beim Aufbau des Solver-Snapshots deterministisch berechnet werden.
+Im **Open-Data-Katalog**{/*ui:menu.tgdata*/} von TianGong LCA gibt es keine eigenständigen Marktdatensätze wie `market for electricity` oder `market for steel`. Ursache ist ein grundlegender Architekturunterschied bei der Hintergrundverknüpfung: ecoinvent kompiliert regionale Versorgungsmixe vorab als statische Marktaktivitäten, während TianGong LCA explizite Modellverknüpfungen mit **impliziten regionalen Versorgungsmixen zur Berechnungszeit** kombiniert, die beim Aufbau des Solver-Snapshots deterministisch berechnet werden.
 
 ## Explizite Modellverknüpfungen versus impliziter regionaler Versorgungsmix
 
 Jeder Produkt- oder Abfallaustausch der Technosphäre wird auf einem von zwei Wegen geschlossen:
 
-- **Explizite Modellverknüpfungen (vorrangig bei bekannten Anbietern)**: Sind konkreter Lieferant, eigenes Kraftwerk oder eine spezifische Technologieroute bekannt, ziehen Sie auf der Modellierungsfläche eine Kante direkt vom vorgelagerten Output zum nachgelagerten Input. Beim Speichern heben sich interne Lieferungen in der Hauptergebnisbilanz auf, sodass das Backend für diese Kanten niemals andere Anbieter zuweist.
+- **Explizite Modellverknüpfungen (vorrangig bei bekannten Anbietern)**: Ist ein konkreter Anbieter, ein eigenes Kraftwerk oder eine spezifische Technologieroute bekannt, ziehen Sie auf der Modellierungsfläche eine Kante direkt vom vorgelagerten Output zum nachgelagerten Input. Beim Speichern heben sich interne Lieferungen in der Hauptergebnisbilanz auf, sodass das Backend für diese Kanten niemals andere Anbieter zuweist.
 - **Impliziter regionaler Versorgungsmix (für offene Austausche an der Systemgrenze)**: Bei eigenständigen Einheitsprozessen oder Produkt- und Abfallaustauschen, die an der Systemgrenze eines gespeicherten Modells offen bleiben, ermittelt der Hintergrund-Worker beim Aufbau des Solver-Snapshots alle zulässigen Referenzprozesse im Berechnungsumfang und gewichtet sie nach Geografieebene und jährlichem Produktionsvolumen in der Matrix `A`. Dieser Mix existiert nur innerhalb dieses eingefrorenen Snapshots und wird niemals als eigenständiger Marktdatensatz persistiert.
-- **Wann ein expliziter Mischprozess erstellt werden sollte**: Soll ein fester regionaler Versorgungsmix wiederholt genutzt, mit expliziten Transportdistanzen und Lagerverlusten versehen oder eigenständig veröffentlicht und zitiert werden, legen Sie ihn explizit als Mischprozess unter **Meine Daten**{/*ui:menu.mydata*/} an und reichen ihn zur Prüfung ein, statt sich auf einen kurzlebigen impliziten Mix zu verlassen.
+
+**Wann ein expliziter Mischprozess erstellt werden sollte**: Soll ein fester regionaler Versorgungsmix wiederholt genutzt, mit expliziten Transportdistanzen und Lagerverlusten versehen oder eigenständig veröffentlicht und zitiert werden, legen Sie ihn explizit als Mischprozess unter **Meine Daten**{/*ui:menu.mydata*/} an und reichen ihn zur Prüfung ein, statt sich auf einen kurzlebigen impliziten Mix zu verlassen.
 
 ## Welche Austausche verknüpft werden und wie der vorzeichenbehaftete Ausgleich funktioniert
 
@@ -49,6 +50,8 @@ Sobald alle geeigneten Referenzkandidaten mit entgegengesetztem Vorzeichen vorli
 | Mehrere | Führt drei Schritte aus: Versorgungsregions-Anker bestimmen → höchste nicht leere Geografieebene wählen → Gewichte innerhalb der Ebene nach jährlichem Produktionsvolumen normieren |
 
 ### Schritt 1: Versorgungsregions-Anker bestimmen
+
+Der Solver bestimmt die erwartete Versorgungsregion in dieser Prioritätsreihenfolge:
 
 1. Eigener Standortcode des Austauschs (sofern vorhanden und gültig);
 2. Standortcode des übergeordneten Prozesses (falls am Austausch kein Standort angegeben ist);
@@ -135,7 +138,7 @@ Wenn Betriebs- oder Prüfverantwortliche mit Zugriff auf Backend-Exporte einen e
 
 ## Nicht standardmäßige explizite Backend-Verknüpfungsstrategien
 
-Über die standardmäßige Gewichtung nach Produktionsvolumen hinaus bietet der Snapshot-Generator fünf explizit konfigurierbare Strategien (standardmäßig deaktiviert). Vor der Auswahl unter mehreren Kandidaten führen alle fünf eine **versionsgenaue Abstammungsprüfung** aus: Treten unter den Gegen-Vorzeichen-Kandidaten gleichzeitig ein Modellergebnis und dessen Teilprozess, mehrere Revisionen derselben Modell-UUID oder alternative Ergebnisse desselben Modells auf, ohne dass die angeforderte Wurzel eindeutig eines dieser Ergebnisse bindet, hält die Kante als Abstammungskonflikt an (nicht durch Gewichte übersteuerbar; nur durch Bindung der Ergebniswurzel oder Korrektur der Modellgrenzen lösbar):
+Über die standardmäßige Gewichtung nach Produktionsvolumen hinaus bietet der Snapshot-Generator fünf explizit konfigurierbare Strategien (standardmäßig deaktiviert). Vor der Auswahl unter mehreren Kandidaten führen alle fünf eine **versionsgenaue Abstammungsprüfung** aus. Treten unter den Gegen-Vorzeichen-Kandidaten gleichzeitig ein Modellergebnis und dessen Teilprozess, mehrere Revisionen derselben Modell-UUID oder alternative Ergebnisse desselben Modells auf, ohne dass die angeforderte Wurzel eindeutig eines dieser Ergebnisse bindet, hält die Kante als Abstammungskonflikt an; dies lässt sich nicht durch Gewichte übersteuern und muss durch Bindung der Ergebniswurzel oder Korrektur der Modellgrenzen behoben werden:
 
 | Explizite Strategie | Verhalten bei mehreren Kandidaten nach bestandener Abstammungsprüfung |
 | --- | --- |
@@ -145,15 +148,15 @@ Wenn Betriebs- oder Prüfverantwortliche mit Zugriff auf Backend-Exporte einen e
 | **Hybrid-evidenzgewichtet** | Engt ebenfalls vorrangig auf Kandidaten desselben Modells ein und verteilt nach Evidenzbewertung, fällt bei unzureichender Evidenz jedoch auf Gleichverteilung zurück |
 | **Gleichverteilung** | Verteilt die Nachfrage gleichmäßig auf alle geeigneten Kandidaten, die die Abstammungsprüfung bestehen |
 
-## Blocker der Matrixbereitschaftsprüfung und Kurzschluss-Prioritäten zur Behebung
+## Blocker der Matrixbereitschaftsprüfung und Abbruchprioritäten zur Behebung
 
-Vor regulären Berechnungsbuilds oder Releases wertet die Matrixbereitschaftsprüfung vier Blockerfamilien aus und gibt nach Kurzschluss-Priorität eine grobe nächste Handlungsempfehlung aus (beheben Sie stets zuerst die oberste betroffene Blockerfamilie):
+Vor regulären Berechnungsbuilds oder Releases wertet die Matrixbereitschaftsprüfung vier Blockerfamilien aus und gibt nach Abbruchpriorität (Short-Circuit-Logik) eine grobe nächste Handlungsempfehlung aus (beheben Sie stets zuerst die oberste betroffene Blockerfamilie):
 
 | Blockerfamilie | Auslösebedingungen | Durch Richtlinie lockerbar? | Empfohlene Behebungspriorität |
 | --- | --- | --- | --- |
 | **Versorgungsschluss-Blocker** | Unzulässige Systemgrenzenrichtlinie, Schließungsquote unter Schwellenwert, zu viele ungelöste Kanten, nur Nicht-Referenz-Kopplungsprodukte, ungelöste Mehrfachkandidaten (inkl. Abstammungsüberschneidung) oder unzulässiger Gleichverteilungs-Rückfall | Unter „Offen“/„Cut-off“ oder Richtlinienflags teilweise lockerbar; unzulässige Richtlinie und reine Nicht-Referenz-Kandidaten sind nicht lockerbar | Gegen-Vorzeichen-Referenzanbieter ergänzen, Flussversionen oder Modellgrenzen korrigieren und erneut prüfen (höchste Priorität) |
 | **Rechenstabilitäts-Blocker** | Fehlschlag der dünnbesetzten Matrixfaktorisierung, fehlgeschlagene Stichproben-Einheitslösung (Standardobergrenze 16 Prozesse), `NaN`/unendliche Werte in `x`/`g`/`h` oder negative LCIA-Werte außerhalb der Richtlinie | Faktorisierung, Stichprobenlösung und nicht endliche Werte sind nicht lockerbar; negative LCIA lassen sich auf Warnung oder Ignorieren konfigurieren | Selbstschleifen, Null-Referenzmengen, Austauschvorzeichen oder fehlerhafte Faktoren prüfen und erneut testen |
-| **LCIA-Faktor-Blocker** | LCIA-Faktoren sind vorgeschrieben, aber die Charakterisierungsmatrix `C` enthält null Einträge ungleich null | Im Modus ohne LCIA deaktivierbar | Elementarflussversionen gegen den Index des statischen Methodenpakets prüfen und erneut testen |
+| **LCIA-Faktor-Blocker** | LCIA-Faktoren sind vorgeschrieben, aber die Charakterisierungsmatrix `C` enthält keinen einzigen Eintrag ungleich null | Im Modus ohne LCIA deaktivierbar | Elementarflussversionen gegen den Index des statischen Methodenpakets prüfen und erneut testen |
 | **Graphbereitschafts-Blocker** | Fehlender oder ungültiger quantitativer Bezug, ungültige Allokationsziele oder -summen sowie unzulässiges hohes/mittleres Singularitätsrisiko (Hinweis: zertifikatsrelevante Scope-Closure-Prüfungen stufen mittleres Singularitätsrisiko als Warnung ein, halten hohes Risiko jedoch stets blockierend) | Mittleres/hohes Singularitätsrisiko im allgemeinen Modus konfigurierbar; fehlender Bezug und ungültige Allokation sind nicht lockerbar | Quantitativen Bezug, Allokationsschließung oder singuläre Teilgraphen reparieren und erneut prüfen |
 
 Bestehen keinerlei Blocker mehr, gilt die Bereitschaftsprüfung als bestanden – bei vorhandenen Warnungen mit Empfehlung zur manuellen Prüfung, bei null Warnungen als freigabebereit.

@@ -45,9 +45,9 @@ TianGong LCA 并非由单一商业机构封闭编制的静态清单库，而是�
 为避免用户误以为“商业数据目录里能搜到，就可以直接算”，TianGong 在平台架构上对商业提供方数据设定了明确隔离：
 
 - **仅含目录级元信息**：**商业数据**{/*ui:menu.codata*/} 中展示的是第三方数据库的范围介绍、数据集元信息与提供方联系方式，不包含可用于矩阵求解的完整交换清单。
-- **不参与自动背景连接**：求解引擎构建公共计算快照时只读取已发布的开放数据，不会读取商业元信息记录，也不会因缺失开放供应方而静默切换到商业占位记录。
+- **不参与自动背景连接**：求解引擎构建公共计算快照时只读取已发布的开放数据，不会读取商业元信息记录，也不会因缺失开放供应过程而静默切换到商业占位记录。
 - **授权与交付由提供方独立负责**：如需商业数据库的完整数据集、技术支持或企业级再分发许可，请依据目录页面公布的联系信息直接对接数据提供方（参见[商业数据库获取](/zh/docs/faq/commercial-database/)）。
-- **私有基础字典的独立评估边界**：若团队或研究在私密空间中维护来自第三方背景库（例如瑞士 BAFU）的专用流属性或单位组，这些私密基础字典与公开目录保持隔离；后续如需公开发布，必须单独经过包含精确版本、方法清单摘要、换算决策与方法覆盖影响的发布审查，仅因为存在表征因子并不能自动证明其具备公开释放条件。
+- **私有基础字典的独立评估边界**：若团队或研究在私密空间中维护来自第三方背景库（例如瑞士 BAFU）的专用流属性或单位组，这些私密基础字典与公开目录保持隔离；后续如需公开发布，必须单独经过包含精确 ID、精确版本、方法清单摘要、换算决策与方法覆盖影响的发布审查，存在表征因子并不等于具备公开发布条件。
 
 ## 如何在单条数据集中核查三层溯源链条
 
@@ -63,7 +63,7 @@ TianGong LCA 并非由单一商业机构封闭编制的静态清单库，而是�
 
 | 关联对象 | 核心核验字段 | 核验要点与常见缺陷 |
 | --- | --- | --- |
-| **来源（Source）** | **源的简称**{/*ui:pages.source.view.sourceInformation.shortName*/}、**出版类型**{/*ui:pages.source.view.sourceInformation.publicationType*/}、**来源引用**{/*ui:pages.source.view.sourceInformation.sourceCitation*/}、**电子文档链接**{/*ui:pages.source.view.sourceInformation.referenceToDigitalFile*/} | 出版类型支持九种受控取值（期刊文章、文集章节、专著、直接测量、口头交流、个人书面交流、问卷调查、软件或数据库、其他未发表和灰色文献）；若只填了简称却缺少完整题录、年份或可访问附件，复现核查会受阻 |
+| **来源（Source）** | **源的简称**{/*ui:pages.source.view.sourceInformation.shortName*/}、**出版类型**{/*ui:pages.source.view.sourceInformation.publicationType*/}、**来源引用**{/*ui:pages.source.view.sourceInformation.sourceCitation*/}、**电子文档链接**{/*ui:pages.source.view.sourceInformation.referenceToDigitalFile*/} | 出版类型包含默认的“未定义”及九种具名受控取值（期刊文章、文集章节、专著、直接测量、口头交流、个人书面交流、问卷调查、软件或数据库、其他未发表和灰色文献）；若只填了简称却缺少完整题录、年份或可访问附件，复现核查会受阻 |
 | **联系人（Contact）** | **联系人姓名**{/*ui:pages.contact.name*/}、**邮箱**{/*ui:pages.contact.email*/}、**分类**{/*ui:pages.contact.classification*/}、**联系地址**{/*ui:pages.contact.contactAddress*/}、**网址**{/*ui:pages.contact.WWWAddress*/} | 编制者、审核员与数据集拥有者均通过精确联系人版本关联；若审核员尚未发布个人审核员资料对应的联系人版本，平台会限制其处理审核任务 |
 
 ## 溯源透明与科学背书的区别
@@ -77,10 +77,10 @@ TianGong LCA 并非由单一商业机构封闭编制的静态清单库，而是�
 
 ## 技术参考
 
-| 标识符 | 简明含义 | 用户可能在何处看到 |
+| 标识符 | 通俗含义 | 用户可能在何处看到 |
 | --- | --- | --- |
 | `state_code` | 数据集运行态分区编码（`100` 开放数据、`200` 商业元信息、`0` 个人草稿） | CLI 查询结果与后端接口契约 |
 | `common:permanentDataSetURI` | 按对象类型生成的 LCDN 风格永久数据集标识地址 | 导出的 TIDAS/ILCD JSON 与 XML 文件 |
 | `referenceToDataSource` | 过程或流中指向独立来源对象（UUID 与版本）的结构化引用字段 | TIDAS JSON 源码与校验报告 |
-| `referenceToOwnershipOfDataSet` | 标识数据集所有权归属联系人的管理元数据引用字段 | TIDAS JSON 源码与门户元数据接口 |
-| `referenceToPersonOrEntityGeneratingTheDataSet` | 标识负责编制该数据集的人员或机构联系人的结构化引用字段 | 导出 TIDAS/ILCD JSON 源码 |
+| `common:referenceToOwnershipOfDataSet` | 标识数据集所有权归属联系人的管理元数据引用字段 | TIDAS JSON 源码与门户元数据接口 |
+| `common:referenceToPersonOrEntityGeneratingTheDataSet` | 标识负责编制该数据集的人员或机构联系人的结构化引用字段 | 导出 TIDAS/ILCD JSON 源码 |

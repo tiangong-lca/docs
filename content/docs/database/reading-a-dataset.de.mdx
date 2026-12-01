@@ -12,7 +12,7 @@ Bevor Sie einzelne Austausche lesen, bestätigen Sie vier nicht austauschbare Id
 1. **Vierteiliger strukturierter Name**: Prüfen Sie **Basisname**{/*ui:pages.process.view.processInformation.baseName*/}, **Behandlung, Standards, Routen**{/*ui:pages.process.view.processInformation.treatmentStandardsRoutes*/}, **Mix- und Standorttypen**{/*ui:pages.process.view.processInformation.mixAndLocationTypes*/} sowie **Quantitative Produkt- oder Prozesseigenschaften**{/*ui:pages.process.view.processInformation.functionalUnitFlowProperties*/}, um eindeutig zwischen einer Einzelanlage, einem regionalen Produktionsmix und einem Verbrauchsmix zu unterscheiden.
 2. **Exakte UUID und Version**: Prüfen Sie unter **Administrative Informationen**{/*ui:pages.process.view.administrativeInformation*/} das Feld **Datensatzversion**{/*ui:pages.process.view.administrativeInformation.dataSetVersion*/} (`XX.XX.XXX`) und öffnen Sie bei Bedarf **Alle Versionen**{/*ui:pages.button.allVersion*/}, um festzustellen, ob eine neuere Revision vorliegt.
 3. **Arbeitsbereich**: Vergewissern Sie sich, ob der Datensatz im **Open-Data-Katalog**{/*ui:menu.tgdata*/}, in **Teamdaten**{/*ui:menu.tedata*/}, in **Meine Daten**{/*ui:menu.mydata*/} oder unter **Kommerzielle Daten**{/*ui:menu.codata*/} liegt (kommerzielle Einträge enthalten ausschließlich Verzeichniszusammenfassungen, niemals berechenbare Sachbilanzen).
-4. **Systemgrenzenform des Prozesses**: Prüfen Sie, ob der Datensatz ein **Einheitsprozess** (direkte Inputs und Emissionen einer einzelnen Aktivität), ein **teilweise abgeschlossenes System** (intern ausgeglichene Kanten mit offenen Produkt- oder Abfallflüssen an der Grenze) oder ein **vollständiges LCI-Ergebnis** ist.
+4. **Systemgrenzenform des Prozesses**: Prüfen Sie, ob der Datensatz ein **Einheitsprozess** (direkte Inputs und Emissionen einer einzelnen Aktivität), ein **teilweise abgeschlossenes System** (intern ausgeglichene Kanten mit offenen Produkt- oder Abfallflüssen an der Grenze) oder ein **vollständiges Sachbilanzergebnis** ist.
 
 ## Registerkarte Prozessinformationen: Umfang, Zeit, Geografie und Technologie
 
@@ -22,9 +22,9 @@ Bevor Sie einzelne Austausche lesen, bestätigen Sie vier nicht austauschbare Id
 | --- | --- | --- |
 | **Name und Klassifikation** (**Klassifikation**{/*ui:pages.process.view.processInformation.classification*/}) | Welcher Branche und Produktkategorie gehört der Prozess an? | Prüfen Sie, ob die zugeordneten Pfade nach ISIC Rev. 5, CPC 3.0 oder ILCD zum Untersuchungsrahmen Ihrer Studie passen |
 | **Quantitativer Bezug** (**Quantitative Referenz**{/*ui:pages.process.exchange.quantitativeReference*/}) | Auf welche Output- oder Abfallbehandlungsmenge ist die gesamte Sachbilanz skaliert? | Prüfen Sie Referenzflussname, exakte Version, Richtung (Produktoutput oder Abfallbehandlungs-Input) und Bezugsmenge (`1 kg`, `1.000 kWh`); **nur Austausche der quantitativen Referenz dienen als automatische Versorgungsports** |
-| **Zeitliche Repräsentativität** (**Zeitliche Repräsentativität**{/*ui:pages.process.view.processInformation.time*/}) | Welches Jahr bildet die Sachbilanz ab und wann endet die Gültigkeit? | Kontrollieren Sie **Referenzjahr**{/*ui:pages.process.view.processInformation.referenceYear*/} und **Datensatz gültig bis:**{/*ui:pages.process.view.processInformation.dataSetValidUntil*/} auf technologische Veralterung oder überholte Strommixe |
+| **Zeitliche Repräsentativität**{/*ui:pages.process.view.processInformation.time*/} | Welches Jahr bildet die Sachbilanz ab und wann endet die Gültigkeit? | Kontrollieren Sie **Referenzjahr**{/*ui:pages.process.view.processInformation.referenceYear*/} und **Datensatz gültig bis:**{/*ui:pages.process.view.processInformation.dataSetValidUntil*/} auf technologische Veralterung oder überholte Strommixe |
 | **Geografische Repräsentativität** (**Standort**{/*ui:pages.process.view.processInformation.locationOfOperationSupplyOrProduction*/}) | Welche Provinz, welches Land oder welche Region bildet der Prozess ab? | Prüfen Sie Standortcode und Hinweise zum Teilstandort im Abgleich mit Energiemix und Emissionsstandards der Zielregion |
-| **Technologische Repräsentativität** (**Technologische Repräsentativität**{/*ui:pages.process.view.processInformation.technology*/}) | Welche genaue Route, welche Teilanlagen und welcher technische Umfang sind enthalten? | Lesen Sie **Technologiebeschreibung einschließlich Hintergrundsystem**{/*ui:pages.process.view.processInformation.technologyDescriptionAndIncludedProcesses*/} sowie **Technischer Zweck des Produkts oder Prozesses**{/*ui:pages.process.view.processInformation.technologicalApplicability*/} sorgfältig durch, um Anfangs- und Endgrenzen zu bestätigen |
+| **Technologische Repräsentativität**{/*ui:pages.process.view.processInformation.technology*/} | Welche genaue Route, welche Teilanlagen und welcher technische Umfang sind enthalten? | Lesen Sie **Technologiebeschreibung einschließlich Hintergrundsystem**{/*ui:pages.process.view.processInformation.technologyDescriptionAndIncludedProcesses*/} sowie **Technischer Zweck des Produkts oder Prozesses**{/*ui:pages.process.view.processInformation.technologicalApplicability*/} sorgfältig durch, um Anfangs- und Endgrenzen zu bestätigen |
 
 Ist der Prozess parametrisiert, erweitern Sie zusätzlich **Mathematisches Modell**{/*ui:pages.process.view.processInformation.mathematicalRelations*/}, um Basiswerte, Formeln und Unsicherheitsmetadaten unter **Variable / Parameter**{/*ui:pages.process.view.processInformation.variableParameter*/} zu prüfen.
 
@@ -47,7 +47,7 @@ Wechseln Sie zur Registerkarte **Administrative Informationen**{/*ui:pages.proce
 
 ## Detaillierter Feldleitfaden für verknüpfte Quellen- und Kontaktdatensätze
 
-Wissenschaftliche Glaubwürdigkeit und urheberrechtliche Zuständigkeit ruhen letztlich auf den verknüpften **Quelldatensätze**{/*ui:menu.tgdata.sources*/} und **Kontakte**{/*ui:menu.tgdata.contacts*/}. Prüfen Sie beim Öffnen dieser Herkunftsdatensätze stets die folgenden Felder:
+Wissenschaftliche Glaubwürdigkeit und urheberrechtliche Zuständigkeit ruhen letztlich auf den verknüpften Datensätzen der Typen **Quelldatensätze**{/*ui:menu.tgdata.sources*/} und **Kontakte**{/*ui:menu.tgdata.contacts*/}. Prüfen Sie beim Öffnen dieser Herkunftsdatensätze stets die folgenden Felder:
 
 ### Felder von Quelldatensätzen und alle zehn Publikationsarten
 
@@ -84,7 +84,7 @@ Prüfen Sie **Inputs und Outputs**{/*ui:pages.process.view.exchanges*/} zeilenwe
 1. **Inputs, Outputs und die vier Flusstypen trennen**: Produkt- und Abfallflüsse gehören zur Technosphäre (und steuern Versorgungsverknüpfungen), Elementarflüsse gehören zur Biosphäre (und speisen LCIA-Werte), sonstige Flüsse dienen lediglich der Beschreibung.
 2. **Zeile des quantitativen Bezugs lokalisieren**: Jede andere Zeile ist auf diese eine Referenzmenge normiert.
 3. **Effektive Mengen und Allokationsanteile prüfen**: Kontrollieren Sie Einheiten und Werte; bei Mehrproduktprozessen prüfen Sie, ob die deklarierten Allokationsanteile `100 %` ergeben, damit nicht allokierte Nebenprodukte nicht fälschlich als eigenständige Anbieter herangezogen werden.
-4. **Austauschbezogene Standorte und Herleitungsstatus prüfen**: Ein einzelner Austauschstandort überschreibt den Prozessstandort als Versorgungsregions-Anker beim impliziten Versorgungsmix; prüfen Sie zudem den Herleitungsstatus (gemessen, berechnet, geschätzt, fehlend wichtig) sowie Unsicherheitsmetadaten.
+4. **Austauschbezogene Standorte und Herleitungsstatus prüfen**: Ein einzelner Austauschstandort überschreibt den Prozessstandort als Versorgungsregions-Anker beim impliziten Versorgungsmix; prüfen Sie zudem den Herleitungsstatus (**Gemessen**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.measured*/}, **Berechnet**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.calculated*/}, **Geschätzt**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.estimated*/}, **Wichtig, aber fehlend**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.missingImportant*/}) sowie Unsicherheitsmetadaten.
 5. **Plausibilitätsbilanz durchführen**: Prüfen Sie überschlägig, ob die Masse aus Hauptprodukt, Kopplungsprodukten, Abfällen und Emissionen plausibel mit Einsatzstoffmassen und Energiebedarf übereinstimmt.
 
 ### LCIA-Ergebnisse und veröffentlichte Releases
@@ -107,7 +107,7 @@ Halten Sie unter **LCIA-Ergebnisse**{/*ui:pages.process.view.lciaresults*/} (sow
 
 ## Technische Referenz
 
-| Bezeichner | Einfache Bedeutung | Wo Nutzer darauf stoßen |
+| Bezeichner | Verständliche Bedeutung | Wo Nutzende ihm begegnen können |
 | --- | --- | --- |
 | `quantitativeReference` | JSON-Block zur Kennzeichnung des Austauschindex der quantitativen Referenz | Exportiertes TIDAS-/ILCD-JSON und Validierungsfehler |
 | `exchange.location` | Optionaler austauschbezogener Standort, der den Prozessstandort als Versorgungsregions-Anker überschreibt | Exportiertes JSON und Worker-Verknüpfungsdiagnosen |

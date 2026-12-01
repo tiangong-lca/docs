@@ -466,6 +466,12 @@
       "de": "Bereit zur Berechnung",
       "fr": "Prêt à calculer"
     },
+    "pages.dataProcessing.resultSets.status.closure": {
+      "zh": "完整性",
+      "en": "Completeness",
+      "de": "Vollständigkeit",
+      "fr": "Exhaustivité"
+    },
     "pages.dataProcessing.taskCenter.kind": {
       "zh": "数据产品",
       "en": "Data Product",
@@ -513,6 +519,18 @@
       "en": "Compliance declarations",
       "de": "Konformitätserklärungen",
       "fr": "Déclarations de conformité"
+    },
+    "pages.process.exchange.input": {
+      "zh": "输入",
+      "en": "Input",
+      "de": "Input-Austausch",
+      "fr": "Entrée"
+    },
+    "pages.process.exchange.output": {
+      "zh": "输出",
+      "en": "Output",
+      "de": "Output-Austausch",
+      "fr": "Sortie"
     },
     "pages.process.exchange.quantitativeReference": {
       "zh": "定量参考",
@@ -736,6 +754,90 @@
       "de": "Anzeigen",
       "fr": "Afficher"
     },
+    "pages.process.modellingAndValidation.dataQualityIndicatorName.completeness": {
+      "zh": "完整性",
+      "en": "Completeness",
+      "de": "Vollständigkeit",
+      "fr": "Exhaustivité"
+    },
+    "pages.process.modellingAndValidation.dataQualityIndicatorName.geographicalRepresentativeness": {
+      "zh": "地理代表性",
+      "en": "Geographical representativeness",
+      "de": "Geografische Repräsentativität",
+      "fr": "Représentativité géographique"
+    },
+    "pages.process.modellingAndValidation.dataQualityIndicatorName.methodologicalAppropriateness": {
+      "zh": "方法适用性和一致性",
+      "en": "Methodological appropriateness and consistency",
+      "de": "Methodische Eignung und Konsistenz",
+      "fr": "Pertinence et cohérence méthodologiques"
+    },
+    "pages.process.modellingAndValidation.dataQualityIndicatorName.overallQuality": {
+      "zh": "总体质量",
+      "en": "Overall quality",
+      "de": "Gesamtqualität",
+      "fr": "Qualité globale"
+    },
+    "pages.process.modellingAndValidation.dataQualityIndicatorName.precision": {
+      "zh": "精度",
+      "en": "Precision",
+      "de": "Präzision",
+      "fr": "Précision"
+    },
+    "pages.process.modellingAndValidation.dataQualityIndicatorName.technologicalRepresentativeness": {
+      "zh": "技术代表性",
+      "en": "Technological representativeness",
+      "de": "Technologische Repräsentativität",
+      "fr": "Représentativité technologique"
+    },
+    "pages.process.modellingAndValidation.dataQualityIndicatorName.timeRepresentativeness": {
+      "zh": "时间代表性",
+      "en": "Time representativeness",
+      "de": "Zeitliche Repräsentativität",
+      "fr": "Représentativité temporelle"
+    },
+    "pages.process.modellingAndValidation.dataQualityIndicatorValue.fair": {
+      "zh": "一般",
+      "en": "Fair",
+      "de": "Befriedigend",
+      "fr": "Moyenne"
+    },
+    "pages.process.modellingAndValidation.dataQualityIndicatorValue.good": {
+      "zh": "好",
+      "en": "Good",
+      "de": "Gut",
+      "fr": "Bonne"
+    },
+    "pages.process.modellingAndValidation.dataQualityIndicatorValue.notApplicable": {
+      "zh": "不适用",
+      "en": "Not applicable",
+      "de": "Nicht anwendbar",
+      "fr": "Non applicable"
+    },
+    "pages.process.modellingAndValidation.dataQualityIndicatorValue.notEvaluatedUnknown": {
+      "zh": "未评估 / 未知",
+      "en": "Not evaluated / unknown",
+      "de": "Nicht bewertet / unbekannt",
+      "fr": "Non évaluée / inconnue"
+    },
+    "pages.process.modellingAndValidation.dataQualityIndicatorValue.poor": {
+      "zh": "差",
+      "en": "Poor",
+      "de": "Schlecht",
+      "fr": "Faible"
+    },
+    "pages.process.modellingAndValidation.dataQualityIndicatorValue.veryGood": {
+      "zh": "非常好",
+      "en": "Very good",
+      "de": "Sehr gut",
+      "fr": "Très bonne"
+    },
+    "pages.process.modellingAndValidation.dataQualityIndicatorValue.veryPoor": {
+      "zh": "非常差",
+      "en": "Very poor",
+      "de": "Sehr schlecht",
+      "fr": "Très faible"
+    },
     "pages.process.modellingAndValidation.validation.review.dataQualityIndicators": {
       "zh": "数据质量指标",
       "en": "Data quality indicators",
@@ -771,6 +873,12 @@
       "en": "Data set version",
       "de": "Datensatzversion",
       "fr": "Version du jeu de données"
+    },
+    "pages.process.view.administrativeInformation.dateOfLastRevision": {
+      "zh": "最后修订日期",
+      "en": "Date of last revision",
+      "de": "Datum der letzten Überarbeitung",
+      "fr": "Date de la dernière révision"
     },
     "pages.process.view.administrativeInformation.intendedApplications": {
       "zh": "预期应用",
@@ -832,17 +940,77 @@
       "de": "Datensatzformate",
       "fr": "Format(s) du jeu de données"
     },
+    "pages.process.view.administrativeInformation.referenceToOwnershipOfDataSet": {
+      "zh": "数据集拥有者",
+      "en": "Owner of data set",
+      "de": "Eigentümer des Datensatzes",
+      "fr": "Propriétaire du jeu de données"
+    },
+    "pages.process.view.administrativeInformation.RreferenceToPersonOrEntityGeneratingTheDataSet": {
+      "zh": "数据集生成者/建模者",
+      "en": "Data set generator / modeller",
+      "de": "Datensatzerstellung / Modellierung",
+      "fr": "Producteur / modélisateur du jeu de données"
+    },
     "pages.process.view.administrativeInformation.timeStamp": {
       "zh": "时间戳(最后保存)",
       "en": "Time stamp (last saved)",
       "de": "Zeitstempel (zuletzt gespeichert)",
       "fr": "Horodatage (dernier enregistrement)"
     },
+    "pages.process.view.exchange.exchangeDirection": {
+      "zh": "输入/输出方向",
+      "en": "Exchange direction",
+      "de": "Austauschrichtung",
+      "fr": "Sens de l’échange"
+    },
+    "pages.process.view.exchange.referenceToReferenceFlow": {
+      "zh": "基准流",
+      "en": "Reference flow(s)",
+      "de": "Referenzflüsse",
+      "fr": "Flux de référence"
+    },
     "pages.process.view.exchanges": {
       "zh": "输入/输出",
       "en": "Inputs and Outputs",
       "de": "Inputs und Outputs",
       "fr": "Intrants et extrants"
+    },
+    "pages.process.view.exchanges.uncertaintyDistributionType.calculated": {
+      "zh": "计算",
+      "en": "Calculated",
+      "de": "Berechnet",
+      "fr": "Calculé"
+    },
+    "pages.process.view.exchanges.uncertaintyDistributionType.estimated": {
+      "zh": "估算",
+      "en": "Estimated",
+      "de": "Geschätzt",
+      "fr": "Estimé"
+    },
+    "pages.process.view.exchanges.uncertaintyDistributionType.measured": {
+      "zh": "测量",
+      "en": "Measured",
+      "de": "Gemessen",
+      "fr": "Mesuré"
+    },
+    "pages.process.view.exchanges.uncertaintyDistributionType.missingImportant": {
+      "zh": "缺失重要数据",
+      "en": "Missing important",
+      "de": "Wichtig, aber fehlend",
+      "fr": "Donnée importante manquante"
+    },
+    "pages.process.view.exchanges.uncertaintyDistributionType.missingUnimportant": {
+      "zh": "缺失不重要数据",
+      "en": "Missing unimportant",
+      "de": "Unwichtig und fehlend",
+      "fr": "Donnée peu importante manquante"
+    },
+    "pages.process.view.exchanges.uncertaintyDistributionType.unknownDerivation": {
+      "zh": "推导方式未知",
+      "en": "Unknown derivation",
+      "de": "Unbekannte Herleitung",
+      "fr": "Mode d’obtention inconnu"
     },
     "pages.process.view.lciaresults": {
       "zh": "LCIA 结果",
@@ -987,6 +1155,12 @@
       "en": "Variable / parameter",
       "de": "Variable / Parameter",
       "fr": "Variable / paramètre"
+    },
+    "pages.process.view.processInformation.variableParameter.relativeStandardDeviation95In": {
+      "zh": "95% 相对标准偏差（%）",
+      "en": "Relative standard deviation (95%) in %",
+      "de": "Relative Standardabweichung (95 %) in %",
+      "fr": "Écart-type relatif (95 %) en %"
     },
     "pages.process.view.releases": {
       "zh": "Release",
@@ -1365,6 +1539,24 @@
       "en": "Platform Walkthrough",
       "de": "Plattform-Demo",
       "fr": "Démonstration de la plateforme"
+    },
+    "processExchange.maximumAmount": {
+      "zh": "最大量",
+      "en": "Maximum amount",
+      "de": "Höchstmenge",
+      "fr": "Quantité maximale"
+    },
+    "processExchange.minimumAmount": {
+      "zh": "最小量",
+      "en": "Minimum amount",
+      "de": "Mindestmenge",
+      "fr": "Quantité minimale"
+    },
+    "processExchange.uncertaintyDistributionType": {
+      "zh": "不确定性分布类型",
+      "en": "Uncertainty distribution type",
+      "de": "Art der Unsicherheitsverteilung",
+      "fr": "Type de distribution d’incertitude"
     },
     "teams.modal.noTeam.create": {
       "zh": "创建团队",

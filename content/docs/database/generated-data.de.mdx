@@ -10,9 +10,9 @@ In TianGong LCA können Begriffe wie „generierte Daten“ oder „Ergebnisdate
 | Artefaktebene | Auslöser und Erzeuger | Kerninhalt | Als reguläre Katalogzeile persistiert? | Hauptzweck und Grenze |
 | --- | --- | --- | --- | --- |
 | **Solver-Snapshot** | Bei Bedarf vom Worker vor einer Matrixlösung erstellt | Eingefrorene Technologie-, Biosphären- und Charakterisierungsmatrix, Verknüpfungsentscheidungen und Systemgrenzenrichtlinie | Nein (kurzlebiges Auftrags-/Snapshot-Artefakt, kein regulärer Katalogprozess) | Sichert eine konsistente eingefrorene Eingangsbasis und einen prüfbaren Matrix-Fingerabdruck |
-| **Modellspeicher-Ergebnisse** | Klick auf **Speichern**{/*ui:pages.button.save*/} auf der Modellierungsfläche | Ein primärer Ergebnisprozess nach der Einzel-Hauptergebnis-Richtlinie (zuzüglich historischer Nebenergebnisse) sowie interne allokierte Einheitsprozesse | Ja (im aktiven Arbeitsbereich mit eigener stabiler Kennung und Version gespeichert) | Einsicht in den Modellergebnissen oder explizite Referenzierung als vorgelagerter Hintergrundprozess |
-| **Calculation Bundle** | Klick durch Datenproduktmanager auf **Ergebnisdatensatz generieren**{/*ui:pages.dataProcessing.action.createBuild*/} in **Datenverarbeitung**{/*ui:menu.dataProcessing*/} | Privates paketbezogenes Lesemodell: vollständige LCI-Matrix, 25-Methoden-LCIA, Abdeckungsmatrix und Prüfmanifest | Nein (privates Lesemodell im Objektspeicher außerhalb der Prozessbearbeitungstabellen) | Basis für versionsgenaue Vorschau und SHA-256-geprüfte Parquet-, gzip-CSV- und JSON-Exporte |
-| **Materialisierte Datensätze & abgeleitete Ergebnisse** | Deterministische Materialisierung oder Transformation in der Release-Steuerung | Kanonische Einheitsprozesse `U(P)`, Ergebnisprozesse `R(P)` mit deterministischer UUIDv5, einstufige Modelle `M(P)` oder abgeleitete Ergebnisse mit erhaltener Elternabstammung | Lokal eingefroren; freigegebene Ergebnisprozesse werden in die isolierte Archivpartition geschrieben | Eingangsdaten für Release Candidates und autorisierte öffentliche Leseansichten |
+| **Modellspeicher-Ergebnisse** | Klick auf **Speichern**{/*ui:pages.button.save*/} auf der Modellierungsfläche | Ein primärer Ergebnisprozess nach der Einzel-Hauptergebnis-Richtlinie (zuzüglich historischer Nebenergebnisse) sowie interne allokierte Einheitsprozesse | Ja (im aktiven Arbeitsbereich mit eigener stabiler Kennung und Version gespeichert) | Einsicht in die Modellergebnisse oder explizite Referenzierung als vorgelagerter Hintergrundprozess |
+| **Calculation Bundle** | Datenproduktmanager führen in **Datenverarbeitung**{/*ui:menu.dataProcessing*/} zunächst **Datenvollständigkeit prüfen**{/*ui:pages.dataProcessing.action.checkCompleteness*/} für exakt dieselbe Auswahl erfolgreich aus (gültiges Zertifikat und vollständiger Scan) und klicken dann auf **Ergebnisdatensatz generieren**{/*ui:pages.dataProcessing.action.createBuild*/} | Privates paketbezogenes Lesemodell: vollständige LCI-Matrix, 25-Methoden-LCIA, Abdeckungsmatrix und Prüfmanifest | Nein (privates Lesemodell im Objektspeicher außerhalb der Prozessbearbeitungstabellen) | Basis für versionsgenaue Vorschau und SHA-256-geprüfte Parquet-, gzip-CSV- und JSON-Exporte |
+| **Materialisierte Datensätze & abgeleitete Ergebnisse** | Deterministische Materialisierung oder Transformation in der Release-Steuerung | Kanonische Einheitsprozesse `U(P)`, Ergebnisprozesse `R(P)` mit deterministischer UUIDv5, einstufige Modelle `M(P)` oder abgeleitete Ergebnisse mit erhaltener Elternabstammung | Nein (materialisierte Artefakte gehen zunächst in einen Release Candidate ein; nur autorisierte Ergebnisprozesse werden in die isolierte Archivpartition geschrieben) | Eingangsdaten für Release Candidates und autorisierte öffentliche Leseansichten |
 | **Unveränderliches Release-Archiv** | Kandidatenpaketierung, Freigabe, Veröffentlichung und Rückleseprüfung in der Release-Steuerung | Solides `.7z`-Archiv mit fixierter 7-Zip-Version (LZMA2, `256 MiB` Wörterbuch) sowie numerische HDF5-Dateien mit Rücklesebeleg über zwei Hash-Domänen | Nach Freigabe als aktive öffentliche Projektion und Download-Archiv bereitgestellt | Langfristig reproduzierbarer Download und öffentliche numerische Abfragen |
 
 ## Modellspeicher-Ergebnisse: Einzel-Hauptergebnis-Richtlinie und interne Abhängigkeiten
@@ -26,7 +26,7 @@ Wenn Sie unter **Meine Daten**{/*ui:menu.mydata*/} → **Lebenszyklusmodelle**{/
 
 ## Calculation Bundles und integritätsgeprüfte Downloads
 
-In **Datenverarbeitung**{/*ui:menu.dataProcessing*/} erzeugte Calculation Bundles dienen als private, paketbezogene Lesemodelle – der Browser berechnet niemals datenbankweite LCI- oder LCIA-Matrizen lokal neu:
+Vor dem Erstellen eines Calculation Bundles in **Datenverarbeitung**{/*ui:menu.dataProcessing*/} muss exakt dieselbe Auswahl zunächst **Datenvollständigkeit prüfen**{/*ui:pages.dataProcessing.action.checkCompleteness*/} mit gültigem Zertifikat und vollständigem Scan erfolgreich durchlaufen (die Einsatzbereitschaft des Bundles selbst hängt dagegen nicht vom Erzeugen von Exportdateien ab). Die erzeugten Calculation Bundles dienen als private, paketbezogene Lesemodelle – der Browser berechnet niemals datenbankweite LCI- oder LCIA-Matrizen lokal neu:
 
 1. **Versionsgenauer Abruf**: Das Öffnen eines Prozesses adressiert exakt Prozess-ID und Version, zeigt zuerst die 25 LCIA-Ergebnisse an und lädt die Sachbilanzzeilen seitenweise nach (unter Beibehaltung der vollständigen exakten Fluss-UUIDs in jeder Zeile sowie asynchroner Namensauflösung für sichtbare 25-Zeilen-Seiten zuzüglich Referenzfluss). Fehlt die angeforderte Version im Bundle, erfolgt niemals ein stillschweigender Rückfall auf eine andere Version oder einen anderen Prozess.
 2. **Optionale asynchrone Exportwarteschlange**: Die Einsatzbereitschaft eines Bundles ist unabhängig von Exportdateien. Erst ein expliziter Klick auf **Export erstellen**{/*ui:pages.dataProcessing.exports.generate*/} erzeugt Parquet-Dateien (Standard) oder begrenzte gzip-CSV-Teildateien (Obergrenze `250.000` Zeilen und `64 MiB` serialisiertes CSV je Datei, maximal 20 Teildatei-Links je Seite zuzüglich Exportmanifest).
@@ -68,7 +68,7 @@ Ein Hintergrundanbieter `Q` wird nur dann als `R(Q)` in `M(P)` eingebunden, wenn
 5. Der gelöste Bedarf ist ein endlicher Wert ungleich null;
 6. `R(Q)` liegt mit exakter UUID und Version im eingefrorenen Ergebniskatalog vor.
 
-Die Materialisierung rät Anbieter niemals anhand von Namensähnlichkeiten und verwirft unerklärliche Verbindungen niemals stillschweigend (unerklärliche Kanten blockieren die Erzeugung von `M(P)`). Wird ein Input auf mehrere Anbieter aufgeteilt, bleibt jede gelöste Einzelkante separat erhalten, statt Knoten zusammenzulegen.
+Die Materialisierung errät Anbieter niemals anhand von Namensähnlichkeiten und verwirft unerklärliche Verbindungen niemals stillschweigend (unerklärliche Kanten blockieren die Erzeugung von `M(P)`). Wird ein Input auf mehrere Anbieter aufgeteilt, bleibt jede gelöste Einzelkante separat erhalten, statt Knoten zusammenzulegen.
 
 ### Bewahrung der Referenzrichtung, stabile UUIDv5-Identität und Übernahme abgeleiteter Ergebnisse
 
@@ -89,6 +89,8 @@ Bei einer formellen Veröffentlichung gelangen reguläre Einheitsprozesse, Flüs
 
 ### Drei Vertrauensgrenzen strikt trennen
 
+Halten Sie bei Nutzung oder Zitierung generierter Artefakte und Release-Archive von TianGong drei grundlegend verschiedene Vertrauensnachweise auseinander:
+
 | Vertrauensebene | Ausgestellt von | Was sie beweist | Was sie nicht beweist |
 | --- | --- | --- | --- |
 | **Ebene 1: Maschinelle Byte- und Hash-Prüfung** | Worker, Release-Steuerung und Browser-Download-Prüfer | Unversehrte Bytes, übereinstimmende Prüfsummen, gültiges Schema und verifizierte Rücklesung | Beweist weder wissenschaftliche Korrektheit der Primärdaten noch verleiht sie Veröffentlichungsbefugnis |
@@ -100,8 +102,8 @@ Bei einer formellen Veröffentlichung gelangen reguläre Einheitsprozesse, Flüs
 | Bezeichner | Verständliche Bedeutung | Wo Nutzende ihm begegnen können |
 | --- | --- | --- |
 | `tiangong.calculation-bundle.v1/v2` | Schemaversionen privater, vom Worker erzeugter Calculation Bundles | Exportmanifest-JSON im Arbeitsbereich Datenverarbeitung |
-| `resolved-one-hop-aggregated-background.v1` | Einstufig aggregierte Hintergrundverknüpfungs-Strategie bei der Materialisierung von `M(P)` | Materialisierungsmanifeste und Entwurfsdokumente in `release-workflows` |
-| `materialize derived` | Materialisierungs-Eingangsbefehl zum Prüfen und Einfrieren transformierter abgeleiteter Ergebnisse | CLI-Dokumentation in `release-workflows` |
+| `resolved-one-hop-aggregated-background.v1` | Einstufig aggregierte Hintergrundverknüpfungs-Strategie bei der Materialisierung von `M(P)` | Release-Rückleseberichte und Materialisierungsmanifeste von Release Candidates |
+| `materialize derived` | Materialisierungs-Eingangsbefehl zum Prüfen und Einfrieren transformierter abgeleiteter Ergebnisse | CLI-Hilfeausgabe (`--help`) und Release-Hinweise |
 | `state_code` | Laufzeit-Partitionscode (`100` Offene Daten, `120` isolierte archivierte Ergebnisprozesse) | Datenbank-Veröffentlichungsverträge, CLI-Ausgaben und Rückleseprotokolle |
 | `canonicalContentHash` / `contentSha256` | Kanonischer JSON-Inhalts-Hash und gespeicherter UTF-8-Byte-Hash der Rückleseprüfung über zwei Hash-Domänen | Veröffentlichungs-Rückleseberichte und Kandidatenmanifeste |
 | `managerAttestation` | Datensatz zur Freigabeumfangs-Bestätigung durch Datenproduktmanager (trägt explizit `lineage: not_machine_verified`) | Veröffentlichungsfreigabe- und Audit-Belege |
