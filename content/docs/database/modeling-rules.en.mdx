@@ -1,0 +1,108 @@
+---
+title: "Data modeling rules"
+description: "Synthesizes TianGong LCA's TIDAS/EF process methodology baseline (G/A/E) topic coverage, four semantic distinctions consumers must preserve, PCR core rules, writing templates for three scientific text fields, and rules for boundaries, allocation, recycling, energy, carbon/water balances, and duplicate flows."
+---
+
+Schema validation only guarantees that a dataset has complete fields and valid syntax—it cannot guarantee that datasets authored by different teams share comparable system boundaries, allocation conventions, energy rules, or carbon accounting. Drawing on the EU Environmental Footprint (EF 3.1) process methodology baseline referenced in the TIDAS specification, core modules in the TianGong PCR Library, and platform calculation rules, this page summarizes TianGong LCA's modeling conventions and compliance boundaries.
+
+## Methodological baseline and authority hierarchy
+
+Modeling guidance in the TianGong ecosystem operates across four coordinated layers:
+
+1. **TIDAS public data structures and rules**: Maintained on the [TIDAS Specification Site](https://tidas.tiangong.earth/en/) to ensure consistent field semantics and eILCD exchange compatibility.
+2. **EF / ILCD process methodology baseline (G / A / E sources)**: TIDAS process methodology assets explicitly bind three public baseline documents. **G** is the EC JRC *Guide for EF compliant data sets v2.0* (2020, JRC120340); **A** is *Updates on Guide for EF compliant data sets … EF 3.1 reference package* (2022), which replaces G sections 2 and 5.2.15 and updates supporting sub-datasets; and **E** is *Modelling requirements on LCI models under the Environmental footprint via eILCD v2.1* (2020). These entries provide process-level guidance, and **passing TIDAS schema checks alone never establishes EF scientific compliance**.
+3. **Sector Product Category Rules (PCR)**: Canonical PCRs in the [TianGong PCR Library](https://pcr.tiangong.earth/en/) define sector-specific units of analysis, life cycle stages, cut-off thresholds, and minimum quality requirements. Any conflict between an applicable PCR and general guidance must be resolved explicitly rather than silently choosing the less restrictive rule.
+4. **Platform solver constraints**: The model canvas and backend solver enforce strict mathematical requirements on quantitative references, allocation vector closure, exact flow-version matching, and signed balance (see [Platform modeling and calculation conventions](/en/docs/database/modeling/)).
+
+## Topic coverage of the EF process methodology baseline (G / A / E)
+
+The table below summarizes the core EF and eILCD process-methodology topics covered in the TIDAS specification so dataset authors can trace each convention to its source baseline:
+
+| Topic area | Baseline sections | Core requirement and scope boundary |
+| --- | --- | --- |
+| **Reference package and nomenclature** | G 2; A 2 | Use the applicable EF 3.1 reference package elementary flows and nomenclature, keep package dependencies closed, and never alter official characterization factors |
+| **Update lineage and versioning** | G 3.1–3.6; G 7 | Follow A1/A2/B identity, predecessor, and version update rules (including the incorrect-upload exception); change logs, node stock, and transition communication remain external provider obligations |
+| **Level-1 decomposition and supporting sub-datasets** | G 4; G 5.4.1–5.4.2; A p. 5 | Central datasets carry full model diagrams and review; non-primary supporting sub-datasets carry restricted-use notices, inherit ownership/license, use special compliance declarations, and are exempt from separate review/DQR |
+| **Background data selection** | G 6.1 | Follow the EF/ILCD background-selection hierarchy (note: designated-supplier provisions in G 6.1 reflect historical tender context and do not assume current availability) |
+| **Agricultural processes** | G 6.2 | Apply conditional multi-year averaging for climate-sensitive crops and document agricultural allocation, field inputs, and emission models; check newer method/category provisions separately |
+| **Carbon modeling and offsets/time** | G 6.3 | Separate fossil, biogenic, and land-use-change (LULUC) carbon flows and record product carbon content; never subtract carbon offsets directly from physical inventory emissions |
+| **All 16 EF impact categories and LCIA results** | G 5.2.16; A intro | Cover all 16 EF impact categories (expanded into 25 sub-indicator static methods in TianGong) with consistent serialization and unmodified characterization factors |
+| **EF numeric Data Quality Rating (DQR)** | G 5.2.17; Table 2 | For secondary datasets, select the most relevant subprocesses and direct foreground elementary flows covering at least `80%` of the weighted single score, compute contribution-weighted Technological (TeR), Geographical (GR), Time-related (TiR), and Precision (P) ratings, and calculate `DQR = (TeR + GR + TiR + P) / 4`; **no individual criterion may exceed `3.0`** (not merely the overall mean), report to one decimal place, and set methodological appropriateness and completeness to Not applicable |
+| **Compliance declarations** | A 5.2.15 (replaces G 5.2.15) | Declare the five required compliance systems (applicable PEF/OEF method, ILCD entry-level, ISO 14040, ISO 14044, reference-package nomenclature) plus the applicable PEFCR as a sixth when relevant; mark Fully compliant only when substantiated—a nomenclature declaration alone never proves overall EF compliance |
+| **eILCD model interoperability rules** | E 2.1–2.5 | Restrict parameter locality, naming, and safe expressions; define stage connections, reference scaling, per-side flow uniqueness, and consistent cross-references between models and aggregated results |
+
+## Four semantic distinctions consumers must preserve
+
+Following the TIDAS specification process methodology guidance, both authors and downstream tools must keep four boundaries intact:
+
+1. **Flow identity and per-side duplicate rules**: Guide **G** prohibits duplicate product or waste flows on the same side while allowing documented duplicate elementary flows; Interface Paper **E** prohibits duplicates of any flow on either side inside its eILCD model-exchange scope. Two exchanges with different amounts or locations still reference the same flow, whereas one appearance on input and one on output is not a per-side duplicate. Neither source establishes a universal one-country-one-flow rule.
+2. **Dataset role cannot be mimicked by relabeling**: A non-primary supporting sub-dataset is exempt from separate DQR and review only because it carries restricted-use documentation within its parent central model. An arbitrary incomplete standalone dataset cannot obtain that exemption simply by changing a label.
+3. **Representation vs. scientific acceptance**: EF enforces three-part version numbers, whereas general TIDAS accepts two or three parts. EF's requirement for one agreed review report does not remove TIDAS support for multiple review records pointing to that same report. XML scientific notation is an export requirement rather than a new JSON numeric type. When a target qualitative enum cannot encode numeric DQR ratings, keep the original numbers in review documentation and disclose the representation gap instead of substituting a qualitative label and claiming equivalent compliance.
+4. **Cross-file obligations stay in their owning entities**: Model edges, reference/result process pairs, model parameters, product flow properties, source records, and node publishing procedures span separate entities and must not be forced into invented process fields.
+
+## System boundaries and cut-off rules
+
+Document inclusions and exclusions clearly under **Data cut-off and completeness principles**{/*ui:pages.process.view.modellingAndValidation.dataCutOffAndCompletenessPrinciples*/} and related metadata:
+
+- **State boundary scope explicitly**: Distinguish gate-to-gate (unit process), cradle-to-gate (upstream extraction through factory gate), and cradle-to-grave (including use and end-of-life). When a saved model leaves external product or waste exchanges open after internal cancellation, TianGong classifies it as a partly terminated system; full closure yields a complete LCI result.
+- **Cut-off principles**: Capture all known material, energy, and emission flows whenever feasible; never omit environmentally significant trace chemicals, catalysts, or toxic emissions merely due to data inconvenience. Where minor ancillaries or capital goods are cut off, document the cut-off criteria and approximate share while keeping mass, energy, and elemental balances explainable.
+- **Infrastructure and capital goods**: Follow the applicable PCR or study goal consistently when deciding whether plant construction, equipment manufacturing, and decommissioning are included, ensuring all compared alternatives apply the same boundary.
+
+## Multifunctionality and the allocation hierarchy
+
+When a unit process produces two or more co-products or combines waste treatment with material/energy recovery, follow the ISO 14044 and TianGong PCR hierarchy:
+
+1. **Subdivide the unit process first**: Split black-box plants into single-product sub-processes (such as separate distillation columns or packaging lines) wherever physical metering allows.
+2. **Consider system expansion or substitution next**: Where subdivision is infeasible and appropriate to the study goal (such as combined heat and power or recycled-material credits), apply system expansion or documented substitution while keeping attributional and consequential boundaries clear (see [TianGong LCA Knowledge Base](https://prism.tiangong.earth/en/docs/book/lca-database-landscape-and-history/)).
+3. **Allocate by physical causality**: When inputs or emissions follow clear mass, energy, stoichiometric, or elemental conservation (for example allocating carbon dioxide by carbon content or fuel by net calorific value), prefer physical allocation.
+4. **Allocate by economic value or other relationships**: Use market-value allocation only when physical relationships fail (such as precious-metal by-products alongside bulk slag or dissimilar chemical co-products), documenting price reference years and volatility.
+
+When entering allocation shares in TianGong, satisfy the solver closure rules:
+
+- Under standard target-based allocation, declared co-product shares on a given exchange must sum to `100%`; omitted co-products receive `0%` on that exchange; exchanges with no allocation declaration are attributed `100%` to the quantitative reference product.
+- Only exchanges designated as the **quantitative reference** can supply other processes automatically in background solving. To make a co-product auto-linkable across the database, publish a dedicated allocated unit process whose quantitative reference is that co-product, or link it explicitly inside a model.
+
+## Waste modeling and recycling (including CFF guidance)
+
+- **Signed waste-treatment balance**: Upstream waste generation is commonly recorded as a positive waste-flow output, while the waste-treatment process declares receiving and treating that waste (waste-flow input) as its quantitative reference. Because the backend solver checks opposite-sign balance using `direction × amount`, ensure waste-flow UUID, exact version, direction, and unit match across both processes.
+- **Recycling and secondary-material accounting**: Explicitly declare the end-of-life convention in modeling notes—such as cut-off (100:0, where recycled material carries collection, sorting, and reprocessing burdens only) or the EU Circular Footprint Formula (CFF, recording recycling rates, quality ratios, and allocation factors `A` and `B`). Never double-count or omit primary burdens and recycling credits without a declared formula.
+
+## Electricity, transport, and energy modeling
+
+- **Electricity supply**: Match the consumption mix of the actual country or provincial/regional grid, specifying voltage level (high, medium, low) and reference year. For verified direct green-power contracts or captive generation, connect the specific generator explicitly on the model canvas and document residual-grid double-counting safeguards in **Use advice for data set**{/*ui:pages.process.view.modellingAndValidation.useAdviceForDataSet*/}.
+- **Freight transport**: Express transport explicitly as distance (`km`) × mass (`t`) in `t·km`, recording transport mode (truck payload class and emission standard, electric vs. diesel rail, inland waterway, or ocean vessel) and empty-return assumptions rather than hiding freight inside feedstock mass.
+- **Fuel combustion and calorific consistency**: When fossil or biomass fuels are recorded by mass (`kg`) or volume (`m³`), verify net calorific value (LHV) so fuel intake, thermal output, and direct carbon dioxide emissions stay consistent with carbon and energy conservation.
+
+## Biogenic carbon, land use, and water balance
+
+Aligned with EF 3.1 and TianGong's 25 built-in LCIA methods, separate carbon and water exchanges accurately:
+
+- **Three distinct carbon flow categories**:
+  - **Fossil carbon**: Carbon dioxide or methane from coal, oil, natural gas, or carbonate calcination—use fossil elementary flows;
+  - **Biogenic carbon**: Carbon dioxide uptake by biomass growth and biogenic carbon dioxide or methane from combustion, fermentation, or decay—use biogenic elementary flows and verify carbon balance closure;
+  - **Land use and land use change (LULUC)**: Emissions from deforestation, land conversion, or peatland drainage—use dedicated LULUC elementary flows so climate sub-indicators map accurately.
+- **Carbon offsets and delayed emissions**: Never subtract carbon offsets from physical inventory emissions; disclose offsets only as separate supplementary information when required.
+- **Water balance**: Account consistently for water withdrawals (surface, groundwater, seawater) and discharges (returns to surface water, groundwater, ocean, air evaporation, or municipal wastewater treatment), distinguishing consumptive loss from return flows so that AWARE water-use characterization remains physically consistent.
+- **Multi-year averaging for agriculture**: For climate-sensitive crops, follow EF guidance using multi-year averages (typically three years) for yields and inputs, documenting crop rotation, fertilizer forms, and field-emission models for ammonia, nitrous oxide, and nitrate.
+
+## Writing guidelines for three scientific text fields
+
+Drawing on ILCD Format 1.1 documentation and informative bilingual guidance in the TIDAS specification (advisory guidance, not an additional schema gate), three frequently misused process text fields answer distinct questions:
+
+| Platform field | Question the text must answer | Recommended pattern and anti-patterns |
+| --- | --- | --- |
+| **Intended applications**{/*ui:pages.process.view.administrativeInformation.intendedApplications*/} | Why were these data collected/modeled, for which study or decision, and with what intended level of detail and quality ambition? | Follow **purpose/decision → target system and dataset role (direct use, foreground modeling, or background; comparative vs. non-comparative) → intended analytical detail and quality ambition**. Quality ambition states a goal; achieved quality still requires review evidence |
+| **Use advice for data set**{/*ui:pages.process.view.modellingAndValidation.useAdviceForDataSet*/} | Which methodological assumptions, boundary conditions, or limitations must dataset users account for? | State methodological limits, impact coverage limits, and documentation/review constraints; keep internal ticket IDs and pending-save/review handoff notes in task trackers rather than here, while retaining legitimate scientific identifiers, real review limits, or mandated supporting-dataset notices |
+| **Technical purpose of product or process**{/*ui:pages.process.view.processInformation.technologicalApplicability*/} | What real-world engineering uses does the represented product, service, or technology serve? | Describe practical industrial applications, operating envelopes, or material grades rather than workflow status or legal disclaimers |
+
+## Technical reference
+
+| Identifier | Plain meaning | Where a user can encounter it |
+| --- | --- | --- |
+| `ef.boundary-and-cutoff` / `ef.cff` | Boundary cut-off and Circular Footprint Formula methodology entries in TIDAS process YAML | Public `@tiangong-lca/tidas-spec` methodology assets and TIDAS Specification Site (tidas.tiangong.earth); validation traceability |
+| `ef.carbon-modelling` / `ef.water-balance` | Carbon sub-category modeling and water-balance entries in TIDAS process YAML | Public `@tiangong-lca/tidas-spec` methodology assets and TIDAS Specification Site (tidas.tiangong.earth) |
+| `ef.dqr` / `ef.compliance-declarations` | EF four-criterion numeric DQR and five/six-system compliance declaration entries | Public `@tiangong-lca/tidas-spec` methodology assets and TIDAS Specification Site (tidas.tiangong.earth) |
+| `common:intendedApplications` | ILCD/TIDAS field describing study purpose, decision context, and analytical detail | Exported TIDAS/ILCD JSON and XML |
+| `useAdviceForDataSet` | Process metadata field documenting methodological assumptions and limits | Process **Modelling and validation**{/*ui:pages.process.view.modellingAndValidation*/} tab and JSON export |
+| `technologicalApplicability` | Process metadata field describing real-world technical applicability | Process **Process information**{/*ui:pages.process.view.processInformation*/} tab and JSON export |
+| `module.core.allocation` | Core PCR library module identifier for allocation and co-product conventions | PCR documentation and CLI index |

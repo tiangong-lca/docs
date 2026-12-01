@@ -1,0 +1,114 @@
+---
+title: "Questions fréquentes sur la base de données et la méthodologie"
+description: "Répond à douze questions fréquentes sur la base de données TianGong LCA : absence de jeux de données de marché autonomes, pourquoi les coproduits ne fournissent pas automatiquement, systèmes partiellement terminés, état de Monte Carlo, facteurs ÉICV manquants, traçabilité des fournisseurs, bouton Approuver la revue désactivé, diagnostic Non évaluable, Données ouvertes et commerciales, citations, comptages en direct et certification."
+---
+
+Cette page répond à douze questions pratiques courantes lors de la recherche, de la modélisation, de la revue, du calcul et de la citation de données TianGong LCA. Chaque réponse reflète le comportement actuel de la plateforme et du solveur d’arrière-plan, et renvoie vers sa page thématique approfondie.
+
+## Pourquoi n’y a-t-il pas de jeux de données de marché de type ecoinvent dans les Données ouvertes ?
+
+Par conception, TianGong LCA ne précompile pas de jeux de données autonomes de processus de marché à l’échelle de la base.
+
+- Les fournisseurs reliés explicitement sur le canevas du modèle de cycle de vie sont agrégés directement le long de ces liaisons.
+- Les échanges ouverts de flux de produit ou de flux de déchets laissés à la frontière d’un processus ou d’un modèle sont reliés automatiquement lorsque le moteur d’arrière-plan construit un instantané du solveur, au moyen de **mix d’approvisionnement régionaux implicites** suivant l’ordre : version exacte du flux et signe opposé → ancre de région d’approvisionnement → échelle géographique à cinq niveaux → pondération par volume de production annuel au sein du niveau.
+
+Point essentiel : les mix d’approvisionnement régionaux implicites n’injectent pas automatiquement de distances de fret par défaut ni de pertes de stockage ou de distribution comme le font les activités de marché d’ecoinvent. Dès que le transport longue distance, les pertes de distribution ou des parts contractuelles fixes sont significatifs, ajoutez explicitement des processus de transport ou construisez un processus de mélange explicite dans votre modèle. Voir [Liaison d’approvisionnement et mécanisme de marché](/fr/docs/database/supply-markets/).
+
+## Pourquoi un coproduit ou sous-produit ne peut-il pas approvisionner automatiquement d’autres processus ?
+
+Lors de la construction d’un instantané du solveur en arrière-plan, chaque version complète de processus TIDAS correspond à une unique colonne de la matrice de la technosphère `A`, exposant uniquement son unique **échange de référence quantitative** comme port automatique d’approvisionnement (ou de traitement) :
+
+- Si la référence quantitative du processus A est « Méthanol raffiné » tandis qu’il mentionne « Vapeur industrielle » uniquement comme extrant coproduit non référent, le solveur **n’acceptera pas le processus A comme fournisseur automatique d’arrière-plan pour la vapeur industrielle** (si l’ensemble de la base ne comporte que ce type d’extrants non référents, les diagnostics d’arrière-plan consignent explicitement un rejet pour présence exclusive de coproduits non référents).
+- Pour qu’un coproduit puisse approvisionner automatiquement d’autres processus à l’échelle de la base publique, publiez une version de processus allouée dédiée dont la **référence quantitative** est ce coproduit, ou reliez-le explicitement sur le canevas de votre propre modèle de cycle de vie à partir d’un nœud multi-produits doté de déclarations d’allocation valides. Voir [Conventions de modélisation et de calcul](/fr/docs/database/modeling/) et [Liaison d’approvisionnement et mécanisme de marché](/fr/docs/database/supply-markets/).
+
+## Pourquoi le résultat enregistré de mon modèle de cycle de vie est-il classé comme « système partiellement terminé » ?
+
+Lorsque vous cliquez sur **Enregistrer**{/*ui:pages.button.save*/} pour matérialiser le processus de résultat principal d’un modèle, la plateforme annule les livraisons et consommations internes reliées explicitement sur le canevas. Si l’inventaire agrégé contient encore des **flux externes non nuls de produits ou de déchets non reliés** aux côtés de sa référence quantitative et des flux élémentaires (tels que de l’électricité de réseau achetée ou un traitement externe de déchets), le résultat principal enregistré reçoit le type **système partiellement terminé** ; ce n’est que lorsque tous les échanges de la technosphère à la frontière sont fermés qu’il devient un résultat d’ICV complet.
+
+La qualification de « système partiellement terminé » est une classification normale de frontière et non une erreur : les instantanés et paquets de calcul en aval relient toujours ses échanges encore ouverts selon la politique de frontière active (fermée, ouverte ou par coupure). Voir [Contenu et couverture](/fr/docs/database/content-coverage/) et [Conventions de modélisation et de calcul](/fr/docs/database/modeling/).
+
+## TianGong prend-il en charge l’analyse d’incertitude de Monte Carlo ?
+
+Il convient de distinguer le **stockage des données** du **calcul hébergé** :
+
+- **Le schéma de données prend en charge le stockage** : les échanges de processus, propriétés de flux et variables ou paramètres permettent d’enregistrer les types de distribution d’incertitude (log-normale, normale, triangulaire, uniforme, non définie), l’écart-type relatif à 95 %, les bornes minimale et maximale ainsi que les six statuts d’obtention des données (**Mesuré**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.measured*/}, **Calculé**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.calculated*/}, **Estimé**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.estimated*/}, **Mode d’obtention inconnu**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.unknownDerivation*/}, **Donnée importante manquante**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.missingImportant*/} et **Donnée peu importante manquante**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.missingUnimportant*/}).
+- **Les calculs hébergés sont actuellement des résolutions ponctuelles déterministes** : les enregistrements de modèles sur le web, l’ÉICV d’un processus isolé et les paquets de calcul complets construits dans Traitement des données résolvent tous à l’aide des quantités effectives déterministes et **n’exécutent ni échantillonnage de Monte Carlo à l’échelle de la base ni propagation de variance issue de la matrice pedigree** (une configuration expérimentale bornée d’incertitude d’étude présente dans le code du Worker n’est pas admise en exploitation comme tâche hébergée).
+
+Pour rendre compte de la robustesse aujourd’hui, réalisez une analyse de sensibilité par scénarios sur plusieurs versions de modèles ou exportez des paquets eILCD vers un logiciel de bureau tel qu’openLCA pour effectuer un échantillonnage de Monte Carlo. Voir [Incertitude](/fr/docs/database/uncertainty/).
+
+## Pourquoi une émission n’apparaît-elle pas dans mon score ÉICV ? Les facteurs manquants sont-ils traités comme zéro ?
+
+Un flux élémentaire dépourvu de facteur de caractérisation correspondant **n’est jamais silencieusement traité comme un impact nul (`0`)** ; il est consigné comme écart de couverture dans les preuves de calcul. Parallèlement, il ne peut évidemment pas contribuer numériquement à la somme de la catégorie d’impact.
+
+Quatre causes courantes expliquent qu’un flux élémentaire ne trouve aucun facteur :
+
+1. Créer un flux élémentaire personnalisé de même nom dans **Mes données**{/*ui:menu.mydata*/} au lieu de réutiliser le flux élémentaire standard EF/TIDAS issu de **Données ouvertes**{/*ui:menu.tgdata*/} ;
+2. Référencer un numéro de version de flux qui ne correspond pas à la version exacte indexée dans le paquet statique intégré de méthodes (`1.2.4`) ;
+3. Enregistrer la mauvaise direction d’échange (par exemple déclarer une extraction de ressource en extrant ou une émission de polluant en intrant) ;
+4. La substance se situe réellement hors de la couverture en facteurs des 25 méthodes EF 3.1.
+
+Notez également que la vue web des résultats de processus n’affiche pas de bandeau de couverture incomplète intégré à l’écran ; inspectez le fichier JSON des preuves de calcul exporté pour obtenir la liste complète des flux non caractérisés. Voir [Mise en œuvre des méthodes ÉICV](/fr/docs/database/lcia-methods/) et [Correspondance des flux élémentaires et des facteurs](/fr/docs/database/flow-mapping/).
+
+## Comment savoir pourquoi la liaison automatique d’approvisionnement a choisi un fournisseur amont précis ?
+
+Les mix d’approvisionnement régionaux implicites filtrent de façon déterministe en trois temps. D’abord, les candidats doivent appartenir au périmètre de calcul actif (**Données ouvertes**{/*ui:menu.tgdata*/} uniquement pour les calculs publics) et posséder un **échange de référence quantitative** correspondant à la version exacte du flux et au signe opposé. Ensuite, la localisation d’échange (ou, par repli, celle du processus) parcourt l’échelle géographique à cinq niveaux (infranational → pays → région supranationale → monde → autres) et verrouille le premier niveau non vide. Enfin, les candidats de ce niveau sont pondérés par leur volume de production annuel, avec un poids de repli fixe de `1,0` lorsque la valeur manque ou est invalide.
+
+Contrairement aux descriptions plus anciennes, **la stratégie par défaut actuelle ne donne plus la priorité aux candidats du même modèle avant l’échelle géographique**. Les parts d’approvisionnement par arête, les niveaux retenus et les compteurs de repli sont consignés dans les artefacts d’instantané et de diagnostics de décision du Worker en arrière-plan, et ne sont pas actuellement affichés sous forme de panneau interactif dans l’interface web. Pour verrouiller un fournisseur amont précis, reliez-le explicitement sur le canevas du modèle de cycle de vie. Voir [Liaison d’approvisionnement et mécanisme de marché](/fr/docs/database/supply-markets/).
+
+## Pourquoi le bouton « Approuver la revue » est-il désactivé pour un administrateur de revue ?
+
+Dans **Gestion des revues**{/*ui:menu.review*/}, l’action finale **Approuver la revue**{/*ui:pages.review.ReviewProcessDetail.assigned.save*/} impose deux conditions préalables obligatoires (ainsi qu’une vérification technique de disponibilité) et reste désactivée si l’un de ces contrôles échoue :
+
+1. **Aucun relecteur assigné** : au moins un relecteur doit être assigné avant l’approbation finale ;
+2. **Aucun avis d’approbation d’un relecteur actuellement assigné** : au moins un relecteur actuellement assigné doit avoir soumis un avis d’approbation (si tous les relecteurs ont rejeté ou si aucun n’a encore approuvé, l’approbation reste désactivée ; inversement, dès qu’au moins un relecteur actuellement assigné a approuvé, les avis en attente ou de rejet d’autres relecteurs **ne désactivent pas** l’approbation finale) ;
+3. **Impossible de vérifier l’état des avis (vérification technique)** : si le frontal ne parvient temporairement pas à charger le décompte des avis des relecteurs, le bouton reste désactivé jusqu’à l’actualisation de la page et une nouvelle tentative.
+
+En outre, les relecteurs accédant à Gestion des revues pour la première fois doivent compléter et publier une fiche Contact publique valide sous **Profil d'évaluateur**{/*ui:pages.review.tabs.reviewerProfile*/} avant le déverrouillage de leurs onglets de tâches. Voir [Production des données et pipeline de publication](/fr/docs/database/production/).
+
+## Que signifie « Non évaluable » dans le diagnostic qualité des revues en attente ? Cela bloque-t-il la revue ?
+
+Dans **Diagnostic qualité des revues en attente**{/*ui:pages.review.qualityDiagnostic.title*/}, le résultat global **Non évaluable**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/} signifie que **la tâche de diagnostic s’est terminée normalement, mais que des données manquantes ou invalides ou des dépendances rompues ont empêché la construction complète de la matrice technosphérique conjointe**, de sorte que la section **Stabilité numérique**{/*ui:pages.review.qualityDiagnostic.section.numericalStability*/} ne s’est pas exécutée.
+
+Maintenez deux limites bien distinctes :
+
+- **Non évaluable**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/} est un résultat lié aux données issu d’une exécution achevée, tandis que **Échec**{/*ui:pages.review.qualityDiagnostic.status.failed*/} indique un incident d’exécution du Worker (démarrage, expiration de délai, signal ou erreur de transport).
+- **Ni l’un ni l’autre ne bloque ni ne modifie un état de revue** : le diagnostic porte de manière fixe la mention **À titre informatif**{/*ui:pages.review.qualityDiagnostic.informationalOnly*/} et ne désactive jamais l’assignation, l’approbation ni le rejet. Les administrateurs de revue examinent les constats sous **Complétude des données**{/*ui:pages.review.qualityDiagnostic.section.completeness*/} pour décider s’il convient de renvoyer les soumissions défectueuses en révision. Voir [Qualité des données et revue](/fr/docs/database/data-quality/).
+
+## En quoi les Données commerciales diffèrent-elles des Données ouvertes, et pourquoi ne peut-on pas les glisser dans un modèle ?
+
+- **Données ouvertes**{/*ui:menu.tgdata*/} contient des jeux de données publics complets approuvés par la revue multi-rôles de la plateforme ; les utilisateurs peuvent les rechercher, consulter l’intégralité de leurs inventaires, les relier dans des modèles, exporter leur JSON et s’appuyer sur eux dans la résolution publique d’arrière-plan.
+- **Données commerciales**{/*ui:menu.codata*/} expose uniquement des résumés de périmètre, des métadonnées et les coordonnées des éditeurs pour des bases tierces sous licence (telles que HiQLCD). **La plateforme n’héberge pas leurs inventaires complets d’intrants et d’extrants** ; ils ne peuvent donc ni être glissés dans un modèle ni être reliés automatiquement par le solveur. Pour acquérir la licence de jeux de données commerciaux complets, contactez directement le fournisseur concerné au moyen des informations figurant sur la fiche (voir [Sources et fournisseurs](/fr/docs/database/sources-providers/) et [Accès aux bases commerciales](/fr/docs/faq/commercial-database/)).
+
+## Comment citer les données TianGong dans un article ou un rapport d’empreinte carbone ? Les jeux de données individuels ont-ils un DOI ?
+
+TianGong n’attribue **pas** actuellement de DOI externes de façon automatique aux processus ou flux individuels ; chaque fiche exportée porte un URI permanent du jeu de données de style LCDN.
+
+Une citation reproductible doit comporter au moins quatre éléments : l’auteur ou l’organisation, le nom du jeu de données (avec la localisation et l’année de référence), l’identifiant exact **`<UUID>@<version>`**, ainsi que l’URL d’accès et la date de consultation (et, lorsque des impacts calculés sont rapportés, la version `1.2.4` du paquet statique de méthodes ÉICV et le profil par défaut non régionalisé). Si un jeu de données a été compilé à partir d’un article ou d’un rapport publié, citez également cette source bibliographique originale. Des modèles académiques et BibTeX prêts à copier figurent dans [Licences et citation](/fr/docs/database/licensing-citation/).
+
+## Pourquoi la documentation n’indique-t-elle pas les effectifs exacts en direct de processus et de flux ? Où consulter les totaux actuels ?
+
+Ce site de documentation étant généré statiquement sans interroger la base de données de production, des totaux inscrits en dur deviendraient immédiatement obsolètes à mesure que de nouveaux jeux de données revus sont publiés.
+
+- Pour consulter les totaux du catalogue en direct (dédupliqués par UUID de jeu de données afin de ne pas compter deux fois les révisions historiques) ainsi que la disponibilité des inventaires et résultats ÉICV fiche par fiche sans connexion, consultez le [Catalogue public TianGong LCA](https://www.tiangong.earth/fr/lca-database).
+- Des ventilations statistiques statiques par publication selon le secteur, la géographie et l’année de référence seront publiées sous forme d’instantanés versionnés lors de la sortie officielle de la base de données. Voir [Contenu et couverture](/fr/docs/database/content-coverage/).
+
+## Réussir la vérification des données et la revue sur la plateforme équivaut-il à une certification ISO 14044 ou EF de l’UE ?
+
+**Non.** TianGong maintient quatre états strictement distincts :
+
+1. Réussir **Vérifier les données**{/*ui:pages.button.check*/} confirme uniquement la conformité structurelle et de champ au schéma TIDAS ;
+2. Réussir le passage de **Gestion des revues**{/*ui:menu.review*/} vers **Données ouvertes**{/*ui:menu.tgdata*/} confirme l’achèvement de la revue multi-rôles de la plateforme et des contrôles de traçabilité de base, mais ne garantit pas que l’année, la géographie ou la technologie du jeu de données conviennent à l’objectif particulier de votre étude ;
+3. La vérification par relecture d’empreintes du pipeline de publication et les attestations de périmètre des gestionnaires de produits de données vérifient l’intégrité binaire des archives et le périmètre opérationnel de publication ;
+4. La certification de conformité scientifique pour des affirmations comparatives publiques, des déclarations EPD ou des publications PEF de l’UE doit toujours être menée de manière indépendante par une tierce partie qualifiée conformément à la norme ou aux PCR applicables. Voir [Qualité des données et revue](/fr/docs/database/data-quality/) et [Données générées et artefacts de publication](/fr/docs/database/generated-data/).
+
+## Référence technique
+
+| Identifiant | Signification simple | Où l’utilisateur peut le rencontrer |
+| --- | --- | --- |
+| `split_by_process_volume` | Stratégie par défaut d’arrière-plan pour le mix d’approvisionnement régional implicite | Configuration d’instantané du Worker et exports de diagnostics de décision |
+| `rejected_non_reference_only` | Code de diagnostic d’arrière-plan lorsque seuls des extrants coproduits non référents existent sans fournisseur de référence quantitative | Diagnostics de liaison d’approvisionnement du Worker et rapports de préparation |
+| `Partly terminated system` | Type du processus de résultat principal lorsque des échanges externes non reliés de la technosphère subsistent après l’enregistrement d’un modèle | JSON TIDAS/ILCD exporté et métadonnées du modèle |
+| `review.quality_diagnostic` | Tâche Worker manuelle et non bloquante du diagnostic qualité conjoint des revues en attente | Journaux de tâches d’arrière-plan et contrat du Worker |
+| `lcia.static_cache_bundle.v1` | Identifiant du paquet statique de 25 méthodes ÉICV (version `1.2.4`) | JSON des preuves de calcul et déclarations de citation |
+| `state_code` | Code autoritaire de partition d’exécution en base (`100` Données ouvertes, `200` métadonnées commerciales, `120` résultats archivés isolés) | Requêtes CLI et contrats d’API d’arrière-plan |
+| `common:permanentDataSetURI` | URI permanent de jeu de données généré par type d’entité (distinct d’un DOI externe) | JSON et XML TIDAS/ILCD exportés |

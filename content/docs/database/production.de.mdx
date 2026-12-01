@@ -1,138 +1,114 @@
 ---
 title: "Datenproduktion & Release-Pipeline"
-description: "Durchgängiger Leitfaden von der Datenerhebung über Web-/CLI-/Foundry-Erstellung, Data Check und mehrstufige Datenprüfung (0→20→100) bis zum Datenverarbeitungs-Arbeitsbereich (data_product_manager) und deterministischen Release-Workflows."
+description: "Erläutert die durchgängige Produktionspipeline von TianGong LCA – von der Primärdatenerhebung, vier Erstellungswegen, Datenvalidierung und mehrstufigen Prüfregeln über Vollständigkeitszustände und Exporte bei Bedarf im Arbeitsbereich Datenverarbeitung bis zu unveränderlichen Release Candidates und unabhängiger Rückleseprüfung."
 ---
 
-Viele Anwender wissen, wie man im Web-Editor einen einzelnen Unit-Prozess anlegt — unklar bleibt jedoch oft, **welche Qualitäts- und Freigabestufen ein Entwurf durchlaufen muss, bis er in den Offenen Daten erscheint, veröffentlichte LCIA-Ergebnismengen speist oder Teil eines formellen Datenbank-Releases wird.**
+Der Weg eines Ökobilanzdatensatzes aus Primärliteratur oder Werksaufzeichnungen in die Offenen Daten von TianGong LCA, weiter in Backend-Calculation-Bundles und schließlich in ein autorisiertes öffentliches Release erfordert klare Phasengrenzen und eine strikte Rollentrennung. Diese Seite dokumentiert die siebenstufige Produktionspipeline, die vier Erstellungs- und Importwege, die Registerkarten und Genehmigungsvoraussetzungen der mehrstufigen Prüfung, die Vollständigkeitszustände und Exportgrenzen im Arbeitsbereich Datenverarbeitung sowie die Candidate- und Rückleseregeln der Release-Steuerungsebene.
 
-Diese Seite bildet den gesamten Produktions-, Prüf-, Verarbeitungs- und Veröffentlichungsprozess von TianGong LCA ab und grenzt alle Werkzeuge und Rollen eindeutig gegeneinander ab.
+## Siebenstufige End-to-End-Produktionspipeline
 
-> **Auf einen Blick**
->
-> - **Vier klar getrennte Qualitätsstufen**: (1) Persönliche Erstellung & Selbstprüfung (`state_code = 0`) → (2) Rollengetrennte Fachprüfung (`state_code = 20 → 100`) → (3) Ergebnisberechnung und Vorschau durch `data_product_manager` im Arbeitsbereich **Datenverarbeitung** → (4) Deterministische Offline-**Release-Workflows** zur Materialisierung von Ergebnisprozessen (`state_code = 120`), unveränderlichen Release Candidates und unabhängiger Rückleseprüfung.
-> - **Speichern ≠ Prüfen ≠ Freigeben**: Das Speichern eines Modells oder eine Rechenvorschau bleibt im persönlichen Bereich; öffentlich sichtbar werden Datensätze erst nach bestandener Prüfung oder kontrollierter Veröffentlichung.
-> - **Rollen sind getrennte Berechtigungsdimensionen**: Team-Admin, `review-admin`, `data_product_manager` und System-Admin sind unabhängig voneinander — keine Rolle schließt die andere automatisch ein.
+TianGong trennt die individuelle Erstellung, die öffentliche Prüfungsaufnahme sowie die katalogweite Stapelberechnung und Veröffentlichung in sieben aufeinanderfolgende Phasen. Das Bestehen einer früheren Phase ersetzt niemals eine spätere Freigabe oder Verifikation.
 
-## 1. Siebenstufige Gesamtpipeline
-
-Jeder Datensatz im TianGong-Ökosystem durchläuft diesen standardisierten Weg:
-
-```text
-Stufe 1: Datenerhebung & Vereinheitlichung (Literatur / Messdaten / PCR-Regeln / Standardeinheiten)
-   ↓
-Stufe 2: Datenerstellung & Import (Web „Meine Daten“ / tidas-CLI / tiangong-lca-CLI / Data Foundry)
-   ↓
-Stufe 3: Schemaprüfung & Selbsttest (Web Data Check / lokales tidas validate; Entwurf state_code = 0)
-   ↓
-Stufe 4: Mehrstufige Datenprüfung (0 -> 20 -> Zuweisung durch review-admin -> Prüfung durch review-member -> Offene Daten 100)
-   ↓
-Stufe 5: Arbeitsbereich Datenverarbeitung (data_product_manager: Vollständigkeitsprüfung -> Berechnungspaket -> Vorschau/Export -> LCIA-Freigabe)
-   ↓
-Stufe 6: Deterministisches Datenbank-Release (release-workflows: Berechnung -> Materialisierung -> unveränderlicher Candidate -> Genehmigung -> Rückleseprüfung)
-   ↓
-Stufe 7: Verteilung über alle Kanäle (Offene Daten / Öffentlicher Katalog / LCDN-ILCD-Knoten / Release-Archive)
-```
-
-## 2. Den passenden Erstellungs- und Importweg wählen
-
-Wählen Sie das offizielle Werkzeug passend zum Umfang Ihres Datenprojekts (Grundsätze zur Quellenarbeit siehe [Hinweise zur Datensammlung](/de/docs/data-collection/data-collection-instructions/), branchenspezifische Grenzen unter [TianGong-PCR-Dokumentation (Englisch)](https://pcr.tiangong.earth/en/)):
-
-| Erstellungsweg | Typischer Einsatz | Eingebaute Fähigkeiten & Prüfungen | Dokumentation |
+| Phase | Verantwortliche Rolle oder System | Zentrale Eingaben und Schritte | Ergebnis und Zustandsgrenze |
 | --- | --- | --- | --- |
-| **Web-Arbeitsbereich** | Einzelne oder kleine Gruppen von Unit-Prozessen, Flüssen, Quellen, Kontakten und Lebenszyklusmodellen | Formulare, Modell-Arbeitsfläche, direkter **Data Check**, Teamfreigabe oder Einreichung zur Prüfung sowie ZIP-Import/-Export | [Meine Daten erstellen](/de/docs/user-guide/create-my-data/), [TIDAS-ZIP-Workflows](/de/docs/user-guide/tidas-zip-workflows/) |
-| **Lokale `tidas`-CLI** | Formatkonvertierung externer Ökobilanzdaten und Offline-Validierung | Konvertiert ILCD/eILCD, EcoSpold 1/2, openLCA JSON-LD/XLSX und SimaPro CSV in TIDAS-JSON und führt deterministische Schema- und Referenzprüfungen aus (Exit-Code `0` erforderlich) | [`tidas`-CLI-Leitfaden](/de/docs/integration/tidas/) |
-| **`tiangong-lca`-CLI** | Skriptgesteuerte Abfragen, Kuratierungswarteschlangen und kontrollierte Schreibvorgänge | OAuth-Identitätsbelege, `curation-queue`-Stapelverarbeitung, kontrolliertes Schreiben, Wartung und Rückleseprüfung nach dem Schreiben | [CLI-Benutzerhandbuch](/de/docs/integration/cli/) |
-| **TianGong Data Foundry** | Komplette Bibliotheksmigrationen (z. B. BAFU, USLCI, worldsteel) oder serienmäßige Literaturaufbereitung | Zwei strukturierte Spuren: (1) **external-dataset-curated-import** (prozessbezogene Abhängigkeitspakete); (2) **source-evidence-dataset-development** (Extraktion rückverfolgbarer TIDAS-Datensätze aus PDFs, Tabellen und Fachartikeln). Vor jedem Remote-Schreibvorgang greifen Offline-Gates für Schema, QA, Kuratierung, Bereinigung, Dry-Run, Referenzabschluss und Nachprüfung | Siehe Hinweis unten |
+| **Datenerhebung und Vorbereitung** | Datensatzautorinnen und -autoren | Prozessparameter, Energie- und Stoffflüsse, Emissionsmessungen und Literaturquellen gemäß den [Hinweisen zur Datensammlung](/de/docs/data-collection/data-collection-instructions/) und anwendbaren PCR erfassen; bestehende Flüsse und Einheitengruppen abgleichen | Rückverfolgbare Primärdokumentation und Liste der Quellenanhänge |
+| **Strukturierte Erstellung und Übernahme** | Autorinnen und Autoren (Web-Oberfläche, CLI, TIDAS-ZIP oder Data Foundry) | Einheitsprozesse, Flüsse, Quellen, Kontakte und Lebenszyklusmodelle unter **Meine Daten**{/*ui:menu.mydata*/} anlegen oder importieren | Persönliche Entwurfsdatensätze, nur für Eigentümerinnen und Eigentümer sichtbar; vom öffentlichen Hintergrundpool ausgeschlossen |
+| **Strukturvalidierung und Selbstkontrolle** | Autorinnen und Autoren (**Daten prüfen**{/*ui:pages.button.check*/} oder lokale `tidas`-CLI) | TIDAS-JSON-Schema, Pflichtfelder, exakte Referenz-IDs und -Versionen, Klassifikationen, Allokationsabschluss sowie Zeichenlängenbegrenzungen prüfen | Feldbezogene Korrekturliste; bestandene Syntaxprüfungen belegen keine wissenschaftliche Konformität |
+| **Teamzusammenarbeit und mehrstufige Datenprüfung** | Autorinnen und Autoren, Prüfungsadministration und Prüfende | Über **Zur Prüfung einreichen**{/*ui:pages.button.review*/} in die **Prüfverwaltung**{/*ui:menu.review*/} übergeben; die Prüfungsadministration weist Aufgaben zu und kann manuell die **Qualitätsdiagnose für ausstehende Prüfungen**{/*ui:pages.review.qualityDiagnostic.title*/} ausführen; Prüfende bewerten und reichen Stellungnahmen ein | Genehmigte Datensätze gelangen in den **Open-Data-Katalog**{/*ui:menu.tgdata*/}; abgelehnte Datensätze kehren mit **Ablehnungsgründe**{/*ui:pages.review.rejection.drawer.title*/} in die Entwürfe zurück |
+| **Calculation-Bundle-Erstellung und Vollständigkeitsprüfung** | Konto mit der Rolle Datenproduktmanager (**Datenverarbeitung**{/*ui:menu.dataProcessing*/}) | Mit **Datenvollständigkeit prüfen**{/*ui:pages.dataProcessing.action.checkCompleteness*/} den Umfangsabschluss prüfen, über **Ergebnisdatensatz generieren**{/*ui:pages.dataProcessing.action.createBuild*/} alle offenen Prozesse lösen und Ergebnisse über **Ergebnisdatensatz in Vorschau anzeigen**{/*ui:pages.dataProcessing.action.previewPackage*/} kontrollieren | Privates Calculation Bundle mit vollständiger Sachbilanz, 25-Methoden-LCIA, Abdeckungs- und Prüfnachweisen |
+| **Ergebnismaterialisierung und Release-Candidate-Paketierung** | Release-Steuerungsebene | Deterministische Datensätze aus einem verifizierten Bundle materialisieren (stabile UUIDv5-Ergebnisprozesse, Ein-Sprung-Modelle oder abgeleitete Ergebnisse), mit festgelegten 7-Zip- und HDF5-Werkzeugen paketieren und entpackte Bytes rücklesen | Unveränderlicher Release Candidate (solides `.7z` + HDF5), ausdrücklich als nicht zur Veröffentlichung autorisiert markiert |
+| **Autorisierte Veröffentlichung und unabhängige Rückleseprüfung** | Autorisierte Release-Betreibende und Datenproduktmanager | Umfangsbestätigung unterzeichnen, kontrollierten Veröffentlichungsplan ausführen, archivierte Ergebnisse in die isolierte Release-Partition schreiben und unabhängige Rückleseprüfung der Inhalts- und Byte-Prüfsummen durchführen | Live veröffentlichtes Release und unabhängiger Rücklesenachweis |
 
-> **Grundsatz gegen Daten-Erfindung in Data Foundry**: Fehlt in den Quelldaten ein Pflichtfeld — etwa das Jahresliefer- oder Jahresproduktionsvolumen (`annualSupplyOrProductionVolume`) —, erfindet Foundry niemals einen Ersatzwert aus dem Referenzfluss oder einer Standardeinheit. Die Bereinigung dokumentiert stattdessen eine ausdrückliche Nachweislücke für die nachfolgende Prüfung oder Korrektur.
+## Den passenden Erstellungs- und Importweg wählen
 
-## 3. Selbstprüfung vor Einreichung & mehrstufige Datenprüfung (`0 → 20 → 100`)
+Alle vier unterstützten Erstellungswege erzeugen Datensätze, die demselben TIDAS-Schema und denselben mehrstufigen Prüfregeln unterliegen:
 
-Unabhängig vom Erstellungsweg gelangen Datensätze erst nach bestandener Fachprüfung in die **Offenen Daten** (Details zur Oberfläche unter [Datenprüfung](/de/docs/user-guide/data-review/)):
+| Erstellungsweg | Geeignet für | Typischer Einstieg | Zentrale Stärken und Hinweise |
+| --- | --- | --- | --- |
+| **Formulare in der Web-Oberfläche** | Einzelne oder kleinere Prozessgruppen, Einarbeitung, sorgfältige manuelle Prüfung | Unter **Meine Daten**{/*ui:menu.mydata*/} anmelden und [Meine Daten erstellen](/de/docs/user-guide/create-my-data/) folgen | Direkte Feldvalidierung und interaktive Referenzauswahl; geeignet für detaillierte manuelle Modellierung |
+| **TIDAS-ZIP- / eILCD-Massenimport** | Migration bestehender ILCD-/TIDAS-Pakete oder Import von Exporten aus Werkzeugen wie openLCA | Web-[TIDAS-ZIP-Workflows](/de/docs/user-guide/tidas-zip-workflows/) oder [TIDAS-Paketimport-API](/de/docs/openapi/tidas-package-import/) | Bewahrt objektübergreifende Referenzen und historische Versionen; Vorabprüfung lokal über [Lokale tidas-Werkzeuge](/de/docs/integration/tidas/) empfohlen |
+| **CLI-Stapelworkflows** | Skriptgestützte Abfragen, Massenvalidierung, automatisierte Pipelines und Vorabprüfungen vor Releases | Offizieller [@tiangong-lca/cli-Leitfaden](/de/docs/integration/cli/) | Standard-Browser-OAuth oder explizite Headless-Zugangsdaten für reproduzierbare CI/CD-Automatisierung |
+| **KI-gestützte Erstellung (Data Foundry)** | Umfangreiche Literaturauswertung, PCR-gestützte Entwürfe von Einheitsprozessen, Validierungsreparatur und Prüfvorbereitung | [Verwaltete Data-Foundry-Workflows](/de/docs/integration/skills/foundry/) | An veröffentlichte Werkzeugketten und PCR-Regeln gebunden; Ergebnisse erfordern weiterhin vollständige Validierung und menschliche Fachprüfung |
 
-### 1. Vier Prüfungen vor dem Einreichen
+## Mehrstufiger Prüfworkflow, Registerkarten und Genehmigungsvoraussetzungen
 
-1. **Standard-Referenzobjekte wiederverwenden**: Nutzen Sie möglichst die Standard-Flusseigenschaften, Einheitengruppen und Elementarflüsse der Plattform, damit Verknüpfungen und LCIA-Faktoren sauber greifen.
-2. **Quelle, Kontakt und Lizenz vervollständigen**: Hinterlegen Sie nachvollziehbare Literatur- oder Messquellen und prüfen Sie Rechteinhaber, Urheberrecht und `licenseType` unter `publicationAndOwnership` (siehe [Versionen, Lizenzen & Zitierung](/de/docs/database/versions-citation/)).
-3. **`Data Check` bis auf null Blocker ausführen**: Prüfen Sie Pflichtfelder, Referenzintegrität und [TIDAS](https://tidas.tiangong.earth/de/)-Konformität direkt in **Meine Daten**.
-4. **Auf `Submit for review` klicken**: Prozesseinreichungen starten die Prüfung unmittelbar. Treten Blocker auf, zeigt die Oberfläche sie sofort an; nach Korrektur und erneutem Speichern können Sie direkt neu einreichen, ohne im Aufgabenzentrum auf eine separate numerische Stabilitätsprüfung warten zu müssen.
+Die Aufnahme eines Entwurfs in den **Open-Data-Katalog**{/*ui:menu.tgdata*/} erzwingt in der **Prüfverwaltung**{/*ui:menu.review*/} eine klare Rollentrennung mit rollenspezifischen Registerkarten und nachvollziehbaren Genehmigungsvoraussetzungen:
 
-### 2. Ablauf der rollengetrennten Prüfung
+### Registerkartenstruktur für Prüfungsadministration und Prüfende
 
-Mit der Einreichung wechselt der Datensatz von Entwurf (`state_code = 0`) auf **In Prüfung (`state_code = 20`)** und wird gegen Bearbeitung gesperrt:
-
-- **Prüfadministrator (`review-admin`)**: Arbeitet über das Profilmenü → **Prüfverwaltung** in den Reitern *Nicht zugewiesen*, *Zugewiesen*, *Abgelehnt* und *Mitglieder*; weist Prüfer zu (auch parallel), setzt Fristen, verfolgt den **Review Progress** und trifft die abschließende Freigabe- oder Ablehnungsentscheidung.
-- **Prüfmitglied (`review-member`)**: Prüft zugewiesene Prozessformulare oder Modellgrafiken unter *Ausstehend*, speichert Zwischenstände mit **Temporary Save** und übermittelt die verbindliche Stellungnahme mit **Save**.
-- **Ergebnis**: Bei Freigabe erscheint der Datensatz schreibgeschützt in den **Offenen Daten (`state_code = 100`)** sowie im [öffentlichen Datenkatalog](https://www.tiangong.earth/de/lca-database); bei Ablehnung kehrt er zur Überarbeitung in **Meine Daten** zurück.
-
-## 4. Arbeitsbereich Datenverarbeitung (`data_product_manager`)
-
-Die reguläre Datenprüfung veröffentlicht Unit-Prozesse und Modelle. Damit alle Nutzer auf den Detailseiten der Offenen Daten einheitlich berechnete LCIA-Ergebnismengen und überprüfbare Release-Artefakte vorfinden, steht Konten mit der Rolle `data_product_manager` der eigene Arbeitsbereich **Datenverarbeitung** zur Verfügung (für andere Konten ausgeblendet).
-
-Jede Ergebnismenge durchläuft dort vier klar definierte Phasen:
-
-| Phase | Aktion & Hintergrundjob | Status & Ergebnis |
+| Plattformrolle | Genau vier angezeigte Registerkarten in der **Prüfverwaltung**{/*ui:menu.review*/} | Kernaufgaben und Voraussetzungen |
 | --- | --- | --- |
-| **1. Vollständigkeitsprüfung (Scope Closure)** | Prüfung starten (`lcia.scope_closure_check`) | Prüft die gewählte Ergebnismenge unter eingefrorener `cutoff`-Grenze und legt jeden fehlenden Anbieter oder Referenzausfall offen, bevor der Status von *Prüft* auf *Bereit zur Berechnung* oder *Aufmerksamkeit erforderlich* wechselt |
-| **2. Aufbau des Berechnungspakets** | Berechnung starten (`lcia_result.package_build`) | Der Worker berechnet für alle zulässigen veröffentlichten Eingaben vollständige LCI-Bilanzen, das 25-Methoden-LCIA-Paket sowie `lca.calculation_evidence.v2`-Abdeckungsnachweise in einem privaten **Calculation Bundle** |
-| **3. Vorschau & begrenzte Exporte** | Ergebnisvorschau / Parquet- oder CSV-Export | Zeigt LCIA und seitenweise LCI exakt nach `(Prozess-UUID, Version)` ohne ganze Matrizen im Browser nachzubauen; erlaubt Parquet- oder begrenzte Gzip-CSV-Exporte (max. 250.000 Zeilen bzw. 64 MiB je Datei); jeder Download erneuert kurzlebige signierte Links und prüft Bytegröße sowie SHA-256 vor dem Speichern |
-| **4. Freigabe für Offene Daten** | Aktuelle Ergebnismenge veröffentlichen | Macht die geprüfte LCIA-Ergebnismenge für alle Nutzer in offenen Prozessansichten und unter [LCIA-Berechnung und Ergebnisse](/de/docs/user-guide/lcia/) sichtbar |
+| **Prüfungsadministration** | **Nicht zugewiesene Aufgaben**{/*ui:pages.review.tabs.unassigned*/}, **Prüfaufgaben in Bearbeitung**{/*ui:pages.review.tabs.inProgress*/}, **Abgeschlossene Prüfaufgaben**{/*ui:pages.review.tabs.completed*/}, **Mitgliederverwaltung**{/*ui:pages.review.tabs.members*/} | Übernimmt **Prüfende zuweisen**{/*ui:pages.review.selectReviewer.button*/} für Wurzel- und Referenzprüfungen, führt manuell die **Qualitätsdiagnose für ausstehende Prüfungen**{/*ui:pages.review.qualityDiagnostic.title*/} aus, verwaltet Prüfmitglieder und vollzieht die endgültige Aktion **Prüfung genehmigen**{/*ui:pages.review.ReviewProcessDetail.assigned.save*/} oder **Prüfung ablehnen**{/*ui:pages.review.ReviewProcessDetail.assigned.reject*/} |
+| **Prüfende** | **Ausstehende Prüfaufgaben**{/*ui:pages.review.tabs.pending*/}, **Eingereichte Stellungnahmen**{/*ui:pages.review.tabs.submitted*/}, **Abgeschlossene Prüfaufgaben**{/*ui:pages.review.tabs.completed*/}, **Prüfprofil**{/*ui:pages.review.tabs.reviewerProfile*/} | Müssen zuerst unter **Prüfprofil**{/*ui:pages.review.tabs.reviewerProfile*/} einen öffentlichen Kontaktdatensatz vervollständigen und veröffentlichen, bevor die ersten drei Aufgaben-Registerkarten freigeschaltet werden; einmal in den Offenen Daten veröffentlicht, lässt sich ein Prüfprofil nicht direkt vor Ort bearbeiten, sondern muss über eine neue Version mit ausdrücklicher Bindungsauswahl aktualisiert werden |
 
-> **Wichtige Grenze**: Die Weboberfläche (`platform`) ist **keine** formelle Release-Freigabeinstanz — sie kann formelle Releases weder genehmigen noch überschreiben oder reparieren und erhält keine Service-Role-Zugangsdaten. Vollständige Datenbank-Releases laufen über die deterministische `release-workflows`-Pipeline unten.
+### Genehmigungsvoraussetzungen, Stapelaktionen und Prüfprotokolle
 
-## 5. Deterministische Datenbank-Releases (`release-workflows`)
+1. **Vorab-Selbstkontrolle und nicht blockierende Einreichung**: Mit **Daten prüfen**{/*ui:pages.button.check*/} werden Pflichtfelder, exakte Referenz-IDs und -Versionen, Klassifikationen sowie der Allokationsabschluss gemäß aktuellen TIDAS-Regeln validiert. Ein Klick auf **Zur Prüfung einreichen**{/*ui:pages.button.review*/} reiht den Datensatz unmittelbar in die Prüfwarteschlange ein – die frühere blockierende numerische Stabilitätsprüfung bei der Einreichung wurde aus dem Produktivbetrieb entfernt.
+2. **Zwei zwingende Voraussetzungen für die endgültige Genehmigung**: Die Schaltfläche **Prüfung genehmigen**{/*ui:pages.review.ReviewProcessDetail.assigned.save*/} bleibt deaktiviert, solange nicht beide Bedingungen erfüllt sind: (1) Mindestens eine prüfende Person ist zugewiesen; und (2) mindestens eine aktuell zugewiesene prüfende Person hat eine befürwortende Stellungnahme eingereicht (eine aktuelle befürwortende Stellungnahme genügt für die Endgenehmigung; noch offene Stellungnahmen weiterer Prüfender blockieren nicht mehr). Lassen sich die Stellungnahmen vorübergehend nicht abrufen, bleibt die Schaltfläche ebenfalls deaktiviert, bis Sie die Ansicht aktualisieren und es erneut versuchen. Zudem kann eine prüfende Person nach Abgabe einer Stellungnahme nicht mehr von der Zuweisung entbunden werden.
+3. **Stapelaktionen mit Trennung von zulässigen und übersprungenen Einträgen**: Vor der Ausführung von **Auswahl genehmigen**{/*ui:pages.review.batch.approve*/} oder **Auswahl ablehnen**{/*ui:pages.review.batch.reject*/} erweitert die Plattform die ausgewählten Wurzelprüfungen um ihre verknüpften Referenzprüfungen und trennt ausdrücklich zwischen ausführbaren und übersprungenen Einträgen (etwa bereits abgeschlossen, nicht zugewiesen, ohne aktuelle befürwortende Stellungnahme oder geändertem Stellungnahmestatus). Die Aktion wirkt ausschließlich auf ausführbare Einträge und übernimmt bei Stapelablehnungen einheitlich die Ablehnungsbegründung.
+4. **Ablehnungsgründe und Prüfprotokolle**: Abgelehnte Datensätze kehren in die Entwürfe der Autorinnen und Autoren zurück; im Bereich **Ablehnungsgründe**{/*ui:pages.review.rejection.drawer.title*/} werden Kommentare der Prüfenden oder der Prüfungsadministration samt Zeitstempeln angezeigt. Das **Prüfprotokoll**{/*ui:pages.reviewDetail.title*/} dokumentiert den vollständigen zeitlichen Ablauf: Einreichung zur Prüfung, vorläufige Zuweisung von Prüfenden, Zuweisung von Prüfenden, Entzug der Zuweisung, vorläufiges Speichern von Prüfkommentaren, Einreichung von Prüfkommentaren, Behandlung von Ablehnungen durch Prüfende, Ablehnung der Prüfung und Genehmigung der Prüfung.
+5. **Manuelle gemeinsame Qualitätsdiagnose (nicht blockierend)**: Aus den Registerkarten **Nicht zugewiesene Aufgaben**{/*ui:pages.review.tabs.unassigned*/} oder **Prüfaufgaben in Bearbeitung**{/*ui:pages.review.tabs.inProgress*/} kann die Prüfungsadministration bei Bedarf die **Qualitätsdiagnose für ausstehende Prüfungen**{/*ui:pages.review.qualityDiagnostic.title*/} starten, um Datenvollständigkeit und numerische Stabilität der kombinierten Matrix aus ausstehenden und offenen Prozessen zu prüfen. Der Bericht trägt fest die Kennzeichnung **Nur zur Information**{/*ui:pages.review.qualityDiagnostic.informationalOnly*/} und verändert niemals den Prüfstatus noch sperrt er Zuweisung, Genehmigung oder Ablehnung (siehe [Datenqualität & Prüfung](/de/docs/database/data-quality/)).
+6. **Schreibschutz nach Veröffentlichung**: Genehmigte Datensätze gelangen als unveränderliche, schreibgeschützte Versionen in den **Open-Data-Katalog**{/*ui:menu.tgdata*/}. Korrekturen oder aktualisierte Bezugsjahre erfordern einen Klick auf **Neue Version erstellen**{/*ui:pages.button.createVersion*/} samt Erstellung und Prüfung einer neuen Revision (siehe [Versionen, Änderungen und Status](/de/docs/database/versions-citation/)).
 
-Für reproduzierbare Gesamtausgaben der Datenbank (öffentlicher Katalog, LCDN und herunterladbare Archive) nutzt TianGong die lokale Steuerungs-Workbench **`release-workflows`** mit fünf streng abgegrenzten Teil-Workflows:
+## Arbeitsbereich Datenverarbeitung: Vollständigkeitszustände und Exporte bei Bedarf
+
+Reguläre Nutzende und Prüfende sehen den Menüpunkt **Datenverarbeitung**{/*ui:menu.dataProcessing*/} nicht in der Navigation. Der Zugang ist auf Konten mit der Rolle Datenproduktmanager beschränkt, die benannte Ergebnisdatensätze anlegen und Vollständigkeitsprüfungen, Rechenläufe, Vorschauen sowie Veröffentlichungen in einem fortsetzbaren Arbeitskontext bündeln (siehe [Berechtigungen und Datenräume](/de/docs/user-guide/permissions-and-data-scopes/)):
+
+### Fünf Vollständigkeitszustände und Freigabesteuerung
+
+Vor dem Aufbau eines Calculation Bundles muss die Rolle Datenproduktmanager für den gewählten Umfang **Datenvollständigkeit prüfen**{/*ui:pages.dataProcessing.action.checkCompleteness*/} ausführen. Die Spalte **Vollständigkeit**{/*ui:pages.dataProcessing.resultSets.status.closure*/} durchläuft dabei genau fünf UI-Zustände:
+
+| UI-Vollständigkeitszustand | Bedeutung und nächster Schritt |
+| --- | --- |
+| **Nicht geprüft**{/*ui:pages.dataProcessing.resultSets.closure.notChecked*/} | Ergebnisdatensatz wurde angelegt, der Umfangsabschluss wurde noch nicht geprüft; Rechenläufe bleiben gesperrt |
+| **Prüfung läuft**{/*ui:pages.dataProcessing.resultSets.closure.checking*/} | Das Backend führt die Umfangsabschlussprüfung unter der eingefrorenen Cut-off-Systemgrenzenrichtlinie aus und erstellt Problemberichte |
+| **Bearbeitung erforderlich**{/*ui:pages.dataProcessing.resultSets.closure.needsAttention*/} | Die Abschlussprüfung hat prüfbedürftige Punkte erkannt; laden Sie den Problembericht (XLSX) sowie das maschinenlesbare Manifest herunter, beheben Sie die Ursachen und starten Sie die Prüfung erneut |
+| **Bereit zur Berechnung**{/*ui:pages.dataProcessing.resultSets.closure.ready*/} | Eine gültige Zertifikatsbasis für den Umfangsabschluss liegt vor; **Ergebnisdatensatz generieren**{/*ui:pages.dataProcessing.action.createBuild*/} ist freigeschaltet, um die katalogweite Sachbilanz und alle 25 LCIA-Methoden zu lösen |
+| **Prüfung fehlgeschlagen**{/*ui:pages.dataProcessing.resultSets.closure.failed*/} | Bei der Vollständigkeitsprüfung ist ein Ausführungsfehler aufgetreten; Ursache analysieren und erneut prüfen |
+
+### Einschränkungen für Vorschau und Exporte bei Bedarf
+
+Die Einsatzbereitschaft eines Calculation Bundles ist unabhängig von optionalen Exportaufträgen – selbst wenn ein Export fehlschlägt, bleiben die Rechenergebnisse gültig und nutzbar. Für **Ergebnisdatensatz in Vorschau anzeigen**{/*ui:pages.dataProcessing.action.previewPackage*/} und **Exporte bei Bedarf**{/*ui:pages.dataProcessing.exports.title*/} gelten folgende technische Regeln:
+
+- **Versionsgenaue Vorschau**: Das Öffnen eines Prozesses aus der Ergebnisliste löst exakt nach Prozess-ID und Version auf (standardmäßig wird zuerst LCIA angezeigt) und weicht niemals auf einen anderen Prozess aus, falls diese Version nicht im Bundle enthalten ist.
+- **Parquet als Standard und begrenzte gzip-CSV-Teildateien**: Exporte nutzen standardmäßig Parquet und werden erst eingereiht, wenn Sie ausdrücklich auf **Export erstellen**{/*ui:pages.dataProcessing.exports.generate*/} klicken (eine Statusaktualisierung startet niemals automatisch einen neuen Auftrag). CSV-Exporte erzeugen einzeln gzip-komprimierte Teildateien mit einer Obergrenze von **250.000 Zeilen** und **64 MiB** serialisierter Größe pro Datei, seitenweise begrenzt auf höchstens 20 Mitglieds-Downloadlinks je Seite zusammen mit **Exportmanifest herunterladen**{/*ui:pages.dataProcessing.exports.manifest*/}; Audit-Exporte verwenden unmittelbar die kanonischen Berechnungsnachweise.
+- **Prüfsummenkontrolle bei jedem einzelnen Download**: Jeder Klick auf einen Download erneuert die Autorisierung und ruft ohne Anmeldedaten einen kurzlebigen signierten Link ab. Vor dem lokalen Speichern prüft das Frontend die exakte Übereinstimmung von Worker-Auftrag, Paket, Bundle-Hash, Quellmanifest-Hash sowie SHA-256-Prüfsumme, Bytegröße und Medientyp der Zieldatei (ohne sich auf direkte Cross-Origin-Downloads des Browsers zu verlassen). Liefert der Speicher den Status `401`, `403`, `404` oder `410`, wird die Projektion genau einmal aktualisiert und erneut versucht; jede Abweichung bei Größe oder Prüfsumme bricht ohne Schreiben einer lokalen Datei ab.
+- **Web-Frontend ist niemals Veröffentlichungsinstanz**: Der Browser besitzt keine Datenbank-Dienstzugangsdaten und kann veröffentlichte Archive weder freigeben noch ersetzen oder direkt verändern; **Ergebnisdatensatz veröffentlichen**{/*ui:pages.dataProcessing.action.publishPackage*/} ruft ausschließlich den kontrollierten Backend-Veröffentlichungsvertrag auf.
+
+## Release-Steuerungsebene und unveränderliche Candidates
+
+Großskalige formelle Datenbank-Releases werden deterministisch durch die eigene Release-Steuerungsebene orchestriert statt manuell im Browser oder über Ad-hoc-Skripte zusammengestellt:
 
 ```text
-1. Calculation (Berechnung & Nachweis)
-   ResultSet, Scope Closure und Worker-Jobs ausführen -> Calculation Bundle laden und per SHA-256 prüfen
-        │
-        ▼
-2. Result Materialization (Ergebnismaterialisierung)
-   Erzeugt lokal aus geprüften Bundle-Bytes reguläre TIDAS-Datensätze R(P) und/oder M(P)
-   (verändert U(P) nie, rechnet nie neu, löst kein veränderliches „latest“ auf)
-        │
-        ▼
-3. Release Candidate (Unveränderlicher Kandidat)
-   Ergänzt exakte Elementarfluss-Abhängigkeiten der LCIA-Methoden -> volle TIDAS-/eILCD-Prüfung & Entpack-Rücklesetest
-   -> friert unveränderlichen Candidate ein (gepaartes .7z + HDF5 oder klassische 4 deterministische ZIPs)
-        │                        │
-        │                        └──▶ Optional: Dataset Transformation (deterministische Aggregation)
-        │                             • Unit-Aggregation -> alte Ergebnisnachweise ungültig, Neuberechnung ab Stufe 1
-        │                             • Ergebnis-Aggregation -> eigenständiges Derived Result -> materialize derived -> neuer Candidate
-        ▼
-4. Publication (Planung, Genehmigung & kontrolliertes Schreiben)
-   Exakte Teilmenge wählen -> Zielsystem prüfen -> Genehmigung an exakten Plan-SHA-256 & Manager-Erklärung binden
-   -> reguläre Datensätze nach state_code = 100; Ergebnisprozesse direkt in isolierten state_code = 120
-        │
-        ▼
-5. Independent Readback (Unabhängige Rückleseprüfung)
-   Frische Abfrage prüft kanonischen Hash, gespeicherten Byte-Hash, Zielstatus und aktive Manager-Rolle
-   (optional: Portal-LCIA-Projektion veröffentlichen -> finalisieren -> öffentlich rücklesen)
+Verifiziertes Calculation Bundle
+  → Deterministische Ergebnismaterialisierung (Einheitsprozess / deterministisches UUIDv5-Ergebnis / Ein-Sprung-Modell / abgeleitetes Ergebnis)
+  → Release Candidate (festgelegte 7-Zip-Version LZMA2 mit 256-MiB-Wörterbuch als solides .7z + numerische HDF5-Dateien, vollständige Entpack-Rückleseprüfung)
+  → Kontrollierte Veröffentlichungsfreigabe und Ausführung (Schreiben in die isolierte Archivpartition)
+  → Unabhängige Rückleseprüfung nach der Veröffentlichung (doppelte Prüfsummenverifikation + Prüfung der öffentlichen Archive)
 ```
 
-Drei feste Sicherheitsregeln gelten bei jedem Release:
+Vier verbindliche technische Grundsätze steuern diese Pipeline:
 
-- **Ein gebauter Candidate ist noch keine Freigabe**: Selbst nach vollständig bestandener TIDAS-/eILCD-Prüfung bleibt ein Candidate ausdrücklich nicht zur Veröffentlichung autorisiert. Jede inhaltliche Änderung erfordert einen neuen Candidate.
-- **Fehler werden nie stillschweigend übersprungen**: Bei Validierungsfehlern bleibt der fehlgeschlagene Build erhalten. Über `failure analyze → failure review` (Excel-Arbeitsmappe mit mehreren Blättern und SVG-Vorschauen) `→ failure decide` wird der vollständige Ausschlussumfang an den exakten Berichts-SHA-256 gebunden, bevor ein neuer Candidate entsteht.
-- **Ein HTTP-`OK` ist noch kein Abschluss**: Da die Veröffentlichung mehrere Anfragen umfasst, protokolliert ein unveränderliches Ereignisprotokoll jeden Schritt zur sicheren Wiederaufnahme. Ein Release gilt erst nach bestandener unabhängiger **`readback verify`**-Prüfung als abgeschlossen. Alle erzeugten Artefakte und Vertrauensstufen erläutert [Generierte Daten & Release-Artefakte](/de/docs/database/generated-data/).
+- **Doppelte Artefakte aus solidem `.7z` und HDF5**: Die endgültigen Distributionsarchive werden durch die Release-Steuerungsebene mittels festgelegter 7-Zip-Version mit **LZMA2 und einem 256-MiB-Wörterbuch** als solide `.7z`-Dateien (mit kanonischen TIDAS- und eILCD-Inhalten) gepackt und um unabhängig gepinnte numerische Abfragedateien aus der Rust-/HDF5-Werkzeugkette ergänzt. Temporäre ZIP-Dateien dienen niemals als endgültige Release-Archive, und die Kompression verändert niemals HDF5-Werte oder Ergebnisidentitäten.
+- **Freigabe des gesamten Candidates erforderlich**: Vollständige vorgefertigte `.7z`-Archive werden erst zum Download bereitgestellt, nachdem der gesamte Candidate formell autorisiert und als aktuelle Veröffentlichung markiert wurde. Jeder Candidate trägt zum Erstellungszeitpunkt eine Kennzeichnung als nicht autorisiert; lokale Validierung und Archivrücklesung belegen ausschließlich Byte-Integrität, niemals eine Remote-Veröffentlichungsbefugnis.
+- **Keine Änderung am bestehenden Objekt**: Eingefrorene Spezifikationen, Release Candidates, Veröffentlichungsentwürfe, Freigaben und abgeschlossene Artefakte sind unveränderlich. Jede Änderung erfordert die Erstellung eines neuen Objekts, während Ausführungsereignisprotokolle ausschließlich angehängt und über eine Prüfsummenkette abgesichert werden.
+- **Unabhängige Rückleseprüfung definiert den Abschluss**: Ein erfolgreicher HTTP-Transport beweist niemals eine abgeschlossene Veröffentlichung. Ein Release gilt erst als abgeschlossen, wenn eine unabhängige Rückleseprüfung nach der Veröffentlichung die produktiven Datenbankzeilen und Objektspeicher-Bytes abruft und sowohl erwartete Inhaltsprüfsummen als auch gespeicherte Byte-Prüfsummen bestätigt.
 
-## 6. Rollen- und Verantwortungsmatrix über alle Phasen
+## Häufige Missverständnisse geklärt
 
-Verstehen Sie Plattformrollen nicht als einfache Hierarchie — ein Konto kann über unabhängige Dimensionen hinweg unterschiedliche Kombinationen tragen (vollständige Rechteübersicht siehe [Berechtigungen und Datenräume](/de/docs/user-guide/permissions-and-data-scopes/)):
+| Häufiges Missverständnis | Tatsächliches Plattformverhalten |
+| --- | --- |
+| „Eine bestandene Datenprüfung belegt die Konformität zu ISO 14044 oder EU EF 3.1.“ | **Daten prüfen**{/*ui:pages.button.check*/} validiert ausschließlich die TIDAS-Schemastruktur und Feldformate; methodische Konformität erfordert die [Datenmodellierungsregeln](/de/docs/database/modeling-rules/) und eine unabhängige menschliche Prüfung |
+| „Ein Fehlerbefund in der Qualitätsdiagnose der Prüfungsadministration lehnt den Entwurf automatisch ab.“ | **Qualitätsdiagnose für ausstehende Prüfungen**{/*ui:pages.review.qualityDiagnostic.title*/} ist fest als **Nur zur Information**{/*ui:pages.review.qualityDiagnostic.informationalOnly*/} gekennzeichnet und verändert weder den Prüfstatus noch blockiert sie Prüfaktionen |
+| „Das Erzeugen eines Calculation Bundles im Arbeitsbereich Datenverarbeitung aktualisiert sofort die öffentlichen Ergebnisse im Portal.“ | Calculation Bundles sind private Lesemodelle des Arbeitsbereichs; öffentliche Zahlenansichten und endgültige `.7z`-Archive werden erst nach formeller Veröffentlichungsfreigabe, Schreiben in die isolierte Partition und unabhängiger Rückleseprüfung wirksam |
 
-| Rollendimension | Kernschwerpunkt | Was sie erlaubt | Was sie NICHT verleiht |
-| --- | --- | --- | --- |
-| **Autor / Einreicher** | Datenerhebung, Aufbau von Prozessen/Modellen in Meine Daten, Data Check, Einreichung & Überarbeitung | Eigene Entwürfe bearbeiten, ZIP importieren/exportieren, an Team beitragen, zur Prüfung einreichen | Kann Entwürfe nicht selbst direkt als Offene Daten (`100`) freigeben |
-| **Teamrolle (`owner` / `admin` / `member`)** | Projektzusammenarbeit und geteilte Teamdaten | Teamdaten teilen und nutzen, Teammitglieder verwalten | **Verleiht niemals automatisch** Prüf- oder Datenverarbeitungsrechte |
-| **Prüfrolle (`review-admin` / `review-member`)** | Zuweisung von Prüfaufgaben, Fachgutachten, Freigabe oder Ablehnung | Konforme Einreichungen von `20` nach Offene Daten (`100`) freigeben oder zurückweisen | Erstellt keine offenen LCIA-Pakete und signiert keine formellen Releases |
-| **Datenproduktmanager (`data_product_manager`)** | Betrieb des Arbeitsbereichs **Datenverarbeitung** und Signatur von Release-Erklärungen | Vollständigkeitsprüfungen starten, Calculation Bundles erstellen/prüfen, offene LCIA-Ergebnismengen veröffentlichen, `state_code = 120`-Ergebnisprozesse attestieren | Nicht identisch mit System-`admin`; verleiht keine Datenprüfungsrolle |
-| **Systemrolle (`owner` / `admin` / `member`)** | Pflege plattformweiter Startseiten-Teams, Standard-Einheitengruppen/Flusseigenschaften und Systemmitglieder | Betrieb der Systemverwaltung und Grundkonfiguration | Ersetzt weder Fachprüfung noch Datenproduktmanager-Attestierung |
+## Technische Referenz
 
-## Weiterführende Seiten
-
-- Alle erzeugten Artefakte dieser Pipeline im Detail — Solver-Snapshots, Modellspeicher-Ergebnisse, Calculation Bundles, `U(P)/R(P)/M(P)`, `.7z`/HDF5-Pakete und `state_code = 120`-Rückleseprüfung: [Generierte Daten & Release-Artefakte](/de/docs/database/generated-data/)
-- Zurück zum Einstieg mit sechs Objekttypen, 25 LCIA-Methoden und 4-Schritte-Auswahlhilfe: [Datenbanküberblick](/de/docs/database/overview/)
-- Versionssemantik, Lebenszyklusstatus, Lizenzmatrix und kopierfertige Zitiervorlagen: [Versionen, Lizenzen & Zitierung](/de/docs/database/versions-citation/)
-- Formelle ILCD-Ausgaben für Desktop-Ökobilanzsoftware über das [TianGong Life Cycle Data Network (LCDN)](https://lcdn.tiangong.earth/) abrufen.
+| Bezeichner | Verständliche Bedeutung | Wo Nutzende ihm begegnen können |
+| --- | --- | --- |
+| `data_product_manager` | Eigene Rolle mit Berechtigung für Vorgänge in **Datenverarbeitung**{/*ui:menu.dataProcessing*/} und Release-Umfangsbestätigungen | Rollenkonfiguration, CLI-Release-Leitfäden und Berechtigungsverträge |
+| `review.quality_diagnostic` | Manueller, nicht blockierender Worker-Auftrag für die Qualitätsdiagnose der gemeinsamen Prüfmatrix | Backend-Auftragsprotokolle und Worker-Vertrag |
+| `review_submit_gate` | Aus dem Produktivbetrieb entfernte blockierende Einreichungsprüfung (nur noch als Offline-Testreferenz erhalten) | Historische Dokumentation und Worker-Kompatibilitätshinweise |
+| `tiangong.calculation-bundle.v2` | Schemaversion der vom Worker erzeugten privaten Calculation Bundles (Sachbilanz, 25-Methoden-LCIA, Abdeckungsnachweise) | Aus dem Arbeitsbereich Datenverarbeitung exportiertes Manifest-JSON |
+| `publicationAuthorized=false` | Feste Vorfreigabe-Kennzeichnung an Release Candidates vor der formellen Veröffentlichungsfreigabe | Release-Candidate-Manifeste und Rückleseprotokolle |
+| `state_code` | Maßgeblicher Laufzeit-Zustandscode (`0` Entwurf, `20` in Prüfung, `100` Offene Daten, `120` isolierte archivierte Ergebnisse) | CLI-Abfragen, Prüfdiagnosen und Datenbankverträge |

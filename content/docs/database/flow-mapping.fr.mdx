@@ -1,0 +1,100 @@
+---
+title: "Correspondance des flux élémentaires et des facteurs"
+description: "Explique l’appariement exact par quintuplet des flux élémentaires dans TianGong LCA, l’isolement des facteurs hors axe, les 56 compartiments environnementaux, la convergence des doublons régionalisés, les limites des preuves de lacunes frontal/arrière-plan, la mise en publication de dictionnaires tiers privés et les pertes de correspondance entre bases."
+---
+
+En pratique d’ACV, les erreurs les plus trompeuses proviennent rarement de l’algèbre matricielle : elles surviennent lorsque des **flux élémentaires ne trouvent aucune correspondance avec les facteurs de caractérisation ÉICV** en raison d’un compartiment erroné, d’une version de flux décalée ou d’une confusion entre carbone fossile et biogénique lors d’une conversion de format. Cette page documente les règles d’appariement exact de TianGong LCA, l’isolement des facteurs hors axe, la hiérarchie des compartiments, les limites de sécurité des preuves de lacunes, les exigences de mise en publication des dictionnaires privés ainsi que les vérifications de dépannage entre bases de données.
+
+## Pourquoi la correspondance des flux élémentaires détermine l’exactitude de l’ÉICV
+
+Une fois que la résolution matricielle produit l’inventaire élémentaire `g = B x`, le calcul d’impact évalue `h = C g`. Seuls les flux élémentaires qui correspondent exactement à un facteur de caractérisation indexé contribuent numériquement aux 25 méthodes ÉICV intégrées. Les flux non appariés ne sont jamais ramenés silencieusement à zéro (ils sont consignés dans les preuves de couverture), mais ils n’apportent aucune contribution aux totaux de catégorie : une erreur de correspondance sur un flux majeur de dioxyde de carbone fossile ou de méthane peut donc fortement sous-estimer une empreinte carbone.
+
+## Appariement exact par quintuplet et isolement des facteurs hors axe
+
+Le frontal et l’arrière-plan appliquent la même **clé exacte en quintuplet** pour les 25 méthodes ÉICV intégrées :
+
+1. **UUID canonique de la méthode** : identifie l’une des 25 méthodes intégrées (avec normalisation de l’alias vérifié).
+2. **Version de la méthode** : par exemple `01.00.000` pour le changement climatique ou `03.00.014` pour l’utilisation de l’eau.
+3. **UUID du flux élémentaire** : identifie de façon unique la substance, son origine (fossile, biogénique, LULUC) et sa spéciation chimique.
+4. **Version exacte du flux élémentaire** : doit correspondre strictement à la version indexée dans le paquet de facteurs ; d’autres versions d’un même UUID ne déclenchent jamais de repli automatique.
+5. **Sens de l’échange**{/*ui:pages.process.view.exchange.exchangeDirection*/} (**Entrée**{/*ui:pages.process.exchange.input*/} / **Sortie**{/*ui:pages.process.exchange.output*/}) : les prélèvements de ressources naturelles (charbon, prélèvement d’eau douce, occupation des sols) correspondent à **Entrée**{/*ui:pages.process.exchange.input*/} ; les émissions vers l’environnement (gaz à effet de serre, nutriments, métaux lourds) correspondent à **Sortie**{/*ui:pages.process.exchange.output*/}.
+
+Le solveur d’arrière-plan impose également deux règles architecturales d’isolement :
+
+- **Les facteurs hors axe n’entrent jamais dans la matrice `C` ni dans les compteurs de disponibilité** : le constructeur d’instantanés bâtit l’axe de biosphère exclusivement à partir des versions de flux élémentaires réellement référencées par l’ensemble final de dépendances de processus. Tout facteur situé hors de cet axe de biosphère ou de direction incompatible (« facteur hors axe ») n’entre jamais dans la matrice de caractérisation `C`, ne déclenche aucun blocage source et n’affecte jamais les indicateurs de fournisseurs ; toute cible de facteur valide doit se résoudre en un flux élémentaire.
+- **Les facteurs de caractérisation n’influencent jamais la sélection des fournisseurs** : les facteurs ÉICV agissent uniquement lors de l’évaluation d’impact et n’affectent jamais la liaison des fournisseurs ni les poids de routage de la matrice technosphérique `A`.
+
+> **Pourquoi le rapprochement approximatif par nom est-il interdit ?** Le libellé « Carbon dioxide » porte des facteurs de caractérisation radicalement différents selon les compartiments et l’origine du carbone (fossile, biogénique, LULUC), et les degrés d’oxydation des métaux lourds (tels que Cr(III) et Cr(VI)) diffèrent de plusieurs ordres de grandeur en toxicité. Un rapprochement approximatif par nom gonfle artificiellement le taux d’appariement tout en introduisant silencieusement des erreurs scientifiques.
+
+## 56 compartiments environnementaux et règles de sélection des flux
+
+TianGong intègre **56 compartiments de flux élémentaires ILCD Format 1.1 / EF 3.1** (avec extensions du projet), structurés en quatre branches ILCD de premier niveau — `1 Emissions` (émissions, 18 nœuds), `2 Resources` (ressources, 34 nœuds), `3 Land use` (utilisation des terres, 3 nœuds) et `4 Other elementary flows` (autres flux élémentaires, 1 nœud) :
+
+| Groupe de compartiments (branche ILCD) | Sous-compartiments représentatifs | Précautions de sélection |
+| --- | --- | --- |
+| **Émissions dans l’air (`1.3 Emissions to air`)** | Air urbain près du sol, air non urbain ou hautes cheminées, basse stratosphère et haute troposphère, air non spécifié, air non spécifié (long terme), air intérieur | Les facteurs de particules fines, d’ozone photochimique et de toxicité humaine dépendent fortement de la hauteur de rejet, du milieu intérieur/extérieur et de la densité de population ; évitez de confondre une émission urbaine au sol avec la stratosphère |
+| **Émissions dans l’eau (`1.1 Emissions to water`)** | Eau douce, eau de mer, eau non spécifiée, eau non spécifiée (long terme) | L’eutrophisation dépend du nutriment limitant selon le milieu récepteur (`kg P eq` en eau douce, `kg N eq` en milieu marin) ; un mauvais compartiment fait manquer les facteurs |
+| **Émissions dans le sol (`1.2 Emissions to soil`)** | Sol agricole, sol non agricole, sol non spécifié, sol non spécifié (long terme) | Distinguez le sol agricole du sol non agricole pour les engrais et les dépôts de métaux lourds, et vérifiez le caractère à long terme |
+| **Ressources (`2 Resources`)** | Ressources renouvelables et non renouvelables (matériaux, éléments, énergie, génétique) issues du sol, de l’eau, de l’air et de la biosphère | Doivent utiliser la direction **Entrée**{/*ui:pages.process.exchange.input*/} ; vérifiez les unités de masse (`kg`), de volume (`m³`) ou d’énergie (`MJ`) ainsi que les groupes d’unités correspondants |
+| **Utilisation des terres (`3 Land use`)** | Occupation des terres (`3.1 Land occupation`), transformation des terres (`3.2 Land transformation`) | Distinguez l’occupation (surface-temps `m²·a`) de la transformation (surface `m²`) ainsi que les classes de couverture du sol sans rattacher cette branche à `Resources` |
+| **Autres flux élémentaires (`4 Other elementary flows`)** | Flux élémentaires hors des branches émissions, ressources et utilisation des terres ci-dessus | Vérifiez avant emploi si les méthodes ÉICV cibles publient des facteurs de caractérisation pour le flux choisi |
+
+## Convergence déterministe des facteurs régionalisés en double
+
+Le paquet de référence amont EF 3.1 fournit à la fois des valeurs mondiales par défaut et des centaines de facteurs régionalisés par pays ou par bassin versant pour plusieurs catégories (notamment `36 252` doublons en utilisation des terres, `2 299` doublons en utilisation de l’eau, `900` chacun en acidification et particules fines, `720` en ozone photochimique et `540` chacun en eutrophisation marine et terrestre).
+
+Selon le **profil par défaut non régionalisé** de TianGong :
+
+- l’indexation au moment de la construction utilise un fichier de correspondance par défaut vérifié contre XML et verrouillé à l’octet près afin de retenir **un unique facteur par défaut non régionalisé** par clé `(méthode, version du flux, direction)` ;
+- les variantes régionales ne sont jamais additionnées entre elles et les codes de localisation de processus ou d’échange ne déclenchent pas de facteurs de caractérisation régionalisés ;
+- toute famille de doublons non expliquée fait échouer la validation d’intégrité source à la construction.
+
+Pour les études axées sur les bassins en stress hydrique (AWARE régionalisé) ou sur les impacts locaux d’utilisation des terres, indiquez que les scores de la plateforme reposent sur des valeurs par défaut non régionalisées et exportez l’inventaire si un post-traitement régionalisé est requis.
+
+## Formats de preuves de lacunes côté navigateur et côté arrière-plan, et sécurité des liens
+
+Les flux élémentaires non appariés sont consignés dans deux formats distincts entre le frontal et l’arrière-plan, assortis d’une politique stricte de sécurité des liens dans le navigateur :
+
+| Origine | Format de preuve de lacunes | Visibilité dans l’interface web et politique de téléchargement |
+| --- | --- | --- |
+| **ÉICV mono-processus dans le navigateur (frontal)** | Preuve JSONL v1 intégrée des flux non caractérisés | Intégrée directement dans les preuves de couverture ÉICV générées par le navigateur sur le processus et exportable directement |
+| **Service de calcul Worker (arrière-plan)** | Artefact externe JSONL v2 des flux non caractérisés | Les URL brutes du Worker ou du stockage objet **ne sont jamais traitées comme des liens de téléchargement navigateur de confiance**. L’interface de production masque les URL brutes, affiche l’empreinte immuable de l’artefact ainsi que le nombre de lacunes, et permet de télécharger le fichier JSON complet des preuves de calcul pour audit (les adresses locales de bouclage explicites ne restent cliquables qu’en environnement de développement) |
+
+## Frontière de mise en publication des propriétés de flux et groupes d’unités tiers privés
+
+Les équipes menant des travaux multi-bases peuvent conserver des propriétés de flux ou des groupes d’unités tiers privés (tels que les dictionnaires suisses BAFU) dans des espaces de travail privés. Cet isolement est pleinement compatible avec les contrats de la plateforme ; toutefois, **promouvoir des dictionnaires tiers privés vers une publication publique** exige une revue de publication dédiée documentant l’ensemble des cinq éléments ci-dessous — le simple fait que certains flux élémentaires trouvent un facteur de caractérisation ne prouve jamais l’aptitude à une publication publique :
+
+1. La liste exacte des UUID et versions des propriétés de flux et groupes d’unités envisagés ;
+2. L’empreinte de manifeste du paquet statique ÉICV revu de référence ;
+3. Les preuves de provenance de source des méthodes ;
+4. Les décisions de conversion d’unités et leurs justifications vérifiées ;
+5. L’impact mesuré sur la couverture de l’ensemble des 25 méthodes ÉICV intégrées.
+
+## Pertes de correspondance courantes entre bases de données et solutions
+
+La migration de paquets entre TianGong (TIDAS/EF 3.1) et ecoinvent, openLCA, USLCI ou SimaPro provoque fréquemment cinq défauts de correspondance :
+
+| Défaut de correspondance | Cause profonde | Impact et mesure corrective |
+| --- | --- | --- |
+| **UUID du flux absent du paquet de facteurs intégré** | Création d’un flux élémentaire personnalisé de même nom dans **Mes données**{/*ui:menu.mydata*/} au lieu de réutiliser le flux standard EF/TIDAS de **Données ouvertes**{/*ui:menu.tgdata*/} | Aucun facteur apparié ; recherchez et réutilisez toujours en priorité les flux élémentaires existants des Données ouvertes |
+| **Même UUID, version de flux décalée** | Import d’anciens paquets ILCD dont la version de flux diffère de la version indexée dans le paquet | L’appariement exact ne procède à aucun repli ; auditez localement les versions de flux référencées avec les [Outils tidas locaux](/fr/docs/integration/tidas/) avant l’import |
+| **Carbone fossile, biogénique et LULUC fusionnés** | Un inventaire externe regroupe tous les rejets sous un flux générique `Carbon dioxide` | Fausse les sous-indicateurs de changement climatique ; séparez explicitement les flux selon le combustible et le procédé lors de la conversion |
+| **Direction d’échange inversée** | Prélèvement de ressources saisi en sortie, ou mélange d’entrées négatives et de sorties positives | Fait manquer les facteurs ou inverse le signe ; vérifiez que les ressources sont en entrée et les émissions en sortie |
+| **Unités ou propriétés de flux incompatibles** | Utilisation de groupes d’unités personnalisés ou association d’un flux massique à une propriété de flux énergétique | Empêche la conversion exacte vers les unités de référence des facteurs ; réutilisez les **Propriétés de flux**{/*ui:menu.tgdata.flowproperties*/} et **Groupes d’unités**{/*ui:menu.tgdata.unitgroups*/} standards |
+
+## Liste de contrôle en quatre étapes pour vérifier la correspondance de flux
+
+1. **Réutiliser d’abord les flux élémentaires standards** : lors de l’ajout d’émissions ou de prélèvements de ressources sous **Intrants et extrants**{/*ui:pages.process.view.exchanges*/}, recherchez dans **Données ouvertes**{/*ui:menu.tgdata*/} → **Flux**{/*ui:menu.tgdata.flows*/} par nom chimique anglais standard ou numéro CAS avant de créer un nouveau flux.
+2. **Vérifier le compartiment, la direction et l’unité** : confirmez que chaque flux élémentaire correspond à la branche de compartiment voulue (émissions, ressources, utilisation des terres ou autres flux élémentaires), à la direction attendue (entrée pour ressource, sortie pour émission) et à une unité standard.
+3. **Examiner les preuves de flux non caractérisés** : exécutez l’ÉICV ou exportez le JSON de preuves de calcul dans **Traitement des données**{/*ui:menu.dataProcessing*/} et vérifiez qu’aucun gaz à effet de serre majeur, gaz acidifiant ou polluant clé du procédé ne figure parmi les flux non caractérisés.
+4. **Séparer les véritables limites de méthode des erreurs de sélection** : les substances spécialisées réellement absentes de la couverture EF 3.1 doivent être signalées en toute transparence ; des polluants courants apparaissant sans correspondance indiquent un UUID, une version ou une direction erronés qu’il convient de corriger immédiatement.
+
+## Référence technique
+
+| Identifiant | Signification simple | Où l’utilisateur peut le rencontrer |
+| --- | --- | --- |
+| `flow_factors.json.gz` | Index compressé des facteurs de caractérisation verrouillé par SHA-256 (319 575 entrées brutes) | Manifeste statique de la plateforme `cache_manifest.json` |
+| `nonregional_defaults.json` | Table de facteurs par défaut verrouillée à l’octet près résolvant 42 871 doublons régionalisés | Contrats de validation de la plateforme et du Worker |
+| `lcia.factor_index_summary.v1` | Objet de résumé de l’index de facteurs dans le manifeste (89 070 clés uniques flux-direction, 276 704 clés méthode-flux-direction) | Ressource statique du site `/lciamethods/cache_manifest.json` et JSON des preuves de calcul exporté |
+| `lcia-uncharacterized-jsonl:v1` / `v2` | Formats intégrés côté frontal et externe côté arrière-plan consignant les paires de flux élémentaires non caractérisés | Téléchargements de preuves de calcul et archives d’audit |
+| `elementaryFlowCategorization` | Conteneur hiérarchique des 56 compartiments environnementaux sur les objets de flux élémentaire | Fichiers JSON et XML de flux TIDAS/ILCD exportés |

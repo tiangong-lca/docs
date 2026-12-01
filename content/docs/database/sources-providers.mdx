@@ -1,0 +1,86 @@
+---
+title: "数据来源与提供方"
+description: "说明 TianGong LCA 数据库中五类数据来源、四条入库路径的溯源要求、开放社区与商业提供方的明确边界、单条数据集三层溯源核查方法，以及溯源透明与科学背书的区别。"
+---
+
+判断一份生命周期数据集能否用于科研论文、企业碳足迹核算或供应链披露，不仅取决于数值本身，还取决于它的来源类型、入库途径、编制机构、审核独立性与再分发权限。本页说明 TianGong LCA 生态中的数据来源构成、入库溯源链条、提供方职责以及读者核验数据溯源的具体方法。
+
+## 数据库中的数据来源类型
+
+TianGong LCA 并非由单一商业机构封闭编制的静态清单库，而是以开源 TIDAS 规范为底座、整合多渠道合规来源的开放式平台。平台中的记录按来源可分为五类：
+
+| 来源类型 | 典型产出途径 | 所在工作空间与可见性 | 核查与使用要点 |
+| --- | --- | --- | --- |
+| **机构与科研团队开放贡献** | 高校、科研院所与行业研究团队基于论文、实测调研或公开统计年鉴整理，经网页端 **我的数据**{/*ui:menu.mydata*/}、CLI 或 TIDAS ZIP 提交并完成平台审核 | **开放数据**{/*ui:menu.tgdata*/} 与公开门户 | 每条记录关联具体的来源文献与联系人；引用时应同时标注具体数据集版本与原始文献来源 |
+| **受控 AI 辅助数据生产（Data Foundry）** | 基于既定 PCR 与方法规范，在人工审核与证据链约束下完成文献提取、单元过程构建、校验修复与发布准备 | 经审核入库后进入 **开放数据**{/*ui:menu.tgdata*/} | 须核对附带的文献溯源、审核记录与数据质量指标；自动化建库辅助不替代科学审核 |
+| **标准基础参考字典** | 国际与欧盟公开参考体系（EF 3.1 / ILCD 分类与基本流体系、UNSD CPC 3.0、ISIC Rev. 5、ILCD 地点编码、25 项静态 LCIA 方法包） | 平台内置基础配置与 **开放数据**{/*ui:menu.tgdata*/} | 供全平台过程与流统一引用，由系统管理员和发布控制面维护，普通用户无需重复创建 |
+| **商业数据库元信息提供方** | 第三方商业 LCA 数据库厂商（例如 HiQLCD 等）提供的公开目录摘要与授权联络入口 | **商业数据**{/*ui:menu.codata*/} | 平台仅展示元信息与提供方联系途径，不托管商业完整清单；获取完整数据与商业许可须直接对接提供方 |
+| **用户与团队私有前景数据** | 企业、咨询机构或课题组基于现场实测与内部台账维护的专属数据 | **我的数据**{/*ui:menu.mydata*/} 与 **团队数据**{/*ui:menu.tedata*/} | 默认仅对所有者或团队成员可见，未通过开放审核前不会进入公共目录或他人计算 |
+
+## 四条数据入库路径与溯源约束
+
+无论是人工编制、批量导入还是 AI 辅助生产，所有希望进入开放数据的数据集都必须通过相同的结构校验与多角色审核边界，不存在绕过溯源要求的捷径：
+
+| 入库路径 | 典型适用场景 | 元数据与溯源要求 | 审核与入库流向 |
+| --- | --- | --- | --- |
+| **网页端手动编纂**（**我的数据**{/*ui:menu.mydata*/}） | 少量企业实测过程、教学算例、单条修订 | 直接从平台字典选取流、单位组、**来源**{/*ui:menu.tgdata.sources*/} 与 **联系人**{/*ui:menu.tgdata.contacts*/}，填写代表性与许可字段 | 经 **数据校验**{/*ui:pages.button.check*/} 后留存草稿、贡献至团队或提交 **审核管理**{/*ui:menu.review*/} |
+| **TIDAS ZIP / eILCD 批量导入**（网页或 OpenAPI） | 从 openLCA、外部团队或已有 ILCD 包迁移成套数据 | 导入包须完整携带被引用的流、来源与联系人依赖；保留原始永久 URI、版本与合规声明 | 默认落入上传者个人空间，逐项核对流映射与分配后按标准流程送审 |
+| **命令行工具（CLI）批量操作** | 工程化团队脚本检索、批量更新与自动化数据治理 | 通过认证会话按精确 UUID 与版本号读写，保留结构化引用与版本演进关系 | 与网页端共用服务端权限与审核入口，不绕过审核状态机 |
+| **AI 辅助数据生产（Data Foundry）** | 依据 PCR 与公开文献大规模整理行业单元过程 | 每条数值须附带文献页码/表格溯源、单位换算说明与待核查缺口清单，由人工校验并补充质量评定 | 产出仍先进入个人或团队工作区，必须经过独立人工审核后方可进入 **开放数据**{/*ui:menu.tgdata*/} |
+
+## 平台、提供方与分发渠道的职责边界
+
+在阅读公开记录或下载数据时，需要区分四个容易混淆的角色：
+
+1. **原始文献或实测数据作者**：生产基础工艺参数、能耗物耗和监测数据的学者、工厂或统计机构，记录在数据集的 **来源**{/*ui:menu.tgdata.sources*/} 对象中。
+2. **数据集编制与维护者**：将原始资料转化为符合 TIDAS/ILCD 结构的单元过程或模型的人或团队，记录在 **管理信息**{/*ui:pages.process.view.administrativeInformation*/} 与 **联系人**{/*ui:menu.tgdata.contacts*/} 对象中。
+3. **数据集所有权与许可授权方**：决定该数据集适用何种许可条款与访问限制的权利主体。平台本身不自动夺取贡献者的原始版权；每条记录的许可与访问说明随数据集元数据保存（见[许可与引用](/zh/docs/database/licensing-citation/)）。
+4. **托管与分发节点**：
+   - **TianGong LCA 平台**提供在线建模、审核、计算与数据包交换；
+   - **[天工公开门户](https://www.tiangong.earth/zh-CN/lca-database)**提供免登录目录检索、可见性标明与摘要说明；
+   - **[天工 LCDN 节点](https://lcdn.tiangong.earth/)**提供符合 ILCD 网络协议的外部软件分发入口。
+
+## 商业提供方数据的明确边界
+
+为避免用户误以为“商业数据目录里能搜到，就可以直接算”，TianGong 在平台架构上对商业提供方数据设定了明确隔离：
+
+- **仅含目录级元信息**：**商业数据**{/*ui:menu.codata*/} 中展示的是第三方数据库的范围介绍、数据集元信息与提供方联系方式，不包含可用于矩阵求解的完整交换清单。
+- **不参与自动背景连接**：求解引擎构建公共计算快照时只读取已发布的开放数据，不会读取商业元信息记录，也不会因缺失开放供应过程而静默切换到商业占位记录。
+- **授权与交付由提供方独立负责**：如需商业数据库的完整数据集、技术支持或企业级再分发许可，请依据目录页面公布的联系信息直接对接数据提供方（参见[商业数据库获取](/zh/docs/faq/commercial-database/)）。
+- **私有基础字典的独立评估边界**：若团队或研究在私密空间中维护来自第三方背景库（例如瑞士 BAFU）的专用流属性或单位组，这些私密基础字典与公开目录保持隔离；后续如需公开发布，必须单独经过包含精确 ID、精确版本、方法清单摘要、换算决策与方法覆盖影响的发布审查，存在表征因子并不等于具备公开发布条件。
+
+## 如何在单条数据集中核查三层溯源链条
+
+在使用某条开放数据作为研究背景前，建议在数据集详情页的三个标签页中逐项核对完整溯源链条（逐字段说明见[如何阅读一条数据集](/zh/docs/database/reading-a-dataset/)）：
+
+1. **第一层：原始资料与来源引用**：在 **建模和验证**{/*ui:pages.process.view.modellingAndValidation*/} → **数据来源、处理和代表性**{/*ui:pages.process.view.modellingAndValidation.dataSourcesTreatmentAndRepresentativeness*/} 中检查是否关联了具体的 **来源**{/*ui:menu.tgdata.sources*/} 记录，核对文献标题、出版年份、DOI/URL 或原始附件，并检查数据采样方法与数据来源说明是否交代清楚；缺少明确来源的记录在正式研究中应谨慎采用。
+2. **第二层：审核主体与质量声明**：在 **验证审查**{/*ui:pages.process.validation*/} 中查看审核类型（独立外部审核、内部审核或专家组审核）、审核者 **联系人**{/*ui:menu.tgdata.contacts*/}、审核方法与七项数据质量指标，同时核对 **合规性声明**{/*ui:pages.process.complianceDeclarations*/} 是否注明了适用的方法学体系，确认审核范围覆盖清单数值而不仅仅是格式校验。
+3. **第三层：编制权属与发布元数据**：在 **管理信息**{/*ui:pages.process.view.administrativeInformation*/} 中核对数据生成者、**数据输入方式**{/*ui:pages.process.view.administrativeInformation.dataEntryBy*/}、**出版和所有权**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/}、**许可类型**{/*ui:pages.process.view.administrativeInformation.licenseType*/}、**访问和使用限制**{/*ui:pages.process.view.administrativeInformation.accessRestrictions*/} 与 **永久数据集统一资源标识符**{/*ui:pages.process.view.administrativeInformation.permanentDataSetURI*/}，确认是否属于正式公开发布的开放记录，并核实是否存在前序版本。
+
+### 来源对象与联系人对象的关键核验字段
+
+点开单条关联的 **来源**{/*ui:menu.tgdata.sources*/} 与 **联系人**{/*ui:menu.tgdata.contacts*/} 记录时，以下字段直接决定该溯源线索是否足够完整：
+
+| 关联对象 | 核心核验字段 | 核验要点与常见缺陷 |
+| --- | --- | --- |
+| **来源（Source）** | **源的简称**{/*ui:pages.source.view.sourceInformation.shortName*/}、**出版类型**{/*ui:pages.source.view.sourceInformation.publicationType*/}、**来源引用**{/*ui:pages.source.view.sourceInformation.sourceCitation*/}、**电子文档链接**{/*ui:pages.source.view.sourceInformation.referenceToDigitalFile*/} | 出版类型包含默认的“未定义”及九种具名受控取值（期刊文章、文集章节、专著、直接测量、口头交流、个人书面交流、问卷调查、软件或数据库、其他未发表和灰色文献）；若只填了简称却缺少完整题录、年份或可访问附件，复现核查会受阻 |
+| **联系人（Contact）** | **联系人姓名**{/*ui:pages.contact.name*/}、**邮箱**{/*ui:pages.contact.email*/}、**分类**{/*ui:pages.contact.classification*/}、**联系地址**{/*ui:pages.contact.contactAddress*/}、**网址**{/*ui:pages.contact.WWWAddress*/} | 编制者、审核员与数据集拥有者均通过精确联系人版本关联；若审核员尚未发布个人审核员资料对应的联系人版本，平台会限制其处理审核任务 |
+
+## 溯源透明与科学背书的区别
+
+在 TianGong 的治理模型中，**来源可追溯**、**格式校验通过**、**平台审核发布**与**第三方 ISO/EPD 科学认证**是四个相互独立的事实：
+
+- 通过 TIDAS JSON Schema 校验说明文件结构合法，不代表数据来源于权威文献；
+- 附带完整的来源文献与联系人说明该数据具备透明的审计线索，但不代表原始文献本身无采样偏差；
+- 进入 **开放数据**{/*ui:menu.tgdata*/} 说明该版本完成了平台多角色审核与基础溯源核对，但仍需使用者结合自身研究的目标、地区、年份和工艺路线判断是否适用；
+- 对于用于公开对比声明或产品环境足迹合规报告的研究，仍须依据 ISO 14040/14044 或对应 PCR 完成独立的第三方关键评审。
+
+## 技术参考
+
+| 标识符 | 通俗含义 | 用户可能在何处看到 |
+| --- | --- | --- |
+| `state_code` | 数据集运行态分区编码（`100` 开放数据、`200` 商业元信息、`0` 个人草稿） | CLI 查询结果与后端接口契约 |
+| `common:permanentDataSetURI` | 按对象类型生成的 LCDN 风格永久数据集标识地址 | 导出的 TIDAS/ILCD JSON 与 XML 文件 |
+| `referenceToDataSource` | 过程或流中指向独立来源对象（UUID 与版本）的结构化引用字段 | TIDAS JSON 源码与校验报告 |
+| `common:referenceToOwnershipOfDataSet` | 标识数据集所有权归属联系人的管理元数据引用字段 | TIDAS JSON 源码与门户元数据接口 |
+| `common:referenceToPersonOrEntityGeneratingTheDataSet` | 标识负责编制该数据集的人员或机构联系人的结构化引用字段 | 导出 TIDAS/ILCD JSON 源码 |

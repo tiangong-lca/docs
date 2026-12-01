@@ -1,0 +1,122 @@
+---
+title: "许可与引用"
+description: "详述 TianGong LCA 的五类标准许可类型、访问与再分发核查规则、开放数据与商业数据的授权边界，以及可直接复制的学术论文、技术报告与 BibTeX 引用模板。"
+---
+
+公开可见的数据集并不自动意味着“无任何限制地用于商业再分发”。在将 TianGong LCA 数据纳入学术论文、产品碳足迹报告、软件内置库或第三方数据包之前，必须逐条核实该数据集版本的许可类型、版权归属与访问限制，并按规范标注精确版本身份。本页提供完整的许可类型说明、合规核查清单以及可直接套用的引用模板。
+
+## 五类标准许可类型与使用边界
+
+遵循 ILCD 与 TIDAS 规范，每条过程与生命周期模型都在 **管理信息**{/*ui:pages.process.view.administrativeInformation*/} → **出版和所有权**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/} 中显式声明 **许可类型**{/*ui:pages.process.view.administrativeInformation.licenseType*/} 与 **访问和使用限制**{/*ui:pages.process.view.administrativeInformation.accessRestrictions*/}（流数据集的出版和所有权区块按 TIDAS 结构仅记录版本、前序版本、永久数据集 URI 与所有权联系人，不设许可类型或访问限制字段）。以下五类标准许可选项适用于过程与生命周期模型：
+
+| 平台界面许可类型 | 核心含义 | 核查与使用注意事项 |
+| --- | --- | --- |
+| **对所有用户和适用类型免费**{/*ui:pages.process.view.administrativeInformation.licenseType.freeOfChargeForAllUsersAndUses*/} | 面向所有用户免费开放使用，不限定非商业或特定用途 | 仍须核对 **访问和使用限制**{/*ui:pages.process.view.administrativeInformation.accessRestrictions*/} 中是否要求署名、相同方式共享或禁止冒用认证 |
+| **对特定用户类型或使用类型免费**{/*ui:pages.process.view.administrativeInformation.licenseType.freeOfChargeForSomeUserTypesOrUseTypes*/} | 仅对特定群体或场景免费（例如仅限非商业学术研究或教育用途） | 用于企业商业咨询、产品披露或软件商业集成前，须先核实限制条款并取得所有权人书面授权 |
+| **仅对会员免费**{/*ui:pages.process.view.administrativeInformation.licenseType.freeOfChargeForMembersOnly*/} | 面向特定联盟、协会或平台合作成员免费开放 | 非成员使用前须核对授权条件或联系版权所有权人 |
+| **许可费**{/*ui:pages.process.view.administrativeInformation.licenseType.licenseFee*/} | 使用或获取完整数据需支付商业授权费用 | 典型见于第三方商业提供方数据；授权范围、席位与再分发条款以提供方合同为准 |
+| **其他**{/*ui:pages.process.view.administrativeInformation.licenseType.other*/} | 适用上述四类之外的特定许可协议（例如特定 CC 协议版本、数据共享协议或机构专属条款） | 必须逐字阅读 **访问和使用限制**{/*ui:pages.process.view.administrativeInformation.accessRestrictions*/} 中的具体声明与外部协议链接 |
+
+> **关键原则**：**开放数据**{/*ui:menu.tgdata*/} 表示该版本经平台审核并对公众开放检索与计算，但**每条记录的具体许可条件以该版本自身元数据为准**，不同贡献团队可能附带不同的署名或再分发条款。
+
+## 开放数据与商业数据的再分发边界
+
+在批量导出、二次加工或集成到外部系统时，请区分四类典型合规场景：
+
+1. **学术研究与非商业论文引用**：对于声明对所有用户免费或对学术研究免费的数据集，可在论文与补充材料中引用精确 `<UUID>@<version>` 与计算结果；若需随论文附件公开原始清单数据包，须核对是否允许二次分发。
+2. **企业产品碳足迹（PCF）与 EPD 报告**：使用开放数据作为背景清单时，除确认许可允许商业使用外，还须在报告中分别注明背景数据集精确版本、25 项内置 LCIA 方法包版本（`1.2.4`）以及是否采用非区域化默认口径。
+3. **二次分发与镜像托管**：将从 TianGong 导出的 TIDAS/ILCD 数据集打包再发布至其他公共平台或商业软件库前，须逐条确认原始版权所有权人（见 **出版和所有权**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/}）的再分发授权，并保留原始来源、联系人与永久 URI 元数据。
+4. **商业提供方数据**（**商业数据**{/*ui:menu.codata*/}）：平台上展示的商业元信息不可替代商业授权；获取完整商业清单或再分发权利必须直接与对应数据提供方签署许可协议（见[商业数据库获取](/zh/docs/faq/commercial-database/)）。
+
+## DOI 与持久标识符政策
+
+- **单条数据集暂不自动铸造 DOI**：平台为每条对象生成 LCDN 风格的 **永久数据集统一资源标识符**{/*ui:pages.process.view.administrativeInformation.permanentDataSetURI*/}，但目前不为单条过程、流或模型自动注册外部 DOI。
+- **精确可复现引用的四要素**：无论使用何种引文样式，引用一条 TianGong 数据集都应包含：① 数据集名称与地点/参考年份；② 精确 `<UUID>@<version>`；③ 平台/门户页面链接或永久数据集 URI；④ 访问或导出日期（若引用了计算结果，一并注明所用 LCIA 方法包版本）。
+
+## 可直接复制的引用模板
+
+以下模板可直接用于中文论文、英文期刊、技术报告及 LaTeX/BibTeX 参考文献库，请将尖括号 `<...>` 内的占位信息替换为实际记录元数据。
+
+### 引用单条开放数据集（中文学术格式）
+
+```text
+<数据编制者或机构>. <数据集名称>（<地点编码>，参考年份 <年份>）[DS/OL]. 版本 <XX.XX.XXX>（UUID: <数据集 UUID>）. TianGong LCA 开放数据库, <发布或修订年份>. https://www.tiangong.earth/zh-CN/lca-database （访问日期：<YYYY-MM-DD>）.
+```
+
+### 引用单条开放数据集（英文学术格式）
+
+```text
+<Author or Organization> (<Year>). <Dataset Name> (<Location Code>, reference year <RefYear>), version <XX.XX.XXX> (UUID: <Dataset-UUID>). TianGong LCA Open Database. Available at: https://www.tiangong.earth/en/lca-database (Accessed: <YYYY-MM-DD>).
+```
+
+### 引用生命周期模型或平台计算结果（附方法包版本）
+
+```text
+<Author or Organization> (<Year>). <Model or Result Process Name>, version <XX.XX.XXX> (UUID: <Dataset-UUID>). Calculated on TianGong LCA Platform using static LCIA method bundle v1.2.4 (non-regionalized default profile, 25 EF 3.1-aligned methods). Available at: https://lca.tiangong.earth/ (Accessed: <YYYY-MM-DD>).
+```
+
+### 引用 TianGong LCA 平台与数据库整体方法文档
+
+```text
+TianGong LCA Team (<Year>). TianGong LCA Platform and Open Database Documentation (Database & Methodology). Available at: https://docs.tiangong.earth/zh/docs/database/ (Accessed: <YYYY-MM-DD>).
+```
+
+### 引用正式发布的整库归档包（含发布校验值）
+
+若研究使用经正式发行控制面授权发布的完整 `.7z` 归档或公开数值查询视图，应在方法学或补充材料中一并记录发行标识、归档文件名与发布校验值（公开门户各数据集详情页均提供一键复制精确版本引用；已发布过程可在其 LCIA 结果页的“发布与校验信息”中查看发布校验值）：
+
+```text
+TianGong LCA Team (<Year>). TianGong LCA Official Database Release <Release-ID> (Archive: <Archive-Filename.7z>, SHA-256: <Verification-Hash>, LCIA static bundle v1.2.4). Available at: https://www.tiangong.earth/zh-CN/lca-database (Accessed: <YYYY-MM-DD>).
+```
+
+### BibTeX 模板（单条数据集与方法文档）
+
+```bibtex
+@misc{tiangong_dataset_<short_id>,
+  author       = {<Author or Organization>},
+  title        = {{<Dataset Name>} ({<Location Code>}, ref. year {<RefYear>}), version {<XX.XX.XXX>}},
+  year         = {<Year>},
+  howpublished = {TianGong LCA Open Database, UUID: <Dataset-UUID>},
+  url          = {https://www.tiangong.earth/en/lca-database},
+  note         = {Accessed: <YYYY-MM-DD>}
+}
+
+@misc{tiangong_docs_database,
+  author       = {{TianGong LCA Team}},
+  title        = {{TianGong LCA Database and Methodology Documentation}},
+  year         = {2026},
+  howpublished = {Online documentation},
+  url          = {https://docs.tiangong.earth/en/docs/database/},
+  note         = {LCIA static cache bundle v1.2.4; Accessed: <YYYY-MM-DD>}
+}
+```
+
+## 引用原始文献与二次编制的双重署名原则
+
+当某条 TianGong 过程数据集由社区贡献者基于一篇公开发表的学术论文或行业报告整理而成时，规范的学术做法是**双重引用**：
+
+1. 在正文或方法学列表中引用该条 **TianGong 精确版本数据集**（锁定实际计算的清单与版本）；
+2. 同时在参考文献中引用 **建模和验证**{/*ui:pages.process.view.modellingAndValidation*/} → **数据来源、处理和代表性**{/*ui:pages.process.view.modellingAndValidation.dataSourcesTreatmentAndRepresentativeness*/} 所列出的**原始论文或实测报告**，完整尊重一手数据生产者的学术贡献。
+
+## 二次分发与外部集成必须保留的六项元数据核查表
+
+如果某条开放数据集的许可允许导出并纳入外部数据包、软件工具或论文补充材料，打包前请核对以下六项元数据是否完整保留且未被转换脚本剥离：
+
+| 必须保留的元数据 | 所在位置 | 缺失后的合规与复现风险 |
+| --- | --- | --- |
+| **精确 UUID 与三段式版本号** | **数据集版本**{/*ui:pages.process.view.administrativeInformation.dataSetVersion*/} | 无法追溯计算所用具体修订版，与后续版本混淆 |
+| **永久数据集 URI** | **永久数据集统一资源标识符**{/*ui:pages.process.view.administrativeInformation.permanentDataSetURI*/} | 跨 LCDN 节点与外部软件检索时丢失标准定位地址 |
+| **数据生成方与所有权联系人** | **管理信息**{/*ui:pages.process.view.administrativeInformation*/} → **数据集生成者/建模者**{/*ui:pages.process.view.administrativeInformation.RreferenceToPersonOrEntityGeneratingTheDataSet*/} 与 **出版和所有权**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/} → **数据集拥有者**{/*ui:pages.process.view.administrativeInformation.referenceToOwnershipOfDataSet*/} | 违反署名要求或丢失版权授权溯源主体 |
+| **许可类型与访问限制原文** | **许可类型**{/*ui:pages.process.view.administrativeInformation.licenseType*/} 与 **访问和使用限制**{/*ui:pages.process.view.administrativeInformation.accessRestrictions*/} | 下游使用者无法判断是否允许商业使用或再次分发 |
+| **关联来源对象与审核记录** | **建模和验证**{/*ui:pages.process.view.modellingAndValidation*/} 与 **验证审查**{/*ui:pages.process.validation*/} | 剥离一手文献出处与数据质量证据，削弱审稿可信度 |
+| **LCIA 方法包版本与口径声明** | 随计算结果或报告方法节附注（版本 `1.2.4`，非区域化默认） | 审稿人无法核实影响得分对应的表征因子版本与覆盖率边界 |
+
+## 技术参考
+
+| 标识符 | 通俗含义 | 用户可能在何处看到 |
+| --- | --- | --- |
+| `licenseType` | 数据集五类标准许可枚举字段 | 导出 TIDAS/ILCD JSON 与 **许可类型**{/*ui:pages.process.view.administrativeInformation.licenseType*/} |
+| `accessRestrictions` | 数据集自由文本访问、署名与再分发限制说明字段 | 导出 TIDAS/ILCD JSON 与 **访问和使用限制**{/*ui:pages.process.view.administrativeInformation.accessRestrictions*/} |
+| `common:permanentDataSetURI` | 按对象类型生成的 LCDN 风格永久数据集标识地址（非外部 DOI） | 导出数据集与 **出版和所有权**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/} |
+| `referenceToOwnershipOfDataSet` | 指向数据集版权/所有权联系人的结构化引用字段 | 导出 TIDAS JSON 源码 |
+| `lcia.static_cache_bundle.v1` | 25 项静态 LCIA 方法包标识（版本 `1.2.4`），用于引用计算口径 | 计算证据 JSON 与平台清单 |

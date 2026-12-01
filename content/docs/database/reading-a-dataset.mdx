@@ -1,0 +1,117 @@
+---
+title: "如何阅读一条数据集"
+description: "逐标签页、逐字段讲解如何在 TianGong LCA 平台与公开门户中完整读懂一条过程、来源与联系人数据集，涵盖十类出版类型、时间戳与前序版本等管理字段、投入产出与已发布结果核查及适用性清单。"
+---
+
+初次在 TianGong LCA 平台或[天工 LCA 公开数据目录](https://www.tiangong.earth/zh-CN/lca-database)打开一条过程（Process）数据集时，面对几十个结构化字段，读者最容易遗漏决定研究有效性的关键边界。本页以过程、来源与联系人详情页的真实界面结构为线索，按“先看身份与边界 → 再看清单与结果 → 最后核对关联来源、联系人与许可”的顺序，逐项拆解每个标签页该看什么、怎么判断数据是否适用。
+
+## 第一眼先看四项顶层身份信息
+
+打开任意一条过程记录前，先在列表行或详情页顶部确认四项不可混淆的身份要素：
+
+1. **名称四段结构**：对照 **基本名称**{/*ui:pages.process.view.processInformation.baseName*/}、**处理、标准、路线**{/*ui:pages.process.view.processInformation.treatmentStandardsRoutes*/}、**混合和位置类型**{/*ui:pages.process.view.processInformation.mixAndLocationTypes*/} 与 **定量产品或过程属性**{/*ui:pages.process.view.processInformation.functionalUnitFlowProperties*/}，确认该记录描述的是单厂工艺、区域生产平均还是消费组合。
+2. **精确 UUID 与版本号**：在 **管理信息**{/*ui:pages.process.view.administrativeInformation*/} 中核对 **数据集版本**{/*ui:pages.process.view.administrativeInformation.dataSetVersion*/}（三段式 `XX.XX.XXX`），以及必要时通过 **所有版本**{/*ui:pages.button.allVersion*/} 确认当前阅读的是否为最新修订版。
+3. **所在数据空间**：确认该记录位于 **开放数据**{/*ui:menu.tgdata*/}、**团队数据**{/*ui:menu.tedata*/}、**我的数据**{/*ui:menu.mydata*/} 还是 **商业数据**{/*ui:menu.codata*/}（后者仅含目录摘要，不含可计算清单）。
+4. **过程边界形态**：查看其属于**单元过程**（单工序直接投入排放）、**部分终止系统**（已汇总部分上游但边界仍有开放产品/废物流）还是**完整 LCI 结果**。
+
+## 过程信息标签页：范围、时间、地点与工艺技术
+
+进入 **过程信息**{/*ui:pages.process.view.processInformation*/} 标签页后，依次核对五个子区块：
+
+| 子区块或关键字段 | 回答的核心问题 | 读者核对要点 |
+| --- | --- | --- |
+| **名称与分类**（**分类**{/*ui:pages.process.view.processInformation.classification*/}） | 属于哪个行业与产品类别 | 核对挂载的 ISIC Rev. 5、CPC 3.0 或 ILCD 分类路径是否与研究对象匹配 |
+| **定量参考**{/*ui:pages.process.exchange.quantitativeReference*/} | 整份清单以多少产出或处理量为计量基准 | 核对参考流名称、精确版本、方向（产品输出或废物处理输入）与参考数量（如 `1 kg` 或 `1,000 kWh`）；**只有定量参考交换能作为自动供应端口** |
+| **时间代表性**{/*ui:pages.process.view.processInformation.time*/} | 清单代表哪一年份、有效期到何时 | 核对 **参考年份**{/*ui:pages.process.view.processInformation.referenceYear*/} 与 **数据集有效期至:**{/*ui:pages.process.view.processInformation.dataSetValidUntil*/}，评估是否存在技术老化或电网结构过时 |
+| **地理代表性**（**运营、供应或生产地点**{/*ui:pages.process.view.processInformation.locationOfOperationSupplyOrProduction*/}） | 工艺发生在哪个省份、国家或区域 | 核对地点编码与子地点说明，判断该地点的能源结构与排放标准是否贴合目标区域 |
+| **技术代表性**{/*ui:pages.process.view.processInformation.technology*/} | 具体工艺路线、包含哪些工序及适用范围 | 细读 **技术描述及背景系统**{/*ui:pages.process.view.processInformation.technologyDescriptionAndIncludedProcesses*/} 与 **产品或工艺的技术用途**{/*ui:pages.process.view.processInformation.technologicalApplicability*/}，确认边界起止点 |
+
+若该过程包含参数化公式，还可展开 **数学模型**{/*ui:pages.process.view.processInformation.mathematicalRelations*/} 查看 **变量/参数**{/*ui:pages.process.view.processInformation.variableParameter*/} 的基准值、公式表达式与不确定性参数。
+
+## 建模和验证标签页：方法、来源、质量与审核
+
+切换到 **建模和验证**{/*ui:pages.process.view.modellingAndValidation*/} 标签页，判断数据背后的科学依据与局限性：
+
+1. **建模方法、截断与使用建议**：重点阅读 **数据切断和完整性原则**{/*ui:pages.process.view.modellingAndValidation.dataCutOffAndCompletenessPrinciples*/} 与 **数据集使用建议**{/*ui:pages.process.view.modellingAndValidation.useAdviceForDataSet*/}，核查作者声明的系统边界截断、资本货物取舍、回收分摊口径及多产品分配依据。
+2. **数据来源与代表性**：在 **数据来源、处理和代表性**{/*ui:pages.process.view.modellingAndValidation.dataSourcesTreatmentAndRepresentativeness*/} 中检查关联的 **来源**{/*ui:menu.tgdata.sources*/} 题录、年份、DOI/URL 与年产量字段（若该过程参与后台隐式区域供应组合，年产量将决定其在同地理层级中的权重）。
+3. **完整性与验证审查**：核查 **完整性**{/*ui:pages.process.view.modellingAndValidation.completeness*/} 与 **验证审查**{/*ui:pages.process.validation*/} 区块——确认审核独立性级别、审核者 **联系人**{/*ui:menu.tgdata.contacts*/}、核查方法（如质量/能量平衡）以及七项定性数据质量指标（**数据质量指标**{/*ui:pages.process.modellingAndValidation.validation.review.dataQualityIndicators*/}，评级定义见[数据质量与评审](/zh/docs/database/data-quality/)）。
+4. **合规声明**：查看 **合规性声明**{/*ui:pages.process.complianceDeclarations*/}，留意该数据集声明遵循的体系（如 ILCD、EF 或 TIDAS），同时记住格式合规声明不自动等同于第三方科学认证。
+
+## 管理信息标签页：预期应用、时间戳、版本与许可
+
+切换到 **管理信息**{/*ui:pages.process.view.administrativeInformation*/} 标签页，确认合规使用、版本血缘与引用要素：
+
+- **预期应用**：阅读 **预期应用**{/*ui:pages.process.view.administrativeInformation.intendedApplications*/}，了解作者编制该数据时预设的决策语境与精细程度；
+- **数据录入、时间戳与格式**：核对 **数据输入方式**{/*ui:pages.process.view.administrativeInformation.dataEntryBy*/}、**时间戳(最后保存)**{/*ui:pages.process.view.administrativeInformation.timeStamp*/} 与 **数据集格式**{/*ui:pages.process.view.administrativeInformation.referenceToDataSetFormat*/}，确认最后修订时间与遵循的 TIDAS/ILCD 格式规范；
+- **版本与出版所有权**：在 **出版和所有权**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/} 中核对 **数据集版本**{/*ui:pages.process.view.administrativeInformation.dataSetVersion*/}、**许可类型**{/*ui:pages.process.view.administrativeInformation.licenseType*/}、**访问和使用限制**{/*ui:pages.process.view.administrativeInformation.accessRestrictions*/}、版权所有权人以及 **永久数据集统一资源标识符**{/*ui:pages.process.view.administrativeInformation.permanentDataSetURI*/}（完整许可解读与引用模板见[许可与引用](/zh/docs/database/licensing-citation/)）。
+
+## 关联的来源与联系人数据集字段详解
+
+过程记录的科学可信度与版权归属最终落在关联的 **来源**{/*ui:menu.tgdata.sources*/} 与 **联系人**{/*ui:menu.tgdata.contacts*/} 对象上。点开这两类关联数据集时，请重点核对以下核心字段：
+
+### 来源数据集字段与十类出版类型
+
+在来源详情页的 **源信息**{/*ui:pages.source.view.sourceInformation*/} 与管理信息标签页中，主要包含以下字段：
+
+| 来源字段 | 核查内容与意义 |
+| --- | --- |
+| **源的简称**{/*ui:pages.source.view.sourceInformation.shortName*/} 与 **分类**{/*ui:pages.source.view.sourceInformation.classification*/} | 快速识别文献或报告的简称与归属分类 |
+| **来源引用**{/*ui:pages.source.view.sourceInformation.sourceCitation*/} | 完整题录（作者、年份、期刊/报告名、卷期页码或 DOI），用于论文双重署名 |
+| **出版类型**{/*ui:pages.source.view.sourceInformation.publicationType*/} | 区分资料性质，共十种标准取值（见下列表） |
+| **数据源描述或备注**{/*ui:pages.source.view.sourceInformation.sourceDescriptionOrComment*/} | 补充样本覆盖、测量说明或数据摘录页码 |
+| **电子文档链接**{/*ui:pages.source.view.sourceInformation.referenceToDigitalFile*/} 与 **属于：**{/*ui:pages.source.view.sourceInformation.referenceToContact*/} | 查看是否附带可在线预览的电子原件以及归属联系人 |
+| **时间戳（最后保存）**{/*ui:pages.source.view.administrativeInformation.TimeStamp*/}、**数据集格式**{/*ui:pages.source.view.administrativeInformation.referenceToDataSetFormat*/}、**数据集前一版本**{/*ui:pages.source.view.administrativeInformation.referenceToPrecedingDataSetVersion*/} 与 **数据集拥有者**{/*ui:pages.source.view.administrativeInformation.referenceToOwnershipOfDataSet*/} | 追溯来源对象自身的最后保存时间、格式声明、前序版本链与所有权归属 |
+
+其中 **出版类型**{/*ui:pages.source.view.sourceInformation.publicationType*/} 在平台中提供十种受控选项：**未定义**{/*ui:pages.source.view.sourceInformation.publicationType.undefined*/}、**期刊文章**{/*ui:pages.source.view.sourceInformation.publicationType.articleInPeriodical*/}、**文集章节**{/*ui:pages.source.view.sourceInformation.publicationType.chapterInAnthology*/}、**专著**{/*ui:pages.source.view.sourceInformation.publicationType.monograph*/}、**直接测量**{/*ui:pages.source.view.sourceInformation.publicationType.directMeasurement*/}、**口头交流**{/*ui:pages.source.view.sourceInformation.publicationType.oralCommunication*/}、**个人书面交流**{/*ui:pages.source.view.sourceInformation.publicationType.personalWrittenCommunication*/}、**问卷调查**{/*ui:pages.source.view.sourceInformation.publicationType.questionnaire*/}、**软件或数据库**{/*ui:pages.source.view.sourceInformation.publicationType.softwareOrDatabase*/}，以及 **其他未发表和灰色文献**{/*ui:pages.source.view.sourceInformation.publicationType.otherUnpublishedAndGreyLiterature*/}。
+
+### 联系人数据集字段
+
+打开 **联系人信息**{/*ui:pages.contact.contactInformation*/} 及管理信息标签页时，可逐项确认数据编制者、审核员与版权所有权人的主体身份：
+
+| 联系人字段 | 核查内容与意义 |
+| --- | --- |
+| **联系人姓名**{/*ui:pages.contact.name*/} 与 **分类**{/*ui:pages.contact.classification*/} | 明确责任个人或组织全称及其在组织分类树中的角色 |
+| **邮箱**{/*ui:pages.contact.email*/}、**电话**{/*ui:pages.contact.telephone*/}、**联系地址**{/*ui:pages.contact.contactAddress*/} 与 **网址**{/*ui:pages.contact.WWWAddress*/} | 供合规询问、勘误反馈与商业授权联络使用 |
+| **中心联络人**{/*ui:pages.contact.centralContactPoint*/} 与 **联系人描述或备注**{/*ui:pages.contact.contactDescriptionOrComment*/} | 核对对外统一联络窗口及所属机构背景说明 |
+| 管理信息（含时间戳、格式与前序版本） | 核对最后保存时间、格式声明、**数据集前一版本**{/*ui:pages.contact.referenceToPrecedingDataSetVersion*/} 与数据集拥有者，确认是否为审核员当前绑定的有效开放联系人版本 |
+
+## 输入/输出与 LCIA 结果标签页：逐行读懂数字
+
+### 输入/输出清单
+
+打开 **输入/输出**{/*ui:pages.process.view.exchanges*/} 标签页时，按以下五点逐行审阅：
+
+1. **区分输入与输出以及四类流**：产品流与废物流属于技术圈交换（决定上下游供应链连接），基本流属于生物圈交换（直接贡献 LCIA 指标），其他流仅作说明。
+2. **识别定量参考行**：确认标有定量参考标记的那一行，所有其他行的数值都以该参考行的数量为基准。
+3. **核对有效数值与分配比例**：查看每笔交换的数值与单位；若过程产出多种联产品，检查是否填写了合计 `100%` 的分配比例，以免把未分配的副产品误作独立背景过程。
+4. **核对单笔交换地点与数据派生状态**：若某笔产品输入单独标注了地点编码，后台隐式区域供应连接将优先按该交换地点而非过程总体地点匹配上游供应商；同时检查数据派生状态（**测量**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.measured*/}、**计算**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.calculated*/}、**估算**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.estimated*/} 或 **缺失重要数据**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.missingImportant*/}）与不确定性字段。
+5. **做一次快速量级核验**：对照常识检查质量守恒（主产品 + 副产品 + 废物 + 排放是否与主要原料投入量级匹配）与能耗合理性。
+
+### LCIA 结果与已发布结果
+
+打开 **LCIA 结果**{/*ui:pages.process.view.lciaresults*/}（及正式发布版本的 **Release**{/*ui:pages.process.view.releases*/} 视图）时，重点区分三件事：
+
+- **直接排放 LCIA vs. 全生命周期 LCIA**：对单元过程直接运行单过程 LCIA，只评价该工序**自身直接排放的基本流**，不包含上游原材料与能源生产；查看含上游供应链的总影响，需要构建生命周期模型并保存，或在正式发布归档结果视图中读取已求解的结果过程。
+- **零值、负值与“不可用”**：负值（如生物源二氧化碳吸收）和精确零值均为真实数值；若页面提示发布结果不可用，代表该过程在当前公开 LCIA 发布中尚未产出对应结果行，而不是环境影响等于 `0`。
+- **检查覆盖率证据**：网页端结果视图不弹出覆盖不完整横幅；正式研究请下载或查阅计算证据文件，确认关键基本流已全部匹配到 25 项内置方法的表征因子。
+
+## 5 分钟适用性快速核查清单
+
+| 核查问题 | 查看位置 | 发现问题时的处理方式 |
+| --- | --- | --- |
+| 参考单位与参考流版本是否与下游需求一致？ | **过程信息**{/*ui:pages.process.view.processInformation*/} 与 **输入/输出**{/*ui:pages.process.view.exchanges*/} | 不一致时做单位换算或改选版本匹配的过程 |
+| 地区编码和参考年份是否贴合研究场景？ | **运营、供应或生产地点**{/*ui:pages.process.view.processInformation.locationOfOperationSupplyOrProduction*/} 与 **参考年份**{/*ui:pages.process.view.processInformation.referenceYear*/} | 代理差距大时在报告中披露，或自建本地过程替换 |
+| 是否有明确文献来源与独立审核记录？ | **建模和验证**{/*ui:pages.process.view.modellingAndValidation*/} 与 **验证审查**{/*ui:pages.process.validation*/} | 缺来源或未审核数据时不直接作为公开断言核心依据 |
+| 许可类型是否允许商业使用或公开再分发？ | **出版和所有权**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/} | 确认许可条件或联系版权所有权人获取授权 |
+| 结果反映的是直接排放还是含上游供应链？ | 边界类型与 **LCIA 结果**{/*ui:pages.process.view.lciaresults*/} | 单元过程需接入模型或全库计算后才能代表摇篮到大门足迹 |
+
+## 技术参考
+
+| 标识符 | 通俗含义 | 用户可能在何处看到 |
+| --- | --- | --- |
+| `quantitativeReference` | 过程 JSON 中指向定量参考交换编号的结构块 | 导出 TIDAS/ILCD JSON 与校验错误提示 |
+| `exchange.location` | 过程单笔交换上覆盖过程默认地点的供应区域地点字段 | 导出 JSON 与 Worker 供应链接诊断 |
+| `meanAmount` / `resultingAmount` | 交换记录中的平均数量与有效结果数量字段 | 导出 TIDAS JSON 与发布结果读取接口 |
+| `common:permanentDataSetURI` | 按对象类型生成的 LCDN 风格永久数据集标识地址 | 导出 TIDAS/ILCD JSON 与 XML 文件 |
+| `referenceToPrecedingDataSetVersion` | 指向同数据集上一修订版 UUID 与版本号的血缘字段 | 来源、联系人及过程导出 JSON |
+| `dataQualityIndicators` | 存储七项定性数据质量指标名称与评级的数组字段 | 过程验证区块 JSON 源码 |

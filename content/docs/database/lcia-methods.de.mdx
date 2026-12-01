@@ -1,0 +1,99 @@
+---
+title: "LCIA-Methodenumsetzung"
+description: "Listet alle 25 integrierten statischen LCIA-Methoden mit Versionen, Einheiten, Faktoranzahlen und verifiziertem Identitätsalias auf und erläutert die SHA-256-Browser-Cache-Prüfung, Vollständigkeitsregeln für Berechnungsnachweise der zweiten Generation, nicht-regionalisierte Standardfaktoren sowie eingefrorene Metadaten veröffentlichter Ergebnisse."
+---
+
+Reproduzierbare Ergebnisse der Wirkungsabschätzung (LCIA) hängen maßgeblich von exakten Versionen der Charakterisierungsfaktor-Pakete, deterministischen Zuordnungsregeln, Cache-Integritätsprüfungen und einem transparenten Umgang mit fehlenden Faktoren ab. Auf Basis des gemeinsam von Plattform und Hintergrund-Solver verwendeten statischen LCIA-Manifests (Paketversion `1.2.4`) führt diese Seite alle 25 integrierten Methoden mit Versionen, Einheiten und Faktoranzahlen auf und erläutert Browser-Cache-Vertrauenskette, Alias-Routing, Vollständigkeitsregeln der Nachweise der zweiten Generation sowie eingefrorene Metadaten bei veröffentlichten Ergebnissen.
+
+## Gemeinsames unveränderliches Methodenpaket und Kernkennzahlen
+
+Web-Frontend und Hintergrund-Worker verarbeiten strikt dasselbe unveränderliche statische LCIA-Paket unter einem festen relativen Manifestpfad – Clients können weder einen anderen Pfad noch eine externe Basis-URL unterschieben:
+
+- **Paketversion**: `1.2.4` (kryptografisch über SHA-256-Prüfsummen für Rohmanifest, Methodenliste, Methodenidentitäts-Manifest, Faktorindex und Quellschnappschuss gesichert; automatisch geprüft innerhalb einer Speicherbegrenzung von `512 MiB` in lokalen Pre-Push-Prüfungen, CI-Läufen und Release-Gates).
+- **Methodenanzahl**: Exakt **25 Methodenkennungen**, ausgerichtet am Environmental-Footprint-Rahmen der Europäischen Kommission (EF 3.1) unter Einbeziehung von IPCC, USEtox, AWARE und LOTOS-EUROS über **12 Wirkungsbereiche** (13 Gruppierungen, wenn kanzerogene und nicht kanzerogene Humantoxizität getrennt gezählt werden).
+- **Indexumfang der Faktoren**: Indexiert **89.070** eindeutige `(Elementarfluss, Richtung)`-Schlüssel und **319.575** Rohfaktoreinträge (**276.704** eindeutige `(Methode, Fluss, Richtung)`-Schlüssel). Die **42.871** Doppeleinträge stammen aus regionalisierten Varianten der Methoden für Wassernutzung, Landnutzung, Versauerung, Eutrophierung, Feinstaub, photochemische Ozonbildung und Toxizität und werden zur Build-Zeit über eine geprüfte Standardzuordnungsdatei deterministisch auf genau einen nicht-regionalisierten Standardfaktor je Schlüssel zusammengeführt.
+
+## Vollständiger Katalog aller 25 integrierten LCIA-Methoden
+
+Die folgende Tabelle führt alle 25 Bewertungsmethoden des Pakets `1.2.4` samt exakter Version, Referenzeinheit und Faktorstatistik auf. Die deutschen Bezeichnungen in Spalte 2 sind erläuternde Übersetzungen; das ausgelieferte statische Paket (`list.json`) und die Benutzeroberfläche führen die englischen Standardnamen (Spalte 3) sowie chinesische Bezeichnungen:
+
+| Wirkungsbereich | Methodenname (erläuternde Übersetzung) | Methodenname (EN-Standard) | Referenzeinheit | Version | Rohfaktoreinträge | Eindeutige Fluss-Richtungs-Schlüssel (je Methode) | Regionalisierte Doppeleinträge |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| Klimawandel | Klimawandel (gesamt) | Climate change | `kg CO2 Equivalents` | `01.00.000` | 1.099 | 1.099 | 0 |
+| Klimawandel | Klimawandel – biogen | Climate change-Biogenic | `kg CO2-Equivalents` | `01.00.000` | 13 | 13 | 0 |
+| Klimawandel | Klimawandel – fossil | Climate change-Fossil | `kg CO2 Equivalents` | `01.00.000` | 1.074 | 1.074 | 0 |
+| Klimawandel | Klimawandel – Landnutzung und Landnutzungsänderung | Climate change-Land use and land use change | `kg CO2-Equivalents` | `01.00.000` | 12 | 12 | 0 |
+| Humantoxizität | Humantoxizität, kanzerogen | Human toxicity, cancer | `CTUh` | `01.01.000` | 13.717 | 13.717 | 0 |
+| Humantoxizität | Humantoxizität, kanzerogen – anorganisch | Human toxicity, cancer_inorganics | `CTUh` | `01.00.000` | 398 | 398 | 0 |
+| Humantoxizität | Humantoxizität, kanzerogen – organisch (verifizierter Alias) | Human toxicity, cancer_organics | `CTUh` | `01.01.000` | 13.319 | 13.319 | 0 |
+| Humantoxizität | Humantoxizität, nicht kanzerogen | Human toxicity, non-cancer | `CTUh` | `01.00.000` | 43.816 | 43.636 | 180 |
+| Humantoxizität | Humantoxizität, nicht kanzerogen – anorganisch | Human toxicity, non-cancer_inorganics | `CTUh` | `01.00.000` | 4.317 | 4.137 | 180 |
+| Humantoxizität | Humantoxizität, nicht kanzerogen – organisch | Human toxicity, non-cancer_organics | `CTUh` | `01.00.000` | 39.499 | 39.499 | 0 |
+| Ökotoxizität, Süßwasser | Ökotoxizität, Süßwasser | Ecotoxicity, freshwater | `CTUe` | `01.00.000` | 79.349 | 79.169 | 180 |
+| Ökotoxizität, Süßwasser | Ökotoxizität, Süßwasser – anorganisch | Ecotoxicity, freshwater-inorganics | `CTUe` | `01.00.000` | 6.198 | 6.018 | 180 |
+| Ökotoxizität, Süßwasser | Ökotoxizität, Süßwasser – organisch | Ecotoxicity, freshwater-organics | `CTUe` | `01.00.000` | 73.151 | 73.151 | 0 |
+| Eutrophierung | Eutrophierung, Meerwasser | Eutrophication marine | `kg N equivalents` | `02.00.010` | 590 | 50 | 540 |
+| Eutrophierung | Eutrophierung, Süßwasser | Eutrophication, freshwater | `kg P equivalents` | `01.00.010` | 29 | 29 | 0 |
+| Eutrophierung | Eutrophierung, terrestrisch | Eutrophication, terrestrial | `mol N equivalents` | `01.02.009` | 575 | 35 | 540 |
+| Ressourcenverbrauch | Ressourcenverbrauch, fossile Energieträger | Resource use, fossils | `MJ` | `01.00.010` | 6 | 6 | 0 |
+| Ressourcenverbrauch | Ressourcenverbrauch, Minerale und Metalle | Resource use, minerals and metals | `kg Sb equivalents` | `01.00.010` | 48 | 48 | 0 |
+| Wassernutzung | Wassernutzung | Water use | `m3-world equivalents` | `03.00.014` | 2.310 | 11 | 2.299 |
+| Landnutzung | Landnutzung | Land use | `dimensionless (pt)` | `01.00.010` | 36.423 | 171 | 36.252 |
+| Versauerung | Versauerung | Acidification | `mol H+ equivalents` | `01.04.000` | 935 | 35 | 900 |
+| Ozonabbau | Ozonabbau | Ozone depletion | `kg CFC11 equivalents` | `02.00.012` | 124 | 124 | 0 |
+| Ionisierende Strahlung | Ionisierende Strahlung, menschliche Gesundheit | Ionising radiation, human health | `kBq U235 equivalents` | `01.00.011` | 189 | 189 | 0 |
+| Photochemische Ozonbildung | Photochemische Ozonbildung – menschliche Gesundheit | Photochemical ozone formation - human health | `kg NMVOC equivalents` | `02.01.000` | 1.401 | 681 | 720 |
+| Feinstaub | Feinstaub | EF-particulate Matter | `disease incidence` | `02.00.011` | 983 | 83 | 900 |
+
+### Verifizierter Methoden-Identitätsalias und Routing-Regeln
+
+Unter den 25 Methoden besitzt `Human toxicity, cancer_organics` (`01.01.000`) genau einen über die vorgelagerte XML-Quelle verifizierten Identitätsalias:
+
+- **Kanonische Methoden-UUID**: `503699e0-eca9-4089-8bf8-e0f49c93e578` (verwendet für Berechnungen, Abdeckungsnachweise, Auswahlfelder der Oberfläche sowie Backend-Anfragen der zweiten Generation im persönlichen Entwurfs-Analysekontext).
+- **Artefakt-Locator-UUID**: `9ec743ea-6b00-400d-a53b-61547a3fc03c` (verwendet für statische Archiv-URLs und Dateinamen sowie automatisch übersetzt für Anfragen an historische Bereiche oder Abfragen veröffentlichter Ergebnisse).
+
+Metadaten-Leser akzeptieren beide Kennungen, normieren dargestellte Ergebnisverweise auf die kanonische UUID und erhalten zugleich die auf der Locator-ID basierenden Dateinamen und URIs; ohne expliziten Manifest-Alias-Beleg wird keine Kennung umgeschrieben.
+
+## Integrität des Browser-Caches und Fail-Closed-Prüfung
+
+Bei der browserseitigen Einzelprozess-LCIA baut das Frontend eine durchgängige Rohbyte-Vertrauenskette auf, statt lokalem IndexedDB-Speicher blind zu vertrauen:
+
+1. **Rohbyte-Prüfung vor dem Parsen**: Sowohl die Methodenliste als auch der komprimierte Faktorindex werden als Rohbytes eingelesen; Bytelänge und SHA-256-Prüfsumme müssen vor dem JSON-Parsen oder Speichern in IndexedDB exakt mit dem geprüften Manifest übereinstimmen (das Metadatenschema des Browser-Caches besitzt dabei eine eigene Version unabhängig von der LCIA-Paketversion `1.2.4`).
+2. **Einmaliges Verwerfen und Neuladen, dann Fail-Closed**: Jeder zwischengespeicherte Eintrag ohne gültigen Digest oder mit abweichender Prüfsumme wird verworfen und genau einmal neu geladen. Schlägt auch die Ersatzdatei fehl, fehlt in der Laufzeitumgebung eine SHA-256-Implementierung oder tritt eine unbekannte Methodenkennung auf, bricht die Berechnung nach dem **Fail-Closed-Prinzip** ab und liefert keine vertrauenswürdigen Zahlenwerte.
+3. **Persistenz von Frontend-Nachweisen**: Im Browser berechnete LCIA-Abdeckungsnachweise werden im LCIA-Erweiterungscontainer des Prozessdatensatzes gespeichert und über geordnete wie ungeordnete Datentransformationen hinweg erhalten.
+4. **Strikte Trennung von Übertragungs- und Evidenzstatus**: Wartende oder fehlgeschlagene Backend-Abfragen zeigen ausschließlich den Berechnungs- oder Netzwerkstatus an – sie ersetzen fehlende Antwortnachweise niemals durch veraltete statische Prozessnachweise und stufen Netzwerkfehler nicht als Abweichung der Methodenquelle ein. Umgekehrt führt eine erfolgreiche numerische Antwort ohne gültige Berechnungsnachweise dennoch im Fail-Closed-Modus zu einem Vertrauensfehler.
+
+## Zuordnungsregeln, nicht-regionalisierte Standardwerte und Vollständigkeitsregeln der Nachweise der zweiten Generation
+
+Frontend und Backend setzen fünf gemeinsame Berechnungs- und Prüfregeln durch:
+
+1. **Exakte Fünf-Tupel-Zuordnung**: Jeder Elementarflussaustausch wird exakt über `(Methodenkennung, Methodenversion, Fluss-UUID, exakte Flussversion, Input-/Output-Richtung)` zugeordnet; unscharfer Namensabgleich findet niemals statt.
+2. **Auswahl nicht-regionalisierter Standardfaktoren**: Wo Methoden regionalisierte Varianten enthalten (etwa `2.299` Doppeleinträge bei Wassernutzung oder `36.252` bei Landnutzung), wählt die bytegenau fixierte Standardzuordnung genau einen nicht-regionalisierten Standardfaktor je Schlüssel. Regionale Varianten werden niemals aufsummiert, Austauschstandorte schalten nicht auf regionale Faktoren um, und unerklärte Doppelfaktorgruppen lassen die Quellenintegritätsprüfung fehlschlagen. Fehlende exakte Versionsfaktoren löschen niemals die Gesamtsummen anderer Kategorien und blockieren nicht die Berechnung der übrigen Kategorien.
+3. **Fehlende Faktoren werden niemals zu Null**: Nicht zugeordnete Elementarflüsse werden als unvollständige Abdeckung protokolliert statt als stille Nullwirkung; umgekehrt bleibt ein explizit definierter endlicher Faktor `0` ein gültiger Zahlenwert.
+4. **Effektive Mengen und Ablehnung nicht endlicher Werte**: Die Berechnung nutzt parameterausgewertete effektive Ergebnismengen (mit Rückfall auf Mittelwerte bei nicht parametrisierten Alt-Datensätzen und Fail-Closed-Abbruch bei Widersprüchen); jede nicht endliche Austauschmenge oder jeder nicht endliche Faktor (wie `NaN` oder unendlich) gilt als ungültiger Nachweis.
+5. **Vollständigkeitsinvarianten für Berechnungsnachweise der zweiten Generation**: Ausschließlich Backend-Berechnungsnachweise der zweiten Generation können die Vollständigkeit von Dienstergebnissen belegen und müssen jede der folgenden Prüfungen bestehen (andernfalls Fail-Closed):
+   - Der Quellen-Schnappschuss der Methodenfaktoren stimmt exakt mit fixiertem Paketpfad, Rohmanifest-Hash, Paketversion `1.2.4`, Quellschnappschuss-Hash, Methodenmanifest-Hash, Methodenidentitäts-Manifest-Hash, Faktormanifest-Hash und der Methodenanzahl `25` überein;
+   - die einzelne eingebettete Abdeckungsmatrix zählt `Austausch × Methode`-Paare über **exakt 25 eindeutige Methodenzeilen**, jede mit derselben nicht leeren Anzahl beobachteter Austausche;
+   - alle Zähler sind nicht negative sichere Ganzzahlen, die globalen Summen entsprechen der Summe der Methodenzeilen, und die **globale Paaranzahl entspricht exakt der Beobachtungsanzahl je Methode × 25**;
+   - sobald mindestens ein nicht zugeordnetes, ungültiges oder nicht unterstütztes Paar vorliegt, muss eine begleitende externe Nachweisdatei für nicht charakterisierte Flüsse vorhanden sein; parallele Abdeckungsmatrizen oder fehlende Identitäts-Hashes führen zum Fail-Closed-Abbruch;
+   - historische Nachweise der ersten Generation bleiben anzeigbar, werden jedoch niemals als „vollständig“ gekennzeichnet. Gemäß der aktuellen Oberflächenregel zeigt die Prozessergebnisansicht Fehler- und Methodenquellen-Abweichungshinweise an, blendet jedoch weder ein Inline-Banner für unvollständige Abdeckung noch einen Lückenzähler oder eine Ersetzungswarnung ein; für Abdeckungsprüfungen werten Sie exportierte Berechnungsnachweis-JSON-Dateien oder Prüfpakete aus **Datenverarbeitung**{/*ui:menu.dataProcessing*/} aus.
+
+## Eingefrorene Metadaten in Ansichten veröffentlichter numerischer Ergebnisse
+
+Beim Prüfen formell veröffentlichter numerischer Ergebnisse unter **LCIA-Ergebnisse**{/*ui:pages.process.view.lciaresults*/} liest die Ansicht exakt das an das jeweilige Release gebundene Abfragepaket – Methodennamen, Versionen, Einheiten und Referenzmengen stammen aus **eingefrorenen Artefakt-Metadaten** und werden niemals über den aktuellen statischen Methodenkatalog neu interpretiert:
+
+- **Nullwerte, negative Werte und sehr kleine endliche Werte bleiben erhalten**: Nullwerte, negative LCIA-Werte (etwa biogene Kohlenstoffaufnahme) und sehr kleine endliche Gleitkommazahlen werden numerisch exakt wie gespeichert dargestellt; fehlende LCIA-Artefakte werden als nicht verfügbar ausgewiesen statt durch künstliche Nullwerte ersetzt.
+- **Dünnbesetzte Sachbilanz blendet nur exakte Nullwerte aus**: Die dünnbesetzte Sachbilanzansicht lässt ausschließlich exakt nullwertige Zeilen zur Speicher- und Seitenumbrucheffizienz weg, ohne diese Filterung mit wissenschaftlicher Abwesenheit zu verwechseln.
+- **Direkte Abstammung und an die Veröffentlichung gebundene Paginierung**: Ein Originalprozess zeigt nur direkt zugeordnete veröffentlichte Ergebnisse an (Abstammung verleiht niemals zusätzliche Zugriffsrechte). Die Ergebnisansicht zeigt stets ihre eigene eingefrorene Referenzmenge statt Werten aus dem übergeordneten Calculation Bundle oder aktuellen Quelldaten, bewahrt vollständige Flusseigenschafts-, Einheitengruppen- und Einheitskennungen auch bei identischen Anzeigetexten und bindet die Paginierung an die aktive Veröffentlichung, sodass Veröffentlichungswechsel während des Blätterns niemals Datensätze vermischen.
+
+## Technische Referenz
+
+| Bezeichner | Verständliche Bedeutung | Wo Nutzende ihm begegnen können |
+| --- | --- | --- |
+| `lcia.static_cache_bundle.v1` | Manifest-Schemakennung des statischen 25-Methoden-LCIA-Pakets (`bundle_version = 1.2.4`) | Statische Website-Ressource `/lciamethods/cache_manifest.json` und exportiertes Berechnungsnachweis-JSON |
+| `nonregional_defaults.json` | Gegen XML-Quellen geprüfte, bytegenau fixierte Zuordnungstabelle für nicht-regionalisierte Standardfaktoren | Gemeinsame statische Ressourcen von Plattform und Worker sowie Prüfprotokolle |
+| `lca.calculation_evidence.v2` / `lca.method_factor_source.snapshot.v2` | Maßgebliche Schemas der zweiten Generation für Berechnungsnachweise und Methodenfaktor-Quellschnappschüsse | Aus dem Arbeitsbereich Datenverarbeitung exportiertes Prüf-JSON |
+| `lcia.method_factor_coverage.matrix.v1` | Schema der eingebetteten 25-zeiligen Abdeckungsmatrix (`count_unit = exchange_method_pair`) | Eingebettetes Abdeckungsobjekt in `lca.calculation_evidence.v2` |
+| `lcia-uncharacterized-jsonl:v1` / `v2` | Formate für nicht charakterisierte Elementarflüsse (inline im Frontend bzw. extern im Backend) | Heruntergeladene Nachweis-JSON-Dateien und Prüfarchive von Calculation Bundles |
+| `LCIAResults/common:other` | Erweiterungscontainer im Prozessdatensatz zum Speichern browserseitig berechneter LCIA-Abdeckungsnachweise | Exportiertes Prozess-JSON und Transformationsverträge |
+| `meanAmount` / `resultingAmount` | Austauschfelder für Mittelwert und effektive Ergebnismenge eines Prozesses | Exportiertes TIDAS-JSON und LCIA-Prüflogik |

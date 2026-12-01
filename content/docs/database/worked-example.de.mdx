@@ -1,0 +1,169 @@
+---
+title: "Durchgängiges Rechenbeispiel"
+description: "Führt Schritt für Schritt durch ein synthetisches, von Hand nachrechenbares Beispiel (keine Live-Katalogdaten) von der Erstellung von Einheitsprozessen über Kopplungsprodukt-Allokation, explizite Modellverknüpfung, implizite regionale Versorgungsmixe und drei Szenariovergleiche bis zur Elementarfluss-Aggregation und LCIA-Berechnung."
+---
+
+> **Hinweis zum Beispielcharakter**: Alle Flussmengen, jährlichen Produktionsvolumina und Emissionswerte auf dieser Seite stammen aus einem **synthetischen Lehrbeispiel**, das gezielt so aufgebaut ist, dass Sie jeden Rechenschritt von Hand nachvollziehen können. Diese Zahlen **stellen keine realen Unternehmens- oder Branchensachbilanzen aus dem öffentlichen Katalog dar**. Für reale CO₂-Fußabdruckberechnungen nutzen Sie den [öffentlichen TianGong-LCA-Datenkatalog](https://www.tiangong.earth/de/lca-database) oder orientieren Sie sich bei der Primärdatenerhebung an den [Datensammlungsfällen](/de/docs/data-collection/case-introduction/).
+
+Dieses Beispiel verfolgt die funktionelle Einheit der Bereitstellung von **`1.000 kg` raffiniertem Methanol** in Shandong, China (`CN-SD`), und verknüpft sechs Regeln aus den vorangegangenen Seiten in einer einzigen von Hand prüfbaren Berechnung: Mehrprodukt-Allokation, explizite Modellverknüpfung, interner Versorgungskreislauf, impliziter regionaler Versorgungsmix, exakte Elementarflusszuordnung sowie Speicherung eines einzelnen Hauptergebnisses.
+
+## Szenarioaufbau und Eingangs-Prozesssachbilanzen
+
+Angenommen, wir erstellen zwei Einheitsprozesse unter **Meine Daten**{/*ui:menu.mydata*/} und lassen den verbleibenden Strombedarf offen, sodass er automatisch gegen den **Open-Data-Katalog**{/*ui:menu.tgdata*/} verknüpft wird:
+
+### Prozess 1: Methanolsynthese mit gekoppeltem Dampf (`CN-SD`, Einheitsprozess)
+
+Diese Anlage erzeugt sowohl das Hauptprodukt „Raffiniertes Methanol“ als auch das Kopplungsprodukt „Industriedampf“. Unter **Inputs und Outputs**{/*ui:pages.process.view.exchanges*/} weist die standardmäßige zielbezogene Allokation je Austausch **`80 %` dem raffinierten Methanol und `20 %` dem Industriedampf** zu (Summe `100 %`) – bezogen auf Einsatzstoff, Strom, direkte fossile Kohlendioxidemissionen sowie geringe Mengen Dampf eines organischen Spezialadditivs (ohne Charakterisierungsfaktor in den 25 integrierten Methoden):
+
+| Austausch | Flusstyp | Richtung | Rohmenge (je Referenzlauf) | Zielallokation (Methanol / Dampf) | Quantitativer Bezug |
+| --- | --- | --- | ---: | --- | --- |
+| Raffiniertes Methanol | Produktfluss | Output | `100 kg` | — | **Ja (Referenzoutput)** |
+| Industriedampf | Produktfluss | Output | `50 kg` | — | Nein (Nicht-Referenz-Kopplungsprodukt) |
+| Synthesegas (explizit verknüpft) | Produktfluss | Input | `150 kg` | `80 % / 20 %` | Nein |
+| Industriestrom (unverknüpft, Standort `CN-SD`) | Produktfluss | Input | `125 kWh` | `80 % / 20 %` | Nein |
+| Kohlendioxid, fossil (Emission in die Luft) | Elementarfluss | Output | `100 kg` | `80 % / 20 %` | Nein |
+| Dampf eines organischen Spezialadditivs (kein integrierter Faktor) | Elementarfluss | Output | `0,02 kg` | `80 % / 20 %` | Nein |
+
+### Prozess 2: Synthesegasherstellung (`CN-SD`, Einheitsprozess mit internem Kreislauf)
+
+Die Synthesegasanlage liefert als Referenz `100 kg` Synthesegas, führt davon intern `10 kg` Synthesegas zu Heizzwecken zurück, emittiert `45 kg` direktes fossiles Kohlendioxid und weist zur besseren Nachrechenbarkeit keine weiteren unverknüpften Technosphäreninputs auf:
+
+| Austausch | Flusstyp | Richtung | Rohmenge | Quantitativer Bezug |
+| --- | --- | --- | ---: | --- |
+| Synthesegas | Produktfluss | Output | `100 kg` | **Ja (Referenzoutput)** |
+| Synthesegas (interne Rückführung) | Produktfluss | Input | `10 kg` | Nein |
+| Kohlendioxid, fossil (Emission in die Luft) | Elementarfluss | Output | `45 kg` | Nein |
+
+### Hintergrund-Kandidatenprozesse (im Open-Data-Katalog für die automatische Stromverknüpfung)
+
+Im Open-Data-Katalog stehen drei geeignete Prozesse, deren quantitativer Bezugsoutput exakt dieselbe Version des Flusses „Industriestrom (`1 kWh`)“ ist:
+
+| Hintergrundprozess | Standortcode | Jährliches Produktionsvolumen | Fossiles CO₂ je `1 kWh` |
+| --- | --- | ---: | ---: |
+| Wärmekraftwerk Shandong A | `CN-SD` | `300.000` | `0,85 kg` |
+| Windkraftwerk Shandong B | `CN-SD` | `200.000` | `0,05 kg` |
+| Chinesisches Durchschnittsnetz C | `CN` | `50.000.000` | `0,58 kg` |
+
+## Schritt 1: Auf raffiniertes Methanol allokierte Einheitsbilanz berechnen (Kopplungsprodukt-Allokation)
+
+Mit der Allokationsformel `b_e × α_{e,p} / q_p` aus den [Modellierungs- und Berechnungskonventionen](/de/docs/database/modeling/) bei einem Referenzoutput `q = 100 kg` und einem Allokationsanteil `α = 0,8` ergibt sich je Kilogramm Methanol:
+
+- Synthesegas je kg Methanol: `150 × 0,8 / 100 = 1,20 kg / kg Methanol`
+- Strom je kg Methanol: `125 × 0,8 / 100 = 1,00 kWh / kg Methanol`
+- Direktes fossiles CO₂ je kg Methanol: `100 × 0,8 / 100 = 0,80 kg / kg Methanol`
+- Dampf des organischen Spezialadditivs je kg Methanol: `0,02 × 0,8 / 100 = 0,00016 kg / kg Methanol`
+
+Skaliert auf die funktionelle Einheit von **`1.000 kg` raffiniertem Methanol** (Faktor `1.000` bezogen auf die allokierte `1-kg`-Basis, entsprechend einem Skalierungsfaktor von `10` bezogen auf den rohen `100-kg`-Referenzprozess):
+
+- Netto-Synthesegasbedarf = `1.200 kg`
+- Netto-Industriestrombedarf = `1.000 kWh`
+- Direktes fossiles CO₂ aus Prozess 1 = `800 kg`
+- Dampf des organischen Spezialadditivs aus Prozess 1 = `0,16 kg`
+
+## Schritt 2: Explizite Verknüpfung und Matrixlösung mit internem Kreislauf
+
+Verbinden Sie auf der Zeichenfläche des Lebenszyklusmodells den Output von Prozess 2 (Synthesegasherstellung) explizit mit dem Synthesegas-Input von Prozess 1. Da Prozess 2 je `1 kg` erzeugtem Synthesegas intern `0,1 kg` Synthesegas zurückführt (`a_{2,2} = 0,1`), erfordert eine Nettolieferung von `1.200 kg` an Prozess 1 die Lösung von `(1 − 0,1) x_2 = 1.200`:
+
+```text
+x_2 = 1.200 / 0,9 = 1.333,33 kg Brutto-Synthesegasoutput (133,33 kg interner Kreislauf + 1.200 kg Nettolieferung)
+Skalierungsfaktor von Prozess 2 bezogen auf seine 100-kg-Referenz = 1.333,33 / 100 = 13,3333
+```
+
+Die direkten fossilen Kohlendioxidemissionen von Prozess 2 betragen somit:
+
+```text
+Fossiles CO2 aus Prozess 2 = 13,3333 × 45 kg = 600,00 kg
+```
+
+Wenn Sie auf der Zeichenfläche des Modells auf **Speichern**{/*ui:pages.button.save*/} klicken, wendet die Plattform die **Einzel-Hauptergebnis-Richtlinie** an und materialisiert einen einzelnen Hauptergebnisprozess mit dem Bezug `1.000 kg` raffiniertes Methanol. Da Synthesegas intern ausgeglichen wurde, während `1.000 kWh` Industriestrom an der Systemgrenze unverknüpft bleiben, erhält der gespeicherte Hauptergebnisprozess den Typ **teilweise abgeschlossenes System**.
+
+## Schritt 3: Impliziter regionaler Versorgungsmix für den offenen Strominput
+
+Wenn das Backend anschließend einen Solver-Snapshot für diesen Hauptergebnisprozess (oder ein Gesamtdatenbank-Calculation-Bundle) erstellt, schließt es die verbliebenen unverknüpften `1.000 kWh` Industriestrom nach den Standardregeln unter [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/):
+
+1. **Versorgungsregions-Anker**: Liest den Austauschstandort `CN-SD`.
+2. **Fünfstufige Geografieleiter (Winner-takes-all)**: Ebene 1 (dieselbe subnationale Region `CN-SD`) findet das Wärmekraftwerk Shandong A und das Windkraftwerk Shandong B. Der Solver sperrt Ebene 1 und ignoriert das chinesische Durchschnittsnetz C auf Ebene 2 – obwohl dessen jährliches Produktionsvolumen zwei Größenordnungen höher liegt.
+3. **Gewichtung nach jährlichem Produktionsvolumen innerhalb der Ebene**:
+   - `w_A = 300.000 / (300.000 + 200.000) = 60 %` → bezieht `600 kWh` vom Wärmekraftwerk Shandong A
+   - `w_B = 200.000 / (300.000 + 200.000) = 40 %` → bezieht `400 kWh` vom Windkraftwerk Shandong B
+4. **Hintergrundemissionen der Strombereitstellung**:
+   - Wärmekraftwerk Shandong A: `600 × 0,85 = 510,00 kg` fossiles CO₂
+   - Windkraftwerk Shandong B: `400 × 0,05 = 20,00 kg` fossiles CO₂
+   - Zwischensumme Strommix: `530,00 kg` fossiles CO₂ (effektiver gewichteter Emissionsfaktor `0,53 kg CO₂ / kWh`)
+
+> Verfügt ein realer Standort über einen dedizierten Direktliefervertrag mit `100 %` Windstrom, lassen Sie den Strominput nicht für den impliziten regionalen Versorgungsmix offen. Verknüpfen Sie stattdessen das Windkraftwerk Shandong B direkt auf der Modell-Zeichenfläche mit Prozess 1; die Stromemissionen sinken dann auf `1.000 × 0,05 = 50,00 kg` statt `530,00 kg` im regionalen Mix.
+
+## Schritt 4: Elementarflussbilanz aggregieren und LCIA-Indikatoren prüfen
+
+Die Summe aus Vordergrund (Prozess 1 + Prozess 2) und Hintergrund (impliziter Strommix) ergibt die vollständige Elementarfluss-Sachbilanz `g = B x`:
+
+| Elementarfluss | Richtung | Prozess 1 (allokiert) | Prozess 2 (mit Kreislauf) | Impliziter Strommix | Lebenszyklus-Summe `g` |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Kohlendioxid, fossil (Emission in die Luft) | Output | `800,00 kg` | `600,00 kg` | `530,00 kg` | **`1.930,00 kg`** |
+| Dampf eines organischen Spezialadditivs | Output | `0,16 kg` | `0,00 kg` | `0,00 kg` | **`0,16 kg`** |
+
+Bei der Berechnung von `h = C g` mit dem statischen 25-Methoden-LCIA-Paket (Version `1.2.4`) ergibt sich:
+
+- **Klimawandel (gesamt)** und **Klimawandel – fossil**: Der exakte Fünf-Tupel-Abgleich ordnet fossilem Kohlendioxid (Emission in die Luft, Output) den Faktor `1,0 kg CO2-Äq. / kg` zu und liefert **`1.930,00 kg CO2-Äq.`** (`1,93 kg CO2-Äq.` je kg raffiniertes Methanol).
+- **Klimawandel – biogen** und **Klimawandel – Landnutzung und Landnutzungsänderung**: Beide Teilindikatoren sind `0`, da dieses Beispiel keine biogenen oder LULUC-Kohlenstoffflüsse emittiert.
+- **Protokollierung von Abdeckungslücken**: Die `0,16 kg` Dampf des organischen Spezialadditivs besitzen in den 25 integrierten Methoden keinen Charakterisierungsfaktor. Die Plattform **wertet sie niemals stillschweigend als Wirkung von `0`**, sondern schreibt den Eintrag `(Methoden-UUID, Methodenversion, Fluss-UUID, Flussversion, Richtung)` in das Protokoll der nicht charakterisierten Flüsse innerhalb der Berechnungsnachweise. Gemäß der aktuellen Oberflächenrichtlinie zeigt die Web-Ergebnisansicht kein eingebettetes Banner für unvollständige Abdeckung an; Prüfende sichten daher die exportierte Nachweis-JSON-Datei, um zu bewerten, ob die Lücke für die Systemgrenze der Studie vertretbar ist.
+
+## Schritt 5: Drei anschauliche Szenariovergleiche auf Grundlage derselben Formeln
+
+Mit exakt denselben Gleichungen lassen sich drei in der Praxis besonders häufige Systemgrenzen-Szenarien direkt von Hand nachprüfen (sämtlich synthetische Lehrableitungen, keine Live-Katalogdaten):
+
+### Szenario A: Expliziter Windstrom-Direktbezug versus impliziter regionaler Strommix
+
+Hat die Methanolanlage einen nachgewiesenen `100 %`-Direktliefervertrag mit dem Windkraftwerk Shandong B und wird Prozess B auf der Modell-Zeichenfläche explizit mit Prozess 1 verbunden, umgehen sämtliche `1.000 kWh` den impliziten regionalen Mix und die Stromemissionen sinken von `530,00 kg` auf `1.000 × 0,05 = 50,00 kg` fossiles CO₂:
+
+| Stromversorgungskonfiguration | Prozess 1 direkt | Prozess 2 (mit Kreislauf) | Hintergrund Strom | Gesamt (`1.000 kg` Methanol) | Je kg Methanol |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Impliziter regionaler Mix (60 % Wärmekraft / 40 % Windkraft)** | `800,00 kg` | `600,00 kg` | `530,00 kg` | **`1.930,00 kg CO2-Äq.`** | `1,93 kg CO2-Äq./kg` |
+| **Explizite Verknüpfung zu 100 % Windkraft Shandong B** | `800,00 kg` | `600,00 kg` | `50,00 kg` | **`1.450,00 kg CO2-Äq.`** | `1,45 kg CO2-Äq./kg` |
+
+### Szenario B: Fehlendes Jahresvolumen löst Verzerrung durch Ausweichgewicht `1,0` aus
+
+Betrachten wir erneut die Ebene `CN-SD` aus Schritt 3 und nehmen an, beim Windkraftwerk Shandong B fehle die Angabe des jährlichen Produktionsvolumens (wodurch es das Ausweichgewicht `1,0` erhält), während das Wärmekraftwerk Shandong A weiterhin `300.000` ausweist:
+
+```text
+Nenner = 300.000 + 1,0 = 300.001
+w_A = 300.000 / 300.001 ≈ 99,9997 %  →  bezieht 999,997 kWh Wärmekraft Shandong A
+w_B = 1,0 / 300.001     ≈  0,0003 %  →  bezieht   0,003 kWh Windkraft Shandong B
+Hintergrundemissionen Strom ≈ 999,997 × 0,85 + 0,003 × 0,05 ≈ 850,00 kg fossiles CO₂
+```
+
+Die gesamte Klimawirkung springt von `1.930,00 kg` auf **`2.250,00 kg CO2-Äq.`** (`+16,6 %`), während die Backend-Diagnose den Rückfallzähler um `1` erhöht. Dies veranschaulicht, warum das Vermischen von Datensätzen ohne Volumenangabe mit hohen numerischen Volumina innerhalb derselben Ebene niemals als reale Marktanteile missverstanden werden darf.
+
+### Szenario C: Vorzeichenbehafteter Ausgleich für einen zusätzlichen Abfallbehandlungs-Austausch
+
+Angenommen, Prozess 1 erzeugt zusätzlich `20 kg` verbrauchten Katalysator als Output je rohem `100-kg`-Methanol-Lauf (allokiert zu `80 % / 20 %` auf Methanol und Dampf). Skaliert auf `1.000 kg` Methanol beträgt der dem Methanol zugerechnete Rest-Abfalloutput `20 × 0,8 / 100 × 1.000 = +160 kg` (Output-Richtung `+1`, Restbedarf `c_r = +160`).
+
+Existiert im Open-Data-Katalog ein Behandlungsprozess für verbrauchten Katalysator, dessen quantitativer Bezug die Annahme von `1 kg` exakt derselben Abfallflussversion als Input ist (Richtung `−1`, normiert `c_i = −1`) und der je behandeltem Kilogramm `0,25 kg` fossiles CO₂ emittiert, ergibt sich:
+
+```text
+Erforderliche Behandlungsaktivität a = −(+160) / (−1) × 1 = 160 kg Behandlungsdienstleistung
+Netto-Abfallbilanz                   = +160 + (−1) × 160 = 0 (geschlossen)
+Zusätzliche Behandlungsemissionen    = 160 × 0,25 = 40,00 kg fossiles CO₂
+```
+
+Speicherte dieser Behandlungsprozess seinen quantitativen Bezug stattdessen als negativen Abfalloutput `−1 kg`, normiert sich sein Rohkoeffizient `(+1) × (−1) = −1` ebenfalls auf `c_i = −1` und liefert exakt dasselbe Ergebnis.
+
+## Schritt 6: Checkliste für Prüfung und Berichterstattung
+
+Wenn Sie diese Ergebnisse an Prüfende oder Auftraggeber übergeben, legen Sie fünf Sachverhalte gemeinsam offen:
+
+1. **Exakte funktionelle Einheit und Systemgrenze**: `1.000 kg` raffiniertes Methanol (Cradle-to-Gate) samt Hinweis, dass Prozess 1 eine Zielallokation von `80 % / 20 %` gegenüber dem gekoppelten Dampf angewendet hat.
+2. **Explizite versus implizite Versorgungsquellen**: Dokumentieren Sie, dass Synthesegas explizit verknüpft wurde (einschließlich Lösung der internen 10-%-Rückführung), während Strom über den subnationalen impliziten Versorgungsmix für `CN-SD` (`60 %` Wärmekraft / `40 %` Windkraft) ohne zusätzliche implizite Netzverluste aufgelöst wurde.
+3. **LCIA-Methodenpaket und nicht-regionalisiertes Profil**: Deklarieren Sie das statische TianGong-Methodenpaket `1.2.4` (25 an EF 3.1 ausgerichtete Methoden, nicht-regionalisiertes Standardprofil).
+4. **Nicht charakterisierte Flüsse und deterministischer Rahmen**: Legen Sie die `0,16 kg` nicht charakterisierten Dampfs des organischen Spezialadditivs offen und weisen Sie darauf hin, dass der Wert eine deterministische Punktschätzung darstellt (ohne datenbankweite Monte-Carlo-Fortpflanzung).
+5. **Versionen und Zitierung**: Führen Sie für jeden referenzierten Prozess die exakte Kennung `<UUID>@<version>` gemäß den Vorlagen unter [Lizenzen & Zitierung](/de/docs/database/licensing-citation/) auf.
+
+## Technische Referenz
+
+| Bezeichner | Verständliche Bedeutung | Wo Nutzende ihm begegnen können |
+| --- | --- | --- |
+| `single-primary-v1` | Richtlinienkennung für das Erzeugen genau eines Hauptergebnisprozesses beim Speichern eines Modells | Modellmetadaten und Modellierungsvertrag der Plattform |
+| `Partly terminated system` | Systemgrenzentyp des Ergebnisses aus Prozess 1 und Prozess 2, weil der Strominput unverknüpft bleibt | Exportierte JSON-Metadaten von Modellergebnissen |
+| `split_by_process_volume` | Standardstrategie des Backends, die in Schritt 3 die fünfstufige Geografieleiter und Volumen-Gewichtung auf den offenen Strominput anwendet | Worker-Snapshot-Konfiguration und Entscheidungsdiagnosen |
+| `lcia.static_cache_bundle.v1` | Kennung des in Schritt 4 verwendeten statischen 25-Methoden-LCIA-Pakets (`1.2.4`) | Berechnungsnachweis-JSON und Plattformmanifest |
+| `lcia-uncharacterized-jsonl:v2` | Nachweisformat des Backends, das in Schritt 4 den nicht charakterisierten Dampf des organischen Spezialadditivs protokolliert | Aus der Datenverarbeitung exportierte Prüfdateien |

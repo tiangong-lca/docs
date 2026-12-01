@@ -1,138 +1,114 @@
 ---
 title: "数据生产与发布流水线"
-description: "全景解析 TianGong LCA 数据从文献调研、单条建模与 Foundry/CLI 批量生产，到 Data Check、多角色审核（0→20→100）、数据处理工作区（data_product_manager）与确定性 Release 发布的完整闭环。"
+description: "系统说明 TianGong LCA 从原始资料采集、四类建库途径、数据校验与多角色审核规则、数据处理工作区结果集状态与按需导出上限，到正式发行控制面不可变候选包回读验证的端到端流水线。"
 ---
 
-很多用户熟悉如何在界面上建一条单元过程，却不清楚**“一条草稿数据究竟要经过哪些关卡，才能进入开放数据、生成可下载的结果集，甚至进入正式数据库发行包（Release）”**。
+一条生命周期数据集从文献或工厂台账进入 TianGong LCA 开放库，再到被求解引擎纳入计算并生成正式发布归档，需要经过清晰的阶段边界与角色分离。本页说明端到端七阶段生产流水线、四种建库入库途径、平台多角色审核界面与决议条件、数据处理工作区的完整性状态与导出约束，以及正式发布控制面的候选包与回读原则。
 
-本页把 TianGong LCA 的完整数据生产、审核、加工与发布链路拆解清楚，并标明各个角色与工具的精确边界。
+## 七阶段端到端生产流水线
 
-> **30 秒看懂数据生产与发布闭环**
->
-> - **四段隔离、层层把关**：① 个人草稿与自检（`state_code = 0`）→ ② 多角色人工审核（`state_code = 20 → 100`）→ ③ `data_product_manager` 在**数据处理工作区**生成、预览并发布开放数据 LCIA 结果集 → ④ 离线确定性 **Release 流水线**物化结果过程（`state_code = 120`）、构建不可变候选包并执行独立回读验证。
-> - **保存 ≠ 审核通过 ≠ 正式发行**：在“我的数据”保存模型或跑出结果，只属于个人工作区状态；只有走完审核或受控发布，数据才会对外可见。
-> - **权限互不替代**：团队管理员、审核管理员（`review-admin`）、数据产品经理（`data_product_manager`）与系统管理员是四套独立权限，彼此不能互相越权。
+TianGong 将日常个人编制、公开审核入库与面向全库的批量计算/发行拆分为七个顺序阶段执行，前一阶段的通过不会自动替代后一阶段的授权或校验。
 
-## 一、七阶段端到端流水线全景
-
-一条生命周期数据在 TianGong 生态中的标准流转路径如下：
-
-```text
-第 1 阶段：资料采集与规范整理（文献 / 实测 / PCR / 单位统一）
-   ↓
-第 2 阶段：数据编制与导入（网页端「我的数据」 / tidas CLI / tiangong CLI / Data Foundry）
-   ↓
-第 3 阶段：结构校验与自检（网页 Data Check / 本地 tidas validate，草稿 state_code = 0）
-   ↓
-第 4 阶段：多角色数据审核（提交审核 0 -> 20 -> review-admin 分配 -> review-member 评审 -> 发布开放数据 100）
-   ↓
-第 5 阶段：数据处理工作区（data_product_manager：闭合检查 -> 计算包构建 -> 预览与受控导出 -> 发布开放 LCIA 结果集）
-   ↓
-第 6 阶段：确定性数据库发行（release-workflows：计算 -> 结果物化 -> 不可变 Candidate -> 审批发布 -> 独立回读）
-   ↓
-第 7 阶段：多渠道对外分发（平台开放数据 / 公开数据目录 / LCDN ILCD 节点 / 正式发行归档包）
-```
-
-## 二、四种数据编制与入库途径怎么选
-
-不同规模的数据生产任务，应选用与之匹配的官方入口（资料采集原则见[数据收集说明](/zh/docs/data-collection/data-collection-instructions/)，行业核算边界请参阅[天工 PCR 文档库](https://pcr.tiangong.earth/)）：
-
-| 生产途径 | 适用规模与场景 | 核心能力与门禁要求 | 入口文档 |
+| 阶段 | 负责主体或系统 | 核心输入与动作 | 阶段产出与状态边界 |
 | --- | --- | --- | --- |
-| **网页端工作区** | 单条或少量单元过程、流、来源、联系人和生命周期模型编制 | 表单录入、画布建模、实时 **Data Check** 自检、一键贡献团队或提交审核；支持全局 ZIP 打包导入导出 | [数据新建](/zh/docs/user-guide/create-my-data/)、[TIDAS ZIP 工作流](/zh/docs/user-guide/tidas-zip-workflows/) |
-| **本地 `tidas` CLI** | 外部标准格式转换与离线批量 Schema 校验 | 将 ILCD/eILCD、EcoSpold 1/2、openLCA JSON-LD/XLSX、SimaPro CSV 转为标准 TIDAS 数据，并执行离线结构与引用校验（退出码 `0` 才算通过） | [`tidas` 工具文档](/zh/docs/integration/tidas/) |
-| **`tiangong-lca` CLI** | 脚本化批量查询、整理队列与受控远端写入 | 通过 OAuth 身份回执执行批处理队列（`curation-queue`）、受控写入、维护与写后回读核验 | [CLI 用户指南](/zh/docs/integration/cli/) |
-| **TianGong Data Foundry** | 大规模外部库迁移（如 BAFU、USLCI、worldsteel）或成批文献证据建库 | 提供两条标准生产通道：① **外部数据包策展导入**（逐过程依赖包）；② **源证据数据开发**（从 PDF、表格、论文提取带溯源证据的 TIDAS 记录）。所有远端写入前必须离线通过 Schema、QA、策展清理、试运行与引用闭合门禁 | 详见下文说明 |
+| **资料采集与前置准备** | 数据编制者 | 按[数据收集指南](/zh/docs/data-collection/data-collection-instructions/)与对应 PCR 收集工艺参数、能耗物耗、排放监测及文献来源，核对已有流与单位组 | 可追溯的原始资料与来源附件清单 |
+| **结构化建库与入库** | 编制者（网页端、CLI、TIDAS ZIP 或 Data Foundry） | 在 **我的数据**{/*ui:menu.mydata*/} 中建立或导入单元过程、流、来源、联系人及生命周期模型 | 个人草稿数据集；所有者可见，不进入公共背景池 |
+| **结构校验与自检** | 编制者（点击 **数据校验**{/*ui:pages.button.check*/} 或本地 `tidas` 工具） | 核对 TIDAS JSON Schema、必填字段、引用 ID 与精确版本、分类路径、交换分配闭合与字符长度上限 | 定位到具体标签与字段的修复清单；通过语法校验不等于科学合规 |
+| **团队协作与多角色数据审核** | 编制者、审核管理员与审核员 | 点击 **提交审核**{/*ui:pages.button.review*/} 进入 **审核管理**{/*ui:menu.review*/}；审核管理员分配审核任务并可手动运行 **待审核数据质量诊断**{/*ui:pages.review.qualityDiagnostic.title*/}；审核员逐项核查后提交意见 | 终审通过后进入 **开放数据**{/*ui:menu.tgdata*/}；驳回则返回个人草稿并附 **驳回原因**{/*ui:pages.review.rejection.drawer.title*/} |
+| **计算包构建与完整性核查** | 具备数据产品经理权限的账号（**数据处理**{/*ui:menu.dataProcessing*/}） | 点击 **检查数据完整性**{/*ui:pages.dataProcessing.action.checkCompleteness*/} 运行范围闭合核查，点击 **生成结果集**{/*ui:pages.dataProcessing.action.createBuild*/} 驱动 Worker 求解全库开放过程，点击 **预览结果集**{/*ui:pages.dataProcessing.action.previewPackage*/} 核对结果 | 私有的计算包（全量 LCI、25 项 LCIA、覆盖率与审计证据） |
+| **结果物化与发行候选包构建** | 发行控制面 | 基于已核验的计算包执行确定性结果物化（派生稳定 UUIDv5 身份、生成单跳模型或派生结果），调用固定版本 7-Zip 与 HDF5 编码器打包并解压回读 | 不可变的发行候选包（固实 `.7z` + HDF5）；构建完成明确标记为尚未授权发布 |
+| **授权发布与独立回读验证** | 授权发布操作者与数据产品经理 | 签署发行范围声明、执行受控发布计划并将正式归档结果写入隔离发布分区，随后运行独立回读核验内容哈希与字节哈希 | 对外生效的正式发布版本与独立回读证据 |
 
-> **Data Foundry 的真实性底线**：处理缺失字段时，Foundry 绝不会凭空编造数据。例如，当源数据未提供过程的年供应量/年产量（`annualSupplyOrProductionVolume`）时，清理流程会将其规范化为空并记录为明确的证据缺口，由后续审核或人工补全决定，而不会用参考流量或随意填一个默认数蒙混过关。
+## 四种建库与入库途径怎么选
 
-## 三、提交前自检与多角色数据审核（`0 → 20 → 100`）
+不同团队规模和自动化程度对应四种标准建库入口，它们产出的底层数据对象遵循同一套 TIDAS 规范与审核准入规则：
 
-无论数据来自网页录入还是 CLI/Foundry 导入，进入**开放数据**前都必须走完规范的审核流（完整界面操作见[数据审核](/zh/docs/user-guide/data-review/)）：
+| 建库途径 | 适用场景 | 典型操作入口 | 主要优势与注意事项 |
+| --- | --- | --- | --- |
+| **网页端表单新建** | 单条或少量工艺建模、新手上手、图文校对 | 登录后进入 **我的数据**{/*ui:menu.mydata*/} 按[数据新建](/zh/docs/user-guide/create-my-data/)操作 | 即时字段提示、选择面板联动参考目录；适合精细手工建模 |
+| **TIDAS ZIP / eILCD 导入** | 批量迁移已有 ILCD/TIDAS 过程包，或从 openLCA 等工具导出后迁入 | 网页端 [TIDAS ZIP 工作流](/zh/docs/user-guide/tidas-zip-workflows/) 或 [OpenAPI 数据包导入](/zh/docs/openapi/tidas-package-import/) | 保留跨对象引用与历史版本；导入前建议先用本地 [TIDAS 工具指南](/zh/docs/integration/tidas/) 校验 |
+| **命令行批量操作（CLI）** | 脚本化检索、批量校验、自动化流水线与发布前检查 | 官方 [@tiangong-lca/cli 指南](/zh/docs/integration/cli/) | 基于标准浏览器 OAuth 登录或显式无头凭证，便于 CI/CD 集成与可复现脚本 |
+| **AI 辅助生产（Data Foundry）** | 批量文献解析、按既定 PCR 生成单元过程草案、校验修复与审前整理 | [Data Foundry 托管任务指南](/zh/docs/integration/skills/foundry/) | 受限于已发布工具链与 PCR 规则，产出仍需经过完整校验与人工审核 |
 
-### 1. 作者提交前的四项检查
+## 多角色审核工作流、界面分区与决议条件
 
-1. **优先复用标准基础对象**：尽量复用平台已有的标准流属性、单位组与基本流，避免因自定义单位或非标准基本流导致下游连接失败或 LCIA 漏匹配。
-2. **补全来源、联系人与许可信息**：在关联的**来源（Source）**中写清文献或报告出处，并在 `publicationAndOwnership` 中核实权属方、版权与 `licenseType`（见[版本、许可与引用](/zh/docs/database/versions-citation/)）。
-3. **运行 `Data Check` 并清零阻塞项**：在“我的数据”点击 **Data Check** 检查必填项、引用完整性与 [TIDAS](https://tidas.tiangong.earth/) 规范符合度。
-4. **点击 `Submit for review`**：过程数据会直接触发审核提交；若存在阻塞错误，页面会立即给出问题清单，修复并重新保存后再提交，不再需要去任务中心额外等待数值稳定性门禁任务。
+数据从草稿进入 **开放数据**{/*ui:menu.tgdata*/} 的过程采用清晰的责任分离，在 **审核管理**{/*ui:menu.review*/} 中按角色呈现不同标签页，并强制执行可追溯的审批前置条件：
 
-### 2. 多角色审核流转机制
+### 审核管理员与审核员的界面标签页分工
 
-提交审核后，记录从草稿（`state_code = 0`）进入**审核中（`state_code = 20`）**并锁定编辑，进入以下协作分工：
-
-- **审核管理员（`review-admin`）**：在头像菜单 → **审核管理** 中管理**待分配任务**、**已分配任务**、**已驳回任务**与**成员管理**四个标签页；负责批量指派审核成员（可多人并行）、设置截止时间、查看 **Review Progress** 进度，并对整单做出最终**通过**或**驳回**决策。
-- **审核成员（`review-member`）**：在**待审核**队列中逐项核查过程表单或模型结构，可使用 **Temporary Save** 暂存草稿意见，确认后点击 **Save** 正式提交评审意见。
-- **通过与驳回结果**：审核管理员批准整单后，数据发布为只读的**开放数据（`state_code = 100`）**并同步进入[公开数据目录](https://www.tiangong.earth/zh-CN/lca-database)；若整单被驳回，任务退回给作者在“我的数据”修订后重新提交。
-
-## 四、`data_product_manager` 与数据处理工作区
-
-审核发布的开放数据首先是单个单元过程与模型。要让所有用户在开放数据详情页直接看到经统一口径算好的 LCIA 结果集与可核验制品，平台为具备 `data_product_manager` 角色的账号提供了独立的**数据处理（Data Processing）**工作区（未授权账号在导航栏看不到此入口）。
-
-一个开放数据结果集在数据处理工作区中依次经历四个明确阶段：
-
-| 阶段 | 工作区动作与底层任务 | 状态含义与产物 |
+| 平台角色 | **审核管理**{/*ui:menu.review*/} 实际显示的四个标签页 | 核心职责与前置条件 |
 | --- | --- | --- |
-| **1. 边界闭合检查** | 启动检查（`lcia.scope_closure_check`） | 对选定结果集执行冻结的 `cutoff` 完整性审查，列出所有缺失供应方或异常引用，状态从“检查中”转为“可开始计算”或“需关注” |
-| **2. 构建计算包** | 开始计算（`lcia_result.package_build`） | 由 Worker 基于已发布合规输入过程统一计算完整 LCI、25 项内置 LCIA 及 `lca.calculation_evidence.v2` 覆盖率证据，产出私有的 **Calculation Bundle** |
-| **3. 预览与受控导出** | 预览结果 / 导出 Parquet 或 CSV | 按精确 `(过程 UUID, version)` 在抽屉中查看 LCIA 与分页 LCI（不把整包原始矩阵读入浏览器）；可显式触发 Parquet 或受限分片 Gzip CSV（单文件上限 25 万行或 64 MiB）导出；每次下载都先刷新短时效签名链接并在落盘前核验字节数与 SHA-256 |
-| **4. 发布开放结果集** | 发布当前结果集 | 将通过核验的 LCIA 结果集设为开放数据当前可见版本，供所有用户在过程详情页与[LCIA 计算与结果查看](/zh/docs/user-guide/lcia/)中直接查阅 |
+| **审核管理员** | **待分配任务**{/*ui:pages.review.tabs.unassigned*/}、**审核中任务**{/*ui:pages.review.tabs.inProgress*/}、**已完成任务**{/*ui:pages.review.tabs.completed*/}、**成员管理**{/*ui:pages.review.tabs.members*/} | 负责为根审核及关联引用审核 **分配审核**{/*ui:pages.review.selectReviewer.button*/}、按需运行 **待审核数据质量诊断**{/*ui:pages.review.qualityDiagnostic.title*/}、管理审核成员，并依据审核员意见执行终审 **通过审核**{/*ui:pages.review.ReviewProcessDetail.assigned.save*/} 或 **驳回审核**{/*ui:pages.review.ReviewProcessDetail.assigned.reject*/} |
+| **审核员** | **待审核任务**{/*ui:pages.review.tabs.pending*/}、**已提交意见**{/*ui:pages.review.tabs.submitted*/}、**已完成任务**{/*ui:pages.review.tabs.completed*/}、**审核员资料**{/*ui:pages.review.tabs.reviewerProfile*/} | 必须先在 **审核员资料**{/*ui:pages.review.tabs.reviewerProfile*/} 中完善并发布审核员对应的公开联系人资料，前三个任务标签页才会解锁；已进入开放数据的审核员资料不可原地编辑，须通过新增版本更新并选择是否绑定新版本 |
 
-> **关键边界**：网页端前端（`platform`）本身**不是**正式发行授权方，也不能直接审批、覆盖或修复底层正式 Release；大批量正式发行包由下文独立的 `release-workflows` 流水线受控编排。
+### 审批前置条件、批量操作与日志追溯
 
-## 五、确定性数据库发行流水线（`release-workflows`）
+1. **提交前自检与非阻塞提交**：点击 **数据校验**{/*ui:pages.button.check*/} 后按当前 TIDAS 规则检查必填项、引用 ID 与精确版本、分类与分配闭合；点击 **提交审核**{/*ui:pages.button.review*/} 后记录直接进入待审队列。生产环境已移除旧版提交时阻塞式数值门禁，提交过程不再排队等待全库矩阵门禁。
+2. **终审通过的两项强制前置条件**：审核管理员执行终审 **通过审核**{/*ui:pages.review.ReviewProcessDetail.assigned.save*/} 时，系统强制校验两项条件，任一不满足都会禁用通过按钮：① 至少已分配一名审核员；② 至少有一名当前分配的审核员提交了通过意见（只要存在一名当前分配审核员的通过意见即可终审，其余审核员尚未提交的待审意见不再阻断终审）。若界面暂时无法读取审核意见状态，按钮也会保持禁用，需刷新后重试。此外，已提交意见的审核员不能被撤销分配。
+3. **批量审批与跳过范围隔离**：在 **批量通过**{/*ui:pages.review.batch.approve*/} 或 **批量驳回**{/*ui:pages.review.batch.reject*/} 时，系统先展开所选根审核及其关联引用审核，明确列出“可执行项”和“跳过/不可执行项”（例如已完成、无审核员、无当前通过意见或意见状态已变化的条目），只对可执行项应用操作并在驳回时统一附带驳回理由。
+4. **驳回原因与审核日志**：被驳回的数据集退回编制者草稿区，编制者可在 **驳回原因**{/*ui:pages.review.rejection.drawer.title*/} 抽屉查看来自审核管理员或审核员的驳回理由与提交时间；**审核日志**{/*ui:pages.reviewDetail.title*/} 完整记录提交审核、临时分配审核员、分配审核员、撤销分配、暂存评审数据、提交评审数据、审核员驳回处理、驳回审核与通过审核等全部时间序操作。
+5. **人工联合质量诊断（非阻断）**：审核管理员可在 **待分配任务**{/*ui:pages.review.tabs.unassigned*/} 或 **审核中任务**{/*ui:pages.review.tabs.inProgress*/} 中按需触发 **待审核数据质量诊断**{/*ui:pages.review.qualityDiagnostic.title*/}，检查全部待审核过程与开放过程联合矩阵的数据完整性与数值稳定性；该报告固定标注 **仅供参考**{/*ui:pages.review.qualityDiagnostic.informationalOnly*/}，无论结果如何都不修改或禁用任何分配、通过或驳回操作（详见[数据质量与评审](/zh/docs/database/data-quality/)）。
+6. **开放发布后只读锁定**：审核通过的数据进入 **开放数据**{/*ui:menu.tgdata*/} 后变为只读版本；如需修正错误或更新年份，须基于该版本点击 **新增版本**{/*ui:pages.button.createVersion*/} 创建新修订版重新走审核流程（详见[版本、变更与状态](/zh/docs/database/versions-citation/)）。
 
-面向大规模、可复现的数据库版本发行（如向公开目录、LCDN 或离线归档提供完整数据库包），TianGong 采用一套独立的本地确定性工作台 **`release-workflows`**，分为五个顺序衔接、互不越权的子工作流：
+## 数据处理工作区：结果集状态与按需导出规则
+
+普通用户与审核员在侧边栏中看不到 **数据处理**{/*ui:menu.dataProcessing*/} 入口；该工作区仅向具备数据产品经理权限的账号开放，用于创建具名结果集并在同一可恢复上下文中串联完整性检查、批量计算、预览与发布（角色权限矩阵见[权限与数据空间矩阵](/zh/docs/user-guide/permissions-and-data-scopes/)）：
+
+### 结果集完整性五态与前置门控
+
+生成计算包前，数据产品经理必须先对所选范围点击 **检查数据完整性**{/*ui:pages.dataProcessing.action.checkCompleteness*/}。结果集的 **完整性**{/*ui:pages.dataProcessing.resultSets.status.closure*/} 列按五种实际界面状态流转：
+
+| 完整性界面状态 | 含义与可执行动作 |
+| --- | --- |
+| **未检查**{/*ui:pages.dataProcessing.resultSets.closure.notChecked*/} | 刚创建结果集，尚未运行范围闭合检查；此时无法直接构建计算包 |
+| **检查中**{/*ui:pages.dataProcessing.resultSets.closure.checking*/} | 后台正在按固定截断边界策略构建当前所选范围的闭合报告与问题清单 |
+| **需要处理**{/*ui:pages.dataProcessing.resultSets.closure.needsAttention*/} | 范围闭合发现需人工处置的问题；可下载人工问题报告（XLSX）与机器结果清单排查修复后重跑 |
+| **可以计算**{/*ui:pages.dataProcessing.resultSets.closure.ready*/} | 当前范围检查已形成有效证书基线，允许点击 **生成结果集**{/*ui:pages.dataProcessing.action.createBuild*/} 启动全库 LCI 与 25 项 LCIA 求解 |
+| **检查失败**{/*ui:pages.dataProcessing.resultSets.closure.failed*/} | 完整性检查运行异常；须排查故障后重新运行检查 |
+
+### 预览与按需导出约束
+
+计算包就绪与可选导出任务彼此独立——即便导出失败，计算结果本身依然可用。在 **预览结果集**{/*ui:pages.dataProcessing.action.previewPackage*/} 与 **按需导出**{/*ui:pages.dataProcessing.exports.title*/} 中遵循以下工程约束：
+
+- **精确版本预览**：从结果列表打开单过程结果时按精确过程 ID 与版本读取（默认先展示 LCIA），若该版本不在当前计算包中不会回退到其他过程。
+- **默认 Parquet 与受限 CSV 分片**：导出面板默认选用 Parquet 格式，只有显式点击 **生成导出**{/*ui:pages.dataProcessing.exports.generate*/} 才会排队执行（刷新状态不会自动重跑任务）。选择 CSV 时，系统生成独立的 gzip 压缩分片，单个 CSV 文件上限为 **`250,000` 行** 与 **`64 MiB`** 序列化体积；单页最多展示 `20` 条成员下载链接并附带 **下载导出清单**{/*ui:pages.dataProcessing.exports.manifest*/}；审计文件直接复用规范计算证据。
+- **逐次哈希复核下载**：每次点击下载都会重新校验认证会话并申请短时签名链接，在前端核对 Worker 任务、结果集包、计算包哈希、来源清单哈希以及目标文件的 SHA-256、字节大小与媒体类型完全一致后才保存为本地文件（不依赖跨源浏览器直接下载行为）。若对象返回失效或过期状态（`401`/`403`/`404`/`410`），仅自动刷新一次投影并重试；任何体积或摘要不匹配均不生成本地文件。
+- **前端非发布授权机关**：网页端本身不持有数据库服务密钥，也不能绕过审批修改已发布归档；点击 **发布结果集**{/*ui:pages.dataProcessing.action.publishPackage*/} 仅按既定服务契约调用受控后端发布接口。
+
+## 发行控制面与不可变候选包
+
+大规模正式数据库发行由独立的发行控制面按确定性流水线编排，避免在网页浏览器或手工脚本中拼接大体积数据包：
 
 ```text
-1. Calculation（计算取证）
-   运行 ResultSet、Closure 检查与计算任务 -> 下载并按 SHA-256 核验 Calculation Bundle
-        │
-        ▼
-2. Result Materialization（结果物化）
-   只消费已验证的 Bundle，在本地将数值转化为标准 TIDAS 数据集 R(P) 与 M(P)
-   （不改原始 U(P)、不重新求解、不读可变 latest）
-        │
-        ▼
-3. Release Candidate（不可变候选包）
-   补齐 LCIA 方法引用的精确基本流依赖 -> 全量 TIDAS / eILCD 校验与解压回读
-   -> 冻结不可变 Candidate（配对 .7z + HDF5 或传统四包 ZIP）
-        │                        │
-        │                        └──▶ 可选分支：Dataset Transformation（确定性聚合加工）
-        │                             • 单元过程聚合 -> 旧结果失效，须回第 1 步重算
-        │                             • 结果过程聚合 -> 产出独立 Derived Result -> 经 materialize derived 重新冻结新 Candidate
-        ▼
-4. Publication（计划、审批与受控写入）
-   选择发布子集 -> 检查远端目标 -> 绑定精确计划哈希与 manager 声明审批
-   -> 普通对象写入 state_code = 100；Result Process 经专用命令直接写入隔离态 state_code = 120
-        │
-        ▼
-5. Independent Readback（独立回读验收）
-   发起全新查询核对每条记录的规范哈希、存储字节哈希、状态码与在线 manager 权限
-   （可选：执行 Portal LCIA 投影的发布 -> 定稿 -> 独立公开验证）
+已核验计算包
+  → 确定性结果物化（单元过程 / 稳定 UUIDv5 结果过程 / 单跳生命周期模型 / 派生结果）
+  → 发行候选包（固定版本 7-Zip LZMA2 256 MiB 字典固实 .7z + HDF5 数值查询文件，完整解压回读）
+  → 受控发布审批与执行（写入隔离归档分区）
+  → 独立发布后回读核验（双哈希域校验 + 公开分发包核对）
 ```
 
-其中有三条面向数据质量与安全的硬约束，值得团队重点关注：
+该设计包含四项可核查的工程约束：
 
-- **构建出包 ≠ 批准发布**：`Release Candidate` 成功构建并全部通过 TIDAS/eILCD 校验后，仍明确标记为未授权发布；任何内容修订都必须生成全新 Candidate，严禁原地篡改旧包。
-- **失败绝不静默跳过**：若打包校验发现损坏数据，流水线会完整保留失败现场，并通过 `failure analyze → failure review（生成多表 Excel 与 SVG 预览）→ failure decide` 计算完整的反向依赖影响范围，只有经人工核对并绑定精确报告哈希确认后，才允许排除问题集重建新 Candidate。
-- **传输返回 `OK` ≠ 发布完成**：由于远端发布跨越多个独立请求，工作流记录只追加事件链支持断点续传，**必须等独立的 `readback verify` 全部通过并生成不可变回读回执，才算一次正式发行真正完成**。关于各类生成产物的内部结构与信任边界，详见[生成数据与发布制品](/zh/docs/database/generated-data/)。
+- **固实 `.7z` 与 HDF5 双产物**：正式分发压缩包由发行控制面使用固定版本 7-Zip 以 **LZMA2 算法、`256 MiB` 字典**打包为固实 `.7z`（覆盖 TIDAS 与 eILCD 标准内容），并配合独立锁定的 Rust/HDF5 工具生成数值查询文件；临时 ZIP 不作为最终发布包，HDF5 数值与结果身份也不会因压缩方式改变而改写。
+- **整包授权才可下载**：完整的预构建 `.7z` 归档只有在整份候选包获得正式发布授权并被标记为当前生效发布后才对外提供下载；构建阶段每一个候选包始终带有未授权发布标记，本地校验与解压回读只证明字节完整，不授予远端发布权限。
+- **不可原地覆写**：冻结规格、发行候选包、发布草稿计划、审批记录与已完成产物均不可原地修改；任何修正必须创建新对象，执行日志仅追加并维持哈希链。
+- **独立回读才是终态证明**：网络请求返回成功不等同于发布完成；只有独立的发布后回读程序从目标数据库和对象存储重新读取实际字节并比对预期内容哈希与存储字节哈希后，该次发行才算完成。
 
-## 六、数据生产全链路角色与权限速查
+## 常见误区澄清
 
-切勿把平台上的各类角色当成一条上下级直线；同一账号可以在不同维度上拥有不同组合（完整空间矩阵见[权限与数据空间矩阵](/zh/docs/user-guide/permissions-and-data-scopes/)）：
+| 常见误解 | 实际情况 |
+| --- | --- |
+| “点击数据校验通过后，就意味着符合 ISO 14044 或欧盟 EF 3.1 规范” | **数据校验**{/*ui:pages.button.check*/} 只检验 TIDAS 数据结构与字段格式合法性；方法学合规性需结合[数据建模规则](/zh/docs/database/modeling-rules/)与独立人工审核确认 |
+| “审核管理员的质量诊断报告里有错误，系统会自动退回草稿” | **待审核数据质量诊断**{/*ui:pages.review.qualityDiagnostic.title*/} 固定标注 **仅供参考**{/*ui:pages.review.qualityDiagnostic.informationalOnly*/}，不修改审核状态，也不自动阻塞审核操作 |
+| “只要在数据处理工作区生成了计算包，开放数据目录就会立刻展示新的公开结果” | 计算包属于私有工作区读取模型；只有经过正式发布审批、隔离分区写入与独立回读后，公开数值视图与正式 `.7z` 分发包才会对外生效 |
 
-| 角色维度 | 典型职责 | 能做什么 | 不能代替什么 |
-| --- | --- | --- | --- |
-| **数据编制者 / 提交者** | 采集数据、在“我的数据”建过程/模型、自检、提交审核与修订 | 编辑个人草稿、导入导出 ZIP、贡献给团队、发起审核 | 不能自行将草稿直接设为开放数据 `100` |
-| **团队角色（`owner` / `admin` / `member`）** | 组织项目协作、管理团队成员与共享团队数据 | 在团队内共享与复用数据、邀请成员 | **不自动具备**平台数据审核权或数据处理权 |
-| **审核角色（`review-admin` / `review-member`）** | 分配审核任务、填写专家意见、决定整单通过或驳回 | 把合规记录从 `20` 放行到开放数据 `100` 或退回修订 | 不负责构建开放 LCIA 计算包或执行 Release 发行 |
-| **数据产品经理（`data_product_manager`）** | 运营**数据处理**工作区与正式结果发布审批 | 执行闭合检查、构建/预览 Calculation Bundle、发布开放 LCIA 结果集、签署 Result Process `120` 发行声明 | 不等同于系统 `admin`，也不自动授予审核员权限 |
-| **系统角色（`owner` / `admin` / `member`）** | 维护平台级展示配置、基础单位组/流属性与系统成员 | 管理系统管理工作区与基础标准配置 | 不替代业务审核决策或数据产品经理签发权 |
+## 技术参考
 
-## 下一步阅读
-
-- 弄清模型保存、Calculation Bundle、`U(P)/R(P)/M(P)`、`.7z`/HDF5 与 `state_code = 120` 各自是什么、不是什么：[生成数据与发布制品](/zh/docs/database/generated-data/)
-- 回到数据库总览，查看 6 类数据对象、25 项内置 LCIA 方法与 4 步选数路径：[数据库总览](/zh/docs/database/overview/)
-- 查阅版本号规则、生命周期状态码、许可矩阵与标准引用模板：[版本、许可与引用](/zh/docs/database/versions-citation/)
-- 如需通过外部软件拉取正式发行的 ILCD 数据包，可访问[天工生命周期数据网络（LCDN）](https://lcdn.tiangong.earth/)。
+| 标识符 | 通俗含义 | 用户可能在何处看到 |
+| --- | --- | --- |
+| `data_product_manager` | 具备访问 **数据处理**{/*ui:menu.dataProcessing*/} 工作区与签署发布声明权限的专门角色标识 | 平台角色配置、CLI 发布指南与权限契约 |
+| `review.quality_diagnostic` | 审核管理员手动发起的非阻断联合待审核矩阵质量诊断任务类型 | 后台任务日志与 Worker 契约 |
+| `review_submit_gate` | 已从生产提交审核流程移除的旧版阻塞门禁（仅保留为离线测试夹具） | 历史文档或 Worker 兼容说明 |
+| `tiangong.calculation-bundle.v2` | Worker 生成的私有计算包架构版本，包含 LCI、25 项 LCIA 与覆盖率证据 | 数据处理工作区导出的清单 JSON |
+| `publicationAuthorized=false` | 发行候选包在未获得正式发布审批前固定的未授权状态标志 | 发行控制面候选包清单与回读日志 |
+| `state_code` | 数据集运行状态码（`0` 草稿、`20` 审核中、`100` 开放数据、`120` 隔离归档结果） | CLI 查询、审核诊断与数据库契约 |

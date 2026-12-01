@@ -1,0 +1,99 @@
+---
+title: "Mise en œuvre des méthodes ÉICV"
+description: "Répertorie l’ensemble des 25 méthodes ÉICV statiques intégrées avec leurs versions, unités, nombres de facteurs et l’alias vérifié, et documente la chaîne de confiance SHA-256 du cache navigateur, les invariants d’exhaustivité des preuves de calcul v2, les valeurs par défaut non régionalisées et les métadonnées figées des résultats publiés."
+---
+
+La reproductibilité des scores d’impact environnemental repose sur les versions exactes des facteurs de caractérisation, un appariement déterministe, la vérification de l’intégrité du cache et un traitement transparent des facteurs manquants. Fondée sur le manifeste statique partagé des méthodes ÉICV (version du paquet `1.2.4`), cette page répertorie les 25 méthodes intégrées avec leurs versions, unités et nombres de facteurs, et explique la vérification du cache navigateur, le routage d’alias, les règles d’exhaustivité des preuves de calcul v2 ainsi que les métadonnées figées des résultats publiés.
+
+## Paquet statique partagé immuable et chiffres clés
+
+L’interface web et le moteur d’arrière-plan (Worker) consomment exactement le même paquet statique immuable de méthodes ÉICV à un chemin relatif de manifeste fixe ; les clients ne peuvent substituer aucun autre chemin relatif ni aucune URL de base externe :
+
+- **Version du paquet** : `1.2.4` (verrouillée par empreintes SHA-256 sur le manifeste brut, la liste des méthodes, le manifeste d’identités de méthodes, l’index des facteurs et l’instantané source ; vérifiée automatiquement sous un plafond mémoire de 512 MiB dans les contrôles locaux pré-poussée, en intégration continue et dans les jalons de publication).
+- **Nombre de méthodes** : exactement **25 identités de méthodes** alignées sur le référentiel européen Environmental Footprint (EF 3.1) ainsi que les modèles GIEC/IPCC, USEtox, AWARE et LOTOS-EUROS, couvrant **12 domaines d’impact** (13 groupes lorsque les effets cancérigènes et non cancérigènes de la toxicité humaine sont comptés séparément).
+- **Échelle de l’index de facteurs** : indexe **89 070** clés uniques `(flux élémentaire, direction)` et **319 575** entrées de facteurs brutes (**276 704** clés uniques `(méthode, flux, direction)`). Les **42 871** entrées en double proviennent de variantes régionalisées dans les méthodes d’utilisation de l’eau, d’utilisation des terres, d’acidification, d’eutrophisation, de particules fines, d’ozone photochimique et de toxicité ; elles sont résolues de manière déterministe lors de la construction vers un unique facteur par défaut non régionalisé par clé.
+
+## Inventaire complet des 25 méthodes ÉICV intégrées
+
+Le tableau suivant répertorie les 25 méthodes d’évaluation du paquet `1.2.4` avec leur version exacte, leur unité de référence et leurs décomptes de facteurs. Les noms français de la colonne 2 sont des traductions explicatives ; le paquet statique livré (`list.json`) et l’interface portent les noms anglais standards (colonne 3) et les libellés chinois :
+
+| Domaine d’impact | Nom de la méthode (traduction explicative) | Nom standard de la méthode (EN) | Unité de référence | Version | Entrées brutes | Clés uniques flux-direction (par méthode) | Doublons régionalisés |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| Changement climatique | Changement climatique (total) | Climate change | `kg CO2 Equivalents` | `01.00.000` | 1 099 | 1 099 | 0 |
+| Changement climatique | Changement climatique — biogénique | Climate change-Biogenic | `kg CO2-Equivalents` | `01.00.000` | 13 | 13 | 0 |
+| Changement climatique | Changement climatique — fossile | Climate change-Fossil | `kg CO2 Equivalents` | `01.00.000` | 1 074 | 1 074 | 0 |
+| Changement climatique | Changement climatique — utilisation des terres et changement d’affectation des terres | Climate change-Land use and land use change | `kg CO2-Equivalents` | `01.00.000` | 12 | 12 | 0 |
+| Toxicité humaine | Toxicité humaine, effets cancérigènes | Human toxicity, cancer | `CTUh` | `01.01.000` | 13 717 | 13 717 | 0 |
+| Toxicité humaine | Toxicité humaine, effets cancérigènes — inorganiques | Human toxicity, cancer_inorganics | `CTUh` | `01.00.000` | 398 | 398 | 0 |
+| Toxicité humaine | Toxicité humaine, effets cancérigènes — organiques (alias vérifié) | Human toxicity, cancer_organics | `CTUh` | `01.01.000` | 13 319 | 13 319 | 0 |
+| Toxicité humaine | Toxicité humaine, effets non cancérigènes | Human toxicity, non-cancer | `CTUh` | `01.00.000` | 43 816 | 43 636 | 180 |
+| Toxicité humaine | Toxicité humaine, effets non cancérigènes — inorganiques | Human toxicity, non-cancer_inorganics | `CTUh` | `01.00.000` | 4 317 | 4 137 | 180 |
+| Toxicité humaine | Toxicité humaine, effets non cancérigènes — organiques | Human toxicity, non-cancer_organics | `CTUh` | `01.00.000` | 39 499 | 39 499 | 0 |
+| Écotoxicité en eau douce | Écotoxicité, eau douce | Ecotoxicity, freshwater | `CTUe` | `01.00.000` | 79 349 | 79 169 | 180 |
+| Écotoxicité en eau douce | Écotoxicité, eau douce — inorganiques | Ecotoxicity, freshwater-inorganics | `CTUe` | `01.00.000` | 6 198 | 6 018 | 180 |
+| Écotoxicité en eau douce | Écotoxicité, eau douce — organiques | Ecotoxicity, freshwater-organics | `CTUe` | `01.00.000` | 73 151 | 73 151 | 0 |
+| Eutrophisation | Eutrophisation, milieu marin | Eutrophication marine | `kg N equivalents` | `02.00.010` | 590 | 50 | 540 |
+| Eutrophisation | Eutrophisation, eau douce | Eutrophication, freshwater | `kg P equivalents` | `01.00.010` | 29 | 29 | 0 |
+| Eutrophisation | Eutrophisation, milieu terrestre | Eutrophication, terrestrial | `mol N equivalents` | `01.02.009` | 575 | 35 | 540 |
+| Utilisation des ressources | Utilisation des ressources, ressources fossiles | Resource use, fossils | `MJ` | `01.00.010` | 6 | 6 | 0 |
+| Utilisation des ressources | Utilisation des ressources, minéraux et métaux | Resource use, minerals and metals | `kg Sb equivalents` | `01.00.010` | 48 | 48 | 0 |
+| Utilisation de l’eau | Utilisation de l’eau | Water use | `m3-world equivalents` | `03.00.014` | 2 310 | 11 | 2 299 |
+| Utilisation des terres | Utilisation des terres | Land use | `dimensionless (pt)` | `01.00.010` | 36 423 | 171 | 36 252 |
+| Acidification | Acidification | Acidification | `mol H+ equivalents` | `01.04.000` | 935 | 35 | 900 |
+| Appauvrissement de la couche d’ozone | Appauvrissement de la couche d’ozone | Ozone depletion | `kg CFC11 equivalents` | `02.00.012` | 124 | 124 | 0 |
+| Rayonnements ionisants | Rayonnements ionisants, santé humaine | Ionising radiation, human health | `kBq U235 equivalents` | `01.00.011` | 189 | 189 | 0 |
+| Ozone photochimique | Formation d’ozone photochimique — santé humaine | Photochemical ozone formation - human health | `kg NMVOC equivalents` | `02.01.000` | 1 401 | 681 | 720 |
+| Particules fines | Particules fines | EF-particulate Matter | `disease incidence` | `02.00.011` | 983 | 83 | 900 |
+
+### Alias d’identité de méthode vérifié et règles de routage
+
+Parmi les 25 méthodes, `Human toxicity, cancer_organics` (`01.01.000`) dispose d’un unique alias d’identité vérifié par provenance XML amont :
+
+- **UUID canonique de méthode** : `503699e0-eca9-4089-8bf8-e0f49c93e578` (utilisé dans les calculs, les preuves de couverture, les sélecteurs d’interface web et les requêtes arrière-plan v2 d’analyse de brouillons du propriétaire).
+- **UUID de localisation d’archive** : `9ec743ea-6b00-400d-a53b-61547a3fc03c` (utilisé dans les URL et noms de fichiers d’archive statique, et traduit automatiquement pour les requêtes de périmètre historique ou de consultation de résultats publiés).
+
+Les lecteurs de métadonnées acceptent l’un et l’autre identifiant, normalisent les références de résultats affichées vers l’UUID canonique tout en conservant les noms de fichiers et URI fondés sur l’identifiant de localisation, et ne réécrivent jamais l’un en l’autre sans preuve d’alias dans le manifeste.
+
+## Vérification du cache navigateur et intégrité à échec sécurisé
+
+L’évaluation ÉICV par processus côté navigateur établit une chaîne de confiance de bout en bout sur les octets bruts au lieu d’accorder une confiance aveugle au cache IndexedDB :
+
+1. **Vérifications brutes à l’octet avant analyse** : la liste des méthodes comme l’index compressé des facteurs sont lus sous forme d’octets bruts ; leur taille en octets et leur empreinte SHA-256 doivent correspondre au manifeste vérifié avant toute analyse JSON ou écriture dans IndexedDB (les métadonnées du cache navigateur possèdent leur propre version de schéma, distincte de la version `1.2.4` du paquet ÉICV).
+2. **Une seule éviction avec nouvelle tentative, puis échec sécurisé** : toute entrée en cache dépourvue d’empreinte ou dont l’empreinte diverge est évincée et retéléchargée une seule fois ; si le fichier de remplacement échoue encore à la vérification, si SHA-256 est indisponible dans l’environnement ou si une identité de méthode inconnue apparaît, le calcul échoue de manière sécurisée sans renvoyer de score numérique fiable.
+3. **Persistance des preuves côté frontal** : les preuves de couverture ÉICV calculées par le navigateur sont conservées dans le conteneur d’extension ÉICV du processus et préservées à travers les transformations de données ordonnées et non ordonnées.
+4. **Séparation stricte entre état de transport et état des preuves** : une requête arrière-plan en attente ou en échec affiche uniquement l’état de calcul ou de transport, sans jamais substituer d’anciennes preuves statiques de processus ni étiqueter une panne réseau comme une dérive de source de méthode. À l’inverse, une réponse numérique réussie mais dépourvue de preuve valide échoue tout de même en échec sécurisé au titre d’un défaut de confiance.
+
+## Sémantique d’appariement, valeurs par défaut non régionalisées et exhaustivité des preuves v2
+
+Le frontal et l’arrière-plan appliquent cinq règles partagées de calcul et de validation :
+
+1. **Appariement exact par quintuplet** : chaque échange élémentaire est apparié selon `(identifiant de méthode, version de méthode, UUID du flux élémentaire, version exacte du flux, direction intrant/extrant)` ; aucun rapprochement approximatif par nom n’est jamais utilisé.
+2. **Sélection par défaut non régionalisée** : lorsque des méthodes contiennent des variantes régionalisées (telles que les 2 299 doublons d’utilisation de l’eau et les 36 252 doublons d’utilisation des terres), un unique facteur par défaut non régionalisé verrouillé à l’octet près est sélectionné pour chaque clé. Les variantes régionales ne sont jamais additionnées, la localisation des échanges ne bascule pas vers des facteurs régionaux et toute famille de doublons non expliquée fait échouer l’intégrité source. L’absence d’un facteur pour une version exacte n’efface jamais les totaux des autres catégories et ne bloque pas le calcul des autres méthodes.
+3. **Les facteurs manquants ne deviennent jamais zéro** : les flux élémentaires non appariés sont enregistrés comme couverture incomplète plutôt que comptés silencieusement comme impact nul (`0`) ; inversement, un facteur fini explicitement égal à `0` reste un score numérique valide.
+4. **Quantités effectives et rejet des valeurs non finies** : le calcul utilise la quantité résultante effective issue de l’évaluation des paramètres (avec repli sur la quantité moyenne pour les anciens enregistrements non paramétrés, et échec sécurisé en cas de conflit signalant l’échange fautif) ; toute quantité d’échange ou tout facteur non fini (comme `NaN` ou l’infini) constitue une preuve invalide.
+5. **Invariants d’exhaustivité des preuves de calcul v2** : seules les preuves de calcul arrière-plan de deuxième génération peuvent établir l’exhaustivité d’un résultat de service, et elles doivent satisfaire chaque contrôle ci-dessous sous peine d’échec sécurisé :
+   - l’instantané source des facteurs de méthode doit concorder exactement avec le chemin de manifeste figé, l’empreinte du manifeste brut, la version du paquet `1.2.4`, l’empreinte de l’instantané source, l’empreinte du manifeste des méthodes, l’empreinte du manifeste d’identités de méthodes, l’empreinte du manifeste des facteurs et le nombre de méthodes `25` ;
+   - l’unique matrice de couverture intégrée compte les paires « échange × méthode » sur **exactement 25 lignes de méthodes uniques**, chacune présentant exactement le même nombre non vide d’observations d’échanges ;
+   - chaque décompte est un entier sûr non négatif, les totaux globaux égalent la somme des lignes de méthodes et **le nombre total global de paires égale exactement le nombre d’observations par méthode × 25** ;
+   - toute paire non appariée, invalide ou non prise en charge exige un artefact externe de flux non caractérisés ; des matrices de couverture parallèles ou une empreinte d’identité manquante déclenchent un échec sécurisé ;
+   - les preuves historiques de première génération restent affichables mais ne peuvent jamais être qualifiées de complètes. Selon la politique d’interface actuelle, l’écran des résultats de processus conserve les avis d’échec et de discordance de source sans afficher de bannière de couverture incomplète intégrée à l’écran, de compteur de lacunes ni d’avertissement de remplacement ; auditez la couverture via les fichiers JSON de preuves de calcul exportés ou les paquets d’audit de **Traitement des données**{/*ui:menu.dataProcessing*/}.
+
+## Règles de métadonnées figées sur les résultats numériques publiés
+
+Lorsque vous consultez des résultats numériques officiellement publiés sous **Résultats d’ÉICV**{/*ui:pages.process.view.lciaresults*/}, la vue lit l’enveloppe de requête exacte liée à la publication : les noms de méthodes, versions, unités et quantités de référence proviennent des **métadonnées figées de l’artefact**, jamais réinterprétées à travers le catalogue statique courant :
+
+- **Valeurs nulles, négatives et finies très faibles préservées** : les zéros ÉICV, valeurs négatives (telles que le captage de carbone biogénique) et très petits nombres finis s’affichent sous leur valeur numérique exacte enregistrée ; les artefacts ÉICV absents apparaissent comme indisponibles plutôt que remplacés par des zéros fabriqués.
+- **L’ICV creux omet uniquement le zéro exact** : l’affichage creux de l’ICV omet les lignes exactement nulles par souci de stockage et de pagination, sans assimiler ce filtrage à une absence scientifique.
+- **Lignée directe et pagination verrouillée sur la publication** : un processus d’origine ne répertorie que les résultats publiés qui lui sont directement liés (la lignée ne confère jamais de droits d’accès supplémentaires). La vue de résultats affiche sa propre quantité de référence figée plutôt que celle du paquet parent ou du processus source en direct, conserve les identifiants complets de propriété de flux, de groupe d’unités et d’unité même lorsque les libellés affichés coïncident, et verrouille la pagination sur la publication active afin que des publications différentes ne se mélangent jamais en cours de navigation.
+
+## Référence technique
+
+| Identifiant | Signification simple | Où l’utilisateur peut le rencontrer |
+| --- | --- | --- |
+| `lcia.static_cache_bundle.v1` | Identifiant de schéma du manifeste du paquet statique de 25 méthodes ÉICV (`bundle_version = 1.2.4`) | Ressource statique du site `/lciamethods/cache_manifest.json` et JSON des preuves de calcul exporté |
+| `nonregional_defaults.json` | Table des facteurs par défaut non régionalisés vérifiée contre XML et verrouillée à l’octet près | Ressources statiques partagées plateforme/Worker et journaux de validation |
+| `lca.calculation_evidence.v2` / `lca.method_factor_source.snapshot.v2` | Schémas faisant foi de deuxième génération pour les preuves de calcul et l’instantané source des méthodes | Fichiers JSON de preuves d’audit exportés depuis Traitement des données |
+| `lcia.method_factor_coverage.matrix.v1` | Schéma de la matrice de couverture intégrée à 25 lignes (`count_unit = exchange_method_pair`) | Objet de couverture intégré dans `lca.calculation_evidence.v2` |
+| `lcia-uncharacterized-jsonl:v1` / `v2` | Formats de lacunes de flux non caractérisés (intégré côté frontal et externe côté arrière-plan) | Téléchargements JSON de preuves et audits de paquets de calcul |
+| `LCIAResults/common:other` | Conteneur d’extension de processus enregistrant les preuves de couverture ÉICV calculées par le navigateur | JSON de processus exporté et contrats de transformation |
+| `meanAmount` / `resultingAmount` | Champs de quantité moyenne et de quantité résultante effective sur les échanges de processus | JSON TIDAS exporté et logique de validation ÉICV |

@@ -1,108 +1,92 @@
 ---
 title: "Comparaison des bases et interopérabilité"
-description: "Guide pratique comparant TianGong LCA aux logiciels majeurs d'ACV (openLCA, SimaPro, GaBi, Brightway), aux quatre modèles de système d'ecoinvent v3, à sept bases d'arrière-plan, avec les limites de conversion de formats, la vérification post-import et l'audit de comparabilité en six dimensions."
+description: "Distingue les logiciels de modélisation, les bases de données d’arrière-plan et les formats ou réseaux d’échange, compare systématiquement TianGong LCA à ecoinvent v3, openLCA, SimaPro, GaBi/LCA for Experts, USLCI et BAFU, et recense les pertes lors de la conversion de formats."
 ---
 
-Mettre côte à côte des résultats d'inventaire (ICV) ou d'évaluation des impacts (ÉICV) issus de logiciels ou de bases de données différents compte parmi les sources d'erreur les plus fréquentes en ACV.
+Lorsqu’on évalue TianGong LCA face aux outils et bases d’ACV internationaux, une source de confusion courante consiste à réunir dans un même ensemble les logiciels de modélisation de bureau, les bases de données d’inventaire d’arrière-plan et les formats d’échange ou réseaux de distribution. Cette page sépare ces trois couches architecturales, compare en détail TianGong LCA à ecoinvent v3, aux principales plateformes logicielles d’ACV et aux bases publiques ou gouvernementales, puis propose une **liste de contrôle des correspondances sémantiques et pertes de conversion** destinée aux migrations entre bases (pour l’histoire internationale des bases de données et la méthodologie générale, voir [Base de connaissances TianGong LCA : paysage des bases de données](https://prism.tiangong.earth/en/docs/book/lca-database-landscape-and-history/)).
 
-Cette page vous donne une grille claire en six volets : **répartition entre logiciels, bases et réseaux de formats ; comparaison approfondie avec ecoinvent v3 ; panorama de sept bases d'ACV ; interopérabilité et pertes de conversion ; protocole de vérification en quatre étapes après import ; et audit de comparabilité en six dimensions.**
+## Distinguer trois couches : logiciels, bases d’arrière-plan et réseaux d’échange
 
-> **En un coup d'œil**
->
-> - **Distinguer trois couches avant de comparer** : les **logiciels** (openLCA, SimaPro, Brightway) expliquent comment coder un modèle ; les **bases d'arrière-plan** (ecoinvent, BAFU, AGRIBALYSE, USLCI) définissent la production de données et les modèles de système ; les **normes de formats et réseaux** (ILCD/LCDN, TIDAS, FEDEFL) encadrent l'échange. Parce que TianGong LCA est à la fois plateforme cloud et hébergeur de données ouvertes et commerciales, guides d'utilisation et rubrique base de données se complètent.
-> - **« Import/export pris en charge » n'équivaut jamais à une conversion sans perte** : noms de flux, compartiments, règles d'allocation et structures de marché divergent fortement selon les formats. Vérifiez systématiquement le rapport d'import, le fichier de mapping et la couverture LCIA.
-> - **Des chiffres différents entre deux bases signalent rarement un bogue** : un écart de 20 % ou plus pour un même produit tient presque toujours aux frontières du système, à l'allocation, aux hypothèses de marché, à l'année de référence ou à la version des facteurs LCIA.
-
-## 1. Séparer trois couches : logiciels, bases d'arrière-plan et réseaux de formats
-
-En comparant la documentation TianGong aux manuels d'openLCA ou de SimaPro, on suppose parfois que les manuels de logiciels desktop couvrent la méthodologie complète des bases. En réalité, chaque acteur joue un rôle précis :
-
-| Plateforme / Logiciel | Rôle | Contenu principal de la documentation | Qui porte la méthodologie des bases et modèles de système |
+| Couche architecturale | Question centrale traitée | Systèmes représentatifs | Rôle dans l’écosystème TianGong |
 | --- | --- | --- | --- |
-| **openLCA** | Logiciel desktop open source | Prise en main et mécanismes de modélisation dans l'outil (allocation, paramètres, systèmes imbriqués, modélisation des déchets, agrégation, Monte Carlo, contrôles ISO) | Déléguée aux éditeurs de bases (ecoinvent, AGRIBALYSE, etc.) et fiches Nexus ; le manuel ne comporte ni chapitre `market` ni modèles de système |
-| **SimaPro** | Logiciel desktop commercial | Articles d'aide, tutoriels, manuel de méthodes LCIA et guides pratiques (bibliothèques unit vs system, market vs transformation) | Production de données et modèles de système documentés par chaque éditeur de base |
-| **Sphera / GaBi** | Logiciel commercial + base propriétaire | Aide logicielle couplée au rapport approfondi *GaBi Databases & Modeling Principles* (partiellement soumis à inscription/connexion) | L'équipe base de données Sphera publie règles de modélisation, DQI et rapports annuels |
-| **Brightway** | Framework Python open source | API de bibliothèque, calcul matriciel et tutoriels de code | Aucune documentation méthodologique ou de contenu de base intégrée ; dépend entièrement des bases importées |
-| **TianGong LCA** | Plateforme cloud open source + hébergement ouvert/commercial | Associe les guides opérationnels (voir [FAQ Modélisation du système](/fr/docs/faq/system-models/)) à cette section dédiée aux faits de la base, au mix implicite, aux versions et à l'interopérabilité (voir [Vue d'ensemble de la base de données](/fr/docs/database/overview/)) | Les faits de la plateforme sont ici ; la théorie générale d'ACV vit dans la base de connaissances, les schémas dans [TIDAS](https://tidas.tiangong.earth/fr/) et les règles sectorielles dans PCR |
+| **Couche logiciel et calcul** | Quelle interface ou quel moteur construit les graphes, résout les matrices, calcule l’ÉICV et exporte les rapports | openLCA, SimaPro, LCA for Experts (anciennement GaBi), Umberto, Brightway2 | Plateforme TianGong LCA (modeleur web, CLI, OpenAPI, moteur de résolution Worker) |
+| **Couche base de données d’inventaire d’arrière-plan** | D’où proviennent les inventaires de processus, quel modèle de marché ou de système les relie et qui les relit | ecoinvent v3, Sphera MLC, Agribalyse, USLCI, BAFU, jeux de données EF 3.1 | **Données ouvertes**{/*ui:menu.tgdata*/} de TianGong et archives de publication officielles (résolues via des mix d’approvisionnement régionaux implicites et 25 méthodes statiques) |
+| **Couche format de données et réseau de distribution** | Quel schéma sérialise les fiches et comment les jeux de données s’échangent-ils entre plateformes | ecoSpold2, ILCD / eILCD, openLCA JSON-LD, LCDN, GLAD | [Spécification TIDAS](https://tidas.tiangong.earth/fr/) (compatible ILCD/eILCD) et [nœud TianGong LCDN](https://lcdn.tiangong.earth/) |
 
-## 2. Zoom comparatif : TianGong LCA face à ecoinvent v3
+Une fois ces trois couches distinguées, les malentendus courants disparaissent rapidement : le manuel d’openLCA ne documente par exemple pas de modèles de système de marché parce que ceux-ci sont définis par les fournisseurs de bases comme ecoinvent. TianGong exploitant simultanément une plateforme logicielle open source, une base ouverte fondée sur TIDAS et un nœud de distribution LCDN, sa documentation couvre à la fois les mécanismes de la plateforme et les conventions de la base de données.
 
-ecoinvent v3 étant la base commerciale la plus largement documentée — et la référence la plus familière aux praticiens —, comparer directement son architecture à celle de TianGong LCA lève la plupart des malentendus.
+## Comparaison centrale : TianGong LCA face à ecoinvent v3
 
-### 1. Les quatre modèles de système nommés d'ecoinvent v3
+ecoinvent v3 compte parmi les bases commerciales d’arrière-plan les plus abondamment documentées et constitue le point de repère le plus familier pour de nombreux praticiens. Le tableau ci-dessous compare les deux architectures point par point :
 
-ecoinvent v3 compile un même socle de processus unitaires non reliés en quatre éditions distinctes, dont le choix relève du praticien :
-
-- **Cut-off by Classification** : les producteurs primaires portent la charge des déchets recyclables ; les matières recyclées entrent dans le cycle suivant sans charge primaire (hors traitement de recyclage). C'est le point d'entrée le plus courant en entreprise et en enseignement.
-- **Cut-off, EN15804** : variante Cut-off étendue pour les FDES/EPD européennes de la construction (EN 15804+A2) avec classifications et indicateurs complémentaires.
-- **APOS (Allocation at the Point of Substitution)** : répartit les charges de traitement et de coproduits entre producteurs et utilisateurs au point de substitution, traduisant une responsabilité partagée.
-- **Consequential** : repose sur l'extension de système et les fournisseurs marginaux ; les jeux `market activity` représentent alors des **mix de consommation marginaux** réagissant à une variation de demande plutôt que des moyennes historiques.
-
-Chaque version annuelle d'ecoinvent s'accompagne d'un **Report of Changes**, d'un **Correspondence File**, d'un **Database Overview** et d'un **LCIA Implementation Report**, tout en encodant importations, distances/modes de transport, pertes et `market groups` dans des jeux `market activity` explicites.
-
-### 2. Positionnement de TianGong LCA
-
-- **Aucun modèle de système nommé ni jeu `market` autonome** : TianGong ne propose pas ces quatre éditions et ne revendique ni statut attributionnel ni statut conséquentiel. Les intrants amont non reliés sont résolus via le **mix régional d'approvisionnement implicite** (`split_by_process_volume`) et des politiques explicites `closed` / `open` / `cutoff` (voir [Liaison d'approvisionnement et mécanisme de marché](/fr/docs/database/supply-markets/)).
-- **Aucun ajout automatique de transport ou de pertes** : le routage implicite pondère uniquement par niveau géographique et volume annuel, sans jamais injecter de transport ni de pertes réseau. Modélisez-les explicitement dès qu'ils comptent.
-- **Transparence en temps réel du catalogue** : la couverture publique actuelle se consulte sur le [catalogue public de données](https://www.tiangong.earth/fr/lca-database), chaque fiche étant verrouillée par `(UUID, version)` et sa licence propre (voir [Versions, licences et citation](/fr/docs/database/versions-citation/)).
-
-## 3. Panorama de sept grandes bases de données d'ACV
-
-Le tableau ci-dessous situe TianGong LCA face à six écosystèmes majeurs ; pour l'évolution historique et les divergences méthodologiques de fond, consultez [LCA Database Landscape and History (anglais)](https://prism.tiangong.earth/en/docs/book/lca-database-landscape-and-history/) dans la base de connaissances TianGong LCA :
-
-| Base / Écosystème | Format principal | Approche marché et modèle de système | Couverture, documentation et gouvernance |
+| Dimension | ecoinvent v3 | TianGong LCA | Repères pratiques pour les utilisateurs multi-bases |
 | --- | --- | --- | --- |
-| **TianGong LCA** | JSON [TIDAS](https://tidas.tiangong.earth/fr/) (aligné ILCD/eILCD, compatible LCDN) | Pas de jeux `market` autonomes ; mix régional implicite au calcul (`split_by_process_volume`) et frontières `closed`/`open`/`cutoff` | Données ouvertes revues multi-rôles ; Données commerciales limitées aux métadonnées ; effectifs en direct sur le [catalogue public](https://www.tiangong.earth/fr/lca-database) |
-| **ecoinvent v3** | ecoSpold2 | `market activity` et `market groups` explicites (importations, transports, pertes) ; quatre modèles nommés (Cut-off, Cut-off EN15804, APOS, Consequential) | Grande base commerciale généraliste avec Report of Changes, Correspondence File, Overview et rapport LCIA annuels |
-| **ILCD / EU EF & LCDN** | XML ILCD / eILCD | Défini par l'ILCD Handbook, les règles EF européennes et chaque nœud ; priorité à la gouvernance de format et de diffusion | Socle d'interopérabilité international et européen ; TianGong s'y relie via [LCDN](https://lcdn.tiangong.earth/) |
-| **USLCI / FLCAC** | JSON-LD / ILCD (flux élémentaires FEDEFL) | Dépôt public américain centré sur les guides de soumission, métadonnées et mapping FEDEFL sans imposer de modèle de système unique | Données publiques nord-américaines accompagnées de notes de version trimestrielles |
-| **BAFU (Suisse)** | Exports compatibles ecoSpold / ILCD | Inventaires publics destinés à l'évaluation des politiques publiques suisses | Accompagnés de DQRv2.1, rapports méthodologiques, revue externe ISO 14040, journal annuel et guide développeur |
-| **AGRIBALYSE** | Paquets adaptés openLCA / SimaPro | Méthodologie agroalimentaire française unifiée (frontières, allocation, qualité) | Documentation publique complète couvrant méthode, conditions d'usage, DQR, calendrier de versions et DOI Dataverse |
-| **worldsteel** | Paquets sectoriels (Excel / logiciels d'ACV) | Inventaires acier moyens pondérés du berceau à la porte, avec méthode de recyclage en boucle fermée | Base sectorielle mondiale de la World Steel Association dédiée à la représentativité sidérurgique |
+| **Mécanisme de marché** | Activités de marché explicites précompilées sur l’ensemble de la base (production locale, importations, transport par défaut et pertes) ainsi que groupes de marché | **Aucun type autonome de jeu de données de marché** ; les intrants technosphériques non reliés sont résolus dynamiquement lors de la construction de l’instantané du solveur via des **mix d’approvisionnement régionaux implicites** suivant une échelle géographique à cinq niveaux pondérée par volume de production annuel | Le mix d’approvisionnement implicite de TianGong n’injecte pas automatiquement de distances de transport par défaut ni de pertes de stockage ou de distribution ; modélisez explicitement le fret et les pertes dans vos processus ou modèles dès qu’ils sont significatifs |
+| **Modèles de système** | Quatre modèles de système nommés : Cut-off by classification, Cut-off EN15804, APOS et Consequential (relié aux fournisseurs marginaux) | Pas de sélecteur à quatre modèles de système ; le calcul par défaut effectue une résolution matricielle attributionnelle fondée sur des inventaires moyens, une allocation cible explicite par échange et des mix d’approvisionnement régionaux implicites | Pour des études conséquentielles à fournisseurs marginaux ou des frontières EN 15804 spécifiques, sélectionnez explicitement les processus marginaux ou de scénario dans votre modèle et vérifiez la conformité aux PCR applicables |
+| **Multifonctionnalité** | Applique automatiquement la coupure, l’allocation ou la substitution lors de la liaison des processus élémentaires non reliés dans chaque modèle de système | Les parts d’allocation sont enregistrées dans les métadonnées d’échanges du processus (allocation cible standard par échange totalisant `100 %`) ; la liaison automatique d’approvisionnement n’accepte que les échanges de référence quantitative | Si un coproduit doit alimenter automatiquement d’autres processus à l’échelle de la base, publiez un processus alloué dédié dont la référence quantitative est ce coproduit |
+| **Propagation d’incertitude** | La plupart des échanges portent une incertitude de base et une variance issue de la matrice pedigree pour l’échantillonnage de Monte Carlo dans un logiciel externe | Enregistre le type de distribution, l’écart-type relatif à 95 % et les bornes minimale et maximale ; **les calculs hébergés actuels exécutent des résolutions ponctuelles déterministes** sans propagation de Monte Carlo à l’échelle de la base | Lorsque des intervalles de confiance probabilistes sont requis, exportez des paquets eILCD vers un outil de bureau tel qu’openLCA pour l’échantillonnage, ou documentez la robustesse par analyse de sensibilité sur plusieurs versions de scénarios |
+| **Publications et journaux de changements** | Versions majeures annuelles accompagnées d’un Report of Changes, d’un Correspondence File, d’un Database Overview et d’un LCIA Implementation Report | Les versions individuelles en trois segments `XX.XX.XXX` sont immuables ; les publications officielles reposent sur des candidats immuables `.7z` + HDF5 vérifiés par relecture à double empreinte ; les instantanés statistiques statiques par publication sont réservés à la sortie officielle de la base | La mise à niveau de versions amont requiert un remplacement explicite et un recalcul dans les modèles, sans bascule silencieuse entre versions |
+| **Licences et accès** | Abonnement commercial payant avec limites strictes sur la redistribution des inventaires bruts | Modèle de plateforme ouverte régi fiche par fiche par cinq types de licences standard ; les bases commerciales exposent uniquement des métadonnées et contacts fournisseurs dans **Données commerciales**{/*ui:menu.codata*/} | Vérifiez individuellement le type de licence et les restrictions d’accès de chaque fiche ; n’assimilez pas l’accès ouvert à la recherche à une redistribution commerciale sans restriction |
 
-## 4. Interopérabilité des formats et limites de conversion
+## Comparaison des principales plateformes logicielles d’ACV
 
-Avant d'échanger des données entre TianGong LCA et openLCA, SimaPro, GaBi ou ecoinvent, vérifiez à la fois l'outil adapté et les pertes sémantiques connues — **un import réussi techniquement ne garantit jamais une équivalence méthodologique sans perte** :
+| Dimension | TianGong LCA | openLCA 2 | SimaPro | LCA for Experts (GaBi) | Brightway2 / 2.5 |
+| --- | --- | --- | --- | --- | --- |
+| **Déploiement et forme** | Plateforme web cloud open source + CLI + MCP + OpenAPI | Application de bureau open source (avec Derby / Collaboration Server) | Logiciel commercial de bureau / cloud (Flow) | Suite commerciale de bureau et d’entreprise | Framework Python open source |
+| **Format natif** | JSON TIDAS (compatible ILCD/eILCD) | openLCA JSON-LD, ILCD, ecoSpold | SimaPro CSV / format propriétaire | Format propriétaire + export ILCD | Python / matrices creuses / importateurs multiples |
+| **Mode de liaison d’approvisionnement** | Liaisons explicites de modèle + mix d’approvisionnement régionaux implicites au calcul | Liaison explicite de fournisseurs + règles d’auto-liaison de système de produits | Liaisons explicites vers les activités de la base (y compris les marchés) | Plans explicites et connexions paramétrées | Arêtes explicites de base pilotées par les bibliothèques importées |
+| **Méthodes ÉICV intégrées** | 25 méthodes statiques verrouillées par SHA-256 (alignées EF 3.1, profil non régionalisé par défaut) | L’utilisateur importe librement des paquets de méthodes depuis Nexus | Paquets de méthodes préinstallés (ReCiPe, EF, IPCC, etc.) | Paquets de méthodes préinstallés (dont extensions commerciales) | Imports ouverts avec matrices régionalisées programmables |
+| **Collaboration et intégration IA** | Espaces d’équipe intégrés, revue multi-rôles, CLI, MCP et Data Foundry | openLCA Collaboration Server | Édition collaborative cloud | Collaboration de base d’entreprise | Workflows personnalisés via Git et l’écosystème Python |
 
-| Format externe / canal | Point d'entrée pris en charge | Éléments conservés de façon fiable | Écarts de conversion et limites à vérifier |
-| --- | --- | --- | --- |
-| **TIDAS JSON / ZIP** | [Workflows ZIP TIDAS](/fr/docs/user-guide/tidas-zip-workflows/) web, CLI, API | Structure complète des 6 objets, références de version exactes et règles de validation | Format natif sans perte — à privilégier dans tout l'écosystème TianGong |
-| **XML ILCD / eILCD** | [CLI locale `tidas`](/fr/docs/integration/tidas/) (`tidas convert` / `tidas import`), validateur ZIP web et [LCDN](https://lcdn.tiangong.earth/) | Très proche de TIDAS ; `tidas convert` écrit les fichiers compagnons déterministes `.tidas-envelope.json` et `.tidas-recovery.json` pour un aller-retour sans perte vérifiable | Les nœuds ILCD tiers peuvent encore introduire des champs d'extension, des écarts de classification ou des clés de contrôle CAS invalides |
-| **EcoSpold 1 / EcoSpold 2** | [CLI locale `tidas`](/fr/docs/integration/tidas/) (`tidas import`) | Conserve processus sources, flux, identifiants d'échange, géographie, numéros CAS et valeurs brutes ; les champs sans cible directe restent dans le `trace` d'import | **Ne recrée pas** la mécanique native `market` d'ecoinvent dans TianGong ; les hypothèses du modèle de système d'origine (Cut-off / APOS / Consequential) doivent être consignées et revues manuellement |
-| **openLCA JSON-LD / process XLSX** | [CLI locale `tidas`](/fr/docs/integration/tidas/) (`tidas import`) | Les liens `defaultProvider` résolvables deviennent des modèles de cycle de vie candidats ; les quantités sont converties dans l'unité de base de la propriété de référence ; les flux d'usage des sols (`Occupation, ...`, `Transformation, from/to ...`) sont mappés en flux élémentaires `Land use` | **Pas d'import direct d'archives binaires `.zolca`** — exportez d'abord depuis openLCA en JSON-LD ou process XLSX ; unités non convertibles et champs non mappés restent dans `trace` et exigent un contrôle manuel |
-| **SimaPro CSV** | [CLI locale `tidas`](/fr/docs/integration/tidas/) (`tidas import`) | Lit les tables courantes de processus, flux et échanges | Les noms de flux, compartiments, unités personnalisées ainsi que la syntaxe déchets/allocation diffèrent sensiblement d'ILCD/TIDAS ; vérifiez sens, classifications et correspondance des facteurs LCIA |
-| **Accès programmatique distant** | [MCP TianGong LCA (distant)](/fr/docs/integration/mcp-lca-remote/) et OpenAPI | Recherche contrôlée, interrogation structurée et automatisation | Destiné à l'interrogation en ligne et aux workflows — ne remplace pas la validation de schéma d'un paquet complet |
+## Comparaison avec d’autres bases publiques et gouvernementales (ILCD/EF, USLCI, BAFU)
 
-## 5. Protocole de vérification en quatre étapes après un import externe
+- **Bases de nœuds EU EF 3.1 / ILCD** : les plus proches de TianGong par la structure de données et les 25 méthodes ÉICV intégrées (couvrant 12 catégories d’impact). Les principales différences tiennent au fait que les nœuds officiels EF de l’UE (ainsi que les nœuds EF commerciaux) maintiennent des chaînes d’outillage dédiées pour les facteurs de caractérisation régionalisés et une note numérique DQR à quatre dimensions, tandis que TianGong applique un profil par défaut non régionalisé et enregistre sept indicateurs qualitatifs de qualité des données (DQI).
+- **US Federal LCA Commons (USLCI)** : base publique et gratuite couvrant des jeux de données énergétiques et industriels nord-américains, largement diffusée en openLCA JSON-LD et ILCD, souvent sous forme de processus élémentaires dont la fermeture d’arrière-plan doit être complétée par l’utilisateur. Lors d’une migration de jeux USLCI vers TianGong, vérifiez attentivement les UUID de flux élémentaires et les correspondances de codes géographiques infranationaux américains.
+- **Base d’arrière-plan suisse BAFU (Office fédéral de l’environnement)** : largement utilisée dans les études européennes du bâtiment et de politiques publiques, avec plusieurs définitions de propriétés de flux et de groupes d’unités qui diffèrent subtilement des conventions ILCD standard. Harmonisez toujours les groupes d’unités et propriétés de flux avant tout import croisé afin de ne jamais mélanger de quantités sans conversion d’unités vérifiée.
 
-Après une conversion via la CLI `tidas`, **ne considérez jamais la fin de la commande comme une validation complète**. Appliquez systématiquement ces quatre étapes :
+## Migration de formats et liste de contrôle des pertes de conversion entre bases
 
-```bash
-# Étape 1 : Importer le paquet externe et journaliser le mapping champ par champ (mapping.csv.gz)
-tidas import --input ./source-export.zip --output ./tidas-out --write-mapping
+La conversion de jeux de données entre formats (`TIDAS JSON ↔ eILCD XML ↔ openLCA JSON-LD ↔ ecoSpold2`) **ne préserve presque jamais 100 % de la sémantique d’origine**. Auditez les sept points de perte à haut risque ci-dessous avant et après chaque migration :
 
-# Étape 2 : Valider schéma et références (code retour 0 = conforme ; code 2 = anomalies de données)
-tidas validate --input ./tidas-out
-```
-
-1. **Lire `import-report.json` et `issues.jsonl`** : vérifiez que le nombre de processus, flux et sources correspond à l'export d'origine, puis examinez les alertes de schéma, références cassées, clés CAS invalides et unités non convertibles.
-2. **Contrôler `mapping.csv.gz` et le `trace` d'import** : distinguez les informations placées dans des champs TIDAS officiels de celles simplement conservées dans `trace`, afin qu'aucune hypothèse de frontière ne passe inaperçue.
-3. **Exiger le code retour `0` de `tidas validate`** : un code `2` indique des erreurs de schéma, de vocabulaire ou de référence à corriger avant tout téléversement ou calcul.
-4. **Vérifier immédiatement la couverture des facteurs LCIA** : un flux élémentaire importé ne produit d'impact que si son triplet exact `(UUID de flux, version, direction)` correspond à la méthode cible. N'interprétez jamais un flux non couvert comme une émission ou un impact nul.
-
-Pour approfondir les limites des formats, les risques de mapping et la gouvernance en trois niveaux, consultez [Exchange Formats and Interoperability Governance (anglais)](https://prism.tiangong.earth/en/docs/book/exchange-formats-and-interoperability-governance/).
-
-## 6. Pourquoi deux bases donnent des chiffres différents : audit de comparabilité en 6 points
-
-Avant de juxtaposer un résultat TianGong LCA avec ecoinvent, GaBi, USLCI ou AGRIBALYSE, auditez ces six dimensions (voir aussi [À propos des données](https://www.tiangong.earth/fr/methodology) et [Versions, licences et citation](/fr/docs/database/versions-citation/)) :
-
-| Dimension d'audit | Cause fréquente d'écart entre bases | Vérification ou mention obligatoire avant comparaison |
+| Perte de conversion potentielle | Cause principale | Étapes de vérification et de remédiation |
 | --- | --- | --- |
-| **1. Unité fonctionnelle et flux de référence** | Taux d'humidité, pureté, pouvoir calorifique (PCI vs PCS), emballage ou base sèche vs humide | Convertir d'abord les deux jeux sur exactement la même spécification physique et la même base |
-| **2. Frontière du système et biens d'équipement** | Berceau à la porte vs berceau à la tombe, inclusion ou exclusion des infrastructures/machines et seuils de coupure | Indiquer explicitement les étapes incluses/exclues ; ne jamais soustraire des empreintes à frontières différentes |
-| **3. Multifonctionnalité et allocation** | Allocation massique, économique, énergétique ou causale vs extension de système (substitution) | Confirmer une logique compatible pour coproduits et déchets, ou exposer clairement l'écart côte à côte |
-| **4. Hypothèses de marché et d'approvisionnement** | `market` ecoinvent incluant fret et pertes, mix marginal conséquentiel vs mix régional implicite TianGong ou fournisseurs explicites | Vérifier si transport et pertes réseau figurent d'un seul côté et aligner avant comparaison |
-| **5. Représentativité temporelle, géographique et technique** | Année du mix électrique (ex. 2018 vs 2024), maille spatiale (province vs pays vs monde) ou filière (charbon vs gaz) | Contrôler années de référence, codes géographiques et technologies ; ne classer deux produits qu'à représentativité comparable |
-| **6. Méthode LCIA et couverture des facteurs** | IPCC AR5 vs AR6, EF 3.0 vs EF 3.1, facteurs régionalisés vs globaux par défaut et flux élémentaires non couverts | Aligner les versions exactes de méthodes et déclarer toute lacune de couverture avant de comparer un indicateur unique |
+| **Échec de correspondance des flux élémentaires avec les 25 méthodes ÉICV intégrées** | Les UUID de flux élémentaires, chemins de compartiments ou numéros de version d’ecoSpold2 ou d’openLCA divergent d’EF 3.1 / TIDAS | Examinez la liste des flux non caractérisés dans les preuves de calcul immédiatement après l’import et réassociez-les aux flux élémentaires standard de **Données ouvertes**{/*ui:menu.tgdata*/} (voir [Correspondance des flux élémentaires et des facteurs](/fr/docs/database/flow-mapping/)) |
+| **Fusion du carbone biogénique, fossile et LULUC** | Les formats sources ou convertisseurs regroupent tous les flux de dioxyde de carbone dans un unique flux élémentaire générique | Auditez les émissions de combustion et de biomasse et séparez-les à nouveau en flux fossiles, biogéniques et liés au changement d’affectation des terres afin de préserver la justesse des sous-indicateurs climatiques |
+| **Déplacement de la sémantique de transport et de pertes de marché** | L’import d’un marché ecoinvent dans TianGong le transforme en processus ordinaire ; à l’inverse, l’export d’un processus élémentaire TianGong perd le mix d’approvisionnement régional implicite | Lors d’un export vers un solveur externe, reliez explicitement tous les processus amont ou exportez le processus de résultat résolu ; lors de l’import de marchés ecoinvent, conservez leurs échanges de transport |
+| **Dégradation ou perte de l’allocation multifonctionnelle** | Les outils encodent différemment l’allocation cible par échange, les parts de sortie uniformes et l’extension du système | Exécutez **Vérifier les données**{/*ui:pages.button.check*/} après la migration et confirmez que les parts d’allocation de chaque coproduit totalisent toujours `100 %` |
+| **Perte des métadonnées d’incertitude et de matrice pedigree** | Les convertisseurs confondent l’écart-type géométrique (`GSD²`) avec l’écart-type relatif à 95 % ou écartent les scores pedigree faute de champ cible | Vérifiez les types de distribution et les valeurs d’écart-type relatif à 95 % après migration ; ne supposez jamais que les paramètres de dispersion partagent la même définition entre deux outils |
+| **Incompatibilité non réversible entre DQR numérique et DQI qualitatif** | La note numérique DQR d’EU EF (`1,0`–`5,0`) et les sept critères qualitatifs DQI de TIDAS constituent deux représentations distinctes | Conservez textuellement les scores DQR numériques d’origine et leurs justifications dans les notes de revue plutôt que de convertir mécaniquement les échelles |
+| **Inversion des signes et directions des flux de déchets** | Certaines bibliothèques openLCA/ecoinvent encodent les déchets selon une logique de flux en sens inverse, alors que TianGong impose un bilan signé sur la référence quantitative | Vérifiez les directions et les signes du producteur de déchets (extrant) et du prestataire de traitement (intrant de référence quantitative), puis exécutez une courte résolution de contrôle après l’import |
 
-Dès qu'un seul de ces six prérequis diverge, **exposez l'écart de façon transparente** plutôt que de soustraire deux empreintes carbone brutes pour conclure. Pour une grille complète d'adéquation des données, consultez [Data Applicability (anglais)](https://prism.tiangong.earth/en/docs/book/data-applicability/) dans la base de connaissances TianGong LCA.
+## Points d’entrée d’interopérabilité externe, périmètres d’export et prise en charge des alias historiques
+
+Lors de l’échange de paquets complets de jeux de données avec des outils de bureau tels qu’openLCA, le service asynchrone de paquets d’arrière-plan prend en charge quatre périmètres d’export explicites afin que les brouillons personnels et les fiches sans rapport demeurent séparés :
+
+| Périmètre d’export asynchrone de paquet | Jeux de données inclus dans le paquet | Usage typique |
+| --- | --- | --- |
+| **Utilisateur courant uniquement** | Jeux de données privés créés ou révisés dans l’espace de travail de l’utilisateur connecté | Sauvegarde interne d’équipe ou migration privée |
+| **Données ouvertes uniquement** | Jeux de données revus du catalogue public | Copie miroir propre des données publiques d’arrière-plan |
+| **Utilisateur courant + Données ouvertes** | Combine les processus privés de premier plan avec les dépendances requises des Données ouvertes | Paquet de recherche autonome prêt pour Monte Carlo dans openLCA ou une revue externe |
+| **Jeux de données racines sélectionnés** | Fermeture collectée strictement à partir des processus ou modèles racines explicitement sélectionnés | Paquet minimal reproductible pour annexes d’articles ou déclaration de la chaîne d’approvisionnement |
+
+Lors de la lecture de fichiers ILCD/eILCD historiques, les schémas de conformité TIDAS acceptent également cinq alias d’entrée historiques explicites (couvrant une variante orthographique historique des sous-localisations d’intervention ÉICV, des champs de périmètre et de méthode de revue préfixés par espace de noms, des références de sources de facteurs ÉICV à simple ou double imbrication, des clés de facteurs d’échelle au pluriel sur les instances de cycle de vie, ainsi que d’anciennes formes de clés de paramètres de modèle). Gardez deux limites à l’esprit :
+
+1. **La compatibilité en entrée n’est pas le format d’export recommandé** : les alias existent uniquement pour lire proprement les paquets historiques ; les exports canoniques écrivent toujours les clés standards, et fournir simultanément une clé canonique et une clé historique au même emplacement est rejeté afin d’éviter des valeurs concurrentes.
+2. **Le traitement asynchrone de paquets reste séparé des instantanés du solveur** : l’import/export en masse TIDAS ZIP s’exécute sur une file d’attente dédiée de traitement de paquets (distincte des tâches numériques liées aux instantanés) et produit des rapports de diagnostic d’import/export autonomes détaillant toute référence non appariée ou conflit de champ.
+
+Points d’entrée d’interopérabilité au quotidien :
+
+- **Validation locale et conversion TIDAS ↔ eILCD** : utilisez la CLI native officielle documentée dans [Outils tidas locaux](/fr/docs/integration/tidas/).
+- **Échange de paquets en masse via l’interface web et l’API** : utilisez [Import/export TIDAS ZIP et centre de tâches](/fr/docs/user-guide/tidas-zip-workflows/) ou [API d’import de packages TIDAS](/fr/docs/openapi/tidas-package-import/).
+- **Connexion d’openLCA via un nœud ILCD** : accédez au [TianGong Life Cycle Data Network (LCDN)](https://lcdn.tiangong.earth/).
+
+## Référence technique
+
+| Identifiant | Signification simple | Où l’utilisateur peut le rencontrer |
+| --- | --- | --- |
+| `split_by_process_volume` | Stratégie par défaut d’arrière-plan de mix d’approvisionnement régional implicite dans TianGong (par opposition aux fiches statiques `market activity` d’ecoinvent) | Configuration d’instantané du Worker et exports de diagnostics de décision |
+| `lcia.static_cache_bundle.v1` | Identifiant du paquet statique de 25 méthodes ÉICV de TianGong (`1.2.4`, profil par défaut non régionalisé) | Fichiers de preuves de calcul et manifeste de la plateforme |
+| `Partly terminated system` / `LCI result` | Valeurs de type de processus sur les jeux de données eILCD/TIDAS exportés indiquant si les frontières du système sont totalement fermées | Métadonnées de processus exportées entre outils |
+| `tidas-toolkit` | Dépôt natif officiel des outils de validation et de conversion TIDAS JSON et eILCD/ILCD XML | [Outils tidas locaux](/fr/docs/integration/tidas/) et paquets de publication |
+| `current_user` / `open_data` / `current_user_and_open_data` / `selected_roots` | Quatre valeurs de périmètre prises en charge pour les tâches asynchrones d’export de paquets TIDAS | Contrat de paquet du Worker et documentation OpenAPI |
+| `intervensionSubLocation` / `scalingFactors` | Exemples d’alias historiques de champs ILCD acceptés en entrée mais rejetés s’ils coexistent avec les clés canoniques | Guide de compatibilité de la spécification TIDAS |

@@ -1,0 +1,117 @@
+---
+title: "Einen Datensatz lesen"
+description: "Anleitung nach Registerkarten und Feldern zum Lesen von Prozess-, Quellen- und Kontaktdatensätzen in TianGong LCA und im öffentlichen Portal – einschließlich aller zehn Publikationsarten, administrativer Zeitstempel und Vorgängerversionen, Austausche, veröffentlichter Ergebnisse und einer Eignungs-Checkliste."
+---
+
+Wenn Sie erstmals einen Prozessdatensatz in TianGong LCA oder im [öffentlichen TianGong-LCA-Datenkatalog](https://www.tiangong.earth/de/lca-database) öffnen, begegnen Ihnen Dutzende strukturierter Felder; wer dabei den falschen Abschnitt überspringt, übersieht leicht entscheidende Systemgrenzen oder Lizenzbeschränkungen. Entlang des tatsächlichen Registerkartenaufbaus der Detailansichten für Prozesse, Quellen und Kontakte erläutert diese Anleitung zuerst Identität und Grenzen, danach Sachbilanzen und Ergebnisse und abschließend die verknüpfte Quellen- und Kontaktherkunft sowie Lizenzbedingungen.
+
+## Vier übergeordnete Identitätsmerkmale zuerst prüfen
+
+Bevor Sie einzelne Austausche lesen, bestätigen Sie vier nicht austauschbare Identitätsmerkmale in der Tabellenzeile oder im Kopfbereich der Detailansicht:
+
+1. **Vierteiliger strukturierter Name**: Prüfen Sie **Basisname**{/*ui:pages.process.view.processInformation.baseName*/}, **Behandlung, Standards, Routen**{/*ui:pages.process.view.processInformation.treatmentStandardsRoutes*/}, **Mix- und Standorttypen**{/*ui:pages.process.view.processInformation.mixAndLocationTypes*/} sowie **Quantitative Produkt- oder Prozesseigenschaften**{/*ui:pages.process.view.processInformation.functionalUnitFlowProperties*/}, um eindeutig zwischen einer Einzelanlage, einem regionalen Produktionsmix und einem Verbrauchsmix zu unterscheiden.
+2. **Exakte UUID und Version**: Prüfen Sie unter **Administrative Informationen**{/*ui:pages.process.view.administrativeInformation*/} das Feld **Datensatzversion**{/*ui:pages.process.view.administrativeInformation.dataSetVersion*/} (`XX.XX.XXX`) und öffnen Sie bei Bedarf **Alle Versionen**{/*ui:pages.button.allVersion*/}, um festzustellen, ob eine neuere Revision vorliegt.
+3. **Arbeitsbereich**: Vergewissern Sie sich, ob der Datensatz im **Open-Data-Katalog**{/*ui:menu.tgdata*/}, in **Teamdaten**{/*ui:menu.tedata*/}, in **Meine Daten**{/*ui:menu.mydata*/} oder unter **Kommerzielle Daten**{/*ui:menu.codata*/} liegt (kommerzielle Einträge enthalten ausschließlich Verzeichniszusammenfassungen, niemals berechenbare Sachbilanzen).
+4. **Systemgrenzenform des Prozesses**: Prüfen Sie, ob der Datensatz ein **Einheitsprozess** (direkte Inputs und Emissionen einer einzelnen Aktivität), ein **teilweise abgeschlossenes System** (intern ausgeglichene Kanten mit offenen Produkt- oder Abfallflüssen an der Grenze) oder ein **vollständiges Sachbilanzergebnis** ist.
+
+## Registerkarte Prozessinformationen: Umfang, Zeit, Geografie und Technologie
+
+Öffnen Sie die Registerkarte **Prozessinformationen**{/*ui:pages.process.view.processInformation*/} und prüfen Sie fünf Abschnitte der Reihe nach:
+
+| Abschnitt oder Schlüsselfeld | Beantwortete Kernfrage | Worauf Sie achten sollten |
+| --- | --- | --- |
+| **Name und Klassifikation** (**Klassifikation**{/*ui:pages.process.view.processInformation.classification*/}) | Welcher Branche und Produktkategorie gehört der Prozess an? | Prüfen Sie, ob die zugeordneten Pfade nach ISIC Rev. 5, CPC 3.0 oder ILCD zum Untersuchungsrahmen Ihrer Studie passen |
+| **Quantitativer Bezug** (**Quantitative Referenz**{/*ui:pages.process.exchange.quantitativeReference*/}) | Auf welche Output- oder Abfallbehandlungsmenge ist die gesamte Sachbilanz skaliert? | Prüfen Sie Referenzflussname, exakte Version, Richtung (Produktoutput oder Abfallbehandlungs-Input) und Bezugsmenge (`1 kg`, `1.000 kWh`); **nur Austausche der quantitativen Referenz dienen als automatische Versorgungsports** |
+| **Zeitliche Repräsentativität**{/*ui:pages.process.view.processInformation.time*/} | Welches Jahr bildet die Sachbilanz ab und wann endet die Gültigkeit? | Kontrollieren Sie **Referenzjahr**{/*ui:pages.process.view.processInformation.referenceYear*/} und **Datensatz gültig bis:**{/*ui:pages.process.view.processInformation.dataSetValidUntil*/} auf technologische Veralterung oder überholte Strommixe |
+| **Geografische Repräsentativität** (**Standort**{/*ui:pages.process.view.processInformation.locationOfOperationSupplyOrProduction*/}) | Welche Provinz, welches Land oder welche Region bildet der Prozess ab? | Prüfen Sie Standortcode und Hinweise zum Teilstandort im Abgleich mit Energiemix und Emissionsstandards der Zielregion |
+| **Technologische Repräsentativität**{/*ui:pages.process.view.processInformation.technology*/} | Welche genaue Route, welche Teilanlagen und welcher technische Umfang sind enthalten? | Lesen Sie **Technologiebeschreibung einschließlich Hintergrundsystem**{/*ui:pages.process.view.processInformation.technologyDescriptionAndIncludedProcesses*/} sowie **Technischer Zweck des Produkts oder Prozesses**{/*ui:pages.process.view.processInformation.technologicalApplicability*/} sorgfältig durch, um Anfangs- und Endgrenzen zu bestätigen |
+
+Ist der Prozess parametrisiert, erweitern Sie zusätzlich **Mathematisches Modell**{/*ui:pages.process.view.processInformation.mathematicalRelations*/}, um Basiswerte, Formeln und Unsicherheitsmetadaten unter **Variable / Parameter**{/*ui:pages.process.view.processInformation.variableParameter*/} zu prüfen.
+
+## Registerkarte Modellierung und Validierung: Methoden, Quellen, Qualität und Prüfung
+
+Wechseln Sie zur Registerkarte **Modellierung und Validierung**{/*ui:pages.process.view.modellingAndValidation*/}, um die wissenschaftliche Absicherung und Grenzen zu beurteilen:
+
+1. **Modellierungsmethode, Cut-offs und Verwendungshinweise**: Lesen Sie **Abschneide- und Vollständigkeitsgrundsätze für Daten**{/*ui:pages.process.view.modellingAndValidation.dataCutOffAndCompletenessPrinciples*/} und **Hinweise zur Verwendung des Datensatzes**{/*ui:pages.process.view.modellingAndValidation.useAdviceForDataSet*/}, um Abschneideentscheidungen, die Behandlung von Kapitalgütern, Recyclingregeln und die Allokationsgrundlage bei Kopplungsprodukten zu prüfen.
+2. **Datenquellen und Repräsentativität**: Prüfen Sie unter **Datenquellen, Datenaufbereitung und Repräsentativität**{/*ui:pages.process.view.modellingAndValidation.dataSourcesTreatmentAndRepresentativeness*/} die verknüpften **Quelldatensätze**{/*ui:menu.tgdata.sources*/} (Quellenangaben, Jahre, DOIs/URLs) sowie das jährliche Produktionsvolumen (dieser Wert gewichtet den Prozess innerhalb seiner Geografieebene beim impliziten regionalen Versorgungsmix).
+3. **Vollständigkeit und Validierung**: Prüfen Sie **Vollständigkeit**{/*ui:pages.process.view.modellingAndValidation.completeness*/} und **Validierung**{/*ui:pages.process.validation*/} hinsichtlich Prüfunabhängigkeit, der unter **Kontakte**{/*ui:menu.tgdata.contacts*/} hinterlegten Prüfenden, der Verifikationsmethoden (z. B. Massen- und Energiebilanzen) sowie aller sieben qualitativen **Datenqualitätsindikatoren**{/*ui:pages.process.modellingAndValidation.validation.review.dataQualityIndicators*/} (siehe [Datenqualität & Prüfung](/de/docs/database/data-quality/)).
+4. **Konformitätserklärungen**: Kontrollieren Sie **Konformitätserklärungen**{/*ui:pages.process.complianceDeclarations*/} auf deklarierte Systeme (ILCD, EF, TIDAS) und beachten Sie dabei, dass Schemakonformität keine unabhängige wissenschaftliche Drittzertifizierung ersetzt.
+
+## Registerkarte Administrative Informationen: vorgesehene Anwendungen, Zeitstempel, Version und Lizenz
+
+Wechseln Sie zur Registerkarte **Administrative Informationen**{/*ui:pages.process.view.administrativeInformation*/}, um Governance-, Abstammungs- und Zitiermetadaten zu prüfen:
+
+- **Vorgesehene Anwendungen**: Lesen Sie **Vorgesehene Anwendungen**{/*ui:pages.process.view.administrativeInformation.intendedApplications*/}, um den vom Autor vorgesehenen Entscheidungskontext und Detaillierungsgrad zu erkennen;
+- **Dateneingabe, Zeitstempel und Format**: Prüfen Sie **Dateneingabe durch**{/*ui:pages.process.view.administrativeInformation.dataEntryBy*/}, **Zeitstempel (zuletzt gespeichert)**{/*ui:pages.process.view.administrativeInformation.timeStamp*/} und **Datensatzformate**{/*ui:pages.process.view.administrativeInformation.referenceToDataSetFormat*/} auf Aktualität der Bearbeitung und Konformität mit TIDAS/ILCD;
+- **Version, Veröffentlichung und Eigentum**: Kontrollieren Sie unter **Veröffentlichung und Eigentum**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/} die Felder **Datensatzversion**{/*ui:pages.process.view.administrativeInformation.dataSetVersion*/}, **Lizenzart**{/*ui:pages.process.view.administrativeInformation.licenseType*/}, **Zugriffs- und Nutzungsbeschränkungen**{/*ui:pages.process.view.administrativeInformation.accessRestrictions*/}, den Urheberrechtsinhaber sowie **Permanente Datensatz-URI**{/*ui:pages.process.view.administrativeInformation.permanentDataSetURI*/} (siehe [Lizenzen & Zitierung](/de/docs/database/licensing-citation/)).
+
+## Detaillierter Feldleitfaden für verknüpfte Quellen- und Kontaktdatensätze
+
+Wissenschaftliche Glaubwürdigkeit und urheberrechtliche Zuständigkeit ruhen letztlich auf den verknüpften Datensätzen der Typen **Quelldatensätze**{/*ui:menu.tgdata.sources*/} und **Kontakte**{/*ui:menu.tgdata.contacts*/}. Prüfen Sie beim Öffnen dieser Herkunftsdatensätze stets die folgenden Felder:
+
+### Felder von Quelldatensätzen und alle zehn Publikationsarten
+
+Unter **Informationen zum Quelldatensatz**{/*ui:pages.source.view.sourceInformation*/} sowie auf der Registerkarte für administrative Informationen des Quelldatensatzes finden Sie folgende Angaben:
+
+| Quellenfeld | Was zu prüfen ist und warum es zählt |
+| --- | --- |
+| **Kurzbezeichnung des Quelldatensatzes**{/*ui:pages.source.view.sourceInformation.shortName*/} und **Klassifikation**{/*ui:pages.source.view.sourceInformation.classification*/} | Schnelle Kennzeichnung der Literatur oder des Berichts sowie bibliografische Kategorie |
+| **Quellenangabe**{/*ui:pages.source.view.sourceInformation.sourceCitation*/} | Vollständiger bibliografischer Nachweis (Autoren, Jahr, Zeitschrift/Bericht, Seiten oder DOI), erforderlich für die doppelte Quellenangabe |
+| **Publikationsart**{/*ui:pages.source.view.sourceInformation.publicationType*/} | Kontrollierte Materialart mit zehn Standardoptionen (siehe unten) |
+| **Beschreibung oder Kommentar zum Quelldatensatz**{/*ui:pages.source.view.sourceInformation.sourceDescriptionOrComment*/} | Angaben zu Stichprobenabdeckung, Messbedingungen oder exzerpierten Seiten und Tabellen |
+| **Link zur digitalen Datei**{/*ui:pages.source.view.sourceInformation.referenceToDigitalFile*/} und **Zugehörig zu:**{/*ui:pages.source.view.sourceInformation.referenceToContact*/} | Vorschaufähige Originaldatei-Anhänge sowie zugehöriger Kontakt |
+| **Zeitstempel (zuletzt gespeichert)**{/*ui:pages.source.view.administrativeInformation.TimeStamp*/}, **Datensatzformate**{/*ui:pages.source.view.administrativeInformation.referenceToDataSetFormat*/}, **Vorherige Datensatzversion**{/*ui:pages.source.view.administrativeInformation.referenceToPrecedingDataSetVersion*/} und **Eigentümer des Datensatzes**{/*ui:pages.source.view.administrativeInformation.referenceToOwnershipOfDataSet*/} | Verfolgt letzten Änderungszeitpunkt, Formatangabe, Vorgängerkette und Eigentümerschaft des Quelldatensatzes selbst |
+
+Das Auswahlfeld **Publikationsart**{/*ui:pages.source.view.sourceInformation.publicationType*/} stellt zehn kontrollierte Werte bereit: **Nicht definiert**{/*ui:pages.source.view.sourceInformation.publicationType.undefined*/}, **Zeitschriftenartikel**{/*ui:pages.source.view.sourceInformation.publicationType.articleInPeriodical*/}, **Beitrag in einem Sammelband**{/*ui:pages.source.view.sourceInformation.publicationType.chapterInAnthology*/}, **Monografie**{/*ui:pages.source.view.sourceInformation.publicationType.monograph*/}, **Direkte Messung**{/*ui:pages.source.view.sourceInformation.publicationType.directMeasurement*/}, **Mündliche Mitteilung**{/*ui:pages.source.view.sourceInformation.publicationType.oralCommunication*/}, **Persönliche schriftliche Mitteilung**{/*ui:pages.source.view.sourceInformation.publicationType.personalWrittenCommunication*/}, **Fragebogen**{/*ui:pages.source.view.sourceInformation.publicationType.questionnaire*/}, **Software oder Datenbank**{/*ui:pages.source.view.sourceInformation.publicationType.softwareOrDatabase*/} sowie **Sonstige unveröffentlichte und graue Literatur**{/*ui:pages.source.view.sourceInformation.publicationType.otherUnpublishedAndGreyLiterature*/}.
+
+### Felder von Kontaktdatensätzen
+
+Unter **Kontaktinformationen**{/*ui:pages.contact.contactInformation*/} und auf der Registerkarte für administrative Informationen des Kontaktdatensatzes bestätigen Sie die rechtliche und fachliche Identität von Autoren, Prüfenden und Rechteinhabern:
+
+| Kontaktfeld | Was zu prüfen ist und warum es zählt |
+| --- | --- |
+| **Name des Kontakts**{/*ui:pages.contact.name*/} und **Klassifikation**{/*ui:pages.contact.classification*/} | Vollständiger Personen- oder Institutionsname sowie Organisationskategorie |
+| **E-Mail-Adresse**{/*ui:pages.contact.email*/}, **Telefonnummer**{/*ui:pages.contact.telephone*/}, **Kontaktadresse**{/*ui:pages.contact.contactAddress*/} und **Webadresse**{/*ui:pages.contact.WWWAddress*/} | Kanäle für Compliance-Rückfragen, Fehlermeldungen und kommerzielle Lizenzierungen |
+| **Zentrale Kontaktstelle**{/*ui:pages.contact.centralContactPoint*/} und **Kontaktbeschreibung oder Kommentar**{/*ui:pages.contact.contactDescriptionOrComment*/} | Offizielle zentrale Anlaufstelle und organisatorischer Hintergrund |
+| Administrative Felder (Zeitstempel, Format und Vorgängerversion) | Prüfen Sie letzten Speicherzeitpunkt, Formatdeklaration, **Vorherige Datensatzversion**{/*ui:pages.contact.referenceToPrecedingDataSetVersion*/} und Eigentümer – einschließlich der Frage, ob die Kontaktversion eines Prüfenden dessen aktivem veröffentlichtem Profil entspricht |
+
+## Registerkarten Inputs und Outputs sowie LCIA-Ergebnisse: Zahlen richtig lesen
+
+### Inputs und Outputs
+
+Prüfen Sie **Inputs und Outputs**{/*ui:pages.process.view.exchanges*/} zeilenweise anhand von fünf Kontrollen:
+
+1. **Inputs, Outputs und die vier Flusstypen trennen**: Produkt- und Abfallflüsse gehören zur Technosphäre (und steuern Versorgungsverknüpfungen), Elementarflüsse gehören zur Biosphäre (und speisen LCIA-Werte), sonstige Flüsse dienen lediglich der Beschreibung.
+2. **Zeile des quantitativen Bezugs lokalisieren**: Jede andere Zeile ist auf diese eine Referenzmenge normiert.
+3. **Effektive Mengen und Allokationsanteile prüfen**: Kontrollieren Sie Einheiten und Werte; bei Mehrproduktprozessen prüfen Sie, ob die deklarierten Allokationsanteile `100 %` ergeben, damit nicht allokierte Nebenprodukte nicht fälschlich als eigenständige Anbieter herangezogen werden.
+4. **Austauschbezogene Standorte und Herleitungsstatus prüfen**: Ein einzelner Austauschstandort überschreibt den Prozessstandort als Versorgungsregions-Anker beim impliziten Versorgungsmix; prüfen Sie zudem den Herleitungsstatus (**Gemessen**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.measured*/}, **Berechnet**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.calculated*/}, **Geschätzt**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.estimated*/}, **Wichtig, aber fehlend**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.missingImportant*/}) sowie Unsicherheitsmetadaten.
+5. **Plausibilitätsbilanz durchführen**: Prüfen Sie überschlägig, ob die Masse aus Hauptprodukt, Kopplungsprodukten, Abfällen und Emissionen plausibel mit Einsatzstoffmassen und Energiebedarf übereinstimmt.
+
+### LCIA-Ergebnisse und veröffentlichte Releases
+
+Halten Sie unter **LCIA-Ergebnisse**{/*ui:pages.process.view.lciaresults*/} (sowie unter **Veröffentlichungen**{/*ui:pages.process.view.releases*/} für formell veröffentlichte Revisionen) drei Konzepte klar auseinander:
+
+- **LCIA direkter Emissionen versus vollständige Lebenszyklus-LCIA**: Eine Einzelprozess-LCIA für einen Einheitsprozess bewertet **ausschließlich die direkten Elementaremissionen dieser Einheit** ohne vorgelagerte Materialien und Energie. Für Cradle-to-Gate-Wirkungen erstellen und speichern Sie ein Lebenszyklusmodell oder lesen einen formell gelösten Ergebnisprozess aus.
+- **Null, negativ und „nicht verfügbar“**: Negative Werte (z. B. biogene CO₂-Aufnahme) und exakte Nullwerte sind gültige numerische Ergebnisse; der Status „nicht verfügbar“ bedeutet, dass im aktiven Release keine veröffentlichte LCIA-Zeile vorliegt – nicht eine Wirkung von null.
+- **Abdeckungsnachweise prüfen**: Die Web-Ergebnisansicht verzichtet auf ein eingebettetes Banner für unvollständige Abdeckung; laden Sie die JSON-Datei der Berechnungsnachweise herunter, um zu prüfen, ob alle wesentlichen Elementarflüsse den 25 integrierten Methoden zugeordnet wurden.
+
+## Fünf-Minuten-Eignungsprüfung
+
+| Prüffrage | Wo Sie nachsehen | Maßnahme bei Lücken |
+| --- | --- | --- |
+| Stimmen Referenzeinheit und Flussversion mit dem nachgelagerten Bedarf überein? | **Prozessinformationen**{/*ui:pages.process.view.processInformation*/} und **Inputs und Outputs**{/*ui:pages.process.view.exchanges*/} | Einheiten umrechnen oder einen versionskompatiblen Prozess auswählen |
+| Passen Standortcode und Referenzjahr zur Studie? | **Standort**{/*ui:pages.process.view.processInformation.locationOfOperationSupplyOrProduction*/} und **Referenzjahr**{/*ui:pages.process.view.processInformation.referenceYear*/} | Näherungslücken im Bericht offenlegen oder lokalen Ersatzprozess erstellen |
+| Sind Primärquellen und unabhängige Prüfung dokumentiert? | **Modellierung und Validierung**{/*ui:pages.process.view.modellingAndValidation*/} und **Validierung**{/*ui:pages.process.validation*/} | Unbelegte oder ungeprüfte Datensätze nicht für öffentliche Aussagen verwenden |
+| Erlaubt die Lizenz kommerzielle Nutzung oder Weitergabe? | **Veröffentlichung und Eigentum**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/} | Bedingungen prüfen oder Urheberrechtsinhaber kontaktieren |
+| Deckt der Wert nur direkte Emissionen oder auch die vorgelagerte Lieferkette ab? | Systemgrenzentyp und **LCIA-Ergebnisse**{/*ui:pages.process.view.lciaresults*/} | Einheitsprozesse für Cradle-to-Gate-Ergebnisse in einem Modell oder einer Gesamtdatenbank-Berechnung verknüpfen |
+
+## Technische Referenz
+
+| Bezeichner | Verständliche Bedeutung | Wo Nutzende ihm begegnen können |
+| --- | --- | --- |
+| `quantitativeReference` | JSON-Block zur Kennzeichnung des Austauschindex der quantitativen Referenz | Exportiertes TIDAS-/ILCD-JSON und Validierungsfehler |
+| `exchange.location` | Optionaler austauschbezogener Standort, der den Prozessstandort als Versorgungsregions-Anker überschreibt | Exportiertes JSON und Worker-Verknüpfungsdiagnosen |
+| `meanAmount` / `resultingAmount` | Felder für den Mittelwert und die effektive Ergebnismenge an Austauschen | Exportiertes TIDAS-JSON und APIs für veröffentlichte Ergebnisse |
+| `common:permanentDataSetURI` | Je Objekttyp erzeugte permanente Datensatz-URI im LCDN-Stil | Exportiertes TIDAS-/ILCD-JSON und XML |
+| `referenceToPrecedingDataSetVersion` | Abstammungsverweis auf UUID und Version der Vorgängerversion des Datensatzes | Exportiertes Quellen-, Kontakt- und Prozess-JSON |
+| `dataQualityIndicators` | Array-Feld für die Namen und Bewertungen der sieben qualitativen Datenqualitätsindikatoren | JSON-Quelltext des Prozessvalidierungsblocks |

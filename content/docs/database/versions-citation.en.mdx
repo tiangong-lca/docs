@@ -1,171 +1,95 @@
 ---
-title: "Versions, Licensing & Citation"
-description: "A complete reference to TianGong LCA dataset identities, three-part version progression, permanent URIs and DOI policy, lifecycle states, the five-type licensing matrix, and four ready-to-use citation templates."
+title: "Versions, changes, and status"
+description: "Details TianGong LCA's three-segment versioning rules, Create Version vs. Copy, primary-product version switching and independent result-version persistence, release batch version planning, six runtime lifecycle states, and superseding boundaries."
 ---
 
-Whether you are writing an academic paper, preparing a product carbon footprint (CFP) or Environmental Product Declaration (EPD), or maintaining long-lived team models, **reproducibility and compliance depend on pinning exact dataset versions, verifying license terms, and citing sources cleanly.**
+LCA databases evolve continuously as new primary measurements are added and existing records receive bug fixes, updated reference years, or upgraded flow references. Without explicit version identities, status separation, and superseding rules, study results quickly become irreproducible. This page explains TianGong LCA's exact version coordinates, three-segment versioning, Create Version vs. Copy, model and release result version planning, runtime vs. bibliographic statuses, and superseding/withdrawal boundaries (see [Licensing and citation](/en/docs/database/licensing-citation/) for licenses and citation templates).
 
-This page brings together every rule covering dataset identity, versioning, lifecycle states, licensing, and citation templates in TianGong LCA.
+## Exact dataset identity and three-segment version numbers
 
-> **At a Glance**
->
-> - **Exact identity is the pair `(UUID, version)`**: A dataset name or bare UUID is never enough to reproduce a calculation. Always record `UUID@version` (for example `<uuid>@01.01.000`).
-> - **No automatic per-dataset DOI minting**: Native stable identifiers are `(UUID, version)` and `common:permanentDataSetURI`. If a dataset comes from a published paper or report with a DOI, that DOI lives in its linked **Source** record.
-> - **Open visibility does not mean unrestricted commercial reuse**: Open Data is freely viewable and computable for signed-in users, but redistribution and commercial rights always follow the exact version's own license and copyright fields.
-> - **Machine integrity checks are not scientific certification**: Release receipts, SHA-256 checksums, and readback checks prove byte-level consistency with source records—they never substitute for scientific fitness review or third-party ISO/EPD verification.
+TianGong and the [TIDAS Data Specification](https://tidas.tiangong.earth/en/) identify every record by an immutable **UUID + three-segment version** pair (`<UUID>@XX.XX.XXX`, such as `01.01.000`; note that EF mandates three segments while general TIDAS schema validation accepts two or three segments for compatibility):
 
-## 1. Dataset Identity and Three-Part Versioning (`XX.XX.XXX`)
+- **First segment (major `XX`)**: Signals substantive changes in system boundaries, technology route, allocation basis, or core methodology—generally not interchangeable with the prior major version.
+- **Second segment (minor `XX`)**: Signals updated inventory numbers, reference years, source references, or additional exchanges while keeping the same core process and boundary.
+- **Third segment (patch `XXX`)**: Signals editorial corrections, multilingual translations, classification refinements, or metadata fixes without changing numerical inventories.
 
-In TianGong LCA and TIDAS, every record is uniquely identified by **`UUID`** plus its three-part **`version`**, written compactly as **`UUID@version`**.
+Two strict platform invariants enforce reproducibility:
 
-### 1. Version Structure and Typical Progression
+1. **Distinct versions are never treated as interchangeable**: Even when two processes share the same UUID or identical names, different version numbers are distinct records to models and solvers—models never silently jump from a pinned older version to a newer one.
+2. **Published Open Data records are never mutated in place**: Versions admitted to **Open Data**{/*ui:menu.tgdata*/} remain read-only snapshots so prior papers, models, and audits continue pointing to exact historical bytes.
 
-Versions follow the ILCD/TIDAS `XX.XX.XXX` pattern. New datasets created on the platform start at **`01.01.000`**:
+## Create Version vs. Copy: how lineage differs
 
-| Example version | Segment changed | Typical reason |
+When updating or reusing an existing record, choose carefully between **Create Version**{/*ui:pages.button.createVersion*/} and **Copy**{/*ui:pages.button.copy*/}:
+
+| Dimension | **Create Version**{/*ui:pages.button.createVersion*/} (via **All Versions**{/*ui:pages.button.allVersion*/}) | **Copy**{/*ui:pages.button.copy*/} (independent duplicate) |
 | --- | --- | --- |
-| `01.01.000` | Initial release | Default version when creating or first importing a dataset |
-| `01.01.001` | Patch / build segment | Draft iteration, formatting adjustment, or internal incremental edit |
-| `01.02.000` | Minor segment | Adding source references, correcting individual exchange amounts, or expanding metadata |
-| `02.00.000` | Major segment | System-boundary change, full reference-year refresh, process-route change, or major methodological update |
+| **Dataset UUID** | **Preserves the exact existing UUID** | **Generates a brand-new random UUID** |
+| **Version numbering** | Automatically computes the next version from the selected source version; manual override disallowed | Starts fresh from an initial version number |
+| **Predecessor lineage** | Stays on the same version chain, traceable under **All Versions**{/*ui:pages.button.allVersion*/} | Becomes an unrelated standalone entity (reference provenance manually if desired) |
+| **Appropriate use** | Fixing errors, updating reference years, adding review evidence, or changing a life cycle model's primary product or reference direction | Adapting an existing process into a different region, technology route, or product |
 
-### 2. "Create Version" vs. "Copy Data"
+> If any version of a dataset is already under review, the platform blocks concurrent conflicting submissions on that dataset so review states never overwrite one another. Similarly, a reviewer's published personal Contact profile in Open Data cannot be edited in place and must be updated by creating a new version and choosing whether to bind it.
 
-When revising or deriving from an existing dataset, choose the right action—they behave very differently:
+## Model version switching, result-version persistence, and release batch planning
 
-| Dimension | Create Version | Copy Data |
+Three concrete persistence rules govern life cycle models and formally materialized release results:
+
+1. **Changing a model's primary product or direction requires a new Model version**: Under the single-primary result policy, you cannot switch a life cycle model's primary product to another co-product or change its quantitative reference between product supply and waste treatment in place. Both changes require clicking **Create Version**{/*ui:pages.button.createVersion*/} to start a new model version (upgrading a historical multi-result model via a new version activates the single-primary policy on the new version while keeping prior secondary references intact on the old version).
+2. **Result processes retain their own independent ID and version across recalculations**: Repeatedly clicking **Save**{/*ui:pages.button.save*/} to recalculate a model version reuses the existing result process's own UUID and version—a result process neither shares the model's UUID nor increments in lockstep with the model's version number.
+3. **Batch-planned result versioning during formal release materialization**: During release materialization, each result process derives a deterministic business UUID (UUIDv5) from the source Process UUID plus the reference Flow UUID, while the exact source version enters the result and life cycle model's dataset version and provenance rather than the UUID. Consequently, **multiple source revisions of the same Process UUID share one stable Result UUID while receiving distinct, non-colliding dataset versions planned across the entire batch before writing files**—unchanged content can reuse an existing version, metadata changes and numerical semantic changes evolve under distinct rules, and models/providers always pin exact versions rather than reading mutable `latest`.
+
+## Strict separation of runtime permission status and bibliographic status
+
+Understanding lifecycle transitions requires separating two independent status fields:
+
+1. **Authoritative database runtime status**: Maintained by the database to govern who can read, edit, or calculate against a record.
+2. **In-JSON bibliographic publication status (ILCD/TIDAS metadata)**: A descriptive bibliographic string inside exported JSON/XML (such as draft, finalized, or published) that **never overrides platform permissions**—editing the JSON label to "published" never moves a personal draft into Open Data or public calculations.
+
+### Six runtime states at a glance
+
+| Runtime state | Primary entry | Visibility and edit scope | Included in ordinary public solving? |
+| --- | --- | --- | --- |
+| **Personal draft** | **My Data**{/*ui:menu.mydata*/} | Read/write by owner (read-only in **Team Data**{/*ui:menu.tedata*/} once contributed) | No (available to the owner only under owner-draft analysis scope) |
+| **Under review** | **Review Management**{/*ui:menu.review*/} | Read-only lock for owner; inspected by Review Admins and assigned reviewers | No (included read-only solely in the manual Review Admin quality diagnostic) |
+| **Open Data** | **Open Data**{/*ui:menu.tgdata*/} and public Portal | Read-only for all signed-in users (summaries mirrored to Portal); immutable | **Yes (sole public source for ordinary solving and automatic supply linking)** |
+| **Isolated archived result processes** | Published-release read panels | Read-only via governed release query APIs; absent from ordinary public process lists and standard exports | **No (strictly isolated from automatic supply pools)** |
+| **Commercial metadata** | **Commercial Data**{/*ui:menu.codata*/} | Displays third-party commercial catalog summaries and provider contact info | **No (no complete inventories hosted)** |
+| **Featured example datasets** | Onboarding sample entry | Read-only practice datasets for signed-in users | **No (excluded from public catalog totals)** |
+
+## Superseding, replacement, and withdrawal boundaries
+
+Once datasets enter **Open Data**{/*ui:menu.tgdata*/} or a formal release archive, TianGong prioritizes traceability over silent mutation:
+
+- **Supersede via new versions rather than overwriting**: Publish errata, updated years, or taxonomy adjustments through **Create Version**{/*ui:pages.button.createVersion*/} with clear revision notes while keeping prior versions inspectable for published studies.
+- **Controlled release activation and unpublishing**: In the formal release control plane, the database's active-publication pointer determines which verified release is publicly served, switching only after independent readback passes. If a severe defect is discovered, authorized operators can execute controlled unpublishing or revert to a prior verified release with append-only audit logs.
+- **No silent cross-version replacement**: Analogous to ecoinvent's annual Correspondence File supporting deliberate manual migration, TianGong **never auto-upgrades model references across versions**. To adopt a newer upstream process version, switch to that exact version inside your model and click **Save**{/*ui:pages.button.save*/} to review the impact delta.
+
+## EF published dataset update categories (A1 / A2 / B)
+
+For teams maintaining EU Environmental Footprint (EF)-compliant datasets, *Guide for EF compliant data sets v2.0* (sections 3.1–3.6 and 5.2, referenced in the TIDAS specification) requires classifying updates on published datasets before assigning new identities while retaining the original published version (these procedures apply to published EF stocks rather than ordinary working drafts):
+
+| Update class | Applicable changes | UUID and version rules | Lineage and data-stock rules |
+| --- | --- | --- | --- |
+| **Class A1 (core semantic update)** | Provider modifies LCI values, DQR, LCIA results, process name, or other core scientific semantics | **Assign a new UUID**, conduct/update review, and apply the Guide's `Updated+<year>` name prefix | Link full predecessor metadata (previous UUID, version, and permanent URI); normally stays in the same data stock |
+| **Class A2 (non-core correction and upload exception)** | Non-core metadata corrections, or a dataset used correctly in a PEFCR/OEFSR that was uploaded erroneously | **Retain existing UUID** and increment version number | Keep the original data stock and predecessor chain |
+| **Class B (new EF reference package adaptation)** | Adaptation solely to a newer EF reference package (updated flow links and compliance declarations) | **Retain existing UUID and name**, increment version number | Link predecessor, update compliance declarations, and place in a new package-consistent stock; any extra provider edits during migration must be classified separately under A1 or A2 rather than hidden inside Class B |
+
+Across all update classes, whenever substantive content changes, update **Date of last revision**{/*ui:pages.process.view.administrativeInformation.dateOfLastRevision*/} using an ISO 8601 date-time with explicit time-zone information.
+
+## Permanent dataset URI and DOI policy
+
+Every exported TIDAS/ILCD record carries an LCDN-style **Permanent data set URI**{/*ui:pages.process.view.administrativeInformation.permanentDataSetURI*/} under **Administrative information**{/*ui:pages.process.view.administrativeInformation*/} → **Publication and ownership**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/} for cross-tool addressing.
+
+At the same time, **TianGong does not currently mint individual external DOIs for single process or flow records**. Cite individual datasets using dataset name, exact `<UUID>@<version>`, access URL, and access date; when citing a formal full-database release archive, use that release's official release identifier or DOI if published (see copy-ready templates in [Licensing and citation](/en/docs/database/licensing-citation/)).
+
+## Technical reference
+
+| Identifier | Plain meaning | Where a user can encounter it |
 | --- | --- | --- |
-| **Where to find it** | Row actions → **All Versions** → **Create Version** | Row actions → **Copy Data** |
-| **Effect on UUID** | **Keeps the exact same UUID** and auto-increments the version number | **Generates a brand-new UUID**, resetting the version to `01.01.000` |
-| **Lineage record** | Links back automatically via `common:referenceToPrecedingDataSetVersion` | Creates an independent record outside the original version history |
-| **When to use it** | Fixing errors, updating reference years, or refining the same process/dataset | Using an existing dataset as a template for a different process, region, or project |
-
-### 3. Default List Behavior and Downstream Pinning
-
-- **Lists show the latest visible version by default**: Platform tables and search show each UUID's newest visible version. To inspect or cite an earlier version, open **All Versions** on the dataset row (see [Data Platform Overview](/en/docs/user-guide/data/) and [Data Usage](/en/docs/user-guide/data-use/)).
-- **Downstream models stay pinned to exact versions**: Lifecycle Model nodes, solver snapshots, and public catalog pages all lock to exact `(UUID, version)` pairs. Publishing `01.02.000` **never silently alters** an existing model pointing to `01.01.000`.
-
-## 2. Permanent URIs, Public Catalog Links, and DOI Policy
-
-### 1. Permanent Dataset URIs (`common:permanentDataSetURI`)
-
-Every TIDAS record stores a canonical `common:permanentDataSetURI` aligned with LCDN detail paths:
-
-| Object type | Default permanent URI template |
-| --- | --- |
-| **Process** | `https://lcdn.tiangong.earth/datasetdetail/process.xhtml?uuid=<uuid>&version=<version>` |
-| **Flow** | `https://lcdn.tiangong.earth/datasetdetail/productFlow.xhtml?uuid=<uuid>&version=<version>` |
-| **Lifecycle Model** | `https://lcdn.tiangong.earth/datasetdetail/lifecyclemodel.xhtml?uuid=<uuid>&version=<version>` |
-| **Source** | `https://lcdn.tiangong.earth/datasetdetail/source.xhtml?uuid=<uuid>&version=<version>` |
-| **Contact** | `https://lcdn.tiangong.earth/datasetdetail/contact.xhtml?uuid=<uuid>&version=<version>` |
-| **Flow Property** | `https://lcdn.tiangong.earth/datasetdetail/flowproperty.xhtml?uuid=<uuid>&version=<version>` |
-
-### 2. Public Catalog URLs and Withdrawals
-
-- In the [TianGong LCA Public Data Catalog](https://www.tiangong.earth/en/lca-database), every public version has a shareable canonical page accessible without signing in.
-- If a published version is later withdrawn or restricted due to corrections or rights changes, it is removed from the public catalog. Always keep the `UUID@version`, provider name, and **access date** alongside the URL.
-
-### 3. DOI Policy
-
-- TianGong LCA **does not automatically mint a separate DOI for each dataset**.
-- To reference a TianGong dataset unambiguously, cite **`UUID@version`**, its canonical catalog URL, and **`common:permanentDataSetURI`**.
-- When a dataset draws from a peer-reviewed article, statistical report, or external dataset that carries a DOI, that DOI is recorded in the linked **Source** object and should be cited alongside the platform record.
-
-## 3. Dataset Lifecycle and State Machine (`state_code`)
-
-The platform controls every record's journey from draft to review, publication, and isolated archiving through database-level `state_code` values:
-
-```text
-  My Data: Draft (state_code = 0)
-        │  Submit for Data Review
-        ▼
-  Under Review (state_code = 20, edit-locked) ── Rejected ──▶ Back to Draft (0)
-        │  Approved & published
-        ▼
-  Published Open Data (state_code = 100, read-only) ── Further edits via Create Version ──▶ New Draft (0)
-
-  Isolated tracks:
-  • Formally archived release Result Processes ──▶ state_code = 120 (read-only archive; excluded from ordinary modeling/routing)
-  • Third-party commercial catalog listings    ──▶ state_code = 200 (metadata only; cannot be linked into models)
-  • Built-in curated learning examples         ──▶ state_code = -1  (practice only; excluded from Open Data counts)
-```
-
-| State (`state_code`) | Meaning & location | Editable? | Public catalog visibility | Calculation & modeling eligibility |
-| --- | --- | --- | --- | --- |
-| **`0`** | **Draft** (My Data) | Editable by author | Not visible | Excluded from public runs; usable only when the author explicitly runs in owner-draft calculation scope |
-| **`20`** | **Under Review** ([Data Review](/en/docs/user-guide/data-review/) queue) | **Locked** | Not visible | Excluded from public runs; awaits assignment by `review-admin` and review by `review-member` |
-| **`100`** | **Published Open Data** (Open Data & Public Catalog) | Read-only (create a new version to revise) | Visible | **Sole eligible public process pool** for standard calculations; searchable, linkable, copyable, and exportable |
-| **`120`** | **Published Derived Result Process** (formal release archive) | Read-only | Excluded from standard public process browse | Strictly isolated from ordinary modeling reads, routine exports, and automatic supply routing; accessed only via authorized release receipt/readback paths |
-| **`200`** | **Commercial Data** (Commercial Data space) | Read-only metadata | Visible (metadata only) | **Cannot be linked into models or computed on the platform**; contact the provider for licensing |
-| **`-1`** | **Curated Examples** (signed-in example area) | Read-only for ordinary users | Excluded from Open Data catalog | For onboarding and practice only |
-
-> **Keep runtime state separate from TIDAS publication metadata**: Inside the dataset JSON, `common:workflowAndPublicationStatus` (such as `Working draft`, `Data set finalised; entirely published`, or `Withdrawn`) captures ILCD/TIDAS bibliographic status. Actual platform permissions, visibility, and solver admission are always governed by `state_code`.
-
-## 4. Licensing, Ownership, and Redistribution Matrix
-
-Before reusing, modifying, or redistributing any TianGong LCA dataset, inspect four fields in **`publicationAndOwnership`** on the exact version:
-
-1. **`common:referenceToOwnershipOfDataSet`**: Identifies the legal owner of the dataset (not necessarily the platform operator).
-2. **`common:copyright`**: Boolean (`true` / `false`) indicating whether copyright applies.
-3. **`common:licenseType`**: Controlled TIDAS enumeration with five values (see table below).
-4. **`common:accessRestrictions`**: Plain-text conditions, attribution requirements, redistribution limits, or link to full license terms.
-
-### Permission Guide for the Five `common:licenseType` Values
-
-| `common:licenseType` value | Plain meaning | What to verify before commercial use or redistribution |
-| --- | --- | --- |
-| `Free of charge for all users and uses` | Free for everyone across use cases | Check `copyright`, `accessRestrictions`, and attribution wording; preserve version and source citations |
-| `Free of charge for some user types or use types` | Free only for specified groups or purposes (e.g., academic or non-commercial) | Verify whether commercial consulting, paid software bundling, or external disclosure falls within allowed uses |
-| `Free of charge for members only` | Free only for members of a designated organization, consortium, or project | Non-members must not reuse or redistribute without confirming membership or contacting the rights owner |
-| `License fee` | Paid license required | Obtain formal permission from the rights owner before using or redistributing full inventory data |
-| `Other` | Custom license terms | Read `common:accessRestrictions` carefully and confirm ambiguous terms directly with the owner |
-
-### Channel-Specific Compliance Notes
-
-- **Open Data**: Reviewed and openly available for browsing, modeling, and export, but **individual open datasets may carry different `licenseType` and copyright terms**. Always verify per dataset and review the portal [About the Data](https://www.tiangong.earth/en/methodology) guidance.
-- **Commercial Data**: Displays descriptive metadata and provider contacts only, without full inventory tables. To license commercial libraries such as HiQLCD, follow [Commercial Database Access](/en/docs/faq/commercial-database/).
-- **LCDN (ILCD Node) Distribution**: ILCD packages fetched from the [TianGong Life Cycle Data Network (LCDN)](https://lcdn.tiangong.earth/) into openLCA or other software remain bound by the exact version's license and copyright clauses.
-
-## 5. Four Ready-to-Use Citation Templates
-
-Copy the template matching your deliverable and replace the placeholders in angle brackets with your actual record details.
-
-### Template A: Academic Paper or Technical Report (Single Dataset)
-
-Aligned with the Public Data Catalog citation format:
-
-```text
-Data provider: <Provider Name> (when applicable). TianGong LCA Platform, dataset: <Dataset Name>, version <01.01.000>, identifier <uuid>@<01.01.000>, accessed <YYYY-MM-DD>, available at <Canonical Public Catalog URL or permanentDataSetURI>.
-```
-
-Example:
-
-> Data provider: Tsinghua TianGong Team. TianGong LCA Platform, dataset: Coal-to-methanol production, version 01.01.000, identifier `8f3c2b10-0000-4000-8000-000000000001@01.01.000`, accessed 2026-10-15, available at `https://www.tiangong.earth/en/lca-database` (replace with the exact version detail URL or permanent URI in your report).
-
-### Template B: EPD / Product Carbon Footprint Appendix Table
-
-For audited appendices, list every key background dataset in a structured disclosure table:
-
-| Dataset Name | Exact Identifier (`UUID@version`) | Geography & Reference Year | Data Space & License Type | Permanent URI / Canonical URL | Access Date |
-| --- | --- | --- | --- | --- | --- |
-| `<Dataset Name>` | `<uuid>@01.01.000` | `CN` / `2024` | Open Data / `Free of charge for all users and uses` | `https://lcdn.tiangong.earth/datasetdetail/process.xhtml?uuid=<uuid>&version=01.01.000` | `2026-10-15` |
-
-### Template C: Model Calculations, LCIA Results, and Release / Calculation Bundles
-
-When citing calculated LCI or LCIA indicators rather than raw unit inventories, record four additional items (see [LCIA Calculation & Results](/en/docs/user-guide/lcia/)):
-
-```text
-Model / source process: <Name> (<uuid>@<version>)
-LCIA method: <Method name & version, e.g., TianGong 25-method static EF bundle, non-regional default profile>
-Coverage & boundary note: <Confirm whether all elementary flows matched factors; list any uncovered flows; state explicit vs. implicit supply linking>
-Release provenance (when applicable): Release <release-id>, Calculation Bundle manifest hash <sha256-...>, computed/accessed <YYYY-MM-DD>
-```
-
-> **Important distinction**: Calculation Bundle manifest hashes, SHA-256 checksums, and release readback checks prove **byte-level integrity against source records**. They do **not** attest scientific fitness for your specific goal and scope, nor do they replace third-party ISO 14040/14044 or EPD verification.
-
-### Template D: LCDN Downloads and Commercial Catalog Entries
-
-- **ILCD datasets retrieved via LCDN**: Extend Template A by noting the channel as "TianGong Life Cycle Data Network (LCDN, [https://lcdn.tiangong.earth/](https://lcdn.tiangong.earth/))" together with the export or sync date.
-- **Commercial Data catalog entries**: Cite metadata-only listings strictly as a catalog discovery reference—**never** imply that full inventories were computed inside TianGong. If you licensed full data separately from a commercial provider, cite that provider's official release and license directly.
-
-For quick tips on attaching supporting documents during data entry, see [Sources & Citation FAQ](/en/docs/faq/sources-and-citation/) and [Database Overview](/en/docs/database/overview/).
+| `state_code` | Authoritative runtime permission code (`0` draft, `20` under review, `100` Open Data, `120` isolated archived results, `200` commercial metadata, `-1` featured example) | CLI output, review diagnostics, and database contracts |
+| `common:workflowAndPublicationStatus` | In-JSON TIDAS/ILCD bibliographic publication status (distinct from runtime permissions) | Exported TIDAS/ILCD JSON and XML |
+| `common:permanentDataSetURI` | LCDN-style permanent dataset URI generated by entity type | Exported records and **Publication and ownership**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/} |
+| `referenceToPrecedingDataSetVersion` | Lineage reference to the previous UUID and version of the same dataset | Exported TIDAS JSON and version audits |
+| `dataSetVersion` | Three-segment version field (`XX.XX.XXX`) | Exported JSON/XML and **Data set version**{/*ui:pages.process.view.administrativeInformation.dataSetVersion*/} |
+| `single-primary-v1` | Single-primary version-switching policy for new models and new model versions | Model extension metadata and modelling contract |

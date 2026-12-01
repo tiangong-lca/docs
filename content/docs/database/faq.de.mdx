@@ -1,0 +1,114 @@
+---
+title: "Häufige Fragen zu Datenbank & Methodik"
+description: "Beantwortet zwölf häufige Fragen zur TianGong-LCA-Datenbank: keine eigenständigen Marktdatensätze, warum Kopplungsprodukte nicht automatisch liefern, teilweise abgeschlossene Systeme, Monte-Carlo-Status, fehlende LCIA-Faktoren, Nachvollziehbarkeit von Anbietern, deaktivierte Schaltfläche Prüfung genehmigen, Diagnose Nicht auswertbar, Offene versus Kommerzielle Daten, Zitierung, Live-Bestandszahlen und Zertifizierung."
+---
+
+Diese Seite beantwortet zwölf praxisnahe Fragen, die sich für Nutzende beim Suchen, Modellieren, Prüfen, Berechnen und Zitieren von Daten in TianGong LCA stellen. Jede Antwort spiegelt das aktuelle Verhalten der Plattform und des Backend-Solvers wider und verweist auf die jeweilige Vertiefungsseite.
+
+## Warum gibt es im Open-Data-Katalog keine Marktdatensätze wie in ecoinvent?
+
+TianGong LCA verzichtet bewusst darauf, datenbankweit eigenständige Marktprozess-Datensätze vorab zu kompilieren.
+
+- Auf der Zeichenfläche des Lebenszyklusmodells explizit verbundene Anbieter werden direkt entlang dieser Kanten aggregiert.
+- Offene Produkt- oder Abfallaustausche an der Grenze eines Prozesses oder Modells werden beim Aufbau des Solver-Snapshots im Backend automatisch über **implizite regionale Versorgungsmixe** verknüpft – nach der festen Abfolge exakte Flussversion und entgegengesetztes Vorzeichen → Versorgungsregions-Anker → fünfstufige Geografieleiter → Gewichtung nach jährlichem Produktionsvolumen innerhalb der getroffenen Ebene.
+
+Entscheidend ist: Implizite regionale Versorgungsmixe fügen keine Standard-Transportentfernungen und keine Lager- oder Verteilverluste automatisch hinzu, wie es ecoinvent-Marktaktivitäten tun. Immer wenn Langstreckentransporte, Verteilverluste oder vertraglich feste Lieferanteile wesentlich sind, ergänzen Sie explizite Transportprozesse oder erstellen einen expliziten Mischprozess im Modell. Siehe [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/).
+
+## Warum kann ein Kopplungs- oder Nebenprodukt nicht automatisch andere Prozesse versorgen?
+
+Beim Aufbau des Solver-Snapshots im Backend entspricht jede vollständige TIDAS-Prozessversion genau einer Spalte der Technosphärenmatrix `A` und stellt ausschließlich ihren einzigen **quantitativen Bezugsaustausch** als automatischen Versorgungs- bzw. Behandlungsport bereit:
+
+- Ist der quantitative Bezug von Prozess A „Raffiniertes Methanol“, während „Industriedampf“ lediglich als Nicht-Referenz-Kopplungsprodukt im Output aufgeführt wird, **akzeptiert der Solver Prozess A nicht als automatischen Hintergrundanbieter für Industriedampf** (enthält die gesamte Datenbank ausschließlich solche Nicht-Referenz-Outputs, protokolliert die Backend-Diagnose ausdrücklich eine Ablehnung wegen fehlender Referenzkandidaten).
+- Soll ein Kopplungsprodukt andere Prozesse über die gesamte öffentliche Datenbank hinweg automatisch versorgen, veröffentlichen Sie eine eigene allokierte Prozessversion mit diesem Kopplungsprodukt als **quantitativem Bezug**, oder verknüpfen Sie es auf Ihrer eigenen Modell-Zeichenfläche explizit ausgehend von einem Mehrproduktknoten mit gültiger Allokationsdeklaration. Siehe [Modellierungs- und Berechnungskonventionen](/de/docs/database/modeling/) und [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/).
+
+## Warum wird mein gespeichertes Lebenszyklusmodell-Ergebnis als „teilweise abgeschlossenes System“ eingestuft?
+
+Wenn Sie auf **Speichern**{/*ui:pages.button.save*/} klicken, um den Hauptergebnisprozess eines Modells zu materialisieren, gleicht die Plattform intern die auf der Zeichenfläche explizit verbundenen Lieferungen und Verbräuche gegeneinander aus. Enthält die aggregierte Sachbilanz neben dem quantitativen Bezug und Elementarflüssen weiterhin **unverknüpfte externe Produkt- oder Abfallflüsse ungleich null** (etwa bezogenen Netzstrom oder externe Abfallbehandlung), wird das gespeicherte Hauptergebnis als **teilweise abgeschlossenes System** typisiert; erst wenn jeder Technosphärenaustausch an der Systemgrenze geschlossen ist, entsteht ein vollständiges Sachbilanzergebnis.
+
+„Teilweise abgeschlossenes System“ ist eine normale Systemgrenzenklassifikation und kein Fehler: Nachgelagerte Snapshots und Calculation Bundles verknüpfen die verbleibenden offenen Austausche weiterhin gemäß der aktiven geschlossenen, offenen oder Cut-off-Systemgrenzenrichtlinie. Siehe [Inhalte & Abdeckung](/de/docs/database/content-coverage/) und [Modellierungs- und Berechnungskonventionen](/de/docs/database/modeling/).
+
+## Unterstützt TianGong Monte-Carlo-Unsicherheitsanalysen?
+
+Hier muss klar zwischen **Datenspeicherung** und **gehosteter Berechnung** unterschieden werden:
+
+- **Das Datenschema unterstützt die Speicherung**: Prozess-Austausche, Flusseigenschaften und variable Parameter können Verteilungstypen für Unsicherheit (Log-Normal-, Normal-, Dreiecks-, Gleichverteilung, nicht definiert), die relative 95-%-Standardabweichung, Minimal- und Maximalgrenzen sowie alle sechs Datenherleitungsstatus (**Gemessen**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.measured*/}, **Berechnet**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.calculated*/}, **Geschätzt**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.estimated*/}, **Unbekannte Herleitung**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.unknownDerivation*/}, **Wichtig, aber fehlend**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.missingImportant*/} und **Unwichtig und fehlend**{/*ui:pages.process.view.exchanges.uncertaintyDistributionType.missingUnimportant*/}) speichern.
+- **Gehostete Berechnungen sind derzeit deterministische Punktrechnungen**: Web-Modellspeicherungen, Einzelprozess-LCIA und in der Datenverarbeitung erstellte Gesamtdatenbank-Calculation-Bundles rechnen ausschließlich mit deterministischen effektiven Mengen und **führen keine datenbankweite Monte-Carlo-Stichprobenziehung oder Pedigree-Varianzfortpflanzung durch** (eine experimentelle begrenzte Studienunsicherheits-Konfiguration im Worker-Code ist betrieblich nicht als gehosteter Auftrag zugelassen).
+
+Um die Robustheit bereits heute nachzuweisen, führen Sie Szenario-Sensitivitätsanalysen über mehrere Modellversionen durch oder exportieren Sie eILCD-Pakete in Desktop-Software wie openLCA zur Monte-Carlo-Simulation. Siehe [Unsicherheit](/de/docs/database/uncertainty/).
+
+## Warum fehlt eine Emission in meinem LCIA-Ergebnis? Werden fehlende Faktoren als null behandelt?
+
+Ein Elementarfluss ohne passenden Charakterisierungsfaktor wird **niemals stillschweigend als Umweltwirkung von `0` behandelt**; er wird vielmehr als Abdeckungslücke in den Berechnungsnachweisen protokolliert. Gleichzeitig kann er numerisch nicht zur Summe der Wirkungskategorie beitragen.
+
+Vier typische Ursachen erklären, warum ein Elementarfluss keinen Faktor erhält:
+
+1. Anlegen eines eigenen gleichnamigen Elementarflusses unter **Meine Daten**{/*ui:menu.mydata*/}, statt den standardisierten EF-/TIDAS-Elementarfluss aus dem **Open-Data-Katalog**{/*ui:menu.tgdata*/} wiederzuverwenden;
+2. Referenzieren einer Flussversionsnummer, die nicht exakt mit der im integrierten statischen Methodenpaket (`1.2.4`) indizierten Version übereinstimmt;
+3. Erfassen der falschen Austauschrichtung (z. B. Ressourcenentnahme als Output oder Schadstoffemission als Input);
+4. Der Stoff liegt tatsächlich außerhalb der Faktorabdeckung der 25 EF-3.1-Methoden.
+
+Beachten Sie außerdem, dass die Web-Ergebnisansicht eines Prozesses kein eingebettetes Banner für unvollständige Abdeckung anzeigt; prüfen Sie die exportierte JSON-Datei der Berechnungsnachweise, um alle nicht charakterisierten Flüsse vollständig aufzulisten. Siehe [LCIA-Methodenumsetzung](/de/docs/database/lcia-methods/) und [Elementarfluss- & Faktorzuordnung](/de/docs/database/flow-mapping/).
+
+## Wie lässt sich nachvollziehen, warum die automatische Versorgungsverknüpfung einen bestimmten vorgelagerten Anbieter gewählt hat?
+
+Implizite regionale Versorgungsmixe filtern streng deterministisch: Zunächst müssen Kandidaten zum aktiven Berechnungsumfang gehören (bei öffentlichen Berechnungen ausschließlich **Open-Data-Katalog**{/*ui:menu.tgdata*/}) und einen **quantitativen Bezugsaustausch** mit exakt derselben Flussversion und entgegengesetztem Vorzeichen tragen; anschließend durchläuft der Austauschstandort (mit Rückgriff auf den Prozessstandort) die fünfstufige Geografieleiter (subnational → Land → länderübergreifende Region → global → sonstige) und sperrt die erste nicht leere Ebene; schließlich werden alle Kandidaten dieser Ebene nach jährlichem Produktionsvolumen gewichtet (mit dem festen Ausweichgewicht `1,0` bei fehlendem oder ungültigem Wert).
+
+Anders als in älteren Beschreibungen **bevorzugt die aktuelle Standardstrategie Kandidaten desselben Modells nicht mehr vor der Geografieleiter**. Kantenbezogene Versorgungsanteile, gewählte Ebenen und Rückfallzähler werden in den Snapshot- und Entscheidungsdiagnose-Artefakten des Backend-Workers protokolliert, derzeit jedoch nicht als interaktives Diagnosepanel in der Web-Oberfläche dargestellt. Um einen bestimmten vorgelagerten Anbieter verbindlich festzulegen, verknüpfen Sie ihn explizit auf der Zeichenfläche des Lebenszyklusmodells. Siehe [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/).
+
+## Warum ist die Schaltfläche „Prüfung genehmigen“ für die Prüfungsadministration deaktiviert?
+
+In der **Prüfverwaltung**{/*ui:menu.review*/} erzwingt die abschließende Freigabe über **Prüfung genehmigen**{/*ui:pages.review.ReviewProcessDetail.assigned.save*/} zwei verbindliche Voraussetzungen (zuzüglich einer technischen Verfügbarkeitsprüfung) und bleibt deaktiviert, sobald eine Prüfung nicht erfüllt ist:
+
+1. **Keine Prüfenden zugewiesen**: Vor der abschließenden Genehmigung muss mindestens eine prüfende Person zugewiesen sein;
+2. **Kein zustimmendes Votum einer aktuell zugewiesenen prüfenden Person**: Mindestens eine aktuell zugewiesene prüfende Person muss eine zustimmende Stellungnahme abgegeben haben (haben alle Prüfenden abgelehnt oder liegt noch keine Zustimmung vor, bleibt die Genehmigung deaktiviert; sobald umgekehrt mindestens eine aktuell zugewiesene prüfende Person zugestimmt hat, sperren verbleibende ausstehende oder ablehnende Stellungnahmen anderer Prüfender die abschließende Genehmigung **nicht**);
+3. **Votenstatus nicht verifizierbar (technische Prüfung)**: Kann das Frontend die Anzahl der Prüfstellungnahmen vorübergehend nicht laden, bleibt die Schaltfläche deaktiviert, bis die Ansicht neu geladen und erneut geprüft wird.
+
+Darüber hinaus müssen Prüfende beim ersten Betreten der Prüfverwaltung zunächst unter **Prüfprofil**{/*ui:pages.review.tabs.reviewerProfile*/} einen gültigen öffentlichen Kontaktdatensatz vervollständigen und veröffentlichen, bevor ihre Aufgaben-Registerkarten freigeschaltet werden. Siehe [Datenproduktion & Release-Pipeline](/de/docs/database/production/).
+
+## Was bedeutet „Nicht auswertbar“ in der Qualitätsdiagnose für ausstehende Prüfungen? Blockiert es die Prüfung?
+
+In der **Qualitätsdiagnose für ausstehende Prüfungen**{/*ui:pages.review.qualityDiagnostic.title*/} bedeutet das Gesamtergebnis **Nicht auswertbar**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/}, dass **der Diagnoseauftrag selbst sauber abgeschlossen wurde, fehlende oder ungültige Daten bzw. gebrochene Abhängigkeiten jedoch den Aufbau der vollständigen gemeinsamen Technosphärenmatrix verhindert haben**, weshalb **Numerische Stabilität**{/*ui:pages.review.qualityDiagnostic.section.numericalStability*/} nicht ausgeführt wurde.
+
+Halten Sie zwei Abgrenzungen klar auseinander:
+
+- **Nicht auswertbar**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/} ist ein datenbedingtes Ergebnis eines abgeschlossenen Laufs, während **Fehlgeschlagen**{/*ui:pages.review.qualityDiagnostic.status.failed*/} auf einen Laufzeitfehler des Workers (Startfehler, Zeitüberschreitung, Signal- oder Übertragungsfehler) hinweist;
+- **keines von beiden blockiert oder verändert einen Prüfstatus**: Die Diagnose ist fest als **Nur zur Information**{/*ui:pages.review.qualityDiagnostic.informationalOnly*/} gekennzeichnet und sperrt weder Zuweisung noch Genehmigung oder Ablehnung. Die Prüfungsadministration sichtet die Befunde unter **Datenvollständigkeit**{/*ui:pages.review.qualityDiagnostic.section.completeness*/}, um zu entscheiden, ob fehlerhafte Einreichungen zur Überarbeitung zurückgegeben werden. Siehe [Datenqualität & Prüfung](/de/docs/database/data-quality/).
+
+## Worin unterscheiden sich Kommerzielle Daten von Offenen Daten, und warum lassen sie sich nicht in Modelle ziehen?
+
+- Der **Open-Data-Katalog**{/*ui:menu.tgdata*/} enthält vollständige öffentliche Datensätze, die eine mehrstufige Plattformprüfung bestanden haben; Nutzende können sie durchsuchen, vollständige Sachbilanzen einsehen, in Modellen verknüpfen, als JSON exportieren und für öffentliche Hintergrundberechnungen nutzen.
+- **Kommerzielle Daten**{/*ui:menu.codata*/} zeigen ausschließlich Umfangszusammenfassungen, Metadaten und Anbieterkontakte für lizenzierte Drittanbieter-Datenbanken (wie HiQLCD). **Die Plattform hostet deren vollständige Input-/Output-Sachbilanzen nicht**, sodass sie weder in Modelle gezogen noch automatisch vom Solver verknüpft werden können. Zur Lizenzierung vollständiger kommerzieller Datensätze wenden Sie sich über die im Datensatz genannten Kontaktwege direkt an den jeweiligen Anbieter (siehe [Datenquellen & Datenanbieter](/de/docs/database/sources-providers/) und [Zugriff auf kommerzielle Datenbanken](/de/docs/faq/commercial-database/)).
+
+## Wie zitiere ich TianGong-Daten in Fachartikeln oder CO₂-Fußabdruckberichten? Haben einzelne Datensätze eine DOI?
+
+TianGong vergibt derzeit **keine** automatischen externen DOIs für einzelne Prozesse oder Flüsse; jeder exportierte Datensatz trägt eine permanente Datensatz-URI im LCDN-Format.
+
+Ein reproduzierbares Zitat sollte mindestens vier Angaben enthalten: Autor bzw. Organisation, Datensatzname (mit Standort und Referenzjahr), die exakte Kennung **`<UUID>@<version>`** sowie Zugriffs-URL und Abrufdatum (und bei berichteten Wirkungsabschätzungsergebnissen zusätzlich Version `1.2.4` des statischen LCIA-Methodenpakets sowie das nicht-regionalisierte Standardprofil). Wurde ein Datensatz aus einem veröffentlichten Artikel oder Bericht zusammengestellt, zitieren Sie zusätzlich diese Primärquelle. Kopierfertige akademische und BibTeX-Vorlagen finden Sie unter [Lizenzen & Zitierung](/de/docs/database/licensing-citation/).
+
+## Warum nennt die Dokumentation keine tagesaktuellen Prozess- und Flusszahlen? Wo lassen sich aktuelle Gesamtzahlen prüfen?
+
+Da diese Dokumentationswebsite statisch ohne Abfrage der Produktionsdatenbank erzeugt wird, würden fest eingetragene Gesamtzahlen sofort veralten, sobald neu geprüfte Datensätze veröffentlicht werden.
+
+- Um tagesaktuelle Katalogzahlen (dedupliziert nach Datensatz-UUID, damit historische Versionen nicht doppelt gezählt werden) sowie die Sachbilanz- und LCIA-Verfügbarkeit je Datensatz ohne Anmeldung zu prüfen, besuchen Sie den [öffentlichen TianGong-LCA-Datenkatalog](https://www.tiangong.earth/de/lca-database).
+- Statische Abdeckungsaufschlüsselungen je Release nach Branche, Geografie und Referenzjahr werden als versionierte Schnappschüsse veröffentlicht, sobald das offizielle Datenbank-Release erscheint. Siehe [Inhalte & Abdeckung](/de/docs/database/content-coverage/).
+
+## Entspricht das Bestehen von „Daten prüfen“ und der Plattformprüfung einer Zertifizierung nach ISO 14044 oder EU EF?
+
+**Nein.** TianGong hält vier Status strikt getrennt:
+
+1. Das Bestehen von **Daten prüfen**{/*ui:pages.button.check*/} bestätigt ausschließlich die strukturelle und feldbezogene Konformität mit dem TIDAS-Schema;
+2. die Freigabe über **Prüfverwaltung**{/*ui:menu.review*/} in den **Open-Data-Katalog**{/*ui:menu.tgdata*/} belegt den Abschluss der mehrstufigen Plattformprüfung und grundlegender Herkunftskontrollen, garantiert aber nicht, dass Jahr, Geografie oder Technologie zum Ziel Ihrer konkreten Studie passen;
+3. Hash-Rückleseprüfungen der Release-Pipeline und Umfangserklärungen des Datenproduktmanagers verifizieren die Byte-Integrität des Archivs und den betrieblichen Release-Umfang;
+4. eine wissenschaftliche Konformitätszertifizierung für öffentliche vergleichende Aussagen, EPDs oder EU-PEF-Berichte muss stets unabhängig durch qualifizierte Dritte gemäß der jeweils geltenden Norm oder PCR erfolgen. Siehe [Datenqualität & Prüfung](/de/docs/database/data-quality/) und [Generierte Daten & Release-Artefakte](/de/docs/database/generated-data/).
+
+## Technische Referenz
+
+| Bezeichner | Verständliche Bedeutung | Wo Nutzende ihm begegnen können |
+| --- | --- | --- |
+| `split_by_process_volume` | Standardstrategie des Backends für implizite regionale Versorgungsmixe | Worker-Snapshot-Konfiguration und Exporte der Entscheidungsdiagnose |
+| `rejected_non_reference_only` | Diagnosecode des Backends, wenn lediglich Nicht-Referenz-Kopplungsprodukte ohne Anbieter mit quantitativem Bezug vorliegen | Worker-Verknüpfungsdiagnosen und Bereitschaftsberichte |
+| `Partly terminated system` | Typ des Hauptergebnisprozesses, wenn nach dem Speichern eines Modells unverknüpfte externe Technosphärenaustausche verbleiben | Exportiertes TIDAS-/ILCD-JSON und Modellmetadaten |
+| `review.quality_diagnostic` | Manueller, nicht blockierender Worker-Auftrag für die gemeinsame Qualitätsdiagnose ausstehender Prüfungen | Backend-Auftragsprotokolle und Worker-Vertrag |
+| `lcia.static_cache_bundle.v1` | Kennung des statischen 25-Methoden-LCIA-Pakets (Version `1.2.4`) | Berechnungsnachweis-JSON und Offenlegungen in Zitaten |
+| `state_code` | Maßgeblicher Datenbank-Laufzeitcode (`100` Offene Daten, `200` kommerzielle Metadaten, `120` isolierte archivierte Ergebnisse) | CLI-Abfragen und Backend-API-Verträge |
+| `common:permanentDataSetURI` | Je Objekttyp erzeugte permanente Datensatz-URI (keine externe DOI) | Exportiertes TIDAS-/ILCD-JSON und XML |

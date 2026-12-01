@@ -1,0 +1,122 @@
+---
+title: "Lizenzen & Zitierung"
+description: "Erläutert die fünf Standard-Lizenzarten in TianGong LCA, Prüfregeln für Zugriff und Weitergabe, die Lizenzgrenzen zwischen Offenen Daten und Kommerziellen Daten sowie kopierfertige Zitiervorlagen für Fachartikel, technische Berichte, Release-Archive und BibTeX."
+---
+
+Öffentliche Sichtbarkeit bedeutet nicht automatisch ein uneingeschränktes Recht zur kommerziellen Weitergabe. Bevor Sie Datensätze aus TianGong LCA in wissenschaftliche Publikationen, Produkt-CO₂-Fußabdruckberichte, eingebettete Softwarebibliotheken oder Datenpakete Dritter übernehmen, prüfen Sie exakt die für diese Datensatzversion deklarierte Lizenzart, Urheberrechtsinhaberschaft und Zugriffsbeschränkungen und zitieren Sie die genaue Versionsidentität. Diese Seite fasst die fünf Standard-Lizenzarten, die rechtlichen Grenzen und kopierfertige Zitiervorlagen zusammen.
+
+## Fünf Standard-Lizenzarten und Nutzungsgrenzen
+
+Gemäß den ILCD- und TIDAS-Spezifikationen deklariert jeder Prozess und jedes Lebenszyklusmodell seine **Lizenzart**{/*ui:pages.process.view.administrativeInformation.licenseType*/} und **Zugriffs- und Nutzungsbeschränkungen**{/*ui:pages.process.view.administrativeInformation.accessRestrictions*/} unter **Administrative Informationen**{/*ui:pages.process.view.administrativeInformation*/} → **Veröffentlichung und Eigentum**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/} (Flussdatensätze führen in diesem Abschnitt ausschließlich Datensatzversion, Vorgängerversion, permanente Datensatz-URI und Eigentümerkontakt und deklarieren keines dieser beiden Felder). Die fünf folgenden Standard-Lizenzoptionen gelten für Prozesse und Lebenszyklusmodelle:
+
+| Lizenzart in der Plattformoberfläche | Kernbedeutung | Prüf- und Nutzungshinweise |
+| --- | --- | --- |
+| **Kostenlos für alle Benutzer und Nutzungsarten**{/*ui:pages.process.view.administrativeInformation.licenseType.freeOfChargeForAllUsersAndUses*/} | Offen und kostenfrei für alle Nutzergruppen ohne Beschränkung auf nicht-kommerzielle Zwecke | Prüfen Sie dennoch unter **Zugriffs- und Nutzungsbeschränkungen**{/*ui:pages.process.view.administrativeInformation.accessRestrictions*/}, ob Namensnennung, Weitergabe unter gleichen Bedingungen oder Ausschluss von Empfehlungen gefordert sind |
+| **Kostenlos für bestimmte Benutzer- oder Nutzungsarten**{/*ui:pages.process.view.administrativeInformation.licenseType.freeOfChargeForSomeUserTypesOrUseTypes*/} | Nur für bestimmte Gruppen oder Zwecke kostenfrei (etwa nicht-kommerzielle akademische Forschung oder Lehre) | Prüfen Sie die Nutzungsbedingungen und holen Sie vor gewerblicher Beratung, Produktoffenlegung oder kommerzieller Softwareintegration eine schriftliche Genehmigung des Datensatzeigentümers ein |
+| **Nur für Mitglieder kostenlos**{/*ui:pages.process.view.administrativeInformation.licenseType.freeOfChargeForMembersOnly*/} | Kostenfrei zugänglich für Mitglieder eines festgelegten Konsortiums, Verbands oder Partnernetzwerks | Nichtmitglieder müssen vor der Nutzung die Lizenzvoraussetzungen prüfen oder den Rechteinhaber kontaktieren |
+| **Lizenzgebühr**{/*ui:pages.process.view.administrativeInformation.licenseType.licenseFee*/} | Zugriff auf den vollständigen Datensatz oder dessen Nutzung erfordert eine kostenpflichtige kommerzielle Lizenz | Typisch für kommerzielle Drittanbieter; Nutzungsumfang, Arbeitsplatzanzahl und Weitergaberechte richten sich nach dem Vertrag des Anbieters |
+| **Sonstige**{/*ui:pages.process.view.administrativeInformation.licenseType.other*/} | Unterliegt einer gesonderten Vereinbarung außerhalb der vier genannten Kategorien (z. B. einer bestimmten Creative-Commons-Version, einer Datenweitergabevereinbarung oder einer institutionellen Richtlinie) | Lesen Sie die vollständige Erklärung und etwaige externe Lizenzlinks unter **Zugriffs- und Nutzungsbeschränkungen**{/*ui:pages.process.view.administrativeInformation.accessRestrictions*/} wortgenau durch |
+
+> **Grundregel**: Die Zugehörigkeit zum **Open-Data-Katalog**{/*ui:menu.tgdata*/} bedeutet, dass diese Version die Plattformprüfung bestanden hat und für die öffentliche Suche und Berechnung freigegeben ist; **verbindlich sind jedoch stets die Lizenzbedingungen in den eigenen Metadaten des jeweiligen Datensatzes**. Unterschiedliche Beitragende können abweichende Klauseln zur Namensnennung oder Weitergabe festlegen.
+
+## Weitergabegrenzen für Offene Daten und Kommerzielle Daten
+
+Unterscheiden Sie bei Massenexporten, Weiterverarbeitung oder der Einbindung in externe Werkzeuge vier typische Compliance-Szenarien:
+
+1. **Akademische Forschung und nicht-kommerzielle Publikationen**: Bei Datensätzen, die für alle Nutzenden oder für die akademische Forschung kostenfrei sind, dürfen Sie die exakte Kennung `<UUID>@<version>` sowie Berechnungsergebnisse in Artikeln und Begleitmaterialien zitieren. Wenn Sie die Rohsachbilanz-Dateien als Begleitarchiv weitergeben möchten, prüfen Sie zuvor, ob eine Zweitverbreitung zulässig ist.
+2. **Unternehmensbezogene Produkt-CO₂-Fußabdrücke (PCF) und EPD-Berichte**: Wenn Sie Offene Daten als Hintergrundsachbilanz nutzen, vergewissern Sie sich in den Datensatzmetadaten über die kommerzielle Nutzbarkeit und legen Sie ausdrücklich die exakten Hintergrund-Datensatzversionen, die Version des statischen 25-Methoden-LCIA-Pakets (`1.2.4`) sowie das nicht-regionalisierte Standardprofil offen.
+3. **Zweitverbreitung und Spiegelung**: Bevor Sie exportierte TIDAS-/ILCD-Datensätze erneut auf einer anderen öffentlichen Plattform oder in einer kommerziellen Softwarebibliothek bündeln, klären Sie die Weitergabeerlaubnis Datensatz für Datensatz mit dem unter **Veröffentlichung und Eigentum**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/} genannten Urheberrechtsinhaber und behalten Sie Originalquellen, Kontakte und permanente URI-Metadaten vollständig bei.
+4. **Datensätze kommerzieller Anbieter** (**Kommerzielle Daten**{/*ui:menu.codata*/}): Auf der Plattform angezeigte kommerzielle Metadaten ersetzen niemals eine kommerzielle Lizenz. Vollständige kommerzielle Sachbilanzen und Weitergaberechte müssen direkt beim jeweiligen Anbieter lizenziert werden (siehe [Zugriff auf kommerzielle Datenbanken](/de/docs/faq/commercial-database/)).
+
+## Richtlinie zu DOIs und persistenten Identifikatoren
+
+- **Keine automatische DOI-Vergabe pro Datensatz**: Die Plattform erzeugt für jeden Datensatz eine **Permanente Datensatz-URI**{/*ui:pages.process.view.administrativeInformation.permanentDataSetURI*/} im LCDN-Format, vergibt jedoch derzeit keine automatischen externen DOIs für einzelne Prozesse, Flüsse oder Modelle.
+- **Vier Bestandteile eines reproduzierbaren Zitats**: Unabhängig vom Zitierstil sollte jedes Zitat eines TianGong-Datensatzes enthalten: (1) Datensatzname samt Standort und Referenzjahr; (2) exakte Kennung `<UUID>@<version>`; (3) Plattform- bzw. Portal-URL oder permanente Datensatz-URI; (4) Abruf- oder Exportdatum (sowie bei berichteten Wirkungsabschätzungsergebnissen zusätzlich die Version des LCIA-Methodenpakets).
+
+## Kopierfertige Zitiervorlagen
+
+Sie können die folgenden Vorlagen direkt in wissenschaftlichen Manuskripten, technischen Berichten und LaTeX-/BibTeX-Literaturverzeichnissen verwenden; ersetzen Sie dabei die Platzhalter in spitzen Klammern `<...>` durch die tatsächlichen Metadaten des Datensatzes.
+
+### Einzelnen Open-Data-Datensatz zitieren (chinesisches akademisches Format)
+
+```text
+<数据编制者或机构>. <数据集名称>（<地点编码>，参考年份 <年份>）[DS/OL]. 版本 <XX.XX.XXX>（UUID: <数据集 UUID>）. TianGong LCA 开放数据库, <发布或修订年份>. https://www.tiangong.earth/zh-CN/lca-database （访问日期：<YYYY-MM-DD>）.
+```
+
+### Einzelnen Open-Data-Datensatz zitieren (englisches akademisches Format)
+
+```text
+<Author or Organization> (<Year>). <Dataset Name> (<Location Code>, reference year <RefYear>), version <XX.XX.XXX> (UUID: <Dataset-UUID>). TianGong LCA Open Database. Available at: https://www.tiangong.earth/en/lca-database (Accessed: <YYYY-MM-DD>).
+```
+
+### Lebenszyklusmodell oder Berechnungsergebnis zitieren (mit Methodenpaket-Version)
+
+```text
+<Autor oder Organisation> (<Jahr>). <Modell- oder Ergebnisprozessname>, Version <XX.XX.XXX> (UUID: <Datensatz-UUID>). Berechnet auf der TianGong-LCA-Plattform mit dem statischen LCIA-Methodenpaket v1.2.4 (nicht-regionalisiertes Standardprofil, 25 an EF 3.1 ausgerichtete Methoden). Verfügbar unter: https://lca.tiangong.earth/ (Abgerufen am: <YYYY-MM-DD>).
+```
+
+### TianGong-LCA-Plattform sowie Datenbank- und Methodikdokumentation zitieren
+
+```text
+TianGong LCA Team (<Jahr>). TianGong LCA Platform and Open Database Documentation (Datenbank & Methodik). Verfügbar unter: https://docs.tiangong.earth/de/docs/database/ (Abgerufen am: <YYYY-MM-DD>).
+```
+
+### Offizielles Gesamt-Release-Archiv der Datenbank zitieren (mit Prüfcode)
+
+Wenn Sie ein von der Release-Steuerung autorisiertes `.7z`-Archiv oder eine veröffentlichte numerische Release-Ansicht zitieren, dokumentieren Sie die Release-Kennung, den exakten Archivdateinamen sowie den Veröffentlichungs-Prüfhash (jede Datensatz-Detailseite im öffentlichen Portal bietet eine Ein-Klick-Kopie des exakten Versionszitats; veröffentlichte Prozesse zeigen den Verifizierungshash der Veröffentlichung unter „Veröffentlichungs- und Prüfangaben“ in der Prozess-LCIA-Ansicht an):
+
+```text
+TianGong LCA Team (<Jahr>). TianGong LCA Official Database Release <Release-ID> (Archiv: <Archive-Filename.7z>, SHA-256: <Verification-Hash>, statisches LCIA-Paket v1.2.4). Verfügbar unter: https://www.tiangong.earth/de/lca-database (Abgerufen am: <YYYY-MM-DD>).
+```
+
+### BibTeX-Vorlagen (einzelner Datensatz und Methodikdokumentation)
+
+```bibtex
+@misc{tiangong_dataset_<short_id>,
+  author       = {<Author or Organization>},
+  title        = {{<Dataset Name>} ({<Location Code>}, ref. year {<RefYear>}), version {<XX.XX.XXX>}},
+  year         = {<Year>},
+  howpublished = {TianGong LCA Open Database, UUID: <Dataset-UUID>},
+  url          = {https://www.tiangong.earth/en/lca-database},
+  note         = {Accessed: <YYYY-MM-DD>}
+}
+
+@misc{tiangong_docs_database,
+  author       = {{TianGong LCA Team}},
+  title        = {{TianGong LCA Database and Methodology Documentation}},
+  year         = {2026},
+  howpublished = {Online documentation},
+  url          = {https://docs.tiangong.earth/en/docs/database/},
+  note         = {LCIA static cache bundle v1.2.4; Accessed: <YYYY-MM-DD>}
+}
+```
+
+## Doppelte Quellenangabe bei literaturbasierten Datensätzen
+
+Wenn ein Beitragender einen TianGong-Prozessdatensatz auf Grundlage eines veröffentlichten Fachartikels oder Branchenberichts erstellt hat, erfordert gute wissenschaftliche Praxis eine **doppelte Quellenangabe**:
+
+1. Zitieren Sie im Methodenteil oder in der Sachbilanztabelle die exakte **TianGong-Datensatzversion**, damit Lesende genau nachvollziehen können, welche Zahlenwerte in Ihre Berechnung eingegangen sind;
+2. zitieren Sie im Literaturverzeichnis zusätzlich die **Originalpublikation oder den primären Messbericht**, die unter **Modellierung und Validierung**{/*ui:pages.process.view.modellingAndValidation*/} → **Datenquellen, Datenaufbereitung und Repräsentativität**{/*ui:pages.process.view.modellingAndValidation.dataSourcesTreatmentAndRepresentativeness*/} aufgeführt sind, um die Urheber der Primärdaten sachgerecht zu würdigen.
+
+## Sechs Metadatenangaben, die bei der Zweitverbreitung erhalten bleiben müssen
+
+Immer wenn die Lizenz eines Open-Data-Datensatzes den Export in externe Pakete, Softwarewerkzeuge oder Manuskript-Begleitmaterialien erlaubt, prüfen Sie vorab, dass Konvertierungsskripte alle sechs folgenden Angaben vollständig bewahren:
+
+| Erforderliche Metadatenangabe | Fundort | Compliance- und Reproduzierbarkeitsrisiko bei Verlust |
+| --- | --- | --- |
+| **Exakte UUID und dreiteilige Version** | **Datensatzversion**{/*ui:pages.process.view.administrativeInformation.dataSetVersion*/} | Unterbricht die Versionsrückverfolgbarkeit und vermischt unterschiedliche Revisionen |
+| **Permanente Datensatz-URI** | **Permanente Datensatz-URI**{/*ui:pages.process.view.administrativeInformation.permanentDataSetURI*/} | Verliert die kanonische knotenübergreifende Adressierung über LCDN und externe Werkzeuge |
+| **Datenersteller und Eigentümerkontakt** | **Administrative Informationen**{/*ui:pages.process.view.administrativeInformation*/} → **Datensatzerstellung / Modellierung**{/*ui:pages.process.view.administrativeInformation.RreferenceToPersonOrEntityGeneratingTheDataSet*/} und **Veröffentlichung und Eigentum**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/} → **Eigentümer des Datensatzes**{/*ui:pages.process.view.administrativeInformation.referenceToOwnershipOfDataSet*/} | Verstößt gegen Namensnennungsklauseln oder entfernt die rechtliche Rechteinhaber-Identität |
+| **Wortgetreue Lizenzart und Zugriffsbeschränkungen** | **Lizenzart**{/*ui:pages.process.view.administrativeInformation.licenseType*/} und **Zugriffs- und Nutzungsbeschränkungen**{/*ui:pages.process.view.administrativeInformation.accessRestrictions*/} | Nachgelagerte Empfänger können kommerzielle Nutzung oder Weitergaberechte nicht prüfen |
+| **Verknüpfte Quellen- und Validierungsdatensätze** | **Modellierung und Validierung**{/*ui:pages.process.view.modellingAndValidation*/} und **Validierung**{/*ui:pages.process.validation*/} | Entfernt primäre wissenschaftliche Zitate sowie Prüfnachweise zur Datenqualität |
+| **LCIA-Methodenpaket-Version und Profil** | Gemeinsam mit Berechnungsergebnissen dokumentiert (`1.2.4`, nicht-regionalisierter Standard) | Prüfende können Herkunft des Faktorenpakets und Abdeckungsgrenzen nicht nachvollziehen |
+
+## Technische Referenz
+
+| Bezeichner | Verständliche Bedeutung | Wo Nutzende ihm begegnen können |
+| --- | --- | --- |
+| `licenseType` | Standardisiertes Auswahlfeld mit fünf Lizenzarten im Datensatz | Exportiertes TIDAS-/ILCD-JSON und **Lizenzart**{/*ui:pages.process.view.administrativeInformation.licenseType*/} |
+| `accessRestrictions` | Freitextfeld für Zugriffs-, Namensnennungs- und Weitergabebedingungen | Exportiertes TIDAS-/ILCD-JSON und **Zugriffs- und Nutzungsbeschränkungen**{/*ui:pages.process.view.administrativeInformation.accessRestrictions*/} |
+| `common:permanentDataSetURI` | Je Objekttyp erzeugte permanente Datensatz-URI im LCDN-Stil (keine externe DOI) | Exportierte Datensätze und **Veröffentlichung und Eigentum**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/} |
+| `referenceToOwnershipOfDataSet` | Strukturierter Kontaktverweis auf Urheberrechts- bzw. Datensatzeigentümer | Exportierter TIDAS-JSON-Quelltext |
+| `lcia.static_cache_bundle.v1` | Kennung des statischen 25-Methoden-LCIA-Pakets (Version `1.2.4`) zur Zitierung der Berechnungsgrundlage | Berechnungsnachweis-JSON und Plattformmanifest |

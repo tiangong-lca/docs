@@ -1,0 +1,96 @@
+---
+title: "Benennung, Klassifikation & Geografie"
+description: "Dokumentiert die fünf integrierten viersprachigen Referenzkataloge von TianGong LCA, vierteilige strukturierte Benennungsregeln und Schreibgrenzen für Prozesse und Flüsse, Mehrsystem-Klassifikationserweiterungen, PCR-Zuordnung und Alias-Weiterleitung sowie Geografiehierarchie-Regeln."
+---
+
+Einheitliche Benennungen, standardisierte Branchenklassifikationen und strukturierte geografische Codes sind Voraussetzung für teamübergreifende Wiederverwendung, präzise Hintergrund-Vorprüfung und deterministische regionale Versorgungsverknüpfung. Auf Grundlage des integrierten Referenzressourcen-Manifests der Plattform, der TIDAS-Prozessbenennungs-Spezifikation und der PCR-Klassifikationsrichtlinie von TianGong dokumentiert diese Seite die fünf integrierten Kataloge, vierteilige Benennungsregeln, Flusskategorien, Prinzipien für Mehrsystem-Klassifikation und PCR-Zuordnung sowie Geografiehierarchie-Codes.
+
+## Fünf integrierte viersprachige Referenzkataloge
+
+TianGong LCA integriert fünf validierte Referenz-Klassifikations- und Standortkataloge mit synchronisierten Bezeichnungen auf Chinesisch, Englisch, Deutsch und Französisch. Die englischen Bezeichnungen für UNSD CPC 3.0, ISIC Rev. 5 und die allgemeine ILCD-Klassifikation folgen den offiziell veröffentlichten Standardstrukturen; die englischen Bezeichnungen für die projekterweiterte ILCD-Elementarfluss-Kategorisierung und den zusammengesetzten ILCD-kompatiblen Standortkatalog (225 exakt aus offiziellen Quellen abgeleitete Einträge, 45 projektseitig angepasste Einträge und 377 Projekterweiterungen) sowie sämtliche chinesischen, deutschen und französischen Fassungen werden projektseitig auf Einheitlichkeit der Ökobilanz-Terminologie gepflegt und geprüft (ohne den Anspruch offizieller Veröffentlichungen von UNSD oder EU zu erheben):
+
+| Referenzkatalog | Maßgebliche Basisausgabe und Version | Knotenanzahl | Primäre Zielobjekte und Verwendung |
+| --- | --- | ---: | --- |
+| **UNSD CPC 3.0** | UN Statistics Division Central Product Classification v3.0 (Strukturstand 30. Juni 2025) | 4.586 | Kategorisierung von Produktflüssen und branchenspezifische Produktindexierung; dient zugleich als externe Produktcode-Grundlage für den Abdeckungsindex der [TianGong-PCR-Bibliothek](https://pcr.tiangong.earth/en/) |
+| **UNSD ISIC Rev. 5** | UN Statistics Division International Standard Industrial Classification Rev. 5 | 830 | Branchenklassifikation von Prozessen (wirtschaftlichen Aktivitäten) |
+| **ILCD-Klassifikation** | EU-Environmental-Footprint-Referenzpaket EF 3.1 / ILCD Format 1.1 (Tools Build 985) | 243 | Klassische ILCD-Hierarchie für Prozesse, Quellen, Kontakte, Flusseigenschaften, Einheitengruppen und LCIA-Methoden |
+| **ILCD-Elementarfluss-Kategorisierung** | ILCD Format 1.1 / EF 3.1 zuzüglich Projekterweiterungen | 56 | Umweltkompartiment-Hierarchie für Elementarflüsse (Emissionen in Luft, Wasser und Boden sowie Entnahme natürlicher Ressourcen) |
+| **ILCD-kompatibler Standortkatalog** | Zusammengesetzte, projektgepflegte ILCD-kompatible Standortcode-Tabelle | 647 | Betriebs-, Versorgungs- und Produktionsstandorte von Prozessen sowie Versorgungsregions-Anker auf Austauschebene |
+
+## Vierteilige strukturierte Benennung für Prozesse und Flüsse
+
+Gemäß ILCD- und TIDAS-Konventionen sind Prozess- und Flussnamen in vier semantische Felder statt in zusammenhängendem Freitext gegliedert, sodass Suche, Deduplizierung und datenbankübergreifender Abgleich stabil bleiben:
+
+| Namensfeld auf der Plattform | Kerninhalt bei einem Prozess | Kerninhalt bei einem Fluss | Strikte Schreibgrenze (TIDAS-Spezifikation) |
+| --- | --- | --- | --- |
+| **Basisname**{/*ui:pages.process.view.processInformation.baseName*/} | Kernidentität von Produkt, Dienstleistung oder Aktivität (zum Beispiel „Raffiniertes Methanol“, „Wechselstrom“) | Kernstoff- oder Produktname (zum Beispiel „Raffiniertes Methanol“, „Kohlendioxid“) | Bei Prozessen mit einem Referenzfluss in jeder Sprache exakt an den Basisnamen des Referenzflusses angleichen; Prozesse mit mehreren Referenzflüssen behalten die Technologie-/Anlagenbeschreibung und listen alle Referenzflüsse; keine Geografie oder Jahreszahl hier einbetten |
+| **Behandlung, Standards, Routen**{/*ui:pages.process.view.processInformation.treatmentStandardsRoutes*/} | Belegte Qualitätsstufe, Behandlung, Norm, Rohstoffherkunft und Verfahrensroute (zum Beispiel „Kohlevergasung“, „C30“, „S355“) | Aggregatzustand, Reinheit, Qualitätsstufe oder Normspezifikation (zum Beispiel „technische Qualität, Reinheit ≥ 99,9 %“) | Unterscheidet konkurrierende Produktionsrouten, die denselben Fluss teilen; ein gemeinsamer Fluss ersetzt niemals prozessspezifische Routennachweise; keine engen Werksrouten oder Einzellieferanten-Szenarien in einen wiederverwendbaren öffentlichen Fluss einschreiben |
+| **Mix- und Standorttypen**{/*ui:pages.process.view.processInformation.mixAndLocationTypes*/} | Mixbasis, Technologierepräsentativität sowie Übergabe-/Lieferpunkt (zum Beispiel „Produktionsmix“, „Verbrauchsmix“, „Technologiespezifisch“, „ab Werk“, „zum Verbraucher“) | Lieferstufe oder Fluss-Mixeigenschaft | Unterscheidet Übergabe/Verfügbarkeit (`at`) von transportinklusiver Lieferung (`to`); „Technologiespezifisch“ kann allein stehen oder neben einem belegten Produktions- oder Verbrauchsmix vorkommen, während Routennamen im zweiten Feld verbleiben |
+| **Quantitative Produkt- oder Prozesseigenschaften**{/*ui:pages.process.view.processInformation.functionalUnitFlowProperties*/} | Belegte quantitative Spezifikationen mit Einfluss auf Funktion, Qualität, Aggregatzustand oder Substituierbarkeit (mit Einheiten, Bezugsbasis und Bedingungen wie Trockenbasis oder unterem Heizwert) | Zentrale physikalische Eigenschaften mit Einfluss auf Einheitenumrechnung oder Abgleich der Flusseigenschaft | Nur objektive physikalische/funktionale Spezifikationen erfassen; Referenzmengen, Umrechnungsfaktoren, Fußabdruckwerte oder Lieferantengewichte gehören nicht hierher |
+
+### Vier häufige Namensfehler vermeiden
+
+1. **Identische Basisnamen belegen keine Flusskompatibilität**: Zwei Prozesse dürfen legitim den Basisnamen „Wechselstrom“ teilen, während sie unter **Behandlung, Standards, Routen**{/*ui:pages.process.view.processInformation.treatmentStandardsRoutes*/} Kohle bzw. Wind ausweisen. Umgekehrt sind ähnliche Begriffe wie „Strom“ und „Wechselstrom“ niemals automatische Aliase — echte Kompatibilität hängt von den vollständigen Qualifikatoren, Flusseigenschaften und der exakten Version des Flusses ab.
+2. **Produktionsmix, Verbrauchsmix und Unternehmens-Beschaffungsmix unterscheiden**: Ein Produktionsmix bildet einen dokumentierten gewichteten Durchschnitt von Produzenten innerhalb einer definierten geografischen und zeitlichen Grenze ab; ein Verbrauchsmix berücksichtigt inländisches Angebot zuzüglich Handel. Nur wenn Standardbegriffe nicht ausreichen, erlaubt TIDAS eine optionale Erweiterung für einen Unternehmens-Beschaffungsmix auf Basis expliziter Beschaffungsgrenzen und Gewichtungsnachweise (weder eine ursprüngliche ILCD-Aufzählung noch ein Anspruch auf Marktrepräsentativität).
+3. **Transportgrenzen-Bedeutung von `at` vs. `to`**: `at plant`, `at wholesale` und `at point-of-sale` bezeichnen Verfügbarkeit oder Übergabe an diesem Knoten, während `to consumer` und `to wholesale` eine abgebildete Systemgrenze einschließlich des Transports bis zu diesem Knoten anzeigen. Eine Flussbezeichnung, ein Lieferhinweis oder ein Verlust-Schätzwert allein belegt weder einen Verbrauchsmix noch eine Transportgrenze.
+4. **Mehrsprachigkeits-Grundregel**: Wann immer ein Formularfeld mehrere Sprachen unterstützt, ist Englisch die verpflichtende sprachübergreifende Basis; Einträge auf Chinesisch, Deutsch und Französisch werden bei Bedarf unter Wahrung derselben Bedeutung ergänzt. Für chinesische Einträge bleiben beide etablierten Mix-Übertragungen („生产组合“/„生产混合“ sowie „消费组合“/„消费混合“) ohne erzwungene Massenumschreibung konform.
+
+### Ausgearbeitete Benennungsbeispiele für vier Prozessarchetypen
+
+Die folgenden illustrativen Beispiele (keine Live-Katalogdatensätze) zeigen, wie Routennachweise, Übergabe-/Transportgrenzen, physikalische Spezifikationen und Standortcodes sauber auf die Felder verteilt werden:
+
+| Archetyp | Basisname | Behandlung, Standards, Routen | Mix- und Standorttypen | Quantitative Produkt- oder Prozesseigenschaften | Standortcode und Klassifikationshinweis |
+| --- | --- | --- | --- | --- | --- |
+| **Einzelrouten-Chemie-Einheitsprozess** | Raffiniertes Methanol | Kohlevergasungs-Synthese, technische Qualität, Reinheit ≥ 99,9 % | Technologiespezifisch, ab Werk (`at plant`) | Flüssig, Massenbasis, unterer Heizwert 19,9 MJ/kg | `CN-SD`; ISIC Herstellung von chemischen Grundstoffen |
+| **Regionaler Strom-Verbrauchsmix** | Wechselstrom | Hochspannung (≥ 110 kV), Netzdurchschnitt | Verbrauchsmix, bis Großhandel (`to wholesale`) | 50 Hz Wechselstrom, Energiebasis (`kWh`) | `CN`; ISIC Elektrizitätserzeugung, -übertragung und -verteilung |
+| **Festigkeitsabhängiger Baustoff** | Transportbeton | Druckfestigkeitsklasse C30, Portlandzement-Route | Produktionsmix, ab Werk (`at plant`) | 28-Tage-Druckfestigkeit 30 MPa, Frischbetondichte 2.400 kg/m³ | `CN-BJ`; CPC / ISIC Erzeugnisse aus Beton |
+| **Abfallverbrennungs-Behandlungsleistung** | Behandlung gefährlicher Abfälle | Drehrohrofen-Verbrennung mit Rauchgasreinigung | Technologiespezifisch, ab Werk (`at plant`, Annahme in Behandlungsanlage) | Nassmasse des Abfalleingangs (`kg`); quantitativer Bezug ist ein Input | `CN`; ISIC Abfallbehandlung und -beseitigung |
+
+## Vier Flusstypen und ihre Rolle bei der Berechnung
+
+TianGong ordnet jeden Fluss genau einer von vier sich gegenseitig ausschließenden Kategorien zu, die unmittelbar die Behandlung durch den Solver bestimmen:
+
+| Flusstyp | Bereich | Empfohlener Katalog | Rolle bei Matrixlösung und LCIA |
+| --- | --- | --- | --- |
+| **Produktfluss** | Technosphäre | UNSD CPC 3.0 / ILCD-Produktklassifikation | Nimmt an expliziten Modellverknüpfungen und am impliziten regionalen Versorgungsmix zur Berechnungszeit in Matrix `A` teil |
+| **Abfallfluss** | Technosphäre | UNSD CPC 3.0 / ILCD-Abfallklassifikation | Nimmt an expliziter oder automatischer Abfallbehandlungs-Verknüpfung unter vorzeichenbehafteter Bilanzierung des quantitativen Bezugs teil |
+| **Elementarfluss** | Biosphäre | ILCD-Elementarfluss-Kategorisierung (56 Kompartimente) | Sucht niemals einen vorgelagerten Anbieterprozess; aggregiert direkt in die Elementarfluss-Sachbilanz `B` und ordnet LCIA-Faktoren nach exakter Flussversion und Richtung zu |
+| **Sonstiger Fluss** | Informativ | Nach Bedarf | Ausschließlich zur beschreibenden Dokumentation beibehalten; geht weder in die Technosphäre-Lösung noch in die LCIA-Wirkungsberechnung ein |
+
+## Mehrsystem-Klassifikation und PCR-Zuordnungsprinzipien
+
+Für **Klassifikation**{/*ui:pages.process.view.processInformation.classification*/} bewahrt die TIDAS-Spezifikation die Rückwärtskompatibilität zu klassischen gebundenen Einzeleinträgen und ermöglicht zugleich **benannte Mehrsystem-Klassifikationsarrays** für Prozesse, Flüsse, Kontakte, Quellen, Flusseigenschaften, Einheitengruppen und LCIA-Methoden:
+
+- **Gebundene Einzelform**: Behält die traditionellen Einschränkungen kontrollierter Taxonomien bei.
+- **Benanntes Mehrsystem-Array**: Enthält einen oder mehrere unabhängige Klassifikationspfade, jeweils gekennzeichnet durch Klassifikationssystem-Name und System-URI; der Offline-Schemavalidator prüft die Syntax, ohne externe URIs abzurufen.
+
+Wo externe Produktklassifikationen (wie UNSD CPC 3.0) mit der [TianGong-PCR-Bibliothek](https://pcr.tiangong.earth/en/) verbunden werden, gelten fünf Governance-Regeln:
+
+1. **Klassifikations-Blattknoten sind keine kanonischen PCR-Identitäten**: Externe Produktbäume sind Abdeckungseingaben; der Import einer Klassifikation erzeugt null PCR-Datensätze. Eine kanonische PCR entsteht erst nach Prüfung einer semantischen Produktgrenze und substanziellen Methodik, und PCR-Verzeichnisnamen dürfen niemals unveränderte Klassifikationscodes sein.
+2. **Vier akzeptierte positive Zuordnungsrelationen**: Aktuelle akzeptierte Zuordnungen tragen ausschließlich positive Kanten der Typen `exact`, `broader`, `narrower` oder `proxy`, jeweils gebunden an einen Annahmestatus, eine entscheidende Person, einen UTC-Zeitstempel und eine dauerhafte Entscheidungsreferenz.
+3. **Fünf Zustände der Abdeckungsbewertung**: Der abgeleitete Abdeckungsindex kennzeichnet jeden bekannten Blattknoten als „zugeordnet“, „nicht zugeordnet“, „Kandidatenvorschlag“, „manuelle Prüfung“ oder „unbekannt“. Nur als „zugeordnet“ markierte Kanten auf eine akzeptierte, substanzielle PCR werden automatisch ausgewählt; Kandidatenvorschläge und Datensätze zur manuellen Prüfung sind Bewertungsnachweise, niemals akzeptierte Routing-Kanten.
+4. **Semantische Mehr-zu-eins-Konvergenz**: Mehrere externe Produktcodes mit derselben semantischen Methodik werden auf eine einzige kanonische PCR abgebildet, statt leere Duplikat-Gerüste zu erzeugen.
+5. **Alias-basierte Weiterleitung für stillgelegte Alt-IDs**: Aus Klassifikations-Blattknoten abgeleitete Alt-PCR-IDs, die im Zuge der substanziellen Migration stillgelegt wurden, bleiben in einem SHA-256-gesicherten Alias-Register erhalten, das vor der Katalogsuche ausgewertet wird und eine explizite Weiterleitungsangabe samt Entscheidungsreferenz zurückgibt — statt stillschweigend aufzulösen oder eine Stilllegung mit regulären Nicht-gefunden-Fehlern zu vermischen.
+
+## Geografische Codes und die fünfstufige Versorgungsleiter
+
+Sowohl das Prozessfeld **Standort**{/*ui:pages.process.view.processInformation.locationOfOperationSupplyOrProduction*/} als auch optionale Standortfelder je Austausch verweisen auf den 647 Einträge umfassenden ILCD-kompatiblen Standortkatalog über vier räumliche Auflösungsstufen:
+
+- **Subnationale Codes**: Zum Beispiel chinesische Provinzen (`CN-BJ`, `CN-SD`), regionale Stromnetze oder untergeordnete Verwaltungseinheiten.
+- **Ländercodes**: Zweibuchstabige ISO-3166-Länder- oder Gebietscodes (`CN`, `DE`, `FR`, `US`).
+- **Länderübergreifende Regionalcodes**: Makroregionen wie `RER` (Europa), `RAS` (Asien) und `RNA` (Nordamerika).
+- **Globaler Code und Schemagrenze**: Der integrierte 647-Code-Standortkatalog der Plattform enthält `GLO` (globaler Durchschnitt); `RoW` (übrige Welt) wird vom 648 Einträge umfassenden TIDAS-Standortschema unterstützt, ist aber nicht im integrierten 647-Code-Katalog der Plattform enthalten.
+
+Beim impliziten regionalen Versorgungsmix im Backend steuern geografische Codes unmittelbar die Anbieterauswahl: Der Solver übernimmt den eigenen Standort des Austauschs als Versorgungsregions-Anker (mit Rückfall auf den Prozessstandort bzw. „nicht angegeben“, falls beides fehlt), durchläuft anschließend **dieselbe subnationale Region → dasselbe Land → dieselbe Region → global → sonstige** und fixiert die erste nicht leere Ebene. Die vollständige Leiter und die Regeln zur Gewichtung nach jährlichem Produktionsvolumen finden Sie unter [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/).
+
+## Technische Referenz
+
+| Bezeichner | Verständliche Bedeutung | Wo Nutzende ihm begegnen können |
+| --- | --- | --- |
+| `baseName` / `treatmentStandardsRoutes` / `mixAndLocationTypes` / `functionalUnitFlowProperties` | Vier strukturierte TIDAS-Benennungsfeldschlüssel für Prozesse und Flüsse | Exportiertes JSON/XML und **Prozessinformationen**{/*ui:pages.process.view.processInformation*/} |
+| `locationOfOperationSupplyOrProduction` | Prozess-Standortcodefeld in TIDAS-Datensätzen | TIDAS-JSON-Quelltext und Pfadangaben bei Validierungsfehlern |
+| `exchange.location` | Optionales Standortcodefeld je Austausch für die Versorgungsregion | Prozessaustausch-JSON und Versorgungsverknüpfungs-Diagnosen des Workers |
+| `common:classification` | Container für einen oder mehrere Klassifikationspfade und System-URIs | Exportiertes JSON/XML und Fehler der Klassifikationsvalidierung |
+| `common:elementaryFlowCategorization` | Kompartimenthierarchie-Container speziell für Elementarflüsse | Elementarfluss-JSON und Skripte zur Prüfung der Flusszuordnung |
+| `manual_review` / `candidate_suggestion` | Bewertungszustände im PCR-Klassifikations-Abdeckungsindex (keine akzeptierten positiven Kanten) | JSON-Ausgabe des PCR-CLI-Befehls `coverage` |
+| `PCR_LEGACY_ID_REDIRECT` | Expliziter Weiterleitungsfehler bei Abfrage einer stillgelegten, blattknoten-abgeleiteten Alt-PCR-Kennung | PCR-CLI-Befehle `resolve` und Inhaltsabfragen |

@@ -1,171 +1,95 @@
 ---
-title: "Versionen, Lizenzen & Zitierung"
-description: "Vollständiger Leitfaden zu Datensatzkennungen, dreiteiliger Versionierung, permanenten URIs und DOI-Regelung, Lebenszyklusstatus, der Lizenzmatrix für fünf Lizenztypen sowie vier kopierfertigen Zitiervorlagen."
+title: "Versionen, Änderungen & Lebenszyklusstatus"
+description: "Erläutert die dreiteiligen Versionierungsregeln von TianGong LCA, Neue Version erstellen versus Kopieren, Hauptprodukt-Versionswechsel und unabhängige Ergebnisversions-Persistenz, Release-Chargenplanung, die sechs Laufzeit-Lebenszyklusstatus sowie Ersetzungsgrenzen."
 ---
 
-Ob Sie eine Fachpublikation verfassen, einen Produkt-CO₂-Fußabdruck (PCF) oder eine Umweltproduktdeklaration (EPD) erstellen oder Teammodelle über Jahre hinweg pflegen: **Nachvollziehbarkeit und Rechtskonformität stehen und fallen damit, Datensätze versionsgenau zu fixieren, Lizenzbedingungen zu prüfen und sauber zu zitieren.**
+Ökobilanzdatenbanken entwickeln sich kontinuierlich weiter, wenn neue Primärmessungen hinzukommen und bestehende Datensätze Fehlerkorrekturen, aktualisierte Referenzjahre oder neuere Flussverweise erhalten. Ohne eindeutige Versionsidentitäten, Statustrennung und Ersetzungsregeln werden Studienergebnisse rasch nicht mehr reproduzierbar. Diese Seite erläutert die exakten Versionskoordinaten von TianGong LCA, die dreiteilige Versionierung, Neue Version erstellen versus Kopieren, die Versionsplanung für Modelle und Release-Ergebnisse, die Trennung von Laufzeit- und bibliografischem Status sowie die Grenzen für Ersetzung und Rückzug (Lizenzen und Zitiervorlagen siehe [Lizenzen & Zitierung](/de/docs/database/licensing-citation/)).
 
-Diese Seite fasst alle Regeln zu Kennungen, Versionen, Lebenszyklusstatus, Lizenzen und Zitiervorlagen in TianGong LCA an einem Ort zusammen.
+## Exakte Datensatzidentität und dreiteilige Versionsnummern
 
-> **Auf einen Blick**
->
-> - **Eindeutige Kennung ist stets das Paar `(UUID, version)`**: Ein Datensatzname oder eine bloße UUID reicht zur Reproduktion niemals aus. Dokumentieren Sie immer `UUID@version` (z. B. `<uuid>@01.01.000`).
-> - **Keine automatische DOI-Vergabe pro Datensatz**: Stabile Primärkennungen sind `(UUID, version)` und `common:permanentDataSetURI`. Stammt ein Datensatz aus einer Veröffentlichung mit DOI, steht dieser im verknüpften **Quellenobjekt (Source)**.
-> - **Offen sichtbar heißt nicht unbeschränkt kommerziell weiterverwendbar**: Offene Daten sind für angemeldete Nutzer kostenfrei einsehbar und berechenbar, Weiterverbreitung und kommerzielle Nutzung richten sich jedoch stets nach den Lizenz- und Urheberrechtsfeldern der jeweiligen Version.
-> - **Maschinelle Prüfbelege ersetzen keine fachliche Zertifizierung**: Release-Quittungen, SHA-256-Prüfsummen und Rückleseprüfungen belegen ausschließlich die Byte-Identität mit den Quelldaten — keine fachliche Eignung oder externe ISO-/EPD-Verifizierung.
+TianGong und die [TIDAS-Spezifikation](https://tidas.tiangong.earth/de/) identifizieren jeden Datensatz eindeutig über das unveränderliche Paar aus **UUID und dreiteiliger Version** (`<UUID>@XX.XX.XXX`, z. B. `01.01.000`; Hinweis: EF schreibt zwingend drei Segmente vor, während die allgemeine TIDAS-Schemaprüfung aus Kompatibilitätsgründen zwei oder drei Segmente akzeptiert):
 
-## 1. Datensatzkennung und dreiteilige Versionierung (`XX.XX.XXX`)
+- **Erstes Segment (Hauptversion `XX`)**: Kennzeichnet substanzielle Änderungen an Systemgrenzen, Technologieroute, Allokationsbasis oder Kernmethodik – in der Regel nicht mit der vorherigen Hauptversion austauschbar.
+- **Zweites Segment (Nebenversion `XX`)**: Kennzeichnet aktualisierte Sachbilanzwerte, Referenzjahre, Quellenverweise oder ergänzte Austausche bei unverändertem Kernprozess und gleicher Systemgrenze.
+- **Drittes Segment (Korrekturversion `XXX`)**: Kennzeichnet redaktionelle Korrekturen, mehrsprachige Übersetzungen, verfeinerte Klassifikationen oder Metadatenbereinigungen ohne Änderung der numerischen Sachbilanz.
 
-In TianGong LCA und TIDAS wird jeder Datensatz eindeutig über **`UUID`** und dreiteilige **`version`** bestimmt, kurz geschrieben als **`UUID@version`**.
+Zwei strikte Plattforminvarianten sichern die Reproduzierbarkeit:
 
-### 1. Aufbau der Versionsnummer und typischer Verlauf
+1. **Abweichende Versionen gelten niemals als austauschbar**: Selbst wenn zwei Prozesse dieselbe UUID oder identische Namen teilen, behandeln Modelle und Solver unterschiedliche Versionsnummern als eigenständige Datensätze – Modelle springen niemals stillschweigend von einer fixierten älteren auf eine neuere Version.
+2. **Veröffentlichte Open-Data-Datensätze werden niemals am Platz verändert**: In den **Open-Data-Katalog**{/*ui:menu.tgdata*/} aufgenommene Versionen bleiben schreibgeschützte Schnappschüsse, damit frühere Publikationen, Modelle und Prüfungen dauerhaft auf exakt dieselben historischen Daten verweisen.
 
-Die Versionierung folgt dem ILCD/TIDAS-Schema `XX.XX.XXX`. Neu angelegte Datensätze starten auf der Plattform standardmäßig mit **`01.01.000`**:
+## Neue Version erstellen versus Kopieren
 
-| Beispielversion | Geänderter Abschnitt | Typischer Anlass |
+Wenn Sie einen vorhandenen Datensatz aktualisieren oder wiederverwenden, wählen Sie gezielt zwischen **Neue Version erstellen**{/*ui:pages.button.createVersion*/} und **Kopieren**{/*ui:pages.button.copy*/}:
+
+| Vergleichskriterium | **Neue Version erstellen**{/*ui:pages.button.createVersion*/} (über **Alle Versionen**{/*ui:pages.button.allVersion*/}) | **Kopieren**{/*ui:pages.button.copy*/} (eigenständiges Duplikat) |
 | --- | --- | --- |
-| `01.01.000` | Erstfassung | Standardversion beim erstmaligen Anlegen oder Importieren |
-| `01.01.001` | Dritter Abschnitt (Build / Feinkorrektur) | Entwurfsiteration, redaktionelle Korrektur oder schrittweise Entwicklungsanpassung |
-| `01.02.000` | Mittlerer Abschnitt (kleinere Überarbeitung) | Ergänzung von Quellen, Korrektur einzelner Austauschwerte oder Vervollständigung von Metadaten |
-| `02.00.000` | Erster Abschnitt (grundlegende Aktualisierung) | Änderung der Systemgrenze, neues Bezugsjahr, anderer Prozessweg oder wesentliche methodische Überarbeitung |
+| **Datensatz-UUID** | **Behält exakt die bestehende UUID bei** | **Erzeugt eine neue zufällige UUID** |
+| **Versionsnummerierung** | Berechnet automatisch die nächste Version aus der gewählten Quellversion; manuelles Überschreiben ist unzulässig | Beginnt neu mit einer Startversionsnummer |
+| **Vorgängerabstammung** | Bleibt Teil derselben Versionskette und ist unter **Alle Versionen**{/*ui:pages.button.allVersion*/} nachvollziehbar | Wird ein unabhängiges eigenständiges Objekt (Herkunft bei Bedarf manuell vermerken) |
+| **Typischer Einsatz** | Fehlerbehebung, Aktualisierung von Referenzjahren, Ergänzung von Prüfnachweisen oder Änderung von Hauptprodukt bzw. Referenzrichtung eines Lebenszyklusmodells | Anpassung eines vorhandenen Prozesses an eine andere Region, Technologieroute oder ein anderes Produkt |
 
-### 2. „Version erstellen“ vs. „Daten kopieren“
+> Befindet sich bereits irgendeine Version eines Datensatzes in Prüfung, blockiert die Plattform konkurrierende Paralleleinreichungen für diesen Datensatz, damit sich Prüfstatus niemals gegenseitig überschreiben. Ebenso lässt sich ein veröffentlichtes persönliches Kontaktprofil eines Prüfenden im Open-Data-Katalog nicht am Platz bearbeiten, sondern muss über eine neue Version aktualisiert und bei Bedarf neu gebunden werden.
 
-Für Änderungen oder Ableitungen stehen zwei sehr unterschiedliche Funktionen bereit:
+## Versionswechsel von Modellen, Ergebnisversions-Persistenz und Release-Chargenplanung
 
-| Kriterium | Version erstellen (Create Version) | Daten kopieren (Copy Data) |
+Drei konkrete Persistenzregeln gelten für Lebenszyklusmodelle und formell materialisierte Release-Ergebnisse:
+
+1. **Änderungen an Hauptprodukt oder Referenzrichtung eines Modells erfordern eine neue Modellversion**: Nach der Einzel-Hauptergebnis-Richtlinie ist es unzulässig, das Hauptprodukt eines Lebenszyklusmodells am Platz auf ein anderes Kopplungsprodukt umzustellen oder den quantitativen Bezug zwischen Produktlieferung und Abfallbehandlung umzukehren – Sie müssen **Neue Version erstellen**{/*ui:pages.button.createVersion*/} wählen, um eine neue Modellversion anzulegen (beim Aktualisieren eines historischen Mehrergebnis-Modells über eine neue Version greift für die neue Version die Einzel-Hauptergebnis-Richtlinie, während frühere Nebenverweise in der alten Version unberührt bleiben).
+2. **Ergebnisprozesse behalten über Neuberechnungen hinweg ihre eigene ID und Version**: Wiederholtes Klicken auf **Speichern**{/*ui:pages.button.save*/} zum Neuberechnen derselben Modellversion verwendet die bestehende eigene UUID und Version des Ergebnisprozesses weiter – ein Ergebnisprozess teilt weder die UUID des Modells noch zählt er synchron mit der Modellversionsnummer hoch.
+3. **Chargenweise geplante Ergebnisversionierung bei der formellen Release-Materialisierung**: Bei der Release-Materialisierung leitet jeder Ergebnisprozess eine deterministische fachliche UUID (UUIDv5) aus Quellprozess-UUID und Referenzfluss-UUID ab, während die exakte Quellversion nicht in die UUID, sondern in Datensatzversion und Herkunftsmetadaten von Ergebnisprozess und Lebenszyklusmodell einfließt. Dadurch **teilen mehrere Quellrevisionen derselben Prozess-UUID eine stabile Ergebnis-UUID, erhalten jedoch vor dem Schreiben der Dateien durch den Chargenplaner eindeutige, kollisionsfreie Datensatzversionen** – unveränderte Inhalte können eine bestehende Version wiederverwenden, Metadatenänderungen und numerisch-semantische Änderungen folgen getrennten Entwicklungsregeln, und Modelle wie Anbieter fixieren stets exakte Versionen statt eines veränderlichen „neuesten“ Stands.
+
+## Strikte Trennung von Laufzeitstatus und bibliografischem Veröffentlichungsstatus
+
+Für ein klares Verständnis der Lebenszyklusübergänge müssen zwei voneinander unabhängige Statusfelder getrennt werden:
+
+1. **Maßgeblicher Laufzeitstatus in der Datenbank**: Wird von der Datenbankebene verwaltet und bestimmt verbindlich, wer einen Datensatz lesen, bearbeiten oder in Berechnungen einbeziehen darf.
+2. **Bibliografischer Veröffentlichungsstatus im JSON (ILCD-/TIDAS-Metadaten)**: Ein beschreibender bibliografischer Text in exportierten JSON-/XML-Dateien (wie Entwurf, abgeschlossen oder veröffentlicht), der **niemals Plattformberechtigungen überschreibt** – das Umstellen dieses JSON-Felds auf „veröffentlicht“ überführt einen persönlichen Entwurf niemals in den Open-Data-Katalog oder in öffentliche Berechnungen.
+
+### Alle sechs Laufzeitstatus im Vergleich
+
+| Laufzeitstatus | Primärer Einstieg | Sichtbarkeit und Bearbeitungsrahmen | In regulären öffentlichen Berechnungen enthalten? |
+| --- | --- | --- | --- |
+| **Persönlicher Entwurf** | **Meine Daten**{/*ui:menu.mydata*/} | Lese- und Schreibrecht für den Eigentümer (nach Bereitstellung schreibgeschützt in **Teamdaten**{/*ui:menu.tedata*/}) | Nein (nur für den Eigentümer im persönlichen Entwurfs-Analysebereich verfügbar) |
+| **In Prüfung** | **Prüfverwaltung**{/*ui:menu.review*/} | Schreibschutzsperre für den Eigentümer; Prüfung durch Prüfungsadministration und zugewiesene Prüfende | Nein (nur schreibgeschützt in der manuellen Qualitätsdiagnose der Prüfungsadministration enthalten) |
+| **Offene Daten** | **Open-Data-Katalog**{/*ui:menu.tgdata*/} und öffentliches Portal | Schreibgeschützt für alle angemeldeten Nutzenden (Übersichten im Portal gespiegelt); unveränderlich | **Ja (einzige öffentliche Quelle für reguläre Berechnungen und automatische Versorgungsverknüpfungen)** |
+| **Isolierte archivierte Ergebnisprozesse** | Leseansichten für veröffentlichte Releases | Schreibgeschützt über gesteuerte Release-Abfrage-APIs; in regulären öffentlichen Prozesslisten und Standardexporten verborgen | **Nein (strikt von automatischen Anbieterpools isoliert)** |
+| **Kommerzielle Metadaten** | **Kommerzielle Daten**{/*ui:menu.codata*/} | Zeigt Katalogzusammenfassungen und Anbieterkontakte kommerzieller Drittanbieter | **Nein (keine vollständigen Sachbilanzen gehostet)** |
+| **Kuratierte Beispieldatensätze** | Einstiegsbeispiele | Schreibgeschützte Übungsdatensätze für angemeldete Nutzende | **Nein (von öffentlichen Katalogzählungen ausgeschlossen)** |
+
+## Ersetzung, Änderungen und Rückzugsgrenzen
+
+Sobald Datensätze in den **Open-Data-Katalog**{/*ui:menu.tgdata*/} oder ein formelles Release-Archiv aufgenommen wurden, priorisiert TianGong Nachvollziehbarkeit vor stillschweigender Veränderung:
+
+- **Durch neue Versionen ersetzen statt überschreiben**: Veröffentlichen Sie Korrekturen, aktualisierte Jahre oder Taxonomieanpassungen über **Neue Version erstellen**{/*ui:pages.button.createVersion*/} mit klaren Revisionshinweisen, während ältere Versionen für bereits veröffentlichte Studien einsehbar bleiben.
+- **Kontrollierte Release-Aktivierung und Rücknahme**: In der formellen Release-Steuerung legt der Zeiger auf die aktive Veröffentlichung fest, welches geprüfte Release öffentlich ausgeliefert wird; er wird erst nach bestandener unabhängiger Rückleseprüfung umgeschaltet. Wird ein schwerwiegender Mangel entdeckt, können autorisierte Betreiber das Release kontrolliert zurückziehen oder auf eine zuvor verifizierte Version zurückschalten; alle Vorgänge werden in revisionssicheren (append-only) Prüfprotokollen festgehalten.
+- **Keine stillschweigende versionsübergreifende Ersetzung**: Analog zur jährlichen Zuordnungstabelle von ecoinvent, die eine bewusste manuelle Migration unterstützt, **aktualisiert TianGong Modellverweise niemals automatisch über Versionen hinweg**. Um eine neuere vorgelagerte Prozessversion zu übernehmen, wählen Sie diese exakte Version in Ihrem Modell aus und klicken auf **Speichern**{/*ui:pages.button.save*/}, um die Ergebnisabweichung zu prüfen.
+
+## Aktualisierungskategorien veröffentlichter EF-Datensätze (A1 / A2 / B)
+
+Für Teams, die konforme Datensätze nach dem Europäischen Umweltfußabdruck (EF) pflegen, schreibt der *Guide for EF compliant data sets v2.0* (Abschnitte 3.1–3.6 und 5.2, auf den die TIDAS-Spezifikation verweist) vor, Änderungen an veröffentlichten Datensätzen vor der Vergabe neuer Identitäten zu klassifizieren und die ursprünglich veröffentlichte Version aufzubewahren (diese Verfahren gelten für veröffentlichte EF-Datenbestände, nicht für gewöhnliche Arbeitsentwürfe):
+
+| Aktualisierungsklasse | Anwendbare Änderungen | Regeln zu UUID und Version | Regeln zu Abstammung und Datenbestand |
+| --- | --- | --- | --- |
+| **Klasse A1 (kernsemantische Aktualisierung)** | Der Anbieter ändert LCI-Werte, DQR, LCIA-Ergebnisse, Prozessname oder andere wissenschaftliche Kernsemantik | **Neue UUID vergeben**, Prüfung durchführen bzw. aktualisieren und das Namenspräfix `Updated+<Jahr>` gemäß Leitfaden anwenden | Vollständige Vorgängermetadaten verknüpfen (vorherige UUID, Version und permanente URI); verbleibt normalerweise im selben Datenbestand |
+| **Klasse A2 (nicht-kernsemantische Korrektur und Upload-Ausnahme)** | Nicht-kernsemantische Metadatenkorrekturen oder ein in einer PEFCR/OEFSR korrekt genutzter Datensatz, der fehlerhaft hochgeladen wurde | **Bestehende UUID beibehalten** und Versionsnummer hochzählen | Ursprünglichen Datenbestand und Vorgängerkette beibehalten |
+| **Klasse B (Anpassung an ein neues EF-Referenzpaket)** | Reine Anpassung an ein neueres EF-Referenzpaket (aktualisierte Flussverweise und Konformitätserklärungen) | **Bestehende UUID und Namen beibehalten**, Versionsnummer hochzählen | Vorgänger verknüpfen, Konformitätserklärungen aktualisieren und in einen neuen, paketkonsistenten Datenbestand überführen; zusätzliche eigene Bearbeitungen des Anbieters während der Migration müssen gesondert unter A1 oder A2 eingeordnet werden und dürfen nicht in Klasse B verborgen bleiben |
+
+Über alle Aktualisierungsklassen hinweg gilt: Sobald sich wesentliche Inhalte ändern, muss **Datum der letzten Überarbeitung**{/*ui:pages.process.view.administrativeInformation.dateOfLastRevision*/} im ISO-8601-Datums- und Zeitformat mit expliziter Zeitzonenangabe aktualisiert werden.
+
+## Permanente Datensatz-URI und DOI-Richtlinie
+
+Jeder exportierte TIDAS-/ILCD-Datensatz enthält unter **Administrative Informationen**{/*ui:pages.process.view.administrativeInformation*/} → **Veröffentlichung und Eigentum**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/} eine **Permanente Datensatz-URI**{/*ui:pages.process.view.administrativeInformation.permanentDataSetURI*/} im LCDN-Format für die werkzeugübergreifende Adressierung.
+
+Zugleich gilt: **TianGong vergibt derzeit keine einzelnen externen DOIs für einzelne Prozess- oder Flussdatensätze.** Zitieren Sie einzelne Datensätze über Datensatzname, exakte Kennung `<UUID>@<version>`, Zugriffs-URL und Abrufdatum; beim Zitieren eines formellen Gesamt-Release-Archivs der Datenbank nutzen Sie die offizielle Release-Kennung oder DOI dieses Releases, sofern veröffentlicht (kopierfertige Vorlagen siehe [Lizenzen & Zitierung](/de/docs/database/licensing-citation/)).
+
+## Technische Referenz
+
+| Bezeichner | Verständliche Bedeutung | Wo Nutzende ihm begegnen können |
 | --- | --- | --- |
-| **Aufruf** | Zeilenmenü → **Alle Versionen** → **Version erstellen** | Zeilenmenü → **Daten kopieren** |
-| **Auswirkung auf die UUID** | **Behält exakt dieselbe UUID** und zählt die Versionsnummer automatisch hoch | **Erzeugt eine völlig neue UUID** und startet wieder bei `01.01.000` |
-| **Herkunftsverknüpfung** | Verweist automatisch per `common:referenceToPrecedingDataSetVersion` auf die Vorgängerversion | Legt einen eigenständigen Datensatz außerhalb der bisherigen Versionshistorie an |
-| **Wann verwenden?** | Fehlerkorrekturen, Aktualisierung des Bezugsjahres oder Fortschreibung desselben Prozesses | Nutzung eines bestehenden Datensatzes als Vorlage für eine andere Region, Technologie oder ein neues Projekt |
-
-### 3. Listenansicht und feste Versionsbindung in Modellen
-
-- **Standardmäßig erscheint nur die neueste sichtbare Version**: Listen und Suche zeigen je UUID die aktuellste sichtbare Fassung. Ältere Fassungen öffnen Sie über **Alle Versionen** in der Datensatzzeile (siehe [Überblick Datenplattform](/de/docs/user-guide/data/) und [Datennutzung](/de/docs/user-guide/data-use/)).
-- **Nachgelagerte Modelle bleiben versionsfest verankert**: Knoten in Lebenszyklusmodellen, Solver-Snapshots und Detailseiten im Katalog binden immer an exakte `(UUID, version)`-Paare. Eine spätere Version `01.02.000` überschreibt **niemals stillschweigend** bestehende Modelle mit Verweis auf `01.01.000`.
-
-## 2. Permanente URIs, Kataloglinks und DOI-Regelung
-
-### 1. Permanente Datensatz-URIs (`common:permanentDataSetURI`)
-
-Jeder TIDAS-Datensatz führt in den Verwaltungsinformationen eine dauerhafte Adresse `common:permanentDataSetURI` nach dem LCDN-Schema:
-
-| Objekttyp | Standardvorlage der permanenten URI |
-| --- | --- |
-| **Prozess (Process)** | `https://lcdn.tiangong.earth/datasetdetail/process.xhtml?uuid=<uuid>&version=<version>` |
-| **Fluss (Flow)** | `https://lcdn.tiangong.earth/datasetdetail/productFlow.xhtml?uuid=<uuid>&version=<version>` |
-| **Lebenszyklusmodell (Lifecycle Model)** | `https://lcdn.tiangong.earth/datasetdetail/lifecyclemodel.xhtml?uuid=<uuid>&version=<version>` |
-| **Quelle (Source)** | `https://lcdn.tiangong.earth/datasetdetail/source.xhtml?uuid=<uuid>&version=<version>` |
-| **Kontakt (Contact)** | `https://lcdn.tiangong.earth/datasetdetail/contact.xhtml?uuid=<uuid>&version=<version>` |
-| **Flusseigenschaft (Flow Property)** | `https://lcdn.tiangong.earth/datasetdetail/flowproperty.xhtml?uuid=<uuid>&version=<version>` |
-
-### 2. Kanonische Katalog-URLs und Rückzüge
-
-- Im [öffentlichen TianGong-LCA-Datenkatalog](https://www.tiangong.earth/de/lca-database) besitzt jede veröffentlichte Version eine ohne Anmeldung aufrufbare, teilbare Detailseite.
-- Wird eine veröffentlichte Version später wegen Korrekturen oder Rechteänderungen zurückgezogen bzw. eingeschränkt, verschwindet sie aus dem öffentlichen Katalog. Halten Sie deshalb neben der URL stets `UUID@version`, Datenanbieter und **Abrufdatum** fest.
-
-### 3. Regelung zu DOIs
-
-- TianGong LCA vergibt derzeit **keinen automatischen eigenen DOI je Datensatz**.
-- Zur eindeutigen Referenzierung dienen **`UUID@version`**, die kanonische Katalog-URL und **`common:permanentDataSetURI`**.
-- Basiert ein Datensatz auf einem Fachartikel, einem Bericht oder einem externen Datensatz mit DOI, wird dieser DOI im verknüpften **Quellenobjekt (Source)** gepflegt und sollte mitzitiert werden.
-
-## 3. Lebenszyklus und Zustandsmaschine (`state_code`)
-
-Die Plattform steuert den Weg jedes Datensatzes vom Entwurf über die Prüfung bis zur Veröffentlichung oder Archivierung über das Datenbankfeld `state_code`:
-
-```text
-  Meine Daten: Entwurf (state_code = 0)
-        │  Zur Datenprüfung einreichen
-        ▼
-  In Prüfung (state_code = 20, bearbeitungsgesperrt) ── Abgelehnt ──▶ Zurück zu Entwurf (0)
-        │  Freigegeben & veröffentlicht
-        ▼
-  Offene Daten veröffentlicht (state_code = 100, schreibgeschützt) ── Überarbeitung über „Version erstellen“ ──▶ Neuer Entwurf (0)
-
-  Getrennte Sonderpfade:
-  • Formal archivierte Release-Ergebnisprozesse ──▶ state_code = 120 (schreibgeschütztes Archiv; nicht im normalen Modell-/Anbieterpool)
-  • Katalogeinträge kommerzieller Datenbanken   ──▶ state_code = 200 (nur Metadaten; nicht in Modellen zitierbar)
-  • Kuratierte Lernbeispiele der Plattform      ──▶ state_code = -1  (nur Übungszwecke; nicht in offenen Bestandszahlen)
-```
-
-| Status (`state_code`) | Bedeutung & Datenraum | Bearbeitbar? | Sichtbar im Katalog? | Zulassung für Modell & Berechnung |
-| --- | --- | --- | --- | --- |
-| **`0`** | **Entwurf** (Meine Daten) | Durch Autor bearbeitbar | Nein | Nicht in öffentlichen Läufen; nutzbar nur im persönlichen Entwurfsmodus des Autors |
-| **`20`** | **In Prüfung** ([Datenprüfung](/de/docs/user-guide/data-review/)) | **Gesperrt** | Nein | Nicht in öffentlichen Läufen; wartet auf Zuweisung (`review-admin`) und Prüfung (`review-member`) |
-| **`100`** | **Offene Daten veröffentlicht** (Offene Daten & Katalog) | Schreibgeschützt (neue Version nötig) | Ja | **Einziger öffentlicher Prozesspool** für Standardberechnungen; durchsuch-, zitier-, kopier- und exportierbar |
-| **`120`** | **Veröffentlichter abgeleiteter Ergebnisprozess** (Release-Archiv) | Schreibgeschützt | Nicht in regulären Prozesslisten | Strikt getrennt von normalen Lesezugriffen, Standardexporten und automatischem Routing; Zugriff nur über autorisierte Release-Rücklesepfade |
-| **`200`** | **Kommerzielle Daten** (Kommerzielle Daten) | Schreibgeschützte Metadaten | Ja (nur Metadaten) | **Nicht in Modellen verknüpf- oder berechenbar**; Lizenzierung über den jeweiligen Anbieter |
-| **`-1`** | **Kuratierte Beispiele** (Beispielbereich) | Für reguläre Nutzer schreibgeschützt | Nicht im öffentlichen Bestand | Ausschließlich für Einstieg und Übungen |
-
-> **Laufzeitstatus und TIDAS-Publikationsmetadaten unterscheiden**: Das JSON-Feld `common:workflowAndPublicationStatus` (z. B. `Working draft`, `Data set finalised; entirely published` oder `Withdrawn`) trägt bibliografische ILCD/TIDAS-Metadaten. Maßgeblich für Zugriffsrechte, Sichtbarkeit und Solver-Zulassung ist ausschließlich `state_code`.
-
-## 4. Lizenzen, Rechteinhaberschaft und Weiterverbreitungsmatrix
-
-Prüfen Sie vor jeder Weiterverwendung, Bearbeitung oder Weitergabe eines TianGong-LCA-Datensatzes vier Felder unter **`publicationAndOwnership`** genau dieser Version:
-
-1. **`common:referenceToOwnershipOfDataSet`**: Benennt den Rechteinhaber des Datensatzes (nicht zwingend identisch mit dem Plattformbetreiber).
-2. **`common:copyright`**: Wahrheitswert (`true` / `false`), ob Urheberrecht geltend gemacht wird.
-3. **`common:licenseType`**: Kontrolliertes TIDAS-Vokabular mit fünf Standardwerten (siehe Tabelle).
-4. **`common:accessRestrictions`**: Klartext zu Nutzungsbedingungen, Namensnennung, Weitergabegrenzen oder Link auf vollständige Lizenztexte.
-
-### Prüfhilfe für die fünf `common:licenseType`-Werte
-
-| `common:licenseType` | Praktische Bedeutung | Vor kommerzieller Nutzung oder Weitergabe zu prüfen |
-| --- | --- | --- |
-| `Free of charge for all users and uses` | Für alle Nutzer und Zwecke kostenfrei | `copyright`, `accessRestrictions` und Namensnennung prüfen; Versions- und Quellenzitat beibehalten |
-| `Free of charge for some user types or use types` | Nur für bestimmte Nutzergruppen oder Zwecke (z. B. Forschung, nicht-kommerziell) kostenfrei | Vor kommerzieller Beratung, kostenpflichtiger Softwareintegration oder Veröffentlichung klären, ob der Zweck gedeckt ist |
-| `Free of charge for members only` | Nur für Mitglieder einer bestimmten Organisation oder Projektgruppe kostenfrei | Nicht-Mitglieder dürfen Daten ohne Mitgliedschaft oder Rücksprache mit dem Rechteinhaber nicht weiterverwenden |
-| `License fee` | Kostenpflichtige Lizenz erforderlich | Formelle Lizenz beim Rechteinhaber einholen; vollständige Sachbilanzen nicht weitergeben oder neu veröffentlichen |
-| `Other` | Individuelle Lizenzbedingungen | `common:accessRestrictions` vollständig lesen und offene Fragen direkt mit dem Rechteinhaber klären |
-
-### Ergänzende Hinweise nach Bezugskanal
-
-- **Offene Daten (Open Data)**: Geprüft und frei zugänglich für Suche, Modellierung und Export; dennoch können **einzelne offene Datensätze unterschiedliche `licenseType`- und Urheberrechtsangaben tragen**. Prüfen Sie stets die konkrete Version sowie [Über die Daten](https://www.tiangong.earth/de/methodology).
-- **Kommerzielle Daten (Commercial Data)**: Zeigen nur Metadaten und Anbieterkontakte ohne vollständige Sachbilanz. Hinweise zur Lizenzierung von Datenbanken wie HiQLCD bietet [Zugriff auf kommerzielle Datenbanken](/de/docs/faq/commercial-database/).
-- **Bezug über LCDN (ILCD-Knoten)**: Auch ILCD-Pakete aus dem [TianGong Life Cycle Data Network (LCDN)](https://lcdn.tiangong.earth/) für openLCA oder andere Tools unterliegen den Lizenz- und Urheberrechtsbedingungen der jeweiligen Version.
-
-## 5. Vier kopierfertige Zitiervorlagen
-
-Übernehmen Sie die passende Vorlage und ersetzen Sie die Platzhalter in spitzen Klammern durch Ihre konkreten Angaben.
-
-### Vorlage A: Fachartikel und technische Berichte (einzelner Datensatz)
-
-Abgestimmt auf das Zitierformat des öffentlichen Datenkatalogs:
-
-```text
-Datenanbieter: <Anbietername> (falls zutreffend). TianGong LCA Platform, Datensatz: <Datensatzname>, Version <01.01.000>, Kennung <uuid>@<01.01.000>, abgerufen am <JJJJ-MM-TT>, verfügbar unter <Kanonische Katalog-URL oder permanentDataSetURI>.
-```
-
-Beispiel:
-
-> Datenanbieter: Tsinghua TianGong Team. TianGong LCA Platform, Datensatz: Coal-to-methanol production, Version 01.01.000, Kennung `8f3c2b10-0000-4000-8000-000000000001@01.01.000`, abgerufen am 2026-10-15, verfügbar unter `https://www.tiangong.earth/de/lca-database` (im Bericht durch die genaue Detail-URL oder permanente URI ersetzen).
-
-### Vorlage B: Datennachweis-Tabelle für EPD- und PCF-Anhänge
-
-Für prüffähige Berichtsanhänge empfiehlt sich eine strukturierte Übersicht aller zentralen Hintergrunddatensätze:
-
-| Datensatzname | Exakte Kennung (`UUID@version`) | Geografie & Bezugsjahr | Datenraum & Lizenztyp | Permanente URI / Katalog-URL | Abrufdatum |
-| --- | --- | --- | --- | --- | --- |
-| `<Datensatzname>` | `<uuid>@01.01.000` | `CN` / `2024` | Offene Daten / `Free of charge for all users and uses` | `https://lcdn.tiangong.earth/datasetdetail/process.xhtml?uuid=<uuid>&version=01.01.000` | `2026-10-15` |
-
-### Vorlage C: Modellberechnungen, LCIA-Ergebnisse und Release / Calculation Bundles
-
-Wenn Sie berechnete LCI- oder LCIA-Kennzahlen statt einzelner Rohinventare zitieren, dokumentieren Sie zusätzlich diese vier Punkte (Details siehe [LCIA-Berechnung und Ergebnisse](/de/docs/user-guide/lcia/)):
-
-```text
-Modell / Quellprozess: <Name> (<uuid>@<version>)
-LCIA-Methode: <Methodenname & Version, z. B. statisches 25-Methoden-EF-Paket von TianGong, nicht-regionalisiertes Standardprofil>
-Abdeckungs- und Grenzhinweis: <Prüfung, ob alle Elementarflüsse gemappt wurden; offene Flüsse benennen; explizite vs. implizite Verknüpfung angeben>
-Release-Nachweis (falls zutreffend): Release <release-id>, Calculation-Bundle-Manifest-Hash <sha256-...>, berechnet/abgerufen am <JJJJ-MM-TT>
-```
-
-> **Wichtige Abgrenzung**: Manifest-Hashes, SHA-256-Prüfsummen und Release-Rückleseprüfungen belegen **Byte-Integrität gegenüber den Quelldaten**. Sie bestätigen **keine** wissenschaftliche Eignung für Ihren konkreten Untersuchungsrahmen und ersetzen keine externe ISO-14040/14044- oder EPD-Verifizierung.
-
-### Vorlage D: LCDN-Exporte und Einträge aus Kommerziellen Daten
-
-- **Über LCDN bezogene ILCD-Datensätze**: Ergänzen Sie Vorlage A um den Bezugskanal „TianGong Life Cycle Data Network (LCDN, [https://lcdn.tiangong.earth/](https://lcdn.tiangong.earth/))“ sowie das Export- oder Synchronisationsdatum.
-- **Einträge aus Kommerziellen Daten**: Zitieren Sie reine Metadateneinträge ausschließlich als Katalog- bzw. Quellennachweis — stellen Sie sie **niemals** so dar, als wäre die vollständige Sachbilanz auf TianGong berechnet worden. Bei separat lizenzierter Vollversion zitieren Sie unmittelbar Version und Lizenz des kommerziellen Anbieters.
-
-Praktische Hinweise zum Anhängen von Belegen bei der Datenerfassung bieten die [FAQ Quellen und Zitierung](/de/docs/faq/sources-and-citation/) sowie der [Datenbanküberblick](/de/docs/database/overview/).
+| `state_code` | Maßgeblicher Laufzeit-Berechtigungscode (`0` Entwurf, `20` in Prüfung, `100` Offene Daten, `120` isolierte archivierte Ergebnisse, `200` kommerzielle Metadaten, `-1` kuratierte Beispiele) | CLI-Ausgaben, Prüfdiagnosen und Datenbankverträge |
+| `common:workflowAndPublicationStatus` | Bibliografischer TIDAS-/ILCD-Veröffentlichungsstatus im JSON (getrennt von Laufzeitberechtigungen) | Exportiertes TIDAS-/ILCD-JSON und XML |
+| `common:permanentDataSetURI` | Je Objekttyp erzeugte permanente Datensatz-URI im LCDN-Stil | Exportierte Datensätze und **Veröffentlichung und Eigentum**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/} |
+| `referenceToPrecedingDataSetVersion` | Abstammungsverweis auf die vorherige UUID und Version desselben Datensatzes | Exportiertes TIDAS-JSON und Versionsprüfungen |
+| `dataSetVersion` | Dreiteiliges Versionsfeld (`XX.XX.XXX`) | Exportiertes JSON/XML und **Datensatzversion**{/*ui:pages.process.view.administrativeInformation.dataSetVersion*/} |
+| `single-primary-v1` | Richtlinie für den Einzel-Hauptergebnis-Versionswechsel neuer Modelle und neuer Modellversionen | Modellerweiterungs-Metadaten und Modellierungsvertrag |

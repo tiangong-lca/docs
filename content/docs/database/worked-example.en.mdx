@@ -1,0 +1,169 @@
+---
+title: "Worked end-to-end example"
+description: "Walks through a synthetic, hand-verifiable worked example (not live catalog data) connecting unit process authoring, co-product allocation, explicit model linking, implicit regional supply mixes, elementary flow aggregation, and LCIA scoring."
+---
+
+> **Illustrative example notice**: Every flow amount, annual production volume, and emission number on this page is a **synthetic teaching example** crafted so you can verify every step by hand. These values **do not represent live corporate or industry inventories in the public catalog**. For real carbon footprint calculations, search the [TianGong LCA Public Data Catalog](https://www.tiangong.earth/en/lca-database) or follow primary data collection guidance in the [Methanol Production Case](/en/docs/data-collection/case-introduction/).
+
+This example tracks the functional unit of delivering **`1,000 kg` of refined methanol** in Shandong, China (`CN-SD`), tying together six rules from the preceding pages in one hand-verifiable calculation: multi-product allocation, explicit model linking, an internal supply loop, implicit regional supply mixing, exact elementary-flow matching, and single-primary result saving.
+
+## Scenario setup and input process inventories
+
+Suppose we author two unit processes in **My Data**{/*ui:menu.mydata*/} and leave residual electricity open to link automatically against **Open Data**{/*ui:menu.tgdata*/}:
+
+### Process 1: Methanol synthesis with co-produced steam (`CN-SD`, unit process)
+
+This unit outputs both primary product "Refined methanol" and co-product "Industrial steam". Under **Inputs and Outputs**{/*ui:pages.process.view.exchanges*/}, standard per-exchange target allocation assigns **`80%` to refined methanol and `20%` to industrial steam** (closing to `100%`) across feedstock, electricity, direct fossil carbon dioxide emissions, and trace specialty organic additive vapor (which has no characterization factor in the 25 built-in methods):
+
+| Exchange | Flow type | Direction | Raw amount (per reference run) | Target allocation (methanol / steam) | Quantitative reference |
+| --- | --- | --- | ---: | --- | --- |
+| Refined methanol | Product flow | Output | `100 kg` | — | **Yes (reference output)** |
+| Industrial steam | Product flow | Output | `50 kg` | — | No (non-reference co-product) |
+| Syngas (explicitly linked) | Product flow | Input | `150 kg` | `80% / 20%` | No |
+| Industrial electricity (unlinked, location `CN-SD`) | Product flow | Input | `125 kWh` | `80% / 20%` | No |
+| Carbon dioxide, fossil (emission to air) | Elementary flow | Output | `100 kg` | `80% / 20%` | No |
+| Specialty organic additive vapor (no built-in factor) | Elementary flow | Output | `0.02 kg` | `80% / 20%` | No |
+
+### Process 2: Syngas production (`CN-SD`, unit process with internal loop)
+
+The syngas plant outputs a reference `100 kg` of syngas while recycling `10 kg` of its own syngas internally for heating, emitting `45 kg` of direct fossil carbon dioxide, and taking no other unlinked technosphere inputs (for hand-calculation clarity):
+
+| Exchange | Flow type | Direction | Raw amount | Quantitative reference |
+| --- | --- | --- | ---: | --- |
+| Syngas | Product flow | Output | `100 kg` | **Yes (reference output)** |
+| Syngas (internal recycle) | Product flow | Input | `10 kg` | No |
+| Carbon dioxide, fossil (emission to air) | Elementary flow | Output | `45 kg` | No |
+
+### Background candidate processes (in Open Data for automatic electricity linking)
+
+Open Data contains three eligible processes whose quantitative reference output is the exact same version of "Industrial electricity (`1 kWh`)":
+
+| Background process | Location code | Annual production volume | Fossil CO₂ per `1 kWh` |
+| --- | --- | ---: | ---: |
+| Shandong thermal power A | `CN-SD` | `300,000` | `0.85 kg` |
+| Shandong wind power B | `CN-SD` | `200,000` | `0.05 kg` |
+| China average grid C | `CN` | `50,000,000` | `0.58 kg` |
+
+## Step 1: Compute the unit inventory allocated to refined methanol (co-product allocation)
+
+Applying the allocation formula `b_e × α_{e,p} / q_p` from [Platform modelling and calculation conventions](/en/docs/database/modeling/) with reference output `q = 100 kg` and allocation share `α = 0.8`:
+
+- Syngas per kg methanol: `150 × 0.8 / 100 = 1.20 kg/kg methanol`
+- Electricity per kg methanol: `125 × 0.8 / 100 = 1.00 kWh/kg methanol`
+- Direct fossil CO₂ per kg methanol: `100 × 0.8 / 100 = 0.80 kg/kg methanol`
+- Specialty organic additive vapor per kg methanol: `0.02 × 0.8 / 100 = 0.00016 kg/kg methanol`
+
+Scaling to the functional unit of **`1,000 kg` of refined methanol** (a `1,000×` scale on the allocated `1 kg` basis, corresponding to a `10×` multiplication factor on the raw `100 kg` reference process):
+
+- Net syngas demand = `1,200 kg`
+- Net industrial electricity demand = `1,000 kWh`
+- Process 1 direct fossil CO₂ = `800 kg`
+- Process 1 specialty organic additive vapor = `0.16 kg`
+
+## Step 2: Explicit linking and matrix solve with an internal loop
+
+On the life cycle model canvas, connect the output of Process 2 (syngas production) explicitly to the syngas input of Process 1. Because Process 2 recycles `0.1 kg` of syngas per `1 kg` produced (`a_{2,2} = 0.1`), delivering a net `1,200 kg` to Process 1 requires solving `(1 − 0.1) x_2 = 1,200`:
+
+```text
+x_2 = 1,200 / 0.9 = 1,333.33 kg gross syngas output (133.33 kg internal loop + 1,200 kg net delivery)
+Process 2 multiplication factor relative to its 100 kg reference = 1,333.33 / 100 = 13.3333
+```
+
+Process 2's direct fossil carbon dioxide emission is therefore:
+
+```text
+Process 2 fossil CO₂ = 13.3333 × 45 kg = 600.00 kg
+```
+
+When you click **Save**{/*ui:pages.button.save*/} on the model canvas, the platform applies the **single-primary result policy** and materializes one primary result process referenced to `1,000 kg` of refined methanol. Because syngas is cancelled internally while `1,000 kWh` of industrial electricity remains unlinked at the boundary, the saved primary result process is typed as a **Partly terminated system**.
+
+## Step 3: Implicit regional supply mix for open electricity input
+
+When the backend subsequently builds a solve snapshot for that primary result process (or a full-database calculation bundle), it resolves the remaining unlinked `1,000 kWh` of industrial electricity under the default rule in [Supply linking and market mechanisms](/en/docs/database/supply-markets/):
+
+1. **Supply-region anchor**: Reads exchange location `CN-SD`.
+2. **Five-tier geography ladder (winner-takes-all)**: Tier 1 (same sub-national region `CN-SD`) matches Shandong thermal power A and Shandong wind power B. The solver locks onto Tier 1 and ignores Tier 2 China average grid C (even though C's annual volume is two orders of magnitude larger).
+3. **Intra-tier annual volume weighting**:
+   - `w_A = 300,000 / (300,000 + 200,000) = 60%` → draws `600 kWh` from Shandong thermal power A
+   - `w_B = 200,000 / (300,000 + 200,000) = 40%` → draws `400 kWh` from Shandong wind power B
+4. **Background electricity emissions**:
+   - Shandong thermal power A: `600 × 0.85 = 510.00 kg` fossil CO₂
+   - Shandong wind power B: `400 × 0.05 = 20.00 kg` fossil CO₂
+   - Electricity mix subtotal: `530.00 kg` fossil CO₂ (effective weighted factor `0.53 kg CO2/kWh`)
+
+> If a real facility has a dedicated `100%` direct wind-power contract, do not leave electricity unlinked for implicit regional supply mixing. Link Shandong wind power B explicitly to Process 1 on the model canvas instead; electricity emissions then drop to `1,000 × 0.05 = 50.00 kg` instead of the `530.00 kg` regional mix.
+
+## Step 4: Aggregating the elementary inventory and checking LCIA indicators
+
+Summing foreground (Process 1 + Process 2) and background (implicit electricity mix) gives the full life cycle elementary inventory `g = B x`:
+
+| Elementary flow | Direction | Process 1 (allocated) | Process 2 (with loop) | Implicit electricity mix | Total life cycle `g` |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Carbon dioxide, fossil (emission to air) | Output | `800.00 kg` | `600.00 kg` | `530.00 kg` | **`1,930.00 kg`** |
+| Specialty organic additive vapor | Output | `0.16 kg` | `0.00 kg` | `0.00 kg` | **`0.16 kg`** |
+
+Computing `h = C g` with the 25-method static LCIA bundle (version `1.2.4`):
+
+- **Climate change (total)** and **Climate change – fossil**: Exact five-tuple matching assigns `1.0 kg CO2 eq/kg` to fossil carbon dioxide (emission to air, output), producing **`1,930.00 kg CO2 eq`** (`1.93 kg CO2 eq` per kg refined methanol).
+- **Climate change – biogenic** and **Climate change – land use and land use change**: Both sub-indicators equal `0` because this example emits no biogenic or LULUC carbon flows.
+- **Coverage-gap recording**: The `0.16 kg` of specialty organic additive vapor has no characterization factor in the 25 built-in methods. The platform **never silently treats it as `0` impact**; instead, it records the `(method UUID, method version, flow UUID, flow version, direction)` entry in the uncharacterized-flow gap log inside calculation evidence. Under the current UI policy, the web process result view does not display an inline incomplete-coverage banner, so auditors inspect the exported calculation evidence JSON to judge whether the gap is acceptable for the study boundary.
+
+## Step 5: Three illustrative scenario comparisons derived from the same formulas
+
+Applying the exact same equations lets us hand-verify three high-frequency boundary scenarios (all synthetic teaching derivations, not live catalog data):
+
+### Scenario A: Explicit direct wind power vs. implicit regional grid mix
+
+If the methanol plant holds a verified `100%` direct supply contract with Shandong wind power B and connects Process B explicitly to Process 1 on the model canvas, all `1,000 kWh` bypasses implicit regional mixing and electricity emissions drop from `530.00 kg` to `1,000 × 0.05 = 50.00 kg` fossil CO₂:
+
+| Electricity supply configuration | Process 1 direct | Process 2 (with loop) | Electricity background | Total (`1,000 kg` methanol) | Per kg methanol |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Implicit regional mix (60% thermal / 40% wind)** | `800.00 kg` | `600.00 kg` | `530.00 kg` | **`1,930.00 kg CO2 eq`** | `1.93 kg CO2 eq/kg` |
+| **Explicit link to 100% Shandong wind B** | `800.00 kg` | `600.00 kg` | `50.00 kg` | **`1,450.00 kg CO2 eq`** | `1.45 kg CO2 eq/kg` |
+
+### Scenario B: Missing annual volume triggering `1.0` fallback skew
+
+Returning to Step 3's `CN-SD` tier, suppose Shandong wind power B omitted its annual production volume (receiving fallback weight `1.0`) while Shandong thermal power A still reports `300,000`:
+
+```text
+Denominator = 300,000 + 1.0 = 300,001
+w_A = 300,000 / 300,001 ≈ 99.9997%  →  draws 999.997 kWh Shandong thermal A
+w_B = 1.0 / 300,001     ≈  0.0003%  →  draws   0.003 kWh Shandong wind B
+Background electricity emissions ≈ 999.997 × 0.85 + 0.003 × 0.05 ≈ 850.00 kg fossil CO₂
+```
+
+Total climate impact jumps from `1,930.00 kg` to **`2,250.00 kg CO2 eq`** (`+16.6%`) while backend diagnostics increment the fallback counter by `1`. This illustrates why mixing missing-volume records with large numerical volumes inside one tier must never be mistaken for real market shares.
+
+### Scenario C: Signed balance for an auxiliary waste-treatment exchange
+
+Suppose Process 1 also generates `20 kg` of spent catalyst output per raw `100 kg` methanol run (allocated `80% / 20%` to methanol and steam). Scaled to `1,000 kg` methanol, the residual waste output attributed to methanol is `20 × 0.8 / 100 × 1,000 = +160 kg` (output direction `+1`, residual `c_r = +160`).
+
+Given an Open Data spent-catalyst treatment process whose quantitative reference is receiving `1 kg` of the exact same waste flow as an input (direction `−1`, normalized `c_i = −1`) emitting `0.25 kg` fossil CO₂ per kg treated:
+
+```text
+Required treatment activity a = −(+160) / (−1) × 1 = 160 kg treatment service
+Net waste balance             = +160 + (−1) × 160 = 0 (closed)
+Added treatment emissions     = 160 × 0.25 = 40.00 kg fossil CO₂
+```
+
+If that treatment process instead stored its quantitative reference as a negative waste output `−1 kg`, its raw coefficient `(+1) × (−1) = −1` still normalizes to `c_i = −1`, producing the exact same result.
+
+## Step 6: Verification and reporting checklist
+
+When delivering these results to a reviewer or client, disclose five facts together:
+
+1. **Exact functional unit and system boundary**: `1,000 kg` refined methanol (cradle-to-gate), stating that Process 1 used `80% / 20%` target allocation against co-produced steam.
+2. **Explicit vs. implicit supply sources**: State that syngas was explicitly linked (including a `10%` internal recycle solve) while electricity was resolved via the `CN-SD` sub-national implicit supply mix (`60%` thermal / `40%` wind) without additional implicit grid losses.
+3. **LCIA method bundle and non-regionalized profile**: Declare TianGong static method bundle `1.2.4` (25 EF 3.1-aligned methods, non-regionalized default profile).
+4. **Uncharacterized flows and deterministic scope**: Disclose the `0.16 kg` uncharacterized specialty organic additive vapor and note that the score is a deterministic point estimate (without database-wide Monte Carlo propagation).
+5. **Versions and citations**: List `<UUID>@<version>` for every referenced process using the templates in [Licensing and citation](/en/docs/database/licensing-citation/).
+
+## Technical reference
+
+| Identifier | Plain meaning | Where a user can encounter it |
+| --- | --- | --- |
+| `single-primary-v1` | Policy identifier for generating one primary result process when saving a model | Model metadata and platform modelling contract |
+| `Partly terminated system` | Boundary type assigned to the Process 1 + Process 2 result because electricity remains unlinked | Exported model result JSON metadata |
+| `split_by_process_volume` | Default backend strategy applying the five-tier geography ladder and annual volume weighting to open electricity in Step 3 | Worker snapshot configuration and decision diagnostics |
+| `lcia.static_cache_bundle.v1` | Identifier of the 25-method static LCIA bundle (`1.2.4`) applied in Step 4 | Calculation evidence JSON and platform manifest |
+| `lcia-uncharacterized-jsonl:v2` | Backend gap-evidence format logging the uncharacterized specialty organic additive vapor in Step 4 | Audit files exported from Data Processing |

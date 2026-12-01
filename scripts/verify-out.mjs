@@ -277,7 +277,7 @@ for (const lang of ['zh', 'en', 'de', 'fr']) {
   for (const base of directoryBases) {
     const metaFile = lang === 'zh' ? 'meta.json' : `meta.${lang}.json`;
     const meta = load(`content/docs/${base}/${metaFile}`);
-    const targets = meta.pages.filter((page) => page !== 'index');
+    const targets = meta.pages.filter((page) => page !== 'index' && !/^---.*---$/u.test(page));
     const html = read(`${lang}/docs/${base}/index.html`);
     if (!html.includes(`data-category-directory="${base}"`)) {
       errors.push(`${lang}/${base} omits its automatic category-directory marker`);

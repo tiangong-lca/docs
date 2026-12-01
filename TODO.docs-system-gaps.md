@@ -18,8 +18,8 @@ checkPaths:
   - components/**
   - lib/**
 lastReviewedAt: 2026-12-01
-lastReviewedCommit: 8d49a072d0944ca8f81f1ecee14fcaaae16c4d57
-lastReviewedNote: "Docs #239 / original PR #233: reviewed pnpm/setup v3.1.2 executable fa36a5e and the exact action expectation correction. Node/pnpm/TypeScript pins, complete action enumeration, cache inputs, frozen graph, locale/static/search/SEO checks and publication boundaries remain unchanged. Newer upstream v3.2.0 is outside this original-proposal repair; hosted and deployment qualification remain separate."
+lastReviewedCommit: f7381c747285bf454d2fb1e30fdbf653d78a35cc
+lastReviewedNote: "Docs #264 (Phase 4): expanded Database & Methodology to 21 logical pages across 4 locales (84 MDX + 4 Fumadocs separators), adjudicated and applied all 259 Round-2 DeepSeek review findings, synced 261 platform UI label keys (3,052 verified bindings), emptied scripts/editorial-baseline.json to {} across all 348 MDX files, achieved 348/348 authored page descriptions, updated editorial-style.md/terminology.json/verify-out.mjs/TODO.docs-system-gaps.md. Existing locale, routing, build, and publication contracts remain unchanged."
 related:
   - AGENTS.md
   - README.md
@@ -45,7 +45,16 @@ GitHub issues and pull requests own tracked delivery. This file is for newly dis
 
 ## Active backlog
 
-No active repository-local documentation drift is known after Issue #182. The tool guides explicitly disclose standalone Skill portability, moving-source fingerprints, native output-path requirements, and validation limits; documented upstream constraints are not promises of capabilities the products do not provide.
+Audited during Issue #264 (`Database & Methodology` Round-2 adjudication, verified against `platform@d0473dec5`). The three prior documentation/product drifts from initial Issue #264 audit (Worker provider-linking diagnostics & retired same-`model_id` priority, removed submission-time numerical stability gate vs. manual Review Admin quality diagnostic, and LCIA incomplete-coverage UI display boundary) are now aligned across `database/*` (`#264`), `faq/system-models*` (`#267`), and `user-guide/*` (`#269`).
+
+Remaining upstream `platform` `zh-CN` i18n label issues preventing `{/*ui:...*/}` binding on two specific strings:
+
+1. **`zh-CN` elementary-flow dataset type label (`platform/src/locales/zh-CN/pages_flow.ts`)**:
+   - Key `pages.flow.view.modellingAndValidation.typeOfDataSet.elementaryFlow` currently ships as `'基础流'`, whereas controlled terminology (`docs/agents/terminology.json`) standardizes on `'基本流'` and forbids `'基础流'`.
+   - Affected docs: `content/docs/database/naming-classification.{mdx,en,de,fr}.mdx` (currently uses controlled prose `'基本流'` without `{/*ui:...*/}` binding until `platform` aligns `zh-CN`).
+2. **`zh-CN` independent internal review label trailing whitespace (`platform/src/locales/zh-CN/pages_process.ts`)**:
+   - Key `pages.process.view.modellingAndValidation.validation.review.type.independentInternalReview` currently ships with a trailing space (`'独立内部审查 '`), which violates Markdown emphasis formatting (`MD037`) when bound in bold.
+   - Affected docs: `content/docs/database/data-quality.{mdx,en,de,fr}.mdx` (lists all six TIDAS review types in plain prose until `platform` trims the trailing whitespace).
 
 ## Current maintenance baseline
 

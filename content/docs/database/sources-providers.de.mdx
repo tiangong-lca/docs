@@ -1,0 +1,86 @@
+---
+title: "Datenquellen & Datenanbieter"
+description: "Erläutert die fünf Quellenkategorien von Datensätzen in TianGong LCA, Herkunftsanforderungen über vier Aufnahmewege, strikte Grenzen zwischen Offenen Daten und kommerziellen Anbietern, eine dreistufige Herkunfts-Prüfliste sowie den Unterschied zwischen Nachvollziehbarkeit und Zertifizierung."
+---
+
+Ob sich ein Ökobilanzdatensatz für wissenschaftliche Publikationen, betriebliche CO₂-Bilanzierung oder Lieferkettenberichte eignet, hängt ebenso sehr von Herkunft, Aufnahmeweg, erstellender Organisation, Prüfunabhängigkeit und Weitergaberechten ab wie von den Zahlenwerten selbst. Diese Seite erläutert das Datenquellen-Ökosystem von TianGong LCA, die Herkunftsregeln bei der Aufnahme, die Grenzen der Datenanbieter sowie die Prüfung der Nachvollziehbarkeitskette eines Datensatzes.
+
+## Fünf Quellenkategorien in der Datenbank
+
+TianGong LCA ist keine geschlossene statische Datenbank eines einzelnen kommerziellen Anbieters, sondern eine offene Plattform auf Basis der TIDAS-Spezifikation, die mehrere geregelte Quellen zusammenführt:
+
+| Quellenkategorie | Typischer Entstehungsweg | Arbeitsbereich und Sichtbarkeit | Prüf- und Nutzungshinweise |
+| --- | --- | --- | --- |
+| **Offene Beiträge von Institutionen und Forschungsteams** | Universitäten, Forschungsinstitute und Branchengruppen, die Literatur, Primärmessungen oder öffentliche Statistiken über **Meine Daten**{/*ui:menu.mydata*/}, CLI oder TIDAS-ZIP zusammenstellen und die Plattformprüfung durchlaufen | **Open-Data-Katalog**{/*ui:menu.tgdata*/} und öffentliches Portal | Jeder Datensatz verknüpft konkrete Quellenangaben und Kontakte; zitieren Sie sowohl die exakte Datensatzversion als auch die Primärliteratur |
+| **Geregelte KI-gestützte Datenproduktion (Data Foundry)** | Literaturextraktion, Erstellung von Einheitsprozessen, Validierungsreparatur und Freigabevorbereitung auf Basis von PCRs und Methodikregeln unter menschlicher Prüfung und Nachweispflicht | Gelangt erst nach menschlicher Prüfung in den Bereich **Open-Data-Katalog**{/*ui:menu.tgdata*/} | Prüfen Sie verknüpfte Quellenangaben, Prüfprotokolle und Datenqualitätsbewertungen; automatisierte Entwurfserstellung ersetzt niemals die wissenschaftliche Prüfung |
+| **Standardisierte Basis-Referenzwörterbücher** | Internationale und EU-Referenzpakete (EF 3.1 / ILCD-Klassifikationen und Elementarflüsse, UNSD CPC 3.0, ISIC Rev. 5, ILCD-Standortcodes, 25 statische LCIA-Methoden) | Plattform-eigene Kataloge und **Open-Data-Katalog**{/*ui:menu.tgdata*/} | Gemeinsam über alle Prozesse und Flüsse genutzt, gepflegt von Systemadministratoren und der Release-Steuerungsebene; reguläre Nutzende verwenden sie wieder statt sie neu anzulegen |
+| **Metadatenanbieter kommerzieller Datenbanken** | Öffentliche Katalogzusammenfassungen und Lizenzierungskontakte von kommerziellen LCA-Drittanbietern (wie HiQLCD) | **Kommerzielle Daten**{/*ui:menu.codata*/} | Die Plattform zeigt ausschließlich Metadaten und Anbieterkontakte an und hostet keine vollständigen kommerziellen Sachbilanzen; vollständige Daten und Lizenzen erhalten Sie direkt bei den Anbietern |
+| **Private Vordergrunddaten von Nutzenden und Teams** | Standortspezifische Messungen und interne Unternehmensaufzeichnungen von Betrieben, Beratungen oder Forschungsgruppen | **Meine Daten**{/*ui:menu.mydata*/} und **Teamdaten**{/*ui:menu.tedata*/} | Nur für Eigentümer oder Teammitglieder sichtbar; gelangt niemals in den öffentlichen Katalog oder in Berechnungen anderer Nutzender ohne formelle Einreichung und Freigabe |
+
+## Vier Aufnahmewege und Herkunftsanforderungen
+
+Ob manuell erstellt, im Stapel importiert oder KI-gestützt entworfen — jeder Datensatz, der für die Offenen Daten bestimmt ist, durchläuft identische Strukturprüfungen und mehrstufige Prüfschritte; kein Aufnahmeweg umgeht die Herkunftsanforderungen:
+
+| Aufnahmeweg | Typischer Anwendungsfall | Metadaten- und Herkunftspflichten | Prüf- und Veröffentlichungsablauf |
+| --- | --- | --- | --- |
+| **Erstellung in der Weboberfläche** (**Meine Daten**{/*ui:menu.mydata*/}) | Primäre Anlagenprozesse, Lehrbeispiele, einzelne Revisionen | Flüsse, Einheitengruppen, **Quelldatensätze**{/*ui:menu.tgdata.sources*/} und **Kontakte**{/*ui:menu.tgdata.contacts*/} direkt aus Plattformwörterbüchern wählen; Repräsentativität und Lizenzbedingungen angeben | **Daten prüfen**{/*ui:pages.button.check*/} ausführen, als Entwurf speichern, mit dem Team teilen oder über die **Prüfverwaltung**{/*ui:menu.review*/} zur Prüfung einreichen |
+| **TIDAS-ZIP- / eILCD-Stapelimport** (Weboberfläche oder OpenAPI) | Migration vollständiger Datensatzpakete aus openLCA, Partnerteams oder ILCD-Archiven | Pakete müssen referenzierte Fluss-, Quell- und Kontaktabhängigkeiten mitführen; ursprüngliche permanente URIs, Versionen und Konformitätserklärungen erhalten | Landet im privaten Arbeitsbereich der hochladenden Person; Flusszuordnung und Allokation vor dem Einreichen zur Prüfung verifizieren |
+| **CLI-Stapeloperationen** | Automatisierte Abfragen, Massenaktualisierungen und skriptgestützte Daten-Governance durch Entwicklerteams | Authentifizierte Sitzungen lesen und schreiben nach exakter UUID und Version unter Wahrung strukturierter Referenzen und Versionsabstammung | Erzwingt dieselben serverseitigen Berechtigungen und denselben Prüf-Zustandsautomaten wie die Weboberfläche |
+| **KI-gestützte Datenproduktion (Data Foundry)** | Großflächige Zusammenstellung branchenspezifischer Einheitsprozesse aus PCRs und veröffentlichter Literatur | Jeder quantitative Eintrag muss Seiten-/Tabellenherkunft der Quelle, Einheiten-Umrechnungshinweise und von menschlichen Autorinnen und Autoren geprüfte Lückenprotokolle bewahren | Ergebnisse landen in privaten oder Team-Arbeitsbereichen und erfordern vor der Aufnahme in den Bereich **Open-Data-Katalog**{/*ui:menu.tgdata*/} weiterhin eine unabhängige menschliche Prüfung |
+
+## Zuständigkeiten zwischen Plattform, Datenanbietern und Verteilkanälen
+
+Beim Prüfen oder Herunterladen eines öffentlichen Datensatzes sollten vier getrennte Rollen auseinandergehalten werden:
+
+1. **Autorinnen und Autoren der Primärliteratur oder Messdaten**: Forschende, Betriebe oder Statistikämter, die die zugrunde liegenden Prozessmessungen und Statistiken erhoben haben, dokumentiert über verknüpfte Einträge im Bereich **Quelldatensätze**{/*ui:menu.tgdata.sources*/}.
+2. **Erstellende und Pflegeverantwortliche des Datensatzes**: Personen oder Teams, die die Primärmaterialien in einen TIDAS/ILCD-Prozess oder ein Modell überführt haben, dokumentiert unter **Administrative Informationen**{/*ui:pages.process.view.administrativeInformation*/} und über verknüpfte Einträge im Bereich **Kontakte**{/*ui:menu.tgdata.contacts*/}.
+3. **Urheberrechts- und Lizenzinhaber**: Rechteinhaber, die festlegen, welche Lizenz und welche Zugriffsbeschränkungen die Nachnutzung regeln. Das Hosting auf TianGong überträgt das Urheberrecht der Beitragenden nicht; verbindliche Lizenzbedingungen sind in den Metadaten jedes Datensatzes selbst verankert (siehe [Lizenzen & Zitierung](/de/docs/database/licensing-citation/)).
+4. **Hosting- und Verteilknoten**:
+   - Die **TianGong-LCA-Plattform** übernimmt Online-Modellierung, Prüfung, Berechnung und Paketaustausch;
+   - das **[öffentliche TianGong-Portal](https://www.tiangong.earth/de/lca-database)** bietet anonyme Katalogsuche, Sichtbarkeitskennzeichen und zusammenfassende Hinweise;
+   - der **[TianGong-LCDN-Knoten](https://lcdn.tiangong.earth/)** verteilt öffentliche Daten über das ILCD-Netzwerkprotokoll für externe Werkzeuge.
+
+## Strikte Grenzen für Datensätze kommerzieller Anbieter
+
+Um dem Missverständnis vorzubeugen, dass die Auffindbarkeit eines kommerziellen Eintrags dessen Berechenbarkeit innerhalb von TianGong bedeutet, setzt die Plattform eine klare architektonische Trennung durch:
+
+- **Ausschließlich Metadaten auf Verzeichnisebene**: **Kommerzielle Daten**{/*ui:menu.codata*/} zeigt Umfangsbeschreibungen von Drittanbieter-Datenbanken, Datensatz-Metadaten und Anbieterkontakte an, ohne vollständige matrixlösbare Austauschsachbilanzen zu hosten.
+- **Ausschluss von der automatischen Hintergrundverknüpfung**: Öffentliche Solver-Snapshots lesen ausschließlich Offene Daten; sie fragen niemals kommerzielle Metadatenzeilen ab und weichen niemals stillschweigend auf kommerzielle Platzhalter aus, wenn ein Anbieter in den Offenen Daten fehlt.
+- **Lizenzierung und Auslieferung bleiben Aufgabe der Anbieter**: Vollständige kommerzielle Sachbilanzen, technischer Support und unternehmensweite Weitergaberechte müssen direkt mit dem jeweiligen Anbieter über die veröffentlichten Kontaktdaten vereinbart werden (siehe [Zugriff auf kommerzielle Datenbanken](/de/docs/faq/commercial-database/)).
+- **Gesonderte Freigabeschranke für private Referenzwörterbücher Dritter**: Wenn ein Team in privaten Arbeitsbereichen eigene Flusseigenschaften oder Einheitengruppen pflegt, die aus einer externen Bibliothek (etwa dem Schweizer BAFU) abgeleitet sind, bleiben diese Wörterbücher von öffentlichen Katalogen isoliert. Jede spätere öffentliche Freigabe erfordert eine ausdrückliche Veröffentlichungsprüfung mit exakten Kennungen, Versionen, Methodenmanifest-Prüfwert, Umrechnungsentscheidungen und Auswirkungen auf die Abdeckung der Wirkungsmethoden — das bloße Vorhandensein eines Charakterisierungsfaktors qualifiziert ein privates Wörterbuch niemals für eine öffentliche Freigabe.
+
+## Dreistufige Herkunfts-Prüfliste für einen einzelnen Datensatz
+
+Bevor Sie einen Prozess aus den Offenen Daten als Hintergrund-Sachbilanz verwenden, prüfen Sie seine Nachvollziehbarkeit über drei Detail-Registerkarten (eine vollständige feldweise Anleitung bietet [Einen Datensatz lesen](/de/docs/database/reading-a-dataset/)):
+
+1. **Stufe 1 — Primärliteratur und Quellenverweise**: Prüfen Sie unter **Modellierung und Validierung**{/*ui:pages.process.view.modellingAndValidation*/} → **Datenquellen, Datenaufbereitung und Repräsentativität**{/*ui:pages.process.view.modellingAndValidation.dataSourcesTreatmentAndRepresentativeness*/}, ob verknüpfte **Quelldatensätze**{/*ui:menu.tgdata.sources*/} Titel, Erscheinungsjahr, DOI/URL oder Anhänge enthalten und ob Hinweise zu Datenerhebung und -aufbereitung explizit formuliert sind. Behandeln Sie Datensätze ohne Quellenangabe in formellen Studien mit Vorsicht.
+2. **Stufe 2 — Prüfinstanz und Qualitätserklärungen**: Kontrollieren Sie unter **Validierung**{/*ui:pages.process.validation*/} die Prüfungsart (unabhängige externe Prüfung, interne Prüfung oder Prüfungsgremium), die **Kontakte**{/*ui:menu.tgdata.contacts*/} der Prüfenden, die Prüfmethode und die sieben Datenqualitätsindikatoren; prüfen Sie unter **Konformitätserklärungen**{/*ui:pages.process.complianceDeclarations*/}, welches Methodiksystem deklariert ist und ob Sachbilanzwerte — nicht nur die Schemasyntax — geprüft wurden.
+3. **Stufe 3 — Erstellungsverantwortung, Eigentum und Veröffentlichungsmetadaten**: Prüfen Sie unter **Administrative Informationen**{/*ui:pages.process.view.administrativeInformation*/} die Angaben zu Datensatzerstellung, **Dateneingabe durch**{/*ui:pages.process.view.administrativeInformation.dataEntryBy*/}, **Veröffentlichung und Eigentum**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/}, **Lizenzart**{/*ui:pages.process.view.administrativeInformation.licenseType*/}, **Zugriffs- und Nutzungsbeschränkungen**{/*ui:pages.process.view.administrativeInformation.accessRestrictions*/} und **Permanente Datensatz-URI**{/*ui:pages.process.view.administrativeInformation.permanentDataSetURI*/}, um den öffentlichen Freigabestatus und Vorgängerverweise zu bestätigen.
+
+### Zentrale Prüffelder verknüpfter Quell- und Kontaktdatensätze
+
+Beim Öffnen verknüpfter Einträge unter **Quelldatensätze**{/*ui:menu.tgdata.sources*/} oder **Kontakte**{/*ui:menu.tgdata.contacts*/} entscheiden folgende Felder darüber, ob die Herkunftsspur tatsächlich prüfbar ist:
+
+| Verknüpftes Objekt | Zentrale Prüffelder | Prüfschwerpunkt und typische Lücken |
+| --- | --- | --- |
+| **Quelle** | **Kurzbezeichnung des Quelldatensatzes**{/*ui:pages.source.view.sourceInformation.shortName*/}, **Publikationsart**{/*ui:pages.source.view.sourceInformation.publicationType*/}, **Quellenangabe**{/*ui:pages.source.view.sourceInformation.sourceCitation*/}, **Link zur digitalen Datei**{/*ui:pages.source.view.sourceInformation.referenceToDigitalFile*/} | Unterstützt zehn kontrollierte Publikationsarten – den Standardwert „Nicht definiert“ sowie neun benannte Werte (Zeitschriftenartikel, Beitrag in einem Sammelband, Monografie, direkte Messung, mündliche Mitteilung, persönliche schriftliche Mitteilung, Fragebogen, Software oder Datenbank, sonstige unveröffentlichte und graue Literatur); eine Kurzbezeichnung ohne vollständige Quellenangabe, Jahreszahl oder zugängliche Datei schwächt die Prüfbarkeit |
+| **Kontakt** | **Name des Kontakts**{/*ui:pages.contact.name*/}, **E-Mail-Adresse**{/*ui:pages.contact.email*/}, **Klassifikation**{/*ui:pages.contact.classification*/}, **Kontaktadresse**{/*ui:pages.contact.contactAddress*/}, **Webadresse**{/*ui:pages.contact.WWWAddress*/} | Erstellende, Prüfende und Datensatzeigentümer sind über exakte Kontaktversionen gebunden; Prüfende müssen einen gültigen Profil-Kontaktdatensatz veröffentlichen, bevor die Plattform die Bearbeitung von Prüfaufträgen zulässt |
+
+## Herkunftstransparenz im Unterschied zu wissenschaftlicher Zertifizierung
+
+Im Governance-Modell von TianGong sind **Nachvollziehbarkeit der Quellen**, **Schemavalidierung**, **Plattform-Prüffreigabe** und **ISO-/EPD-Zertifizierung durch Dritte** vier voneinander unabhängige Tatsachen:
+
+- Eine bestandene TIDAS-JSON-Schema-Prüfung bestätigt strukturelle Gültigkeit, keine maßgebliche Literaturherkunft;
+- vollständige Quell- und Kontaktdatensätze schaffen eine prüfbare Nachweisspur, garantieren jedoch keine Freiheit von primären Stichprobenverzerrungen;
+- die Aufnahme in den Bereich **Open-Data-Katalog**{/*ui:menu.tgdata*/} bestätigt die mehrstufige Plattformprüfung und grundlegende Nachvollziehbarkeitskontrollen, doch Nutzende müssen die Eignung für Ziel, Geografie, Bezugsjahr und Technologie ihrer eigenen Studie weiterhin selbst bewerten;
+- öffentliche vergleichende Aussagen und Konformitätsberichte zum Product Environmental Footprint erfordern weiterhin eine unabhängige kritische Prüfung durch Dritte nach ISO 14040/14044 oder der maßgeblichen PCR.
+
+## Technische Referenz
+
+| Bezeichner | Verständliche Bedeutung | Wo Nutzende ihm begegnen können |
+| --- | --- | --- |
+| `state_code` | Laufzeit-Partitionscode (`100` Offene Daten, `200` kommerzielle Metadaten, `0` persönlicher Entwurf) | CLI-Ausgaben und Backend-API-Verträge |
+| `common:permanentDataSetURI` | Je Objekttyp erzeugte permanente Datensatz-URI im LCDN-Stil | Exportierte TIDAS/ILCD-JSON- und XML-Dateien |
+| `referenceToDataSource` | Strukturierte Verknüpfung über UUID und Version von einem Prozess oder Fluss zu einem eigenständigen Quelldatensatz | TIDAS-JSON-Quelltext und Validierungsberichte |
+| `common:referenceToOwnershipOfDataSet` | Verknüpfung in den administrativen Metadaten zur Kennzeichnung des Urheberrechts- bzw. Eigentümer-Kontakts eines Datensatzes | TIDAS-JSON-Quelltext und Portal-Metadaten-API |
+| `common:referenceToPersonOrEntityGeneratingTheDataSet` | Strukturierte Kontaktverknüpfung zur Kennzeichnung der Person oder Organisation, die den Datensatz zusammengestellt hat | Exportierter TIDAS/ILCD-JSON-Quelltext |

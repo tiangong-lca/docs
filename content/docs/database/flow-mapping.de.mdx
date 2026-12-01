@@ -1,0 +1,100 @@
+---
+title: "Elementarfluss- & Faktorzuordnung"
+description: "Erläutert die exakte Fünf-Tupel-Zuordnung von Elementarflüssen in TianGong LCA, die Isolierung achsenfremder Faktoren, 56 Umweltkompartimente, die Konvergenz regionalisierter Doppelfaktoren, Nachweisgrenzen im Frontend und Backend, die Freigabe privater Drittanbieter-Wörterbücher sowie typische Zuordnungsverluste."
+---
+
+In der Ökobilanzpraxis entstehen die trügerischsten Ergebnisabweichungen selten durch Matrixalgebra – sie entstehen dadurch, dass **Elementarflüsse keinen LCIA-Charakterisierungsfaktor treffen**, etwa wegen eines falschen Umweltkompartiments, einer abweichenden Flussversion oder vermischten fossilen und biogenen Kohlenstoffs nach einer Formatkonvertierung. Diese Seite dokumentiert die exakten Zuordnungsregeln von TianGong LCA, die Isolierung achsenfremder Faktoren, die Kompartimenthierarchie, Sicherheitsgrenzen für Lückennachweise, Anforderungen an die Freigabe privater Wörterbücher sowie Prüfpunkte für datenbankübergreifende Migrationen.
+
+## Warum die Elementarflusszuordnung über die LCIA-Genauigkeit entscheidet
+
+Nachdem die Matrixlösung die Elementarfluss-Sachbilanz `g = B x` geliefert hat, berechnet die Wirkungsabschätzung `h = C g`. Nur Elementarflüsse, die exakt auf einen Charakterisierungsfaktor treffen, tragen numerisch zu den 25 integrierten LCIA-Methoden bei. Nicht zugeordnete Flüsse werden niemals stillschweigend als null bewertet (sie werden in den Abdeckungsnachweisen protokolliert), tragen aber zwangsläufig nichts zu den Kategoriesummen bei – eine Fehlzuordnung bei einem zentralen fossilen Kohlendioxid- oder Methanfluss kann den ausgewiesenen Klimafußabdruck daher erheblich unterschätzen.
+
+## Exakte Fünf-Tupel-Zuordnung und Isolierung achsenfremder Faktoren
+
+Frontend und Backend verwenden für alle 25 integrierten LCIA-Methoden denselben **exakten Fünf-Tupel-Schlüssel**:
+
+1. **Kanonische Methoden-UUID**: Bezeichnet eine der 25 integrierten Methoden (einschließlich verifizierter Alias-Normalisierung).
+2. **Methodenversion**: Beispielsweise `01.00.000` für Klimawandel oder `03.00.014` für Wassernutzung.
+3. **Elementarfluss-UUID**: Identifiziert eindeutig Stoff, Kohlenstoffherkunft (fossil, biogen, Landnutzung und Landnutzungsänderung) und chemische Speziation.
+4. **Exakte Elementarflussversion**: Muss mit der im Faktorpaket indexierten Version übereinstimmen; andere Versionen derselben UUID fallen niemals automatisch aufeinander zurück.
+5. **Austauschrichtung**{/*ui:pages.process.view.exchange.exchangeDirection*/} (**Input-Austausch**{/*ui:pages.process.exchange.input*/} / **Output-Austausch**{/*ui:pages.process.exchange.output*/}): Natürliche Ressourcenentnahmen (Kohle, Süßwasserentnahme, Landinanspruchnahme) entsprechen **Input-Austausch**{/*ui:pages.process.exchange.input*/}; Emissionen in die Umwelt (Treibhausgase, Nährstoffe, Schwermetalle) entsprechen **Output-Austausch**{/*ui:pages.process.exchange.output*/}.
+
+Zusätzlich erzwingt der Hintergrund-Solver zwei architektonische Isolationsregeln:
+
+- **Achsenfremde Faktoren gelangen nicht in Matrix `C` oder Bereitschaftszählungen**: Der Snapshot-Generator bildet die Biosphärenachse ausschließlich aus den Elementarflussversionen, die von der endgültigen Prozess-Abhängigkeitsmenge tatsächlich referenziert werden. Jeder Faktor außerhalb dieser Biosphärenachse oder mit abweichender Richtung („achsenfremder Faktor“) gelangt niemals in die Charakterisierungsmatrix `C`, löst keine Quellenblocker aus und geht nicht in Anbieterkennzahlen ein; gültige Faktorziele müssen auf Elementarflüsse verweisen.
+- **Charakterisierungsfaktoren beeinflussen niemals die Anbieterwahl**: LCIA-Faktoren wirken ausschließlich in der Wirkungsabschätzung und haben keinerlei Einfluss auf Anbieterverknüpfungen oder Gewichte der Technologiematrix `A`.
+
+> **Warum ist unscharfer Namensabgleich unzulässig?** „Carbon dioxide“ trägt je nach Umweltkompartiment und Kohlenstoffherkunft (fossil, biogen oder Landnutzungsänderung) völlig unterschiedliche Klimawirkungsfaktoren, und Oxidationsstufen von Schwermetallen (wie Cr(III) gegenüber Cr(VI)) unterscheiden sich in ihrer Toxizität um mehrere Größenordnungen. Ein unscharfer Namensabgleich erhöht zwar scheinbar die Trefferquote, schleicht aber unbemerkte wissenschaftliche Fehler ein.
+
+## 56 Umweltkompartimente und Regeln zur Flussauswahl
+
+TianGong bündelt **56 Elementarfluss-Kompartimente nach ILCD Format 1.1 / EF 3.1** (zuzüglich Projekterweiterungen), gegliedert in vier oberste ILCD-Zweige – `1 Emissions` (Emissionen, 18 Knoten), `2 Resources` (Ressourcen, 34 Knoten), `3 Land use` (Landnutzung, 3 Knoten) und `4 Other elementary flows` (sonstige Elementarflüsse, 1 Knoten):
+
+| Kompartimentgruppe (ILCD-Zweig) | Typische Unterkompartimente | Auswahlhinweise |
+| --- | --- | --- |
+| **Emissionen in die Luft (`1.3 Emissions to air`)** | Bodennahe Stadtluft, ländliche Luft oder hohe Schornsteine, untere Stratosphäre und obere Troposphäre, unspezifizierte Luft, unspezifizierte Luft (langfristig), Innenraumluft | Faktoren für Feinstaub, photochemische Ozonbildung und Humantoxizität reagieren empfindlich auf Emissionshöhe, Innen-/Außenraum und Bevölkerungsdichte; verwechseln Sie bodennahe städtische Emissionen nicht mit der Stratosphäre |
+| **Emissionen ins Wasser (`1.1 Emissions to water`)** | Süßwasser, Meerwasser, unspezifisches Wasser, unspezifisches Wasser (langfristig) | Eutrophierung hängt vom limitierenden Nährstoff des Vorfluters ab (`kg P eq` für Süßwasser, `kg N eq` für Meerwasser); falsche Kompartimente lassen Faktoren ausfallen |
+| **Emissionen in den Boden (`1.2 Emissions to soil`)** | Landwirtschaftlicher Boden, nicht-landwirtschaftlicher Boden, unspezifischer Boden, unspezifischer Boden (langfristig) | Unterscheiden Sie landwirtschaftlichen und nicht-landwirtschaftlichen Boden bei Düngemitteln sowie Schwermetalleinträgen und beachten Sie Langzeitemissionen |
+| **Ressourcen (`2 Resources`)** | Erneuerbare und nicht erneuerbare Material-, Element-, Energie- und genetische Ressourcen aus Boden, Wasser, Luft und Biosphäre | Diese Austausche müssen die Richtung **Input-Austausch**{/*ui:pages.process.exchange.input*/} verwenden; prüfen Sie Massen- (`kg`), Volumen- (`m³`) oder Energieeinheiten (`MJ`) samt zugehöriger Einheitengruppe |
+| **Landnutzung (`3 Land use`)** | Landinanspruchnahme (`3.1 Land occupation`), Landumwandlung (`3.2 Land transformation`) | Trennen Sie Landinanspruchnahme (Fläche × Zeit `m²·a`) von Landumwandlung (Fläche `m²`) sowie den jeweiligen Landnutzungsklassen statt Landnutzung unter `Resources` einzuordnen |
+| **Sonstige Elementarflüsse (`4 Other elementary flows`)** | Elementarflüsse außerhalb der Zweige Emissionen, Ressourcen und Landnutzung | Prüfen Sie vor der Verwendung, ob die Ziel-LCIA-Methoden Charakterisierungsfaktoren für diesen Fluss führen |
+
+## Deterministische Konvergenz regionalisierter Doppelfaktoren
+
+Das vorgelagerte EF-3.1-Referenzpaket enthält für mehrere Kategorien sowohl globale Standardfaktoren als auch Hunderte länder- oder einzugsgebietsspezifische Faktoren (insbesondere `36.252` Doppeleinträge bei Landnutzung, `2.299` bei Wassernutzung, jeweils `900` bei Versauerung und Feinstaub, `720` bei photochemischer Ozonbildung sowie jeweils `540` bei Meerwasser- und terrestrischer Eutrophierung).
+
+Im **nicht-regionalisierten Standardprofil** von TianGong gilt:
+
+- Die Indexierung zur Build-Zeit nutzt eine XML-geprüfte, bytegenau fixierte Standardzuordnung, um **genau einen nicht-regionalisierten Standardfaktor** je `(Methode, Flussversion, Richtung)`-Schlüssel zu wählen;
+- regionale Varianten werden niemals aufsummiert, und Standortcodes an Prozessen oder Austauschen lösen keine regionalisierten Charakterisierungsfaktoren aus;
+- jede unerklärte Doppelfaktorgruppe lässt die Quellenintegritätsprüfung zur Build-Zeit fehlschlagen.
+
+Für Studien mit Fokus auf wasserknappe Einzugsgebiete (regionalisiertes AWARE) oder standortspezifische Landnutzungsfolgen legen Sie offen, dass die Plattformwerte nicht-regionalisierte Standardfaktoren nutzen, und exportieren Sie die Sachbilanz für eine externe regionalisierte Nachbearbeitung.
+
+## Nachweisformate für nicht charakterisierte Flüsse und URL-Sicherheitsgrenzen
+
+Nicht zugeordnete Elementarflüsse werden im Frontend und Backend in unterschiedlichen Formaten unter strengen Browser-Sicherheitsregeln bereitgestellt:
+
+| Herkunft | Format der Lückennachweise | Sichtbarkeit und Download-Regel im Web |
+| --- | --- | --- |
+| **Browserseitige Einzelprozess-LCIA im Frontend** | Eingebetteter JSONL-Nachweis der ersten Generation für nicht charakterisierte Flüsse | Direkt in den browserseitig erzeugten LCIA-Abdeckungsnachweisen des Prozesses eingebettet und unmittelbar exportierbar |
+| **Backend-Berechnungsdienst (Worker)** | Externes JSONL-Artefakt der zweiten Generation für nicht charakterisierte Flüsse | Rohe Worker- oder Objektspeicher-URLs werden **niemals als vertrauenswürdige Browser-Download-Links behandelt**. Die Produktivoberfläche verbirgt rohe Speicher-URLs, zeigt den unveränderlichen Artefakt-Hash und die Lückenanzahl an und ermöglicht den Download des vollständigen Berechnungsnachweis-JSON zur Prüfung (explizite lokale Loopback-URLs bleiben nur in der Entwicklung anklickbar) |
+
+## Freigabe-Übergabegrenze für private Drittanbieter-Flusseigenschaften und -Einheitengruppen
+
+Teams mit datenbankübergreifenden Studien können private Flusseigenschaften oder Einheitengruppen von Drittanbietern (wie etwa Wörterbücher der Schweizer BAFU-Datenbank) in privaten Arbeitsbereichen pflegen. Diese Trennung ist mit den Plattformverträgen vollständig vereinbar. Soll ein solches privates Drittanbieter-Wörterbuch jedoch **in den öffentlichen Katalog übernommen werden**, ist eine gesonderte Veröffentlichungsprüfung erforderlich, die alle fünf folgenden Nachweise dokumentiert – bloße Treffer bei Charakterisierungsfaktoren belegen niemals die Eignung für eine öffentliche Freigabe:
+
+1. Exakte UUIDs und Versionen der vorgesehenen Flusseigenschaften und Einheitengruppen;
+2. Geprüfter Manifest-Hash des statischen LCIA-Methodenpakets;
+3. Herkunftsnachweise der zugrunde liegenden Methodenquellen;
+4. Entscheidungen zur Einheitenumrechnung samt Prüfbegründung;
+5. Gemessene Auswirkungen auf die Abdeckung über alle 25 integrierten LCIA-Methoden.
+
+## Typische Zuordnungsverluste beim Datenbankwechsel und Gegenmaßnahmen
+
+Beim Migrieren von Datenpaketen zwischen TianGong (TIDAS / EF 3.1) und ecoinvent, openLCA, USLCI oder SimaPro treten häufig fünf Zuordnungsfehler auf:
+
+| Zuordnungsfehler | Häufige Ursache | Auswirkung und Abhilfe |
+| --- | --- | --- |
+| **Fluss-UUID fehlt im integrierten Faktorpaket** | Anlegen eines eigenen Elementarflusses mit demselben Namen unter **Meine Daten**{/*ui:menu.mydata*/} statt der Wiederverwendung des Standard-EF-/TIDAS-Flusses aus dem **Open-Data-Katalog**{/*ui:menu.tgdata*/} | Kein einziger Faktortreffer; suchen und nutzen Sie beim Erstellen stets zuerst bestehende Elementarflüsse aus Offenen Daten |
+| **Gleiche UUID, abweichende Flussversion** | Import älterer ILCD-Pakete, deren Flussversion von der im Paket indexierten Version abweicht | Exakter Abgleich fällt niemals zurück; prüfen Sie Flussreferenzversionen vor dem Hochladen lokal über [Lokale tidas-Werkzeuge](/de/docs/integration/tidas/) |
+| **Fossiler, biogener und LULUC-Kohlenstoff vermischt** | Externe Bilanz fasst alle Freisetzungen unter generischem `Carbon dioxide` zusammen | Verfälscht die Klimawandel-Teilindikatoren; Flüsse bei der Konvertierung explizit nach Brennstoff- und Prozessherkunft trennen |
+| **Vertauschte Austauschrichtung** | Ressourcenentnahmen als Output erfasst oder negative Inputs mit positiven Outputs gemischt | Lässt Faktoren ausfallen oder kehrt Vorzeichen um; Ressourcen als Input und Emissionen als Output prüfen |
+| **Inkompatible Einheiten oder Flusseigenschaften** | Verwendung eigener Einheitengruppen oder Verknüpfung eines Massenflusses mit einer Energie-Flusseigenschaft | Verhindert die korrekte Umrechnung in die Referenzeinheit des Faktors; nutzen Sie standardisierte **Flusseigenschaften**{/*ui:menu.tgdata.flowproperties*/} und **Einheitengruppen**{/*ui:menu.tgdata.unitgroups*/} |
+
+## Vier-Schritte-Prüfliste für die Flusszuordnung
+
+1. **Zuerst Standard-Elementarflüsse wiederverwenden**: Bevor Sie unter **Inputs und Outputs**{/*ui:pages.process.view.exchanges*/} neue Emissionen oder Ressourceninputs anlegen, suchen Sie unter **Open-Data-Katalog**{/*ui:menu.tgdata*/} → **Flüsse**{/*ui:menu.tgdata.flows*/} anhand des englischen Standard-Stoffnamens oder der CAS-Nummer nach bestehenden Flüssen.
+2. **Kompartiment, Richtung und Einheit prüfen**: Vergewissern Sie sich bei jedem Elementarfluss, dass Umweltkompartimentzweig (Emissionen, Ressourcen, Landnutzung oder sonstige Elementarflüsse), Richtung (Ressourcen als Input, Emissionen als Output) und Standardeinheit stimmen.
+3. **Nachweise nicht charakterisierter Flüsse prüfen**: Führen Sie eine LCIA-Berechnung aus oder exportieren Sie das Nachweis-JSON in **Datenverarbeitung**{/*ui:menu.dataProcessing*/} und prüfen Sie, dass keine zentralen Treibhausgase, Versauerungsgase oder wesentlichen Prozessschadstoffe als nicht charakterisiert gelistet sind.
+4. **Echte Methodenlücken von Auswahlfehlern trennen**: Spezialstoffe, die tatsächlich außerhalb der EF-3.1-Abdeckung liegen, sollten transparent offengelegt werden; gängige Schadstoffe in der Liste nicht charakterisierter Flüsse deuten dagegen auf falsche UUID, Version oder Richtung hin und müssen unmittelbar korrigiert werden.
+
+## Technische Referenz
+
+| Bezeichner | Verständliche Bedeutung | Wo Nutzende ihm begegnen können |
+| --- | --- | --- |
+| `flow_factors.json.gz` | Per SHA-256 fixierter, komprimierter Charakterisierungsfaktor-Index (`319.575` Rohfaktoreinträge) | Statisches Plattformmanifest `cache_manifest.json` |
+| `nonregional_defaults.json` | Bytegenau fixierte Standardfaktortabelle zur Bereinigung der `42.871` regionalisierten Doppeleinträge | Prüfverträge von Plattform und Worker |
+| `lcia.factor_index_summary.v1` | Zusammenfassungsobjekt des Faktorindex im Manifest (`89.070` eindeutige Fluss-Richtungs-Schlüssel, `276.704` Methoden-Fluss-Richtungs-Schlüssel) | Statische Website-Ressource `/lciamethods/cache_manifest.json` und exportiertes Berechnungsnachweis-JSON |
+| `lcia-uncharacterized-jsonl:v1` / `v2` | Formate für nicht charakterisierte Elementarflusspaare (inline im Frontend bzw. extern im Backend) | Downloads von Berechnungsnachweisen und Prüfarchive |
+| `elementaryFlowCategorization` | Containerfeld der 56 Umweltkompartimente an Elementarflussobjekten | Exportiertes TIDAS-/ILCD-Fluss-JSON und -XML |

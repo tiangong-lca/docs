@@ -1,0 +1,104 @@
+---
+title: "Data quality and review"
+description: "Details TianGong LCA's seven qualitative TIDAS Data Quality Indicators (DQI), review independence levels and EF review-team/report rules, multi-role review and the Pending-review quality diagnostic, and how qualitative DQIs relate to EF 3.1 numeric DQR."
+---
+
+Judging whether an LCA dataset is fit for purpose requires looking beyond decimal precision to technological, temporal, and geographical representativeness, inventory completeness, measurement precision, methodological consistency, and independent review evidence. This page explains TianGong LCA's seven qualitative Data Quality Indicators (DQI), EF review-team and review-report rules, the platform's multi-role review process and **Pending-review quality diagnostic**{/*ui:pages.review.qualityDiagnostic.title*/}, and how qualitative DQIs differ from EU EF numeric DQR.
+
+## Seven TIDAS Data Quality Indicators (DQI)
+
+Following ILCD and TIDAS conventions, process review records provide seven qualitative quality indicators characterizing dataset reliability:
+
+| Data quality indicator | Core question assessed | Typical hallmark of high quality (`Very good` / `Good`) |
+| --- | --- | --- |
+| **Technological representativeness**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.technologicalRepresentativeness*/} | Does the inventory's technology, efficiency, and feedstock route match the target process? | Primary measurements or recent engineering data for the exact route rather than cross-technology proxies |
+| **Time representativeness**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.timeRepresentativeness*/} | Do data collection years and validity coverage match the declared reference year? | Collection period aligns closely with the reference year and remains within validity bounds |
+| **Geographical representativeness**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.geographicalRepresentativeness*/} | Does the sampled region (grid, feedstocks, climate, standards) match the declared location code? | Real national or sub-national regional samples rather than continental or global averages |
+| **Completeness**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.completeness*/} | Are key materials, energy, ancillaries, wastes, and major emissions included without material omissions? | Covers key process units and major impact-relevant elementary flows with no unexplained important gaps |
+| **Precision**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.precision*/} | Were figures measured directly, derived from mass/energy balances, or estimated loosely from literature? | Predominantly metered plant measurements, continuous monitoring, or tight stoichiometric balances |
+| **Methodological appropriateness and consistency**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.methodologicalAppropriateness*/} | Do boundaries, functional units, allocation, and carbon/water balances align with ISO 14044, EF, or the governing PCR? | Documented basis for every boundary and allocation choice with zero contradiction against declared standards |
+| **Overall quality**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.overallQuality*/} | Holistic qualitative judgment combining the six criteria above | Balanced high performance across representativeness and completeness with no critical weakness |
+
+### Five qualitative levels and two special states
+
+Both the platform UI and TIDAS schemas provide seven standard ratings across all seven indicators:
+
+| Rating label | Standard value | Practical interpretation |
+| --- | --- | --- |
+| **Very good**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.veryGood*/} | `Very good` | Primary measured data matching target technology, year, and geography, complete and rigorously verified |
+| **Good**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.good*/} | `Good` | High-quality measurements or authoritative industry statistics closely matching target conditions with minor approximations |
+| **Fair**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.fair*/} | `Fair` | Moderate temporal lag, neighboring-region proxy, or partial estimation while core structure remains sound |
+| **Poor**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.poor*/} | `Poor` | Cross-technology or broad-region proxy, notable missing flows, or large estimation uncertainty |
+| **Very poor**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.veryPoor*/} | `Very poor` | Severely outdated, unverified, or order-of-magnitude rough estimates unsuitable for material decisions |
+| **Not evaluated / unknown**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.notEvaluatedUnknown*/} | `Not evaluated / unknown` | Criterion has not been assessed or lacks supporting evidence (distinct from poor quality) |
+| **Not applicable**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.notApplicable*/} | `Not applicable` | Criterion does not apply to this record type |
+
+## Relationship between qualitative DQI and EU EF 3.1 numeric DQR
+
+Many practitioners also work with the EU Environmental Footprint (EF 3.1) numeric Data Quality Rating (DQR on a `1.0`–`5.0` scale). TianGong maintains a strict boundary between both representations:
+
+- **TIDAS process forms store the seven qualitative DQI enums**: The platform never silently converts qualitative ratings (such as `Good`) into numeric scores and never flattens external numeric DQRs into qualitative labels.
+- **EF numeric DQR calculation and individual-criterion limit**: Under *Guide for EF compliant data sets v2.0* (section 5.2.17 and Table 2), EF-compliant secondary datasets select the most relevant subprocesses and direct foreground elementary flows covering at least `80%` of the weighted single score, calculate contribution-weighted Technological (TeR), Geographical (GR), Time-related (TiR), and Precision (P) ratings, and compute `DQR = (TeR + GR + TiR + P) / 4` (reported to one decimal place, setting methodological appropriateness and completeness to Not applicable). **Each individual criterion must not exceed `3.0`**—for example, criteria of `4.0`, `1.0`, `1.0`, `1.0` yield a mean of `1.75` yet still fail the individual-criterion limit. Where a qualitative target enum cannot encode numeric ratings, retain the original numbers in review documentation and disclose the representation gap.
+- **Supporting sub-dataset exemption**: Non-primary supporting sub-datasets restricted to their parent Level-1 EF model are exempt from separate DQR and independent review, as the central dataset carries the complete assessment.
+
+## Review independence levels and EF review-team/report rules
+
+Alongside the seven DQIs, each validation record documents **review type**, **review scope**, and **review methods**:
+
+- **Six review independence types**: Not reviewed, Dependent internal review (within the authoring or commissioning team), Independent internal review (independent person within the same organization), Independent external review, Accredited third party review, and Independent review panel.
+- **Typical verification methods**: Mass balance checks, energy balance checks, elemental balance checks (carbon/nitrogen/sulfur), cross-checks with independent data sources, literature traceability verification, and ISO 14040/14044 or sector-standard compliance checks.
+- **EF review-team and review-report rules (G 8.1–8.3)**:
+  - **Eligible independent review team**: Requires at least two independent reviewers including at least one external reviewer—either Type 1 (at least three independent reviewers including one external) or Type 2 (two independent reviewers including one external). **A single external reviewer alone is not sufficient for EF compliance.**
+  - **Collective competency thresholds**: Collectively, the team must demonstrate more than two years of environmental audit/review practice, more than two reviews, more than two years of LCA practice, participation in more than four LCI works, and more than two years of relevant sector experience, with independence and conflict-of-interest checks recorded.
+  - **One agreed signed review report and DQR**: Attach one team-agreed, signed EF review report (using the official review template) and one agreed DQR assessing method/category rules, allocation, CFF, LCIA consistency, nomenclature, documentation, ILCD validation, DQR, and cut-off; re-review affected parts after core content edits. Multiple TIDAS review records may point to that single agreed report, while a missing report must never be treated as proof of EF review merely because general TIDAS allows optional reports.
+
+## Platform multi-role data review workflow
+
+Every draft entering **Open Data**{/*ui:menu.tgdata*/} passes structured multi-role review (see [Data Review](/en/docs/user-guide/data-review/) for step-by-step screens and [Data production and release pipeline](/en/docs/database/production/) for role tabs and approval preconditions):
+
+1. **Author self-check and submission**: After passing **Data Check**{/*ui:pages.button.check*/} in **My Data**{/*ui:menu.mydata*/}, the author clicks **Submit for Review**{/*ui:pages.button.review*/}, queuing the record and temporarily locking edits.
+2. **Review Admin assignment**: A Review Admin inspects pending items in **Review Management**{/*ui:menu.review*/} and assigns one or more reviewers who have published a valid **Reviewer profile**{/*ui:pages.review.tabs.reviewerProfile*/}.
+3. **Optional manual joint quality diagnostic (non-blocking)**: The Review Admin may click **Run quality diagnostic**{/*ui:pages.review.qualityDiagnostic.run*/} to inspect the combined pending-plus-open matrix (detailed below).
+4. **Reviewer evaluation and decision**: Reviewers verify inventory values, sources, naming, geographic/temporal boundaries, and DQI entries; once all approval preconditions hold, the admin executes **Approve Review**{/*ui:pages.review.ReviewProcessDetail.assigned.save*/} into **Open Data**{/*ui:menu.tgdata*/}, or rejects with written reasons for revision.
+
+## Complete mechanics of the Pending-review quality diagnostic
+
+Inside **Review Management**{/*ui:menu.review*/}, the **Pending-review quality diagnostic**{/*ui:pages.review.qualityDiagnostic.title*/} is a **manual, non-blocking, informational** joint-matrix check available only to Review Admins. It answers two engineering questions: whether all currently pending processes and their dependencies form a complete matrix, and whether that joint matrix passes sparse factorization and bounded unit-solve stability probes.
+
+### Scope and non-blocking guarantees
+
+- **Combined pending-plus-open exception**: The diagnostic reads all root and reference reviews in unassigned or in-progress states, deduplicates by table, ID, and version, and treats all pending processes as request roots in one joint snapshot build. Its candidate provider pool is the platform's sole numerical exception combining pending-review processes with Open Data processes (reserved release states and isolated archived results remain excluded).
+- **No-LCIA mode**: The check evaluates solvability of technosphere matrix `M = I − A` and does not depend on LCIA factor completeness.
+- **Strictly non-blocking boundary**: Reports are permanently labeled **Informational only**{/*ui:pages.review.qualityDiagnostic.informationalOnly*/}. The diagnostic never runs automatically on submission, assignment, or approval; submitters do not receive or view it; no waiver or risk-acceptance action exists; and neither findings nor runtime failures alter review states or disable assignment, approval, or rejection controls.
+
+### Interpreting outcomes, section statuses, and finding levels
+
+Each report contains two fixed sections—**Data completeness**{/*ui:pages.review.qualityDiagnostic.section.completeness*/} (provider closure, reference normalization, allocation validity, and graph coverage) and **Numerical stability**{/*ui:pages.review.qualityDiagnostic.section.numericalStability*/} (singular risk, sparse factorization, matrix validation, and bounded unit solves):
+
+| UI status or label | Trigger condition and meaning | Operational and review guidance |
+| --- | --- | --- |
+| Outcome: **Clear**{/*ui:pages.review.qualityDiagnostic.outcome.clear*/} | Executed completeness and numerical-stability checks found no issues—or there are currently zero pending processes (in which case both sections report **Not applicable**{/*ui:pages.review.qualityDiagnostic.sectionStatus.notApplicable*/}) | Note: **Clear**{/*ui:pages.review.qualityDiagnostic.outcome.clear*/} with zero pending processes means no process matrix was needed; it does not certify non-process pending datasets |
+| Outcome: **Findings detected**{/*ui:pages.review.qualityDiagnostic.outcome.findings*/} | Joint matrix built successfully, but completeness or numerical-stability checks surfaced items requiring attention | Inspect each finding's severity and details to decide whether specific pending processes should be rejected for revision |
+| Outcome: **Not evaluable**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/} | The diagnostic job completed, but missing/invalid data or broken dependencies prevented building the complete joint matrix, so numerical stability did not run | Prioritize fixing missing flow/process references, invalid quantitative references, or malformed allocations |
+| Job status: **Failed**{/*ui:pages.review.qualityDiagnostic.status.failed*/} | Worker launch, timeout, signal, or transport failure prevented producing a report (distinct from data-driven **Not evaluable**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/}) | Operational runtime fault rather than a dataset verdict; review actions stay enabled—click **Run quality diagnostic**{/*ui:pages.review.qualityDiagnostic.run*/} again after recovery |
+| Finding levels: **Info**{/*ui:pages.review.qualityDiagnostic.findingLevel.info*/} / **Warning**{/*ui:pages.review.qualityDiagnostic.findingLevel.warning*/} / **Error**{/*ui:pages.review.qualityDiagnostic.findingLevel.error*/} | Indicates informational notes, risk warnings, or high-severity data issues (mapping matrix-readiness blockers onto **Error**{/*ui:pages.review.qualityDiagnostic.findingLevel.error*/}) | **Key rule**: **Error**{/*ui:pages.review.qualityDiagnostic.findingLevel.error*/} measures quality severity only and is **never a workflow blocker**—it never disables review buttons |
+
+## Data quality vs. study fitness for purpose
+
+High DQI ratings do not automatically mean a dataset fits your specific study. Always check two layers:
+
+1. **Intrinsic quality**: Are sources credible, balances closed, omissions avoided, and reviews documented (answered by DQIs and review logs)?
+2. **Contextual fitness**: Does that high-quality dataset match your study's geography, reference year, technology route, and system boundary (for example, a `Very good` 2018 German coal-power dataset still has low contextual fitness for a 2026 southwest China hydropower scenario)?
+
+For general theory on data applicability and scoring frameworks, see [TianGong LCA Knowledge Base: Data Applicability](https://prism.tiangong.earth/en/docs/book/data-applicability/).
+
+## Technical reference
+
+| Identifier | Plain meaning | Where a user can encounter it |
+| --- | --- | --- |
+| `common:dataQualityIndicators` | Process validation array storing the seven qualitative DQI names and ratings | Exported TIDAS/ILCD JSON and XML |
+| `review.quality_diagnostic` | Manual joint pending-review matrix diagnostic Worker job triggered by a Review Admin | Review diagnostic logs and Worker contract |
+| `review.quality_diagnostic.report.v1` | Report schema version for the joint quality diagnostic (`informationalOnly = true`, `affectsReviewState = false`, `blocker_codes = []`) | Backend diagnostic API responses and audit logs |
+| `workflowBlocking = false` | Fixed flag on diagnostic findings confirming that even `error`-level findings never disable review actions | Worker diagnostic report JSON |
+| `ef.review-team` / `ef.review-report` | TIDAS process methodology entries defining EF independent review team thresholds and agreed review reports | Public `@tiangong-lca/tidas-spec` methodology assets and TIDAS Specification Site (tidas.tiangong.earth) |
+| `state_code` | Dataset lifecycle status code (`0` draft, `20` under review, `100` Open Data, `120` isolated archived results) | CLI output and database contracts |

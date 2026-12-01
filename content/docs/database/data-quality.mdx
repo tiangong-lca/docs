@@ -1,0 +1,104 @@
+---
+title: "数据质量与评审"
+description: "详述 TianGong LCA 的七项 TIDAS 定性数据质量指标（DQI）、审核独立性等级与 EF 评审团队/报告要求、平台多角色数据审核与待审核数据质量诊断完整机制，以及与 EF 3.1 数值 DQR 的关系。"
+---
+
+评估一条生命周期数据是否“够用”，不能只看数值精确到几位小数，而要同时审视它的技术、时间与地理代表性、清单完整性、估算精度、方法一致性以及独立审核证据。本页系统说明 TianGong LCA 中七项数据质量指标（DQI）的评级定义、EF 审核团队与报告规则、平台多角色评审与 **待审核数据质量诊断**{/*ui:pages.review.qualityDiagnostic.title*/} 的完整机制，以及定性 DQI 与欧盟 EF 数值 DQR 之间的区别。
+
+## 七项 TIDAS 数据质量指标（DQI）
+
+TianGong 遵循 ILCD 与 TIDAS 规范，在过程审核记录中提供七项标准化数据质量指标，全面刻画单条数据集的可信度：
+
+| 数据质量指标 | 评估的核心问题 | 高质量（Very good / Good）的典型特征 |
+| --- | --- | --- |
+| **技术代表性**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.technologicalRepresentativeness*/} | 清单所代表的工艺技术、设备能效与原料路线是否贴合目标产品或工序 | 来自目标工艺线路的实测或近年工程设计数据，而非跨工艺近似替代 |
+| **时间代表性**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.timeRepresentativeness*/} | 数据的采集年份与有效覆盖期是否贴合声明的参考年份 | 采集年份与参考年份高度吻合，未超出数据有效截止年份 |
+| **地理代表性**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.geographicalRepresentativeness*/} | 数据的采样区域（电网、原料产地、气候与排放标准）是否匹配声明的地点编码 | 来自目标国家或省份的真实区域样本，而非跨大洲或全球平均代理 |
+| **完整性**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.completeness*/} | 重要物料、能源、辅助消耗、废物与主要环境排放是否均已纳入，是否存在显著遗漏 | 覆盖关键工艺单元与主要影响类别对应的基本流，无未说明的重要缺项 |
+| **精度**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.precision*/} | 数值来源是直接计量监测、物料/能量平衡计算还是粗略文献估算 | 以企业实测计量、连续在线监测或严格物料衡算为主，变异度可控 |
+| **方法适用性和一致性**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.methodologicalAppropriateness*/} | 系统边界、功能单位、分配方式、碳/水平衡与目标方法学（ISO 14044、EF 或适用 PCR）是否一致 | 所有分配与边界选择均有书面依据，且与声明的方法学或 PCR 无矛盾 |
+| **总体质量**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.overallQuality*/} | 综合以上六个维度对整条数据集作出的整体定性判断 | 各项代表性与完整性均衡达标，无致命短板 |
+
+### 五级定性评级与两种特殊状态
+
+平台界面与 TIDAS Schema 为上述七项指标统一提供七个标准选项：
+
+| 评级选项 | 英文标准值 | 适用判断说明 |
+| --- | --- | --- |
+| **非常好**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.veryGood*/} | `Very good` | 直接匹配目标技术、时间与地区的一手实测数据，完整且经严格核验 |
+| **好**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.good*/} | `Good` | 贴近目标条件的高质量实测或权威行业统计数据，仅有轻微近似 |
+| **一般**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.fair*/} | `Fair` | 存在一定时间滞后、相邻地区替代或部分参数估算，但核心结构可信 |
+| **差**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.poor*/} | `Poor` | 跨工艺或跨大区代理数据，或存在较明显的不完整项与较大估算误差 |
+| **非常差**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.veryPoor*/} | `Very poor` | 严重过时、未经核实或仅作量级参考的粗略估算，不建议用于关键决策 |
+| **未评估 / 未知**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.notEvaluatedUnknown*/} | `Not evaluated / unknown` | 尚未开展该维度评估或缺乏支撑信息（与“质量差”含义不同） |
+| **不适用**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.notApplicable*/} | `Not applicable` | 该质量维度不适用于当前特殊记录类型 |
+
+## 定性 DQI 与欧盟 EF 3.1 数值 DQR 的关系
+
+许多读者会同时接触欧盟环境足迹（EF 3.1）的数值型数据质量评级（DQR，例如 1.0–5.0 分）。在 TianGong 中需要明确两者的边界：
+
+- **TIDAS 过程表单默认存储七项定性 DQI 枚举**：平台不会自动把定性评级（如 `Good`）静默换算为数值分数，也不会反向把外部数值 DQR 强行压扁为定性枚举，以免掩盖评分口径差异。
+- **EF 数值 DQR 的核算与单维上限**：依据《Guide for EF compliant data sets v2.0》（第 5.2.17 节与表 2），面向 EF 合规的二次数据集须选取占加权单分至少 `80%` 的最相关子过程与直接前景基本流，按技术代表性（TeR）、地理代表性（GR）、时间代表性（TiR）与精度（P）四项贡献度加权，计算总分 `DQR = (TeR + GR + TiR + P) / 4`（保留一位小数，同时将“方法适用性和一致性”与“完整性”标为不适用）。**四项指标中任意单项均不得超过 `3.0`**——例如四项为 `4.0`、`1.0`、`1.0`、`1.0` 时虽然总均值仅 `1.75`，但仍不满足单项上限要求。若目标定性枚举无法直接承载一位小数数值，必须在审核文档中保留原始数值并披露表示缺口。
+- **辅助子数据集豁免**：对于仅在对应一级模型内部受限使用的非主体辅助子数据集，EF 指南允许不单独出具 DQR 与独立审核，由中心数据集承载完整评审。
+
+## 审核独立性等级与 EF 评审团队、报告规则
+
+除了七项 DQI，每条过程数据集的验证区块还记录**审核独立性类型**、**审核范围**与**具体核查方法**：
+
+- **六类审核独立性类型**：未审查、依赖性内部审查（由编制方或委托方内部完成）、独立内部审查（同机构非编制人员）、独立外部审查（独立第三方专家）、经认可的第三方审查、独立审查小组。
+- **典型核查方法**：质量平衡核对、能量平衡核对、元素平衡（如碳/氮/硫守恒）核对、与独立数据源交叉验证、依据原始文献回溯核查，以及 ISO 14040/14044 或行业标准合规检查。
+- **EF 指南对评审团队与报告的硬性要求（G 8.1–8.3）**：
+  - **独立评审团队构成**：要求至少两名独立评审员且其中至少一名为外部独立评审员，允许类型 1（至少三名独立评审员，含至少一名外部评审员）或类型 2（两名独立评审员，含至少一名外部评审员）；**仅由一名外部评审员单独评审不足以满足 EF 要求**。
+  - **集体资质门槛**：评审团队合计须具备超过两年环境审计或评审实践、参与超过两次评审、超过两年 LCA 实践、参与超过四项 LCI 编制工作以及超过两年相关行业经验，并核查独立性与利益冲突。
+  - **一份团队一致签字的评审报告与 DQR**：须随数据集关联一份按官方评审模板出具、经评审团队共同签字的 EF 评审报告与一致 DQR，核查范围覆盖方法与品类规则、分配、循环足迹公式（CFF）、LCIA 一致性、命名规范、文档、ILCD 校验、DQR 与截断，核心内容修改后须对受影响部分重新评审。在 TIDAS 中，允许同一数据集版本下的多条审核记录共同指向这份已签字的一致报告，但不应因为通用 TIDAS Schema 允许缺省报告就把缺失报告当作已完成 EF 评审的依据。
+
+## 平台多角色数据审核流程
+
+个人草稿进入 **开放数据**{/*ui:menu.tgdata*/} 之前，必须经过平台内的结构化多角色审核（操作步骤见[数据审核](/zh/docs/user-guide/data-review/)，角色界面与审批前置条件见[数据生产与发布流水线](/zh/docs/database/production/)）：
+
+1. **编制者自检并提交**：编制者在 **我的数据**{/*ui:menu.mydata*/} 中完成 **数据校验**{/*ui:pages.button.check*/} 后点击 **提交审核**{/*ui:pages.button.review*/}，记录进入待审核状态并暂时锁定编辑。
+2. **审核管理员统筹分配**：审核管理员在 **审核管理**{/*ui:menu.review*/} 中查看待审任务，指派一名或多名已完成 **审核员资料**{/*ui:pages.review.tabs.reviewerProfile*/} 发布的审核员开展内容审查。
+3. **审核管理员手动运行联合质量诊断（非阻断）**：审核管理员可按需点击 **运行质量诊断**{/*ui:pages.review.qualityDiagnostic.run*/} 检查当前全部待审核过程与开放过程组成的联合矩阵（详述见下节）。
+4. **审核员核查与决议**：审核员核对清单数值、来源文献、命名分类、地理时间边界与 DQI 填写质量；满足全部审批前置条件后由管理员终审 **通过审核**{/*ui:pages.review.ReviewProcessDetail.assigned.save*/} 进入 **开放数据**{/*ui:menu.tgdata*/}，存在实质缺陷则退回修订。
+
+## 待审核数据质量诊断完整机制
+
+在 **审核管理**{/*ui:menu.review*/} 中，**待审核数据质量诊断**{/*ui:pages.review.qualityDiagnostic.title*/} 是面向审核管理员提供的**手动触发、非阻断、仅供信息参考**的联合矩阵检查工具，用来回答两个工程问题：当前全部待审核过程及其计算依赖是否足以构建完整矩阵；该联合矩阵能否完成稀疏分解并通过有界单位求解稳定性探测。
+
+### 覆盖范围与非阻断原则
+
+- **联合矩阵准入例外**：诊断读取全部处于待分配与审核中状态的根审核与引用审核过程，并按精确表名、ID 与版本去重后，作为同一次快照构建的请求根；其候选供应池是平台唯一允许联合读取“审核中过程 + 开放过程”的数值例外（预留发行段与隔离归档结果过程依然不会进入本矩阵）。
+- **无 LCIA 模式**：本诊断聚焦技术矩阵 `M = I − A` 的可计算性，不依赖 LCIA 表征因子完整性。
+- **严守非阻断边界**：报告固定标记为 **仅供参考**{/*ui:pages.review.qualityDiagnostic.informationalOnly*/}，不会在提交、分配或决议时自动运行，提交者不会收到或读取该报告；报告也不提供任何“带问题通过”或风险豁免通道；无论诊断结果如何，都不会修改审核状态或禁用分配、通过、驳回操作。
+
+### 报告结论、分项状态与发现级别解读
+
+报告固定划分为 **数据完整性**{/*ui:pages.review.qualityDiagnostic.section.completeness*/}（检查供应闭合、参考归一化、分配有效性与图覆盖）与 **数值稳定性**{/*ui:pages.review.qualityDiagnostic.section.numericalStability*/}（检查奇异风险、稀疏分解、矩阵验证与有界单位求解）两个分项，其顶层结论、发现级别与异常运行状态的区分如下：
+
+| 界面展示状态 | 触发条件与实际含义 | 运维与审核处置建议 |
+| --- | --- | --- |
+| 顶层结论：**正常**{/*ui:pages.review.qualityDiagnostic.outcome.clear*/} | 已执行的完整性与数值稳定性检查均未发现问题；或者当前没有任何待审核过程（此时两个分项均显示 **不适用**{/*ui:pages.review.qualityDiagnostic.sectionStatus.notApplicable*/}） | 注意：没有待审核过程时的 **正常**{/*ui:pages.review.qualityDiagnostic.outcome.clear*/} 仅表示无需构建过程矩阵，不代表其他非过程类待审核数据已通过独立质量认证 |
+| 顶层结论：**发现问题**{/*ui:pages.review.qualityDiagnostic.outcome.findings*/} | 联合矩阵可成功构建，但在完整性或数值稳定性检查中检出需要关注的问题 | 展开每条发现的级别与详情，结合人工评审判断对应待审核过程是否需驳回修改 |
+| 顶层结论：**无法评估**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/} | 任务本身成功完成，但因数据缺失、依赖不完整或结构非法导致联合矩阵无法完整构建，因此数值稳定性未能执行 | 优先排查缺失的流/过程引用、无效定量参考或非法分配条目 |
+| 任务状态：**运行失败**{/*ui:pages.review.qualityDiagnostic.status.failed*/} | 后台进程启动、超时、信号中断或传输协议故障导致本次诊断未能产出报告（与数据内容导致的 **无法评估**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/} 不同） | 属于运行态故障而非数据结论，不影响审核操作，待服务恢复后重新点击 **运行质量诊断**{/*ui:pages.review.qualityDiagnostic.run*/} |
+| 发现级别：**信息**{/*ui:pages.review.qualityDiagnostic.findingLevel.info*/} / **警告**{/*ui:pages.review.qualityDiagnostic.findingLevel.warning*/} / **错误**{/*ui:pages.review.qualityDiagnostic.findingLevel.error*/} | 分别表达提示、需留意风险与严重数据质量问题（将矩阵就绪检查中的高严重度项映射为 **错误**{/*ui:pages.review.qualityDiagnostic.findingLevel.error*/}） | **关键边界**：此处的 **错误**{/*ui:pages.review.qualityDiagnostic.findingLevel.error*/} 仅反映质量严重度，**不是工作流阻断条件**，系统不会因此禁用任何审核按钮 |
+
+## 数据质量与“研究适用性”的区别
+
+高数据质量指标不自动等同于“适合您的特定研究”。选用背景数据时，建议同时检查两层问题：
+
+1. **内在质量**：数据本身是否来源可靠、质量/能量守恒、无明显漏项并经审核（由 DQI 与审核记录回答）。
+2. **语境适配性**：这份高质量数据是否匹配您本次研究的地区、基准年份、技术路线与边界假设（例如一份评级为 `Very good` 的 2018 年德国煤电数据，用于 2026 年中国西南水电场景时，其语境适用性依然很低）。
+
+关于数据适用性评估框架与质量评分的完整方法学讨论，可延伸阅读[天工 LCA 知识库：数据适用性](https://prism.tiangong.earth/zh/docs/book/data-applicability/)。
+
+## 技术参考
+
+| 标识符 | 通俗含义 | 用户可能在何处看到 |
+| --- | --- | --- |
+| `common:dataQualityIndicators` | 过程验证区块中承载七项定性 DQI 名称与评级的数组字段 | 导出 TIDAS/ILCD JSON 与 XML 文件 |
+| `review.quality_diagnostic` | 审核管理员手动触发的联合待审核矩阵质量诊断 Worker 任务类型 | 审核后台诊断日志与 Worker 契约 |
+| `review.quality_diagnostic.report.v1` | 联合质量诊断报告结构版本（固定 `informationalOnly = true`、`affectsReviewState = false`、`blocker_codes = []`） | 后端诊断 API 响应与审计日志 |
+| `workflowBlocking = false` | 诊断发现条目的固定标志，表明即使严重度为 `error` 也不禁用审核操作 | Worker 诊断报告 JSON |
+| `ef.review-team` / `ef.review-report` | TIDAS 过程方法学中定义 EF 独立评审团队门槛与一致评审报告的条目编号 | 公开规范包 `@tiangong-lca/tidas-spec` 过程方法学资产与 TIDAS 规范站（tidas.tiangong.earth） |
+| `state_code` | 数据集生命周期状态码（`0` 草稿、`20` 审核中、`100` 开放数据、`120` 隔离归档结果） | CLI 输出与数据库状态契约 |

@@ -1,124 +1,112 @@
 ---
-title: "Generated Data & Release Artifacts"
-description: "A complete reference to every generated artifact in TianGong LCA—Solver Snapshots, Model Save outputs (primary/secondary/allocated), Calculation Bundles, U(P)/R(P)/M(P) materialization with UUIDv5, .7z/HDF5 release archives, isolated state_code = 120 readback, and the three layers of trust."
+title: "Generated data and release artifacts"
+description: "Clarifies TianGong LCA's five generated artifact layers, U(P)/R(P)/M(P) result materialization and one-hop reconstruction, six model-connection conditions, deterministic UUIDv5 identity and batch versioning, derived-result intake, isolated archive readback, and three trust boundaries."
 ---
 
-When you save a model, view published Open Data LCIA, or download a formal database Release in TianGong LCA, you encounter several platform-generated artifacts—including **Model Result Processes, Calculation Bundles, materialized `R(P)` / `M(P)` datasets, and `.7z` / ZIP release archives.**
+In TianGong LCA, phrases like "generated data" or "result datasets" refer to five very different artifacts depending on context: an ephemeral solver snapshot, a model-saved result process, a private Calculation Bundle, materialized TIDAS datasets `U(P)`/`R(P)`/`M(P)`, or a formally published `.7z` + HDF5 release archive. Separating these five layers clarifies what is persisted, what can be linked automatically, and when a release is genuinely live.
 
-Those artifacts frequently trigger two misconceptions: assuming TianGong dynamically synthesizes custom market datasets per query, or mistaking a verified SHA-256 checksum for third-party scientific certification. This page maps every generated artifact, how it is verified, and what TianGong explicitly does **not** generate.
+## Overview of all five generated artifact layers
 
-> **At a Glance**
->
-> - **Materialized calculation artifacts—not an on-demand dynamic database**: TianGong creates artifacts only during **model saves, Calculation Bundle builds, formal Release materialization, or explicit aggregation** against pinned input versions. It never synthesizes virtual `market` or parameterized datasets on query.
-> - **Five distinct artifact layers that never substitute for one another**: Transient Solver Snapshots stay unpersisted; Model Save outputs live in your workspace; Calculation Bundles are private package-level read models; formally archived `R(P)` records (`state_code = 120`) stay strictly isolated from ordinary modeling inputs and automatic supply pools.
-> - **Three separate layers of trust**: Byte/readback integrity (SHA-256 / manifest hash) ≠ calculation coverage evidence (`lca.calculation_evidence.v2`) ≠ Data Product Manager attestation or third-party ISO/EPD scientific certification.
-
-## 1. Five Generated Artifact Layers at a Glance
-
-| Artifact layer | When created | What it contains | Persisted as a dataset? | Primary consumer |
+| Artifact layer | Trigger and owner | Core contents | Persisted as ordinary catalog rows? | Purpose and boundary |
 | --- | --- | --- | --- | --- |
-| **1. Solver Snapshot** | Background matrix solve | Sparse matrices `A` and `B`, supplier routing weights, and linking diagnostics | **No** (calculation-time state; never written back as a `market` dataset) | Calculation diagnostics and [Supply Linking & Market Mechanism](/en/docs/database/supply-markets/) |
-| **2. Model Save Outputs** | Clicking **Save** on a Lifecycle Model | `json_tg.xflow` edit graph, computation graph with `@multiplicationFactor`, `allocated` submodel processes, `primary` and `secondary` result processes | **Yes** (stored alongside the model in the active workspace) | Web **Model Results** tab and [Save and Reuse Model Results](/en/docs/overview/data-relationships/) |
-| **3. Calculation Bundle** | `data_product_manager` builds a result package in Data Processing | Private package (`tiangong.calculation-bundle.v1/v2`) with full LCI, 25-method LCIA, `lca.calculation_evidence.v2` coverage, and audit manifests | **No** (private object-store read model, not ordinary authoring rows) | Data Processing preview, Parquet/CSV exports, and verified signed downloads |
-| **4. Materialized Datasets (`R(P)` / `M(P)` / Derived Result)** | Local Result Materialization or Derived intake in `release-workflows` | Standard [TIDAS](https://tidas.tiangong.earth/en/) Result Process `R(P)`, one-hop background-aggregated LifecycleModel `M(P)`, or independent Derived Result | **Yes** (frozen locally; published `R(P)` lands directly at `state_code = 120`) | Release packages and authorized release readback |
-| **5. Immutable Release Archives & Query Matrices** | Freezing a Release Candidate and completing formal Publication | Paired `.7z` archives (TIDAS + eILCD) + HDF5 query matrices (`lci.h5` / `lcia.h5`), or legacy 4 deterministic ZIPs, plus published query views | **Yes** (read-only archives and isolated query projections) | Open Data process release panel, [LCIA Calculation & Results](/en/docs/user-guide/lcia/), and [LCDN](https://lcdn.tiangong.earth/) |
+| **Solve snapshot** | Built on demand by Worker prior to matrix solving | Frozen technosphere, biosphere, and characterization matrices, linking decisions, and boundary policy | No (short-lived task/snapshot artifact, not a regular catalog process) | Guarantees a consistent frozen input baseline and verifiable matrix fingerprint |
+| **Model-save outputs** | Clicking **Save**{/*ui:pages.button.save*/} on the model canvas | One primary result process under single-primary policy (plus legacy secondary results) and internal allocated unit processes | Yes (persisted in the active workspace with its own stable ID and version) | Viewed in model results or referenced explicitly as upstream background |
+| **Calculation Bundle** | Data product manager first runs and passes **Check data completeness**{/*ui:pages.dataProcessing.action.checkCompleteness*/} for the exact same selection (valid certificate and complete scan) in **Data Processing**{/*ui:menu.dataProcessing*/}, then clicks **Generate result set**{/*ui:pages.dataProcessing.action.createBuild*/} | Private package-level read model: full LCI, 25-method LCIA, coverage matrix, and verification manifest | No (private object-storage read model outside process edit tables) | Powers exact-version preview and SHA-256-verified Parquet / gzip CSV / JSON exports |
+| **Materialized datasets & derived results** | Deterministic materialization or transformation in release control plane | Canonical unit processes `U(P)`, deterministic UUIDv5 result processes `R(P)`, one-hop models `M(P)`, or lineage-preserving derived results | No (materialized artifacts first enter a release candidate; only authorized result processes are written to the isolated archive partition) | Inputs to release candidates and authorized public read views |
+| **Immutable Release Archive** | Candidate packaging, approval, publication, and readback in release control plane | Pinned 7-Zip (LZMA2 256 MiB dictionary) solid `.7z` archives + HDF5 numerical files with dual-hash readback proof | Exposed as the active public projection and download archive after approval | Long-term reproducible download and public numerical queries |
 
-## 2. Model Save Outputs: `primary`, `secondary`, and `allocated`
+## Model-save outputs: single primary result and internal dependencies
 
-Clicking **Save** in the Lifecycle Model editor solves the model against its pinned process versions and persists three distinct process roles (see [Platform Modeling & Calculation Conventions](/en/docs/database/modeling/) for the underlying equations):
+When clicking **Save**{/*ui:pages.button.save*/} under **My Data**{/*ui:menu.mydata*/} → **Models**{/*ui:menu.mydata.models*/}:
 
-- **`allocated` (allocated unit processes)**: When a model node references a multi-product process, allocation splits out single-product calculation dependencies. They remain internal calculation dependencies and do **not** appear in the summary **Model Results** list.
-- **`primary` (Primary Product Result Process)**: Represents the model's chosen functional unit, reference process, and target quantity; determines main model activity levels and instance scaling factors.
-- **`secondary` (Other Product Result Processes)**: Covers every other eligible product inside the model—including intermediate products, boundary products, and standalone nodes—solving each against its own source reference quantity without altering the primary model's scaling factors. Note: **the storage role `secondary` means "other product results," not physical process by-products.**
+- **New models and new versions follow single-primary policy**: Only one primary result process matching the functional unit is generated. Remaining open technosphere exchanges mark it a partly terminated system; full closure yields a complete LCI result.
+- **Legacy multi-result versions stay intact**: Earlier multi-result models retain their primary and secondary results (other distinct product activities inside the model, not unallocated co-products); editing legacy versions never deletes secondary results referenced downstream.
+- **Internal allocated dependencies support traceability**: Allocated unit processes remain linked in model dependencies and the calculation graph so exported packages reconstruct multiplication factors and allocation cleanly.
+- **Unsaved edits never overwrite saved results**: Until you successfully click **Save**{/*ui:pages.button.save*/} again, the results view continues showing the previous saved snapshot.
 
-> **Guardrail**: Recalculations reuse each existing result's own ID and version (results do not have to share the model's ID or version). If a recalculation fails—or if you edit the canvas without saving—previously saved results remain untouched and continue to reflect the last successful save. **Saving is never review approval or public publication.**
+## Calculation bundles and integrity-verified downloads
 
-## 3. Calculation Bundles and Verified Downloads
+Before building a calculation bundle in **Data Processing**{/*ui:menu.dataProcessing*/}, the exact same selection must first pass **Check data completeness**{/*ui:pages.dataProcessing.action.checkCompleteness*/} with a valid certificate and complete scan (while bundle readiness itself does not depend on generating export files). The resulting calculation bundles serve as private package-level read models—the browser never recomputes full-database LCI or LCIA locally:
 
-Batch results built by the Worker inside the **Data Processing** workspace are packaged as a private **Calculation Bundle (`tiangong.calculation-bundle.v1/v2`)**:
+1. **Exact-version lookup**: Opening a process resolves by exact process ID and version, showing the 25 LCIA scores first and paging LCI details (preserving exact flow UUIDs on every row and resolving visible 25-row pages plus reference flow names asynchronously). Missing versions never fall back to another process.
+2. **Optional async export queue**: Bundle readiness is independent of exports. Explicitly clicking **Generate export**{/*ui:pages.dataProcessing.exports.generate*/} builds Parquet (default) or bounded gzipped CSV shards (`250,000` rows and `64 MiB` serialized cap per file, up to 20 member links per page plus export manifest).
+3. **Four-way verification on every download**: Each download refreshes authorization and fetches a short-lived signed URL without credentials, checking Worker job, package, bundle hash, source manifest hash, and target file media type, byte size, and SHA-256 against immutable metadata before saving locally; any mismatch aborts without creating a file.
 
-1. **Embedded calculation evidence**: Alongside full LCI and 25-method LCIA values, every v2 bundle embeds `lca.calculation_evidence.v2`, with `lcia_factor_coverage` acting as the sole truth source across all 25 reviewed methods (`exchange × method` pairs) and external uncharacterized flow details in `lcia-uncharacterized-jsonl:v2`.
-2. **Exact-version preview without browser reconstruction**: Opening a process in Data Processing reads only the slices matching that exact `(process UUID, version)` and verifies declared byte size and SHA-256 before parsing. Missing versions never silently fall back to another process.
-3. **Explicit, bounded exports**: Exports default to Parquet and optionally generate bounded gzipped CSV files (capped at **250,000 rows or 64 MiB** serialized CSV per file). Every download click requests a fresh short-lived signed URL and re-verifies media type, byte size, and SHA-256 before saving locally; mismatches abort cleanly without writing a file.
-4. **Separate from legacy LCIA-only results**: Older LCIA-only records stay clearly separated and are **never** automatically treated as equivalent to a Calculation Bundle or Model/Result Release.
+## Result materialization: physical meaning of `U(P)`, `R(P)`, and `M(P)`
 
-## 4. Release Materialization: `U(P)`, `R(P)`, `M(P)`, `UUIDv5`, and Derived Results
+Result materialization consumes only verified calculation bundles and exact source datasets to produce standalone canonical TIDAS datasets locally (never modifying original unit processes and never re-solving supply chains). For any selected process `P`, three objects stay strictly distinct:
 
-Inside the deterministic release pipeline ([Data Production & Release Pipeline](/en/docs/database/production/)), **Result Materialization** converts verified Calculation Bundle numbers into standalone TIDAS datasets.
+| Notation | Entity | Core question answered | Intuitive analogy |
+| --- | --- | --- | --- |
+| **`U(P)`** | Original Unit Process | How does this operation consume inputs and emit directly? | Raw process recipe |
+| **`R(P)`** | Result Process | After solving the background supply chain, what are the total LCI / LCIA results? | Normalized final result |
+| **`M(P)`** | Life Cycle Model | How does foreground `U(P)` connect to direct background results `R(Q)` to yield `R(P)`? | Explicit one-hop assembly graph |
 
-### 1. Concrete Walkthrough of the Three Objects and Two Modes
+Crucially, **a life cycle model `M(P)` contains no LCI or LCIA result fields itself**—it stores process instances, multiplication factors, and edges referencing result processes by exact UUID and version. Choosing "LCI only" vs. "LCI + LCIA" always describes `R(P)` and dependency `R(Q)` records; there is no such thing as a life cycle model directly embedding LCIA score tables.
 
-Suppose `U(P)` is a Unit Process producing **1 tonne of product `P`**, and the Calculation Bundle resolves two direct background inputs: **500 kWh of electricity from `Q1`** and **20 tkm of transport from `Q2`**:
+### One-hop aggregated background model and worked example
 
-- **`Result Process` mode**: Outputs one primary Result Process **`R(P)`** (containing either LCI only, or LCI + LCIA), without needing to generate `R(Q1)` or `R(Q2)`.
-- **`LifecycleModel` mode**: Outputs one primary **`M(P)`** alongside its required resulting Process **`R(P)`** and direct background results **`R(Q1)`** and **`R(Q2)`**:
+Suppose unit process `P` produces `1 tonne` of product with two solved direct background inputs in the calculation bundle: `500 kWh` of electricity from supplier `Q1` and `20 t·km` of freight from supplier `Q2`:
+
+- Choosing **Result Process** produces one primary artifact `R(P)` carrying LCI or LCI + LCIA, without needing model graphs for `Q1`/`Q2`.
+- Choosing **Life Cycle Model** produces one primary artifact `M(P)` connecting foreground `U(P)` to aggregated background results `R(Q1)` and `R(Q2)` and pointing to resulting `R(P)`. **The workflow never recursively generates `M(Q1)` or `M(Q2)`**, preventing infinite supply-chain expansion or non-terminating loops.
+
+Numerically, `M(P)` faithfully reconstructs `R(P)` using frozen amounts, signs, allocation, provider weights, and unit conversions from the bundle (bounded numeric tolerances never hide missing links or reversed directions):
 
 ```text
-R(Q1) (aggregated 500 kWh electricity) ──┐
-                                         ├──▶ M(P): U(P) wired to direct background results ──▶ R(P) (final 1 t P result)
-R(Q2) (aggregated 20 tkm transport)    ──┘
+R(P) ≈ Direct inventory of U(P) + Σ (scaled direct background results R(Q))
 ```
 
-This strategy is **`resolved-one-hop-aggregated-background.v1`** (one-hop resolved, background-aggregated), governed by four invariants:
+### Six strict conditions for connecting a provider into `M(P)`
 
-1. **One-hop only—no recursive `M(Q1)` / `M(Q2)`**: Each `R(Q)` already aggregates its own upstream network, avoiding infinite recursion in circular supply chains.
-2. **`M(P)` never holds LCI or LCIA fields directly**: LCI and LCIA always live on `R(P)` and `R(Q)`; `M(P)` records only physical demand links and exact version references.
-3. **Numerical reconstruction**: Within defined numerical tolerance, `R(P) ≈ direct U(P) + Σ (scaled direct provider R(Q))`. Materialization never edits source `U(P)` and never re-solves locally.
-4. **Faithful quantitative-reference direction**: If a source process uses an Input or negative sign as its quantitative reference (such as waste treatment), `R(P)` and `M(P)` preserve that exact direction and normalization basis rather than rewriting it as a positive output.
+A background provider `Q` enters `M(P)` as `R(Q)` only when the calculation bundle explicitly solved `Q → P` and all six conditions hold:
 
-### 2. Stable `UUIDv5` Business Identity vs. Exact Revision Version
+1. The edge serves a technosphere input of root process `P` (elementary flows never become provider processes);
+2. Provider `Q` and both exchanges were explicitly resolved by the calculation job;
+3. Flow identity, unit, direction, and location are compatible;
+4. Usage, allocation, and provider weight carry complete calculation evidence;
+5. Solved demand is finite and non-zero;
+6. `R(Q)` exists by exact UUID and version in the frozen Result Catalog.
 
-Materialized outputs separate long-term business identity from revision tracking:
+Materialization never guesses providers by name similarity and never silently drops unexplained links (unexplainable links block `M(P)` generation). When one input is split across multiple providers, each solved edge is preserved individually rather than merged to reduce nodes.
 
-- **Deterministic `UUIDv5` answers "is this the same business result?"**: Derived from `(source Process UUID, reference Flow UUID)`, so regenerating the same business object keeps a stable UUID.
-- **Dataset `version` answers "which exact source revision produced it?"**: The source process's exact version enters dataset versioning and provenance rather than the UUID. All references pin exact `(UUID, version)` pairs and never read mutable `latest`.
+### Preserved reference direction, stable UUIDv5 identity, and derived-result intake
 
-### 3. Independent Derived Results (`materialize derived`)
+- **Reference direction and sign preserved**: `R(P)` keeps the source process's exact quantitative reference direction (never turning waste-input or signed references into positive outputs), and the root `U(P)` scaling factor in `M(P)` matches that exact normalized basis.
+- **Deterministic UUIDv5 identity and batch version planning**: `R(P)` derives its stable business UUID deterministically from **source Process UUID + reference Flow UUID**—excluding the source version, which instead drives dataset version and provenance. Multiple source revisions of the same process therefore share one stable Result UUID with batch-planned non-colliding exact versions, and models/providers always reference exact versions rather than mutable `latest`.
+- **Derived Result intake boundary**: When transformation pipelines perform deterministic weighted aggregation over published result processes to create an independent **Derived Result**, materialization preserves its exact final bytes, frozen identity/version, and structured parent Result set without re-solving or fabricating `M(P)`. Derived results can never be labeled as direct results of any source unit process, and missing structured parent lineage stays explicitly unresolved rather than inferred from prose.
 
-When **Dataset Transformation** deterministically aggregates multiple published Result Processes by explicit weights or annual volume, `materialize derived` preserves its final bytes, frozen version, and parent Result set as an independent **Derived Result**—never labeling it as a direct result of any single Unit Process and never fabricating an artificial `M(P)`.
+## Release archives, isolated partition, and three trust boundaries
 
-## 5. Immutable Release Archives and Isolated `state_code = 120` Readback
+### Isolated archive partition and dual-hash readback
 
-### 1. Two Deterministic Archive Formats
+During formal release, ordinary unit processes, flows, and models enter Open Data, while formally archived read-only result processes write directly into the **isolated archive partition** through controlled database commands (bypassing drafts and Open Data):
 
-After full TIDAS/eILCD validation and extraction readback, an immutable **Release Candidate** packages data in one of two formats:
+- **Isolated from automatic background pools**: Isolated archived results do not appear in ordinary public process lists, standard exports, or automatic background supplier pools.
+- **Frozen metadata display**: Published numerical tabs read frozen release-bound metadata and values rather than re-interpreting history through the latest static method catalog.
+- **Dual-hash independent readback**: Post-publication readback independently checks both **canonical JSON content hashes** (semantic equivalence) and **stored UTF-8 byte hashes** (physical integrity).
+- **Solid 7z packaging preserves identities**: Final archives use pinned 7-Zip with LZMA2 (`256 MiB` dictionary) into solid `.7z` files paired with HDF5 numerical query files and full unpacked readback; complete `.7z` downloads open only after whole-candidate publication authorization, and compression never mutates HDF5 values or dataset identities.
 
-- **Paired Result Release (Candidate v3, current primary result track)**:
-  - Two real **`.7z`** archives (TIDAS and eILCD, 7-Zip LZMA2 level 9, 256 MiB dictionary) bundling the selected `result_process` set with full dependency closure;
-  - Paired native **HDF5 query matrices** (`tiangong.query-artifact.v2`: sparse CSR `lci.h5` and row-chunked `lcia.h5`), verified row-by-row against the extracted TIDAS documents (`final-result-parity`).
-- **Legacy 4-ZIP Release (Candidate v2, full-closure track)**:
-  - `TiangongLCA-<version>-UnitProcessDatabase.{tidas,ilcd}.zip` (result-free unit processes ready for continued modeling);
-  - `TiangongLCA-<version>-ResultDatabase.{tidas,ilcd}.zip` (self-contained LifecycleModels and LCI/LCIA Result Processes).
+### Keeping three trust boundaries separate
 
-### 2. Isolated `state_code = 120` Publication and Dual-Hash Readback
+When using or citing TianGong generated artifacts and release archives, keep three distinct kinds of trust evidence separate:
 
-During formal Publication, ordinary unit processes, flows, models, and support objects publish to Open Data **`state_code = 100`**, whereas archived Result Processes `R(P)` write directly to isolated **`state_code = 120`** through a dedicated manager-attested database command (creating no intermediate `0` or `100` row):
-
-- **Strict isolation**: `state_code = 120` rows stay invisible to generic public reads, routine exports, and automatic supply routing, preventing aggregated results from silently cascading back into unit-process linking (see [Versions, Licensing & Citation](/en/docs/database/versions-citation/) and [Supply Linking & Market Mechanism](/en/docs/database/supply-markets/)).
-- **Independent readback across two separate hash domains**: Completion requires fresh readback verifying all three server checks (`rowMatchesReceipt`, `receiptMatchesRequest`, `liveManager`) while keeping two distinct hash domains strictly separate:
-  - **`canonicalContentHash`**: Canonical JSON content identity from the frozen Candidate;
-  - **`contentSha256` (`result-process-content.v1`)**: Exact stored UTF-8 byte SHA-256 returned by the database receipt.
-
-## 6. Three Layers of Trust & What TianGong Does NOT Generate
-
-When communicating results in papers, client reports, or audits, keep these three layers of assurance strictly separate:
-
-| Trust layer | Evidence carrier | What it proves | What it does NOT prove |
+| Trust layer | Issued by | What it proves | What it does NOT prove |
 | --- | --- | --- | --- |
-| **Layer 1: Byte & Readback Integrity** | SHA-256 checksums, manifest hashes, `.7z`/HDF5 parity, `readback verify` receipt | Stored and downloaded bytes match the frozen source artifacts without tampering | Does not prove upstream source data are error-free or fit your goal and scope |
-| **Layer 2: Calculation & Coverage Evidence** | `lca.calculation_evidence.v2`, method-bundle hash, 25-method coverage matrix, linking diagnostics | Exact input versions, static LCIA bundle, uncovered flows, and geographic fallback behavior | Does not remove temporal mismatch, regional gaps, or missing-factor impact uncertainty |
-| **Layer 3: Human Attestation & Scientific Endorsement** | `managerAttestation` (explicitly marked `lineage: not_machine_verified`), review records, third-party ISO 14040/14044 or EPD verification | Authorized Data Product Manager attested release scope; external verifier audited study compliance | Machine receipts never upgrade into manager approval or third-party scientific certification |
+| **Layer 1: Machine byte and hash verification** | Worker, release control plane, and browser download verifier | Intact bytes, matching digests, valid schema, and verified readback | Does not prove scientific accuracy or grant publication authority |
+| **Layer 2: Data product manager scope attestation** | Authorized data product manager | Operational scope, included candidates, and release intent (explicitly noting lineage is not machine-reverified) | Does not replace byte checksums or third-party scientific certification |
+| **Layer 3: External scientific review and compliance certification** | Independent third-party reviewers or certification bodies | Conformance with ISO 14040/14044, EPD, or EU PEF requirements | Never granted automatically by platform scripts or release pipelines |
 
-### What TianGong Explicitly Does NOT Generate
+## Technical reference
 
-- **No on-demand virtual `market` datasets or parameterized query-time processes**;
-- **No silent promotion of legacy LCIA-only rows into Calculation Bundles or Model/Result Releases**;
-- **No silent conversion of missing characterization factors or missing suppliers into zero impact**;
-- **No inference of structured parent lineage from free-text comments, and no bypassing immutable Candidate gates by renaming artifacts**.
-
-## Where to Go Next
-
-- See the upstream workflow and role boundaries that produce these artifacts: [Data Production & Release Pipeline](/en/docs/database/production/)
-- Study the exact scaling, allocation, and matrix math behind model saves: [Platform Modeling & Calculation Conventions](/en/docs/database/modeling/)
-- Inspect process/model LCIA, coverage notices, and verified artifact downloads in the UI: [LCIA Calculation & Results](/en/docs/user-guide/lcia/) and [Process Analysis Workspace](/en/docs/user-guide/process-analysis/)
-- Return to the main database orientation guide: [Database Overview](/en/docs/database/overview/)
+| Identifier | Plain meaning | Where a user can encounter it |
+| --- | --- | --- |
+| `tiangong.calculation-bundle.v1/v2` | Worker-produced private calculation bundle schema versions | Export manifest JSON in Data Processing |
+| `resolved-one-hop-aggregated-background.v1` | One-hop aggregated-background strategy used when materializing `M(P)` | Release readback reports and candidate materialization manifests |
+| `materialize derived` | Materialization intake command validating and freezing transformed derived results | Materialization CLI help output (`--help`) and release notes |
+| `state_code` | Runtime partition code (`100` Open Data, `120` isolated archived result processes) | Database release contracts, CLI output, and readback logs |
+| `canonicalContentHash` / `contentSha256` | Canonical JSON content hash and stored UTF-8 byte hash checked during dual-hash readback | Release readback reports and candidate manifests |
+| `managerAttestation` | Data product manager scope-attestation record (explicitly carrying `lineage: not_machine_verified`) | Publication approval and audit receipts |
+| `not_machine_verified` | Explicit marker separating human scope attestation from machine byte verification | Publication audit records |
+| `data_product_manager` | Role authorized for Data Processing access and scope attestation | Platform permission contracts and CLI release guides |
+| `@multiplicationFactor` | Scaling multiplier on each process instance in a standard calculation graph | Exported life cycle model JSON |
