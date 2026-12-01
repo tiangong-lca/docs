@@ -1,151 +1,170 @@
 ---
 title: "TianGong LCA MCP (Local)"
+description: "Configure openLCA IPC Server and the local TianGong LCA MCP Server, then connect from MCP Inspector, Cherry Studio, or Dify."
 ---
 
-Visit the [TianGong MCP Hub](https://hub.ceeai.net/) for the latest plug-in samples, configuration scripts, and FAQs. This page summarises the key steps for local deployment.
+Visit the [TianGong MCP Hub](https://hub.ceeai.net/) for the latest plug-in samples, configuration scripts, and FAQs. This page summarizes the key steps for local deployment.
 
-## OpenLCA Configuration
+## openLCA configuration
 
-### OpenLCA Installation
+### openLCA installation
 
-At the [openLCA official website](https://www.openlca.org/download), follow the page instructions to download the openLCA software to your local machine.  
+At the [openLCA official website](https://www.openlca.org/download), follow the page instructions to download and install openLCA on your local machine.
 
-### File Import
+### File import
 
-Click the software icon to enter the downloaded openLCA interface and begin file import.  
+Launch openLCA and import your dataset files:
 
-1. Menu Expansion: Click the "File" menu in the upper left corner to expand the dropdown list.  
-2. Select Import: In the menu, click the "Import" option to prepare for importing data files.  
-3. Import File: In the "Import" submenu, select "File" or "Other" based on the actual data format.
+1. Click the "File" menu in the upper-left corner to open the dropdown list.
+2. Select "Import" to open the import menu.
+3. In the "Import" submenu, select "File" or "Other" based on your data format.
 
-    | Import Option | Purpose | Common Supported Formats/Types |
+    | Import option | Purpose | Common supported formats/types |
     | --- | --- | --- |
     | **File** | Import complete databases or standard dataset files. | `.zolca`, `EcoSpold`, `ILCD`, `SimaPro CSV`, `Excel` |
-    | **Other** | Import specific components or perform advanced import configuration. | Import entire databases, specific components (processes, flows, methods, etc.), `GeoJSON`, mapping files |
+    | **Other** | Import specific components or perform advanced import configuration. | Entire databases, specific components (processes, flows, methods, etc.), `GeoJSON`, mapping files |
 
-4. Browse Data: After import completion, expand and view data in the main interface navigation bar.  
+4. After the import finishes, expand and inspect the imported items in the Navigation panel.
 
-    ![File Import](/assets/docs/6f8253df/1.png)  
+    ![openLCA File Import flow showing File and Import menus and the imported database in Navigation](/assets/docs/6f8253df/1.png)
 
 ### IPC Server
 
-1. Menu Expansion: Click the "Tools" menu in the upper left corner to expand the dropdown list.  
-2. Tool Selection: In the menu, click the "Developer tools" option.  
-3. Open Configuration Panel: In the "Developer tools" submenu, select "IPC Server".
-4. Port Configuration: Navigate to the "Start an IPC Server" interface, fill in the IPC Server startup port in the Port field (recommended: 8080).  
-5. Service Startup: Click the green button to start the IPC Server.  
+1. Click the "Tools" menu in the upper-left corner to open the dropdown list.
+2. Select "Developer tools".
+3. In the "Developer tools" submenu, select "IPC Server".
+4. In the "Start an IPC Server" window, enter the startup port in the "Port" field (recommended: `8080`).
+5. Click the green run button to start the IPC Server.
 
-    ![IPC Server](/assets/docs/767973c3/2.png)  
+    ![openLCA IPC Server dialog opened from Tools and Developer tools with Port 8080 and the green run button](/assets/docs/767973c3/2.png)
 
 ## MCP Server
 
-### NVM Installation
+### nvm installation
 
-Depending on your system type, download nvm to your local machine from the corresponding official website ([Windows](https://github.com/coreybutler/nvm-windows/releases), [Linux, macOS](https://github.com/nvm-sh/nvm)) following the documentation.  
+Depending on your operating system, download and install nvm from its official repository ([Windows](https://github.com/coreybutler/nvm-windows/releases), [Linux, macOS](https://github.com/nvm-sh/nvm)) following the documentation.
 
-### Node.js Package
+### Node.js package
 
-#### Open the corresponding terminal based on your computer's system (Windows/Linux/Mac) and enter the appropriate commands following the instructions below
+Open a terminal for your operating system (Windows, Linux, or macOS) and run the commands below. `@tiangong-lca/mcp-server@0.3.0` requires Node.js `>=24.19.0 <25`.
 
-1. Node.js Download/Activation  
+1. Install and activate Node.js
 
     ```bash
-    # Install Node.js version 22
-    nvm install 22
-    # Configure the Node.js version to use
-    nvm use 22
+    # Install Node.js 24.19.0 (requires >=24.19.0 <25)
+    nvm install 24.19.0
+    # Activate the Node.js version for the current terminal
+    nvm use 24.19.0
     ```
 
-2. MCP-Server Package Installation  
+2. Install the MCP Server package
 
     ```bash
-    # Install package
-    npm install -g @tiangong-lca/mcp-server@0.0.14
+    # Install the pinned package globally
+    npm install -g @tiangong-lca/mcp-server@0.3.0
     ```
 
-3. MCP-Server Startup  
+3. Start the local MCP Server
+
+    After a global install, you can run `tiangong-lca-mcp-http-local` directly. If you skip the global install, launch the same pinned version via `npx -p`:
 
     ```bash
-    # Start MCP-Server
-    npx -p @tiangong-lca/mcp-server tiangong-lca-mcp-http-local
+    # Option 1: run the globally installed binary directly
+    tiangong-lca-mcp-http-local
+
+    # Option 2: run the pinned package via npx without a global install
+    npx -p @tiangong-lca/mcp-server@0.3.0 tiangong-lca-mcp-http-local
     ```
 
-4. Optional GLAD dataset search configuration
+4. Optional: GLAD dataset search configuration
 
-    To query GLAD (Global LCA Data Access) datasets from MCP tools, configure these server environment variables before starting MCP Server:
+    This step is optional. Configure these environment variables only if you need to query GLAD (Global LCA Data Access) datasets from MCP tools.
+
+    > Note: In `@tiangong-lca/mcp-server@0.3.0`, `Search_GLAD_Datasets_Tool` and `Get_GLAD_Dataset_Tool` are registered only on `tiangong-lca-mcp-stdio` and `tiangong-lca-mcp-http`. The local openLCA HTTP server (`tiangong-lca-mcp-http-local`) does not register GLAD tools.
+
+    macOS / Linux (or place the same key-value pairs in a local `.env` file):
 
     ```bash
-    GLAD_API_KEY=your-glad-api-key
-    GLAD_API_BASE_URL=https://www.globallcadataaccess.org/api/v1
+    export GLAD_API_KEY="your-glad-api-key"
+    export GLAD_API_BASE_URL="https://www.globallcadataaccess.org/api/v1"
+    ```
+
+    Windows PowerShell:
+
+    ```powershell
+    $env:GLAD_API_KEY="your-glad-api-key"
+    $env:GLAD_API_BASE_URL="https://www.globallcadataaccess.org/api/v1"
     ```
 
     `GLAD_API_BASE_URL` usually stays at the default value. Override it only when your runtime must use a compatible proxy or private gateway. GLAD tools depend on a server-side API key; do not put the key in public docs, chat logs, or shared configuration.
 
-    After configuration, the tool list includes `Search_GLAD_Datasets_Tool` and `Get_GLAD_Dataset_Tool`. Use the search tool to filter dataset descriptors by keyword, sector, format, geography, or public accessibility. Use the get tool with `refId` and `dataProvider` to fetch one GLAD dataset descriptor. These tools return GLAD dataset metadata and access descriptions. They do not import the dataset into TianGong LCA. Use the TIDAS ZIP workflow or the appropriate conversion toolchain when you need to import or convert data.
+    When configured on `tiangong-lca-mcp-stdio` or `tiangong-lca-mcp-http`, the tool list includes `Search_GLAD_Datasets_Tool` and `Get_GLAD_Dataset_Tool`. Use the search tool to filter dataset descriptors by keyword, sector, format, geography, or public accessibility. Use the get tool with `refId` and `dataProvider` to fetch one GLAD dataset descriptor. These tools return GLAD dataset metadata and access descriptions; they do not import the dataset into TianGong LCA. Use the TIDAS ZIP workflow or the appropriate conversion toolchain when you need to import or convert data.
 
-## MCP Server Invocation
+## MCP Server invocation
 
 ### Inspector
 
-### MCP Inspector Launch: Enter the following command in the terminal, which will automatically redirect to the Inspector page
+Launch MCP Inspector by running the following command in a terminal. It starts a local server and opens the Inspector page in your browser.
 
 ```bash
 npx @modelcontextprotocol/inspector
 ```
 
-1. Transport Type Configuration: On the Inspector page, click the dropdown box and select Streamable HTTP.  
-2. URL Configuration: Fill in the MCP Server port [http://localhost:9278/mcp](http://localhost:9278/mcp).  
-3. Server Connection: Click connect to establish connection.
+1. On the Inspector page, open the "Transport Type" dropdown and select "Streamable HTTP".
+2. Enter the local MCP Server endpoint [http://localhost:9278/mcp](http://localhost:9278/mcp) in the "URL" field.
+3. Click "Connect" to establish the connection.
 
-    **After successful page connection**, the following demonstrates the application method using environmental impact assessment as an example.  
-4. Operation Selection: Click the Tools button on the top toolbar of the page.  
-5. List Expansion: Click the List Tools button to display the dropdown list.  
-6. Tool Selection: Click the OpenLCA_Impact_Assessment_Tool button.  
-7. UUID Configuration: Find the UUID corresponding to productSystem and impactMethod in openLCA and enter them in the corresponding boxes.  
-8. Tool Execution: Click Run Tool to execute the tool and display output.  
+    After connecting, the following steps show how to run an impact assessment tool.
+4. Click "Tools" in the top toolbar.
+5. Click "List Tools" to load the available tools.
+6. Select "OpenLCA_Impact_Assessment_Tool" from the list.
+7. Copy the product system and impact method UUIDs from openLCA and paste them into the input fields.
+8. Click "Run Tool" to execute the tool and view the output.
 
-    ![](/assets/docs/cb27d698/4.png)
+    ![MCP Inspector interface showing Streamable HTTP connection to http://localhost:9278/mcp and running OpenLCA_Impact_Assessment_Tool](/assets/docs/cb27d698/4.png)
 
 ### Cherry Studio
 
-At the [Cherry Studio official website](https://www.cherry-ai.com/download), follow the [official documentation](https://docs.cherry-ai.com/pre-basic/installation) to download the software to your local machine and open it.
+Download Cherry Studio from the [Cherry Studio official website](https://www.cherry-ai.com/download) following the [official documentation](https://docs.cherry-ai.com/pre-basic/installation), then open the application.
 
-1. Open Settings Panel: Click the settings button in the sidebar to open the panel.  
-2. Open MCP Settings: Select MCP Settings to navigate to the MCP configuration interface.  
-3. Add MCP Server: Click the Add Server button in the upper right corner to navigate to the MCP Server configuration interface.  
+1. Click the settings icon at the bottom of the left sidebar.
+2. Select "MCP Settings" to open the MCP configuration screen.
+3. Click "Add Server" in the upper-right corner.
 
-    ![](/assets/docs/b4702b56/6.png)
+    ![Cherry Studio Settings screen showing MCP Settings and the Add Server button](/assets/docs/b4702b56/6.png)
 
-4. Information Filling: Configure basic information for the local MCP Server.
+4. Fill in the basic details for the local MCP Server:
 
-    >Type: Streamable HTTP  
-    >URL: [http://localhost:9278/mcp](http://localhost:9278/mcp)
+    > Type: Streamable HTTP
+    >
+    > URL: [http://localhost:9278/mcp](http://localhost:9278/mcp)
 
-5. Save Information: Click the "Save" button to save settings.
-6. Start MCP Connection: Click to open the MCP Server.
+5. Turn on the server toggle and click "Save" to save the configuration.
+6. Verify that the local MCP Server is enabled.
 
-    ![](/assets/docs/6aff5542/7.png)  
-7. Open Chat Interface: Click the top button in the sidebar to return to the main page. Configure the model (refer to [official documentation](https://docs.cherry-ai.com/pre-basic/providers)) and create a chat page.  
-8. Server Connection: Click the MCP Settings button below the conversation.  
-9. MCP Selection: Select the required MCP.  
+    ![Cherry Studio MCP Server configuration form with Streamable HTTP type, local URL http://localhost:9278/mcp, enable toggle, and Save button](/assets/docs/6aff5542/7.png)
 
-    ![](/assets/docs/71d2da51/9.png)  
+7. Click the top icon in the sidebar to return to the chat view, configure a model (see the [official documentation](https://docs.cherry-ai.com/pre-basic/providers)), and start a chat.
+8. Click the MCP settings button below the message input box.
+9. Select your local MCP server from the list.
+
+    ![Cherry Studio chat view showing the MCP selector below the input box with lca_local selected](/assets/docs/71d2da51/9.png)
 
 ### Dify
 
-Based on the [official Dify documentation](https://docs.dify.ai/zh-hans/getting-started/install-self-hosted/readme), deploy it locally. After the deployment is complete and the project is running, perform the following steps.
+Deploy Dify locally following the [official Dify documentation](https://docs.dify.ai/zh-hans/getting-started/install-self-hosted/readme). Once the project is running, complete these steps:
 
-1. Tools Page Access: Click the "Tools" option in the top toolbar to navigate to the tool management page.  
-1. MCP Tool Search: Enter "MCP" keyword in the search bar to search.  
-1. Tool Market Download: Find and download the MCP tool in the Market place (the highlighted tool in the figure is the recommended tool).  
-1. Tool Installation Execution: Click the "Install" button to complete MCP tool installation.  
+1. Click "Tools" in the top toolbar to open tool management.
+2. Enter "MCP" in the search bar.
+3. Locate the recommended MCP plugin in Marketplace (highlighted in the screenshot).
+4. Click "Install" in the confirmation dialog to install the MCP plugin.
 
-    ![](/assets/docs/3b6ff4be/16.png)
+    ![Dify Tools page showing a search for MCP and the Install Plugin dialog for MCP SSE / StreamableHTTP](/assets/docs/3b6ff4be/16.png)
 
-1. Configuration Panel Opening: After MCP tool installation is complete, click the pop-up configuration panel.  
-1. Authorization Configuration Access: Click "Authorization" to configure MCP authorization.  
-1. Configuration Window Opening: Click to open the MCP detailed configuration window.  
-1. Basic Information Filling: Fill in necessary connection information in the configuration window.  
+5. Select the installed MCP tool card to open its configuration panel.
+6. Click "Authorization" to expand the authorization settings.
+7. Click "API Key Authorization Configuration" to open the configuration modal.
+8. Enter the local connection JSON in "MCP Servers config":
 
     ```json
     {
@@ -153,7 +172,7 @@ Based on the [official Dify documentation](https://docs.dify.ai/zh-hans/getting-
         "transport": "streamable_http",
         "url": "http://host.docker.internal:9278/mcp",
         "headers": {
-          "Accept": "application/json,text/event-stream",
+          "Accept": "application/json,text/event-stream"
         },
         "timeout": 50,
         "sse_read_timeout": 50
@@ -161,11 +180,11 @@ Based on the [official Dify documentation](https://docs.dify.ai/zh-hans/getting-
     }
     ```
 
-1. Configuration Information Saving: Click the "Save" button after completing the form.  
+9. Click "Save" to store the configuration.
 
-    ![](/assets/docs/9cf0f2ae/25.png)  
+    ![Dify MCP plugin authorization modal showing the MCP Servers JSON configuration field and Save button](/assets/docs/9cf0f2ae/25.png)
 
-1. Workflow Construction: Build workflows or agents in Dify to invoke MCP.  
-    >
-    >1. For creating agents and workflows, refer to [official documentation](https://docs.dify.ai/zh-hans/guides/application-orchestrate/creating-an-application).
-    >2. For MCP applications, refer to [official documentation](https://docs.dify.ai/zh-hans/guides/tools/mcp)
+10. Build workflows or agents in Dify that call the local MCP tools.
+
+    > 1. For creating agents and workflows, see the [official documentation](https://docs.dify.ai/zh-hans/guides/application-orchestrate/creating-an-application).
+    > 2. For MCP usage in Dify, see the [official documentation](https://docs.dify.ai/zh-hans/guides/tools/mcp).

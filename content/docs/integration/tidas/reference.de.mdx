@@ -49,11 +49,11 @@ tidas validate sample --input-format tidas-json --format json --report ./validat
 
 ## Fortgeschritten: Export, Paketbau und Quellcode
 
-`tidas export` verwendet eine konfigurierte Datenquelle. Datenbankzugriff und Plattform-CLI-OAuth sind getrennt; geben Sie einer KI keine Datenbankzugangsdaten. `tidas release` baut deterministische lokale Pakete und ersetzt weder Freigabe noch Veröffentlichung über `tiangong-lca release`. Ohne geprüfte Verbindungskonfiguration oder Veröffentlichungsplan nur die Hilfe lesen.
+`tidas export` erfordert eine separat geprüfte Datenbankverbindungskonfiguration, die außerhalb des Umfangs dieses Handbuchs liegt. Datenbankzugriff und Plattform-CLI-OAuth sind getrennt; geben Sie einer KI keine Datenbankzugangsdaten. `tidas release` baut deterministische lokale Pakete und ersetzt weder Freigabe noch Veröffentlichung über `tiangong-lca release`. Ohne geprüfte Verbindungskonfiguration oder Veröffentlichungsplan lesen Sie nur die Hilfe.
 
 ```bash
 tidas export --help
 tidas release --help
 ```
 
-Vorgefertigte Programme sind der empfohlene Installationsweg. Für Quellcode-Builds folgen Entwickler den [offiziellen tidas-tools-Hinweisen](https://github.com/tiangong-lca/tidas-tools/tree/v0.2.1) zu Rust und libxml2/libxslt-Entwicklungsabhängigkeiten. Ein Quellcode-Build ist keine Voraussetzung für dieses Handbuch.
+Vorgefertigte Programme sind der empfohlene Installationsweg. Für Quellcode-Builds folgen Entwickler den [offiziellen tidas-toolkit-Hinweisen](https://github.com/tiangong-lca/tidas-toolkit/tree/v0.2.1) zu Rust und libxml2/libxslt-Entwicklungsabhängigkeiten. Ein Quellcode-Build ist keine Voraussetzung für dieses Handbuch.

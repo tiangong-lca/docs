@@ -5,7 +5,7 @@ description: "Ask an AI to search for carbon dioxide emissions to air, retain th
 
 Find candidate flows for carbon dioxide emissions to air without creating data. Complete [skill installation and sign-in](/en/docs/integration/skills/getting-started/) first, with the AI client and terminal open in the same project directory.
 
-## 1. Prepare the request file
+## Prepare the request file
 
 Download the [complete request JSON](/assets/docs/tool-guides-v1/flow-search.request.json) to the project root as `flow-search.request.json`, or save the following in an editor. It contains no credentials and is safe for the AI to read.
 
@@ -16,7 +16,7 @@ Download the [complete request JSON](/assets/docs/tool-guides-v1/flow-search.req
 }
 ```
 
-## 2. Give the AI the task and boundaries
+## Give the AI the task and boundaries
 
 Send this task to the client that has loaded the skill. Keep the search terms and JSON keys unchanged.
 
@@ -29,18 +29,9 @@ Report whether execution succeeded and how many records were actually returned. 
 Explain the filters and limitations. Do not invent missing fields or treat relevance order as proof of scientific suitability.
 ```
 
-## 3. Check the same operation in a terminal
+## Check the same operation in a terminal
 
 These equivalent commands run from the project root. You can run them yourself first to separate client skill-loading problems from runtime problems. For a Codex installation:
-
-Run commands one at a time. Immediately afterward, use `echo $?` on macOS/Linux or `$LASTEXITCODE` in PowerShell 7 to read the exit code; later commands can replace it. Except for explicitly expected sign-in/error demonstrations, stop on a nonzero code and resolve the error before continuing.
-
-| Terminal | Read the preceding exit code immediately |
-| --- | --- |
-| macOS / Linux | `echo $?` |
-| PowerShell 7 | `$LASTEXITCODE` |
-
-`2>` saves error output separately as text. Before sharing logs, check for account information, tokens, or private data. An empty result file is not evidence of success.
 
 ```bash
 node .agents/skills/flow-hybrid-search/scripts/run-flow-hybrid-search.mjs --published-cli --input ./flow-search.request.json --dry-run --json > flow-search.preview.json 2> flow-search.preview-errors.txt
@@ -52,10 +43,19 @@ node .agents/skills/flow-hybrid-search/scripts/run-flow-hybrid-search.mjs --publ
 
 For OpenClaw, replace the script prefix `.agents/skills/` with `skills/`; all other arguments stay the same. `--published-cli` explicitly selects the pinned published CLI and avoids any preexisting local-development override.
 
-## 4. Check the evidence, not just the AI’s answer
+Run commands one at a time. Immediately afterward, use `echo $?` on macOS/Linux or `$LASTEXITCODE` in PowerShell 7 to read the exit code; later commands can replace it. Except for explicitly expected sign-in/error demonstrations, stop on a nonzero code and resolve the error before continuing.
+
+| Terminal | Read the preceding exit code immediately |
+| --- | --- |
+| macOS / Linux | `echo $?` |
+| PowerShell 7 | `$LASTEXITCODE` |
+
+`2>` saves error output separately as text. Before sharing logs, check for account information, tokens, or private data. An empty result file is not evidence of success.
+
+## Check the evidence, not just the AI’s answer
 
 1. The preview should contain `dryRun: true` and a `request.body` matching your file. It makes no business query and is not completion evidence.
-2. The real query must exit `0`. Open `flow-results.json`: nonempty results use `{ "data": [...] }`; no matches may use `[]` or `{ "data": [] }`.
+2. The real query must exit `0`. Open `flow-results.json`: nonempty results use `{ "data": [...] }`; when no match is found, a non-versioned search returns bare `[]`, whereas a versioned search returns `{ "data": [], "versionScope": "matched" }`.
 3. Compare the AI’s reported count with the raw array length. IDs, versions, and names must come from that response; missing fields must be identified as unavailable.
 4. Before selecting a record, check flow type, classification, geography, and unit/flow property. Read-only search does not prove that the candidate fits your model.
 

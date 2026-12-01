@@ -3,16 +3,16 @@ title: "LCI/LCIA-Daten veröffentlichen"
 description: "Berechtigungen, Veröffentlichungsphasen, Dateiprüfungen und unabhängige Abnahme verstehen."
 ---
 
-Diese Referenz richtet sich an autorisierte Verantwortliche für Datenveröffentlichungen, nicht für neue npm-CLI-Versionen. Zuerst [Identität prüfen](/de/docs/integration/cli/authentication/) und einen freigegebenen Plan, JSON-Eingaben je Phase und die ZIP-Dateien vorbereiten. Diese aufgabenspezifischen Eingaben gehören nicht zum Einstiegstutorial.
+Diese Referenz richtet sich an autorisierte Verantwortliche für Veröffentlichungen von Sachbilanz- (LCI) und Wirkungsabschätzungsdaten (LCIA); das Veröffentlichen neuer npm-CLI-Versionen ist nicht ihr Thema. Zuerst [Identität prüfen](/de/docs/integration/cli/authentication/) und einen freigegebenen Plan, JSON-Eingaben je Phase und die ZIP-Dateien vorbereiten. Diese aufgabenspezifischen Eingaben gehören nicht zum Einstiegstutorial.
 
 Hier wird der global installierte Kurzbefehl `tiangong-lca` verwendet; die Installation steht im [Einstieg](/de/docs/integration/cli/getting-started/).
 
-Die Befehle zeigen die Phasenfolge, keine direkt ausführbare Übung. `prepare`, `upload`, `finalize`, `approve` und `publish` verändern den Zustand einer echten Remote-Veröffentlichung. Jeder Schritt braucht passende Freigabe und Erfolgsnachweise.
+Die Befehle zeigen die Phasenfolge, keine direkt ausführbare Übung. `release prepare`, `release upload`, `release finalize`, `release approve` und `release publish` verändern den Zustand einer echten Remote-Veröffentlichung. Jeder Schritt braucht passende Freigabe und Erfolgsnachweise.
 
 `tiangong-lca release ...` ist die Remote-Befehlsfamilie für die LCI/LCIA-Datenrelease-Steuerung.
 Sie ist weder der npm-Paket-Release-Workflow noch ein Alias für den lokalen `tidas`-Paketbauer. Sie
 nutzt die OAuth-Nutzersitzung der CLI; der Server prüft für private Lese- und
-Schreiboperationen weiterhin `data_product_manager`-Zugriff und akzeptiert keine service-role keys.
+Schreiboperationen weiterhin den Zugriff als Datenproduktmanager und akzeptiert keine service-role keys.
 
 Die übliche Reihenfolge ist:
 
@@ -56,3 +56,9 @@ tiangong-lca release --help
 ## Wann ist die Veröffentlichung abgeschlossen?
 
 Ein erfolgreicher Aufruf oder eine ZIP-Datei reicht nicht aus. Belege und SHA-256-Werte je Phase aufbewahren, den serverseitigen Endzustand bestätigen und unabhängig mit `readback-verify` prüfen. Tatsächlich zugängliche Paketidentität, Version und Hashes müssen stimmen. Fehlgeschlagene oder teilweise Ergebnisse sind keine abgeschlossene Veröffentlichung.
+
+## Technische Referenz
+
+| Bezeichner | Bedeutung | Wo der Bezeichner auftritt |
+| --- | --- | --- |
+| `data_product_manager` | Rollenkennung für Datenproduktmanager, die der Server für private Lese- und Schreibvorgänge der Veröffentlichungssteuerung prüft | Serverseitige Berechtigungsantworten, Rollenkonfiguration und CLI-Berechtigungsprotokolle |

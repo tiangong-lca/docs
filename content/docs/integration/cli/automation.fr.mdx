@@ -38,9 +38,9 @@ tiangong-lca publish run --input ./publish-request.json --dry-run --json
 ```
 
 - `identity-preflight` compare un processus ou un flux cible aux données candidates et indique si l'automatisation peut le réutiliser, doit le router vers une revue manuelle, ou doit bloquer une nouvelle création.
-- `build-plan validate` vérifie qu'un plan de construction de processus ou de flux inclut les décisions d'identité, les liaisons de preuve, les plans de nommage, les décisions `unit_of_analysis` et les champs obligatoires de flux de référence ou de propriété de flux.
+- `build-plan validate` contrôle qu’un plan de construction de processus ou de flux inclut les décisions d’identité, les liaisons de preuve et le plan de nommage. Il vérifie aussi la décision `unit_of_analysis` et les champs requis de flux de référence ou de propriété de flux.
 - `dataset evidence-search plan/run` planifie la récupération de preuves publiques au niveau des champs et enregistre les résultats de recherche externes ; le CLI possède la matrice de requêtes, le budget, la normalisation des résultats et les artefacts de déclaration de preuve, tandis que les workflows humains ou d'agents conservent le jugement sur les sources.
-- `publish run --dry-run` rapporte les résultats du ensemble de règles de publication avant une véritable écriture ou publication.
+- `publish run --dry-run` rapporte les résultats de l’ensemble de règles de publication avant une véritable écriture ou publication.
 
 Ces commandes écrivent des rapports lisibles par machine sous `outputs/` ou `reports/` dans le
 `--out-dir` choisi. Pour l'automatisation, lisez des champs tels que `status`, `blockers`,

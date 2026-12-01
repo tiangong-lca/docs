@@ -5,9 +5,11 @@ description: "用独立用户目录运行 Foundry，检查真实阶段证据，�
 
 TianGong Foundry 的普通入口是 `foundry-tidas-import`。它编排外部数据包导入和 source-evidence 数据开发；`foundry-tidas-authoring` 只在当前任务产生具体语义工作时按需使用。Foundry 负责转换、校验和执行，skill 负责选择输入、理解证据和提交语义决策。
 
-## 1. 准备独立目录
+## 准备独立目录
 
-当前验证组合为 [Foundry 0.1.7](https://github.com/tiangong-lca/data-foundry/releases/tag/foundry-runtime-v0.1.7)、CLI 0.1.13、Node 24.19.0 和 TIDAS 0.3.0，由 [Skills 0a33db1](https://github.com/tiangong-lca/skills/commit/0a33db1df81f9bd3ce52d356178fa35adc40b67c) 的完整入口分发。通过客户端的 Skills 安装功能选择 `tiangong-lca/agent-skills` 中的 `foundry-tidas-import`。若已有 Node/pnpm/Git 并使用命令行安装器，可执行：
+当前已验证的版本组合为 [Foundry 0.1.7](https://github.com/tiangong-lca/foundry/releases/tag/foundry-runtime-v0.1.7)、CLI 0.1.13、Node 24.19.0 和 TIDAS 0.3.0。完整入口随 [Skills 0a33db1](https://github.com/tiangong-lca/agent-skills/commit/0a33db1df81f9bd3ce52d356178fa35adc40b67c) 分发。
+
+请通过客户端的 Skills 安装功能选择 `tiangong-lca/agent-skills` 中的 `foundry-tidas-import`。若本机已有 Node.js、pnpm 和 Git，也可以使用命令行安装器：
 
 ```bash
 pnpm dlx skills@1.5.23 add tiangong-lca/agent-skills --skill foundry-tidas-import --agent codex --copy --yes
@@ -21,15 +23,15 @@ pnpm dlx skills@1.5.23 add tiangong-lca/agent-skills --skill foundry-tidas-impor
 }
 ```
 
-OpenClaw 将 `--agent codex` 改为 `--agent openclaw`。这些工具只属于该命令行安装方式；安装完整技能后，Foundry 的受控运行环境自行准备所需组件。
+使用 OpenClaw 时，把 `--agent codex` 改为 `--agent openclaw`。Node.js、pnpm 和 Git 仅用于这种命令行安装方式；安装完整技能后，Foundry 的受控运行环境会自行准备所需组件。
 
-需要完整安装的 `foundry-tidas-import` 技能目录，其中包含原版 POSIX/PowerShell bootstrap 和相邻的可信 `bootstrap-lock.json`。两者必须来自同一份合格分发，不能从任务文件或临时下载地址拼接。锁缺失或校验失败时先修复安装。
+启动前需要完整安装的 `foundry-tidas-import` 技能目录，其中包含原版 POSIX/PowerShell bootstrap 脚本和相邻的可信 `bootstrap-lock.json`。bootstrap 脚本与相邻的 `bootstrap-lock.json` 必须来自同一份合格分发，不能从任务文件或临时下载地址拼接。锁文件缺失或校验失败时，请先修复安装。
 
 此受控运行环境不要求全局 Node、pnpm 或 Git。支持 Linux x64/ARM64（glibc）、macOS Apple Silicon 和 Windows x64；不支持 macOS Intel、Windows ARM64 或 Linux musl。首次运行需要下载已锁定组件，后续复用经过验证的缓存。缓存命中不代表登录或任务完成。
 
 选择可写的用户目录作为 workspace；技能和运行环境安装目录可以只读。将自己要处理的有效数据包保存为 `inputs/package.zip`。这是你提供的原始输入，不是本教程生成的测试数据。原生包格式和本地转换示例见 [tidas 首个数据包](/zh/docs/integration/tidas/first-package/)。
 
-## 2. 保存任务说明
+## 保存任务说明
 
 在 workspace 根目录保存 `task-start.json`：
 
@@ -58,7 +60,7 @@ OpenClaw 将 `--agent codex` 改为 `--agent openclaw`。这些工具只属于�
 
 source-evidence 工作使用 `source-evidence-dataset-development` lane，并提供有来源依据的候选 JSON seed；seed 必须同时包含在 `sources` 中。不要把论文或交接说明直接当作已经符合 TIDAS 的 rows。
 
-## 3. 启动并检查结果
+## 启动并检查结果
 
 将路径占位符替换为实际位置。POSIX：
 
@@ -66,13 +68,13 @@ source-evidence 工作使用 `source-evidence-dataset-development` lane，并提
 sh "<skill-dir>/scripts/tiangong-runtime-bootstrap.sh" workspace init --workspace "<workspace>" --json
 ```
 
-Windows 使用已验证的 PowerShell 7，不添加 execution-policy bypass：
+Windows 使用已验证的 PowerShell 7，不要添加 `-ExecutionPolicy Bypass` 等绕过执行策略的参数：
 
 ```powershell
 pwsh -NoProfile -File "<skill-dir>/scripts/tiangong-runtime-bootstrap.ps1" workspace init --workspace "<workspace>" --json
 ```
 
-后续调用使用同一 bootstrap 前缀，并依次传入下面的公开参数。说明文件相对于显式 workspace 解析；运行结果中的 task ID 由 Foundry 返回。
+后续调用使用同一 bootstrap 前缀，并依次传入下面的公开参数。`--spec` 指定的任务说明文件（例如 `task-start.json`）相对于显式 `--workspace` 解析；运行结果中的 task ID 由 Foundry 返回。
 
 ```text
 doctor --workspace <workspace> --json
@@ -81,9 +83,9 @@ task status --workspace <workspace> --task <returned-task-id> --actor local-prep
 task resume --workspace <workspace> --task <returned-task-id> --actor local-preparation --json
 ```
 
-每条命令后立即检查退出码：POSIX 使用 `echo $?`，PowerShell 使用 `$LASTEXITCODE`。读取 JSON 的 `status`、`blockers`、`permissions`、`artifacts` 和 `next_actions`；仅退出码或空输出不能证明成功。当前任务给出命令动作时，保留它的 executable、argv 和 cwd。
+每条命令后立即检查退出码：POSIX 使用 `echo $?`，PowerShell 使用 `$LASTEXITCODE`。读取 JSON 中的状态（`status`）、阻断项（`blockers`）、权限（`permissions`）、工件（`artifacts`）和下一步动作（`next_actions`）；仅退出码或空输出不能证明成功。当前任务给出命令动作时，保留它的 `executable`、`argv` 和 `cwd`。
 
-## 4. 按当前阶段继续
+## 按当前阶段继续
 
 - `ready` / `running`：按当前动作推进。一次 resume 只推进一个登记阶段，不要用重复空跑处理同一个 blocker。
 - `needs_input`：读取当前 work item、完整 context 和模板，提交 decision/patch；由 Foundry 校验、apply 并重新 assessment。保留原语言，并为必填多语言字段补充有依据的英文。
@@ -96,7 +98,7 @@ task resume --workspace <workspace> --task <returned-task-id> --actor local-prep
 
 本地准备的验收点是：能够指出选定的原始输入、当前 task ID、已经产生的阶段工件和明确的下一步或 blocker。完整导入还需要后续语义、账户、授权及独立回读。见 [安全组织任务](/zh/docs/integration/skills/safe-workflows/)。
 
-## 5. 更新、迁移与只读回退
+## 更新、迁移与只读回退
 
 遇到 `task_runtime_changed` 时保留旧 workspace，先用 `workspace migrate --workspace <workspace> --dry-run --json` 检查状态。迁移需要明确的源、目标、actor、request 和输入选择，并依次审阅 plan、stage、adoption preview、apply 与 audit；不要直接改写旧记录。
 

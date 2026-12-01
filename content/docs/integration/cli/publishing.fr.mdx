@@ -7,12 +7,12 @@ Cette référence est destinée aux responsables autorisés de publications de d
 
 Cette page utilise la commande courte `tiangong-lca` installée globalement ; voir [le démarrage](/fr/docs/integration/cli/getting-started/) pour l’installation.
 
-Ces commandes montrent l’ordre des étapes, pas un exercice à copier. `prepare`, `upload`, `finalize`, `approve` et `publish` font avancer une publication distante réelle ; chaque étape demande son autorisation et ses preuves de réussite.
+Ces commandes montrent l’ordre des étapes, pas un exercice à copier. `release prepare`, `release upload`, `release finalize`, `release approve` et `release publish` font avancer une publication distante réelle ; chaque étape demande son autorisation et ses preuves de réussite.
 
 `tiangong-lca release ...` est la famille de commandes distantes du plan de contrôle des releases de
 données LCI/LCIA. Ce n'est ni le workflow de publication du paquet npm, ni un alias du constructeur
 local de packages `tidas`. Elle utilise la session OAuth du CLI ; le serveur vérifie
-toujours l'accès `data_product_manager` pour les lectures privées et les opérations mutatives, et
+toujours l’accès de gestionnaire de produits de données pour les lectures privées et les opérations mutatives, et
 n'accepte pas de service-role key.
 
 La séquence habituelle est :
@@ -58,3 +58,9 @@ tiangong-lca release --help
 ## Quand la publication est-elle terminée ?
 
 Une soumission réussie ou un ZIP ne suffit pas. Conservez reçus et SHA-256 par étape, confirmez l’état final du serveur, puis utilisez `readback-verify` indépendamment. Vérifiez l’identité, la version et les empreintes du paquet réellement accessible. Un rapport en échec ou partiel n’est pas une publication réussie.
+
+## Référence technique
+
+| Identifiant | Signification | Où l’utilisateur peut le rencontrer |
+| --- | --- | --- |
+| `data_product_manager` | Identifiant du rôle de gestionnaire de produits de données vérifié par le serveur pour les lectures privées et les écritures du plan de contrôle de publication | Réponses d’autorisation serveur, configuration des rôles et journaux de droits CLI |

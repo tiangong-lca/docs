@@ -10,16 +10,18 @@ Le point d'accès distant est [https://lcamcp.tiangong.earth/mcp](https://lcamcp
 1. Sélectionnez **Streamable HTTP** dans l'hôte MCP et renseignez le point d'accès distant.
 2. La première connexion reçoit un `401` avec `resource_metadata`. L'hôte lit automatiquement `/.well-known/oauth-protected-resource/mcp` et les métadonnées du serveur d'autorisation.
 3. L'hôte ouvre le navigateur avec un identifiant public préenregistré et PKCE S256. Dynamic Client Registration est désactivé pour la première version de production ; un client ou callback non enregistré ne peut pas se connecter.
-4. L'utilisateur se connecte à la [plateforme TianGong Life Cycle Data](https://lca.tiangong.earth), vérifie l'application, le compte et l'accès demandé sur la page de consentement, puis accepte ou refuse.
-5. Le navigateur revient au callback exact de l'hôte. L'hôte échange le code directement avec Supabase et conserve le refresh token rotatif dans son stockage local protégé. L'utilisateur ne copie jamais de code d'autorisation et ne voit ni ne colle de jeton.
+4. Connectez-vous à la [plateforme TianGong Life Cycle Data](https://lca.tiangong.earth), vérifiez l'application, le compte et l'accès demandé sur la page de consentement, puis acceptez ou refusez.
+5. Le navigateur revient au callback exact de l'hôte. L'hôte échange le code directement avec Supabase et conserve le refresh token rotatif dans son stockage local protégé. Vous ne copiez jamais de code d'autorisation et vous ne voyez ni ne collez de jeton.
 
-Supabase émet un Supabase access JWT standard et de courte durée. Le MCP Resource Server vérifie sa signature ES256 avec Supabase JWKS ainsi que `iss`, `aud`, `exp`, `iat`, `sub`, `session_id`, `role` et la `client_id` précisément admise. Il transmet ensuite le même JWT à Edge Functions ou PostgREST ; Edge exécute indépendamment `getClaims()`, et la RLS de la base combine `auth.uid()` avec `auth.jwt() ->> 'client_id'`. Le service MCP ne stocke ni session OAuth ni refresh token et n'utilise pas Redis pour l'authentification.
+Supabase émet un Supabase access JWT standard et de courte durée. Le MCP Resource Server vérifie sa signature ES256 avec Supabase JWKS ainsi que `iss`, `aud`, `exp`, `iat`, `sub`, `session_id`, `role` et la `client_id` précisément admise.
+
+Il transmet ensuite le même JWT à Edge Functions ou PostgREST : Edge exécute indépendamment `getClaims()`, et la RLS de la base combine `auth.uid()` avec `auth.jwt() ->> 'client_id'`. Le service MCP ne stocke ni session OAuth ni refresh token et n'utilise pas Redis pour l'authentification.
 
 Ne donnez jamais à une IA, un chat, un argument de commande ou un en-tête manuel un nom d'utilisateur, mot de passe, code d'autorisation ou jeton d'accès/rafraîchissement. Le service distant prend uniquement en charge Authorization Code + PKCE S256 et refresh, sans grant password ni client-credentials.
 
 ## Claude Code
 
-Utilisez l'identifiant public et le callback fixe enregistrés par l'opérateur pour Claude Code :
+Dynamic Client Registration étant désactivé, demandez à l'administrateur de la plateforme l'identifiant public préenregistré et le callback fixe pour Claude Code, puis exécutez :
 
 ```bash
 claude mcp add --transport http --scope user \
@@ -32,7 +34,7 @@ Ouvrez Claude Code, sélectionnez `tiangong-lca` dans `/mcp`, puis autorisez dan
 
 ## Codex
 
-Avant la connexion, ajoutez l'identifiant public, la base globale du callback loopback et le port d'écoute fixe dans `~/.codex/config.toml` :
+Avant la connexion, ajoutez l'identifiant public enregistré par l'administrateur de la plateforme, la base globale du callback loopback et le port d'écoute fixe dans `~/.codex/config.toml` :
 
 ```toml
 mcp_oauth_callback_url = "http://127.0.0.1:49193/callback"
@@ -60,9 +62,9 @@ npx @modelcontextprotocol/inspector
 
 1. Sélectionnez **Streamable HTTP**.
 2. Saisissez `https://lcamcp.tiangong.earth/mcp` comme URL.
-3. Utilisez l'identifiant client préenregistré fourni par l'opérateur. Ne générez pas de client et ne collez pas de jeton Bearer.
+3. Utilisez l'identifiant client préenregistré fourni par l'administrateur de la plateforme. Ne générez pas de client et ne collez pas de jeton Bearer.
 4. Connectez-vous et terminez l'autorisation dans le navigateur ouvert.
-5. Ouvrez **Tools** → **List Tools** et exécutez une recherche ou un autre outil.
+5. Ouvrez **Tools** → **List Tools**, puis sélectionnez et exécutez un outil de recherche ou un autre outil.
 
 Le déploiement initial à clients fixes ne prend en charge que les hôtes enregistrés. Si Cherry Studio, Dify ou un autre hôte ne sait utiliser que des en-têtes Authorization manuels ou exige Dynamic Client Registration, ce chemin n'est pas encore pris en charge ; ne contournez pas cette limite en copiant des jetons.
 
@@ -70,7 +72,7 @@ Le déploiement initial à clients fixes ne prend en charge que les hôtes enreg
 
 - Les jetons d'accès sont courts ; l'hôte les renouvelle avec un jeton de rafraîchissement rotatif.
 - Une déconnexion locale doit supprimer les identifiants OAuth locaux du client, mais ne remplace pas la révocation côté compte.
-- Révoquer le client Claude Code, Codex ou Inspector correspondant dans les **applications connectées** invalide immédiatement ses sessions Supabase et refresh tokens. Avec une validation JWKS purement locale, un access JWT court déjà émis peut rester cryptographiquement valide jusqu'à son expiration ; les opérations sensibles appliquent leur propre contrat de vérification en ligne.
+- Révoquer le client Claude Code, Codex ou Inspector correspondant dans **Profil du compte**{/*ui:menu.account.profile*/} → **Applications connectées**{/*ui:pages.account.oauth.tab*/} invalide immédiatement ses sessions Supabase et refresh tokens. Avec une validation JWKS purement locale, un access JWT court déjà émis peut rester cryptographiquement valide jusqu'à son expiration ; les opérations sensibles appliquent leur propre contrat de vérification en ligne.
 - Après révocation, replay de refresh, erreur client/callback ou grant invalide, reconnectez-vous et autorisez à nouveau dans le navigateur.
 
 ## Identités headless et de service

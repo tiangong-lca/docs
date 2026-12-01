@@ -1,12 +1,13 @@
 ---
 title: "Unit Process Construction"
+description: "Walk through building biomass-to-methanol unit processes in TianGong LCA, covering process naming, modeling and administrative metadata, exchanges, new product flows, and duplicate-flow merging."
 ---
 
-Reference for platform operations: [Create New Data - Create Process](/en/docs/user-guide/create-my-data/#create-a-process)
+Reference for platform operations: [Create New Data - Create Process](/en/docs/user-guide/create-my-data/#create-a-process).
 
-## Process Information
+## Process information
 
-### Basic Name/Processing, Standards, Route/Mixing and Location Type/Quantitative Product or Process Attributes
+### Process naming and quantitative attributes
 
 **[Biomass Processing]** Biomass processing; Pretreatment, granulation, drying; Production mixing, at plant
 
@@ -20,138 +21,138 @@ See literature: "Subsequently, biomass gasification produces feedstock gas consi
 
 See literature: "The purified syngas is compressed and added to the methanol synthesizer in the last step, where a catalyst helps to produce crude methanol."
 
-Although the literature doesn't directly specify product concentration in the current unit process description, it clearly states elsewhere that the final methanol product must meet the "methanol mass fraction > 99%" standard. Therefore, this can be included as supplementary product standard information in the methanol production process naming.
+Although the literature does not directly specify product concentration in the current unit process description, it states elsewhere that the final methanol product meets the "methanol mass fraction > 99%" standard. Therefore, include this product specification in the methanol production process name.
 
-**Naming should combine process descriptions or technical flowcharts from literature to extract processing methods, product standards and technical pathways, ensuring accurate and representative naming.**
+Combine process descriptions and technical flowcharts from the literature to extract treatment methods, product standards, and technical pathways so process naming stays accurate and representative.
 
-**If literature doesn't provide concentration information for methanol product in this process, consider supplementing from other public literature or industry reports. For final products, try to supplement key quantitative attributes like concentration, temperature; for intermediates, this isn't mandatory if not mentioned in literature.**
+If the literature does not report concentration data for methanol in this process, supplement it from other public literature or industry reports. Include key quantitative attributes such as concentration and temperature for final products; for intermediates, these fields are optional when absent from the source literature.
 
 Examples of clearly given quantitative attributes:
 
-**[Coal Coking to Methanol]**: Coal production; Hard coal pyrolysis in coke oven; Production mixing, at plant; ~1100°C
+**[Coal Coking to Methanol]**: Coal production; Hard coal pyrolysis in coke oven; Production mixing, at plant; ~1100 °C
 
-**[CO₂ Capture to Methanol]**: CO₂ capture; Direct air capture (DAC) technology; Production mixing, at plant; CO₂ concentration 99.5%~99.7%
+**[CO₂ Capture to Methanol]**: CO₂ capture; Direct air capture (DAC) technology; Production mixing, at plant; CO₂ concentration 99.5%–99.7%
 
 > Note:
-All fields require both Chinese and English names to ensure multilingual model compatibility.
+> Enter both Chinese and English text for naming and description fields to ensure multilingual model compatibility.
 
-### Dataset General Description
+### Dataset general description
 
-Using [Biomass Processing] as example:
+Using [Biomass Processing] as an example:
 
-The general description should combine process characteristics, specific descriptions from literature and data properties to fully reflect the unit process's positioning, functional role, technical details, data sources, emission explanations and applicability.
+The general description should combine process characteristics, specific descriptions from literature, and data properties to reflect the unit process's positioning, functional role, technical details, data sources, emission explanations, and applicability.
 
-![Alt text](/assets/docs/199ca293/dataset-description.png)
+![View process panel showing the bilingual general comment and classification for the Biomass processing unit process](/assets/docs/199ca293/dataset-description.png)
 
-**Temporal Representativeness**
-Reference year: 2020-2023
+**Temporal representativeness**
+Reference year: 2020–2023
 
-Note: Literature doesn't specify exact data collection or simulation time points/periods. Considering publication year (2024) and absence of future scenario modeling, data is presumed representative of 2020-2023 industry averages, suitable for current process LCA.
+Note: The literature does not specify exact data collection or simulation dates. Given the 2024 publication year and the absence of prospective scenarios, the data is treated as representative of 2020–2023 industry averages for current-process LCA.
 
-### Geographic Representativeness
+### Geographic representativeness
 
 CN (China)
 
-Explicitly stated in literature.
+Explicitly stated in the literature.
 
-### Flowchart or Process Diagram
+### Flowchart or process diagram
 
-Although literature provides complete system boundary diagram, current modeling focuses on single processes, so extract relevant portions from original diagram or create simplified flowcharts based on literature descriptions to accurately show boundaries and input-output relationships.
+Although the literature provides a complete system boundary diagram, current modeling focuses on single unit processes. Extract the relevant portion from the original diagram or draw a simplified flowchart based on the literature description to show boundaries and input-output relationships clearly.
 
-![Alt text](/assets/docs/27e0503e/process-chart.png)
+![Biomass-to-methanol system boundary diagram with the raw-material processing and transport stage highlighted in a red frame](/assets/docs/27e0503e/process-chart.png)
 
-### Modeling Information
+### Modeling information
 
-### LCI Method and Allocation
+### LCI method and allocation
 
-Dataset type: Unit process, single operation
+Dataset type: **Unit process, single operation**{/*ui:pages.process.view.modellingAndValidation.typeOfDataSet.unitProcessSingleOperation*/}
 
-Because this process cannot be further divided into finer operational steps during data collection phase.
+Select **Unit process, single operation**{/*ui:pages.process.view.modellingAndValidation.typeOfDataSet.unitProcessSingleOperation*/} because this process cannot be subdivided further into finer operational steps during data collection.
 
-Data sources used: Select the literature file in [Sources].
+**Data source(s) used for this data set**{/*ui:pages.process.view.modellingAndValidation.referenceToDataSource*/}: Select the literature record in Sources.
 
-![Alt text](/assets/docs/030e7011/reference-citation.png)
+![Data source(s) used for this data set section referencing the cited methanol LCA literature record](/assets/docs/030e7011/reference-citation.png)
 
-### Management Information
+### Administrative information
 
-Based on interface module content, select existing data sources; if none match, may leave unselected.
+Select existing source or contact records matching each module; leave the field blank if no matching record applies.
 
-Below shows dataset collector/recorder/version number entries.
+The screenshots below show the dataset generator, data entry contact, and version number fields:
 
-![Alt text](/assets/docs/0ea57770/data-set-generator.png)
+![Administrative information tab highlighting the Data set generator / modeller contact reference field](/assets/docs/0ea57770/data-set-generator.png)
 
-![Alt text](/assets/docs/21dd8e32/data-entry-personnel.png)
+![Administrative information tab highlighting the Reference to Person or Entity Entering The Data contact field](/assets/docs/21dd8e32/data-entry-personnel.png)
 
-![Alt text](/assets/docs/7ae801bd/data-set-version.png)
+![Publication and ownership section highlighting the Data set version field set to 01.01.000](/assets/docs/7ae801bd/data-set-version.png)
 
-### Input/Output
+### Input and output
 
-Calculate relative values for each input/output item based on determined reference flows and quantities, ensuring data matching and unit consistency.
+Calculate relative values for each input and output item based on the determined reference flows and quantities, ensuring data matching and unit consistency.
 
 **[Biomass Processing]**
 
-Note: Reference flow requires quantity reference selection.
+Note: Mark the reference flow as the quantitative reference.
 
-![Alt text](/assets/docs/bd904a1f/input-output-1.png)
+![Inputs and Outputs tab for Biomass processing with the Quantitative reference checkbox highlighted on the biomass output flow](/assets/docs/bd904a1f/input-output-1.png)
 
 **[Biomass Gasification]**
 
-Current process shows input-output imbalance mainly because boiler water is internally recycled, not counted as final emission in output flow. Must explain in remarks to clarify material balance logic.
+This process shows an input-output imbalance mainly because boiler water is internally recycled and is not counted as a final emission in the output flows. Document this in the exchange remarks to clarify the material balance logic.
 
-![Alt text](/assets/docs/a1f405d4/input-2.png)
+![Input flows table for Biomass gasification with the Tap water (boiler water) input row highlighted](/assets/docs/a1f405d4/input-2.png)
 
-![Alt text](/assets/docs/22ef0873/output-2.png)
+![Output flows table for Biomass gasification with the Quantitative reference checkbox highlighted on the Carbon Monoxide output flow](/assets/docs/22ef0873/output-2.png)
 
-Example: <u>Boiler water is reused through closed-loop recycling (e.g., gasification, synthesis, condensation reuse). Most input water participates in internal chemical reactions and energy transfer, ultimately being purified and reintroduced to the process, thus water "consumption" isn't separately listed in outputs.</u>
+Example remark: "Boiler water is reused through closed-loop recycling (e.g., gasification, synthesis, and condensation reuse). Most input water participates in internal chemical reactions and energy transfer and is purified and reintroduced to the process, so water consumption is not listed separately in outputs."
 
-![Alt text](/assets/docs/11a83b19/water-usage-note.png)
+![View Exchange panel showing the bilingual comment explaining closed-loop boiler water recycling](/assets/docs/11a83b19/water-usage-note.png)
 
 ---
 
 **[Methanol Production]**
 
-Current process shows input-output imbalance. To satisfy material balance, wastewater item is added based on input water volume as corresponding output flow to balance overall mass flow. Must explain in remarks.
+This process shows an input-output imbalance. To satisfy material balance, add a wastewater output flow based on the input water volume to balance overall mass flow, and document this adjustment in the remarks.
 
-![Alt text](/assets/docs/7cba249a/input-3.png)
+![Input flows table for Methanol production listing hydrogen, water, steam, carbon monoxide, carbon dioxide, and electricity](/assets/docs/7cba249a/input-3.png)
 
-![Alt text](/assets/docs/1781bb8c/output-3.png)
+![Output flows table for Methanol production highlighting the estimated wastewater output and methanol quantitative reference output](/assets/docs/1781bb8c/output-3.png)
 
-Example: <u>Considering material balance, wastewater amount is added based on input water volume to correct data table.</u>
+Example remark: "Considering material balance, wastewater volume is added based on input water volume to complete the inventory table."
 
-![Alt text](/assets/docs/eeb55e62/wastewater-note.png)
+![View Exchange panel showing the bilingual comment explaining the mass-balance wastewater estimate](/assets/docs/eeb55e62/wastewater-note.png)
 
-### Creating New Flows
+### Creating new flows
 
-For [Methanol Production] process, new flow required: **Methanol; Biomass-to-methanol; Production mixing, at plant; Methanol mass fraction > 99%**
+For the [Methanol Production] process, create the flow: **Methanol; Biomass-to-methanol; Production mixing, at plant; Methanol mass fraction > 99%**
 
-New methanol flow name determined based on cited literature descriptions.
+Determine the new methanol flow name from the descriptions in the cited literature.
 
-Reference for creating new flows: [Create New Data - Create Flow](/en/docs/user-guide/create-my-data/#create-a-flow)
+Reference for creating new flows: [Create New Data - Create Flow](/en/docs/user-guide/create-my-data/#create-a-flow).
 
-![Alt text](/assets/docs/b26cecf7/flow-name.png)
+![View Flow information tab showing bilingual base name, treatment and routes, mix and location types, and quantitative flow properties for methanol](/assets/docs/b26cecf7/flow-name.png)
 
-![Alt text](/assets/docs/7eeaec53/flow-information.png)
+![View Flow information tab showing synonyms, Product flow classification, and bilingual general comment for methanol](/assets/docs/7eeaec53/flow-information.png)
 
-![Alt text](/assets/docs/96d03427/flow-modelling.png)
+![View Flow Modelling and validation tab showing the ILCD Data Network compliance system reference](/assets/docs/96d03427/flow-modelling.png)
 
-![Alt text](/assets/docs/70fe3d52/flow-administration.png)
+![View Flow Administrative information tab showing the ILCD data set format and data entry contact references](/assets/docs/70fe3d52/flow-administration.png)
 
-To enhance flow data applicability and completeness, suggest supplementing multiple unit forms when filling flow properties. For standard chemical products like methanol, reference authoritative sources or literature to add key parameters like density, calorific value, supporting different modeling needs (mass, volume, energy). **Select one unit as reference quantity.**
+To improve the applicability and completeness of flow data, add multiple unit groups and conversion factors when filling in flow properties. For standard chemical products such as methanol, reference authoritative sources or literature to add key parameters such as density and calorific value, supporting mass, volume, and energy modeling needs. Select one property as the quantitative reference.
 
-![Alt text](/assets/docs/d1b09081/flow-property.png)
+![View Flow property tab listing mass, volume, gross calorific value, and net calorific value with Mass marked as the quantitative reference](/assets/docs/d1b09081/flow-property.png)
 
 ---
 
-## Additional Unit Process Considerations
+## Additional unit process considerations
 
-**Input or output flows cannot contain duplicate flows (judged by UUID). If encountered, merge and add explanatory notes.**
+Input or output lists cannot contain duplicate flows (identified by UUID). Merge duplicate entries into a single flow and document the breakdown in the remarks.
 
 **[CO₂ Capture]**
 
-Natural gas for gas turbine and natural gas for calciner data must be merged.
+Merge the data for natural gas for the gas turbine and natural gas for the calciner into a single input flow.
 
-Example: <u>33.33% for gas turbine, 66.67% for calciner.</u>
+Example remark: "33.33% for the gas turbine, 66.67% for the calciner."
 
-![Alt text](/assets/docs/26082934/co2-natural-gas.png)
+![Input flows table for CO₂ capture highlighting the merged natural gas input row of 0.15 m³](/assets/docs/26082934/co2-natural-gas.png)
 
-![Alt text](/assets/docs/ef5f8641/natural-gas-note.png)
+![View Exchange panel showing the bilingual comment documenting the 33.33% gas turbine and 66.67% calciner natural gas split](/assets/docs/ef5f8641/natural-gas-note.png)

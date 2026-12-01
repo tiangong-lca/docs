@@ -26,7 +26,7 @@ Lancez vous-même la connexion depuis un terminal de confiance, puis identifiez-
 
 Le callback par défaut est `http://127.0.0.1:49191/oauth/callback`. Le CLI et le navigateur d’autorisation doivent fonctionner sur le même ordinateur, avec le terminal toujours ouvert. `127.0.0.1` désigne cet ordinateur, pas un serveur distant.
 
-Si le port est occupé, identifiez d’abord le programme concerné. Ne tuez pas de processus arbitraires et ne remplacez pas le callback par une adresse publique. Hôtes distants, conteneurs et SSH nécessitent une configuration client/callback revue et ne font pas partie du parcours normal. Ne copiez pas de code ni de jeton depuis le navigateur.
+Si le port est occupé, identifiez d’abord le programme concerné. Ne tuez pas de processus arbitraires et ne remplacez pas le callback par une adresse publique. Les hôtes distants, conteneurs et sessions SSH ne font pas partie du parcours normal de première connexion ; ils exigent une configuration client et callback revue et enregistrée par l’administrateur d’environnement (voir « Dev, auto-hébergement et clients personnalisés seulement » ci-dessous). Ne copiez pas de code ni de jeton depuis le navigateur.
 
 ## Déconnexion et révocation sont distinctes
 
@@ -34,7 +34,7 @@ Si le port est occupé, identifiez d’abord le programme concerné. Ne tuez pas
 pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca auth logout
 ```
 
-`auth logout` supprime seulement la session locale courante de cet ordinateur. Pour arrêter les prochains rafraîchissements, révoquez TianGong CLI dans les [applications connectées](/fr/docs/user-guide/account-profile/) du compte. Un jeton d’accès court déjà émis peut rester valable jusqu’à son expiration ; une déconnexion locale ne les invalide pas tous immédiatement.
+`auth logout` supprime seulement la session locale courante de cet ordinateur. Pour arrêter les prochains rafraîchissements, révoquez TianGong CLI dans **Applications connectées**{/*ui:pages.account.oauth.tab*/} sur la page [Gestion du compte](/fr/docs/user-guide/account-profile/). Un jeton d’accès court déjà émis peut rester valable jusqu’à son expiration ; une déconnexion locale ne les invalide pas tous immédiatement.
 
 Les fichiers de session contiennent des identifiants sensibles. Ne les commitez pas dans Git, ne les synchronisez pas vers des dossiers partagés et ne les copiez pas dans des rapports d’erreur. Utilisez un `TIANGONG_LCA_SESSION_FILE` privé par compte/projet/client ; un compte unique n’a besoin d’aucune modification. Les sorties normales ne montrent ni jeton, ni adresse e-mail complète, ni chemin de session.
 

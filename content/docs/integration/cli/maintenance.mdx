@@ -34,19 +34,22 @@ tiangong-lca dataset maintenance flow-identity --help
 
 ## 流身份维护与恢复
 
-流身份维护使用独立的 `dataset maintenance flow-identity` 子工作流，不复用其他维护执行器。常用顺序是 `capture` 进行生产只读 census 与一次数据库证明，`plan` 基于兼容策略、
-审核 ledger 和 live capture 生成不可变计划，`freeze` 与 `seal-approval` 绑定本次执行的精确
-字节，`run` 串行提交下一个 durable ordinal 并只在派生物就绪后 finalize，`verify` 独立重读终态
-scope、来源行、公开/支持行、受影响过程和 owner-draft 引用闭包。若响应不明确、wrapper 退出后
-丢失内存 permit，或派生物稍后才就绪，只能走 `freeze-recovery`、`seal-recovery-approval`、
-`run-recovery`，不能在同一次调用中自动重放过程写入。
+流身份维护使用独立的 `dataset maintenance flow-identity` 子工作流，不复用其他维护执行器。常用顺序如下：
+
+1. `capture`：执行生产只读 census 并获取一次数据库证明。
+2. `plan`：基于兼容策略、审核 ledger 和 live capture 生成不可变计划。
+3. `freeze` 与 `seal-approval`：绑定本次执行的精确字节与人工审批。
+4. `run`：串行提交下一个 durable ordinal，并只在派生物就绪后 finalize。
+5. `verify`：独立重读终态 scope、来源行、公开/支持行、受影响过程和 owner-draft 引用闭包。
+
+若响应不明确、wrapper 退出后丢失内存 permit，或派生物稍后才就绪，只能走 `freeze-recovery`、`seal-recovery-approval`、`run-recovery`，不能在同一次调用中自动重放过程写入。
 
 ## 分页完整性与并发限制
 
 `--page-size` 是请求的最大值，范围为 `1-5000`；PostgREST 仍可能按服务端上限返回更小页面。
 CLI 会请求 `Prefer: count=exact`，从每个 `Content-Range` 校验精确总数和返回范围，并按实际
 返回行数推进下一页 offset。一个可接受的扫描必须保持严格的 `id` / `version` 排序，不能缺失
-或重复身份，并会记录每张表的请求页大小、有效页大小、页数、已取行数、精确总数和聚合实体数。
+或重复身份；同时，CLI 会记录每张表的请求页大小、有效页大小、页数、已取行数、精确总数和聚合实体数，并写入完整性证明。
 
 这个完整性证明表示 CLI 在表成员和排序键保持稳定期间遍历了过滤后的结果集。由于读取跨多个
 HTTP 请求完成，它不是单一时刻的事务级或 MVCC 快照；同账号维护期间应避免并发清理、删除或插入。
@@ -56,8 +59,7 @@ HTTP 请求完成，它不是单一时刻的事务级或 MVCC 快照；同账号
 ## 过程派生物的验收
 
 `rebuild-derivatives` 只能面向一个精确版本的当前用户草稿过程，scope 中必须声明
-`action: "rebuild_derivatives"`、`target_mode: "owner_draft"`、期望的当前 owner、期望的
-`state_code: 0`，以及完整组件集 `extracted_md` 和 `embedding_ft`。它只重建派生的 Markdown
+`action: "rebuild_derivatives"`、`target_mode: "owner_draft"`、期望的当前 owner、期望的草稿状态，以及完整组件集 `extracted_md` 和 `embedding_ft`。它只重建派生的 Markdown
 与 embedding；不会更改主过程载荷、owner、状态或 `modified_at`，也不能面向公开/共享行、外部
 owner、非草稿行、其他表、多行或部分组件集。
 
@@ -69,3 +71,9 @@ owner、非草稿行、其他表、多行或部分组件集。
 状态处理。
 
 无论哪个子流程，只有新读回结果满足计划和终态要求才算成功。范围漂移、过期审批、响应不明确或衍生物仍在排队时，保留记录并按受支持的恢复流程处理；不要自动重复写入。
+
+## 技术参考
+
+| 标识符 | 含义说明 | 用户可见位置 |
+| --- | --- | --- |
+| `state_code` | 数据集生命周期状态码（`0` 表示草稿态，`100` 表示公开态） | 维护范围文件（scope JSON）与过程/流数据库行记录 |

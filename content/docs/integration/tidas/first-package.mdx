@@ -5,7 +5,7 @@ description: "用可下载的教学文件完成本地验证、eILCD 转换和往
 
 你将把一个完整的 Flow JSON 转换为 eILCD XML，再转回 TIDAS 并验证。先完成[安装](/zh/docs/integration/tidas/installation/)，确认 `tidas --version` 为 `tidas 0.2.1`。后面的操作都在同一个新建练习文件夹中进行。
 
-## 1. 下载教学文件
+## 下载教学文件
 
 在希望保存练习文件的位置执行下面两条命令。它们适用于 macOS/Linux 和 PowerShell 7；目录已存在时换一个新的名称。此后所有相对路径都以这个练习目录为起点。
 
@@ -14,7 +14,7 @@ mkdir tidas-practice
 cd tidas-practice
 ```
 
-下载[教学用 Flow JSON](/assets/docs/tool-guides-v1/demo-flow.json)，放到 `sample/flows/demo-flow.json`。`flows` 是数据类型目录，不可把 JSON 随意放在数据包根目录。可以用文件管理器创建目录并保存文件，或使用下面的命令。
+下载[教学用 Flow JSON](/assets/docs/tool-guides-v1/demo-flow.json)，放到 `sample/flows/demo-flow.json`。JSON 必须按数据类型放入对应子目录（如 `flows/`）；放在数据包根目录不会被识别。可以用文件管理器创建目录并保存文件，或使用下面的命令。
 
 macOS / Linux：
 
@@ -32,9 +32,9 @@ Invoke-WebRequest https://docs.tiangong.earth/assets/docs/tool-guides-v1/demo-fl
 
 文件中的 UUID 和引用均为虚构，仅用于演示结构校验和转换。它不是完整的生产依赖包，不应上传平台、发布或用于计算。
 
-## 2. 验证 TIDAS JSON
+## 验证 TIDAS JSON
 
-逐条运行命令。每条结束后，立即在 macOS/Linux 输入 `echo $?`，或在 PowerShell 7 输入 `$LASTEXITCODE` 查看退出码；之后的命令可能覆盖这个值。除本页明确说明的未登录/错误演示外，非零时先停下处理错误，不执行下一步。
+逐条运行命令。每条结束后，立即在 macOS/Linux 输入 `echo $?`，或在 PowerShell 7 输入 `$LASTEXITCODE` 查看退出码；之后的命令可能覆盖这个值。若退出码非零，请先停下并对照文末的失败排查表处理错误，不要继续执行下一步。
 
 | 终端 | 立即查看上一条命令的退出码 |
 | --- | --- |
@@ -54,9 +54,9 @@ tidas validate sample --input-format tidas-json --format json
 | `summary.eilcd_projection_validation.ok` | `true`，eILCD 投影通过 XSD 检查 |
 | `summary.semantic_roundtrip.ok` | `true`，转换后可恢复源数据语义 |
 
-## 3. 转换为 eILCD 并验证输出
+## 转换为 eILCD 并验证输出
 
-请保留输出路径的 `./` 前缀，并使用尚不存在的输出目录；输入与输出不能重叠。结果位于 `converted/data/`，不是 `converted/` 根目录。首次运行会同时带出配套 schema 等资源。
+在 `tidas 0.2.1` 中，`--output` 必须使用带明确目录前缀的相对路径（如 `./converted`）或绝对路径；省略 `./` 直接写单层目录名会导致输出路径解析失败（退出码 `74`）。请选择尚不存在的输出目录，且输入与输出不能重叠。转换结果位于 `converted/data/`，不是 `converted/` 根目录。首次运行会同时带出配套 schema 等资源。
 
 ```bash
 tidas convert sample --output ./converted --to ilcd --format json
@@ -68,7 +68,7 @@ tidas validate converted/data --input-format ilcd-xml --format json
 
 转换报告中的 `summary.conversion.converted_file_count` 应为 `1`。第二条验证命令的 `summary.validation.document_count` 应为 `1`、`error_count` 为 `0`。成功创建文件不等于输出已经通过验证，两条命令都要检查。
 
-## 4. 转回 TIDAS 并再次验证
+## 转回 TIDAS 并再次验证
 
 ```bash
 tidas convert converted/data --output ./roundtrip --to tidas --format json

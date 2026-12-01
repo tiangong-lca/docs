@@ -3,9 +3,9 @@ title: "Erste Aufgabe: einen Fluss finden"
 description: "Eine KI nach Kohlendioxid-Emissionen in Luft suchen lassen, Belege speichern und die Ausführung unabhängig prüfen."
 ---
 
-Suchen Sie Kandidaten für Kohlendioxid-Emissionen in Luft, ohne Daten anzulegen. Zuerst [Skill installieren und anmelden](/de/docs/integration/skills/getting-started/). KI-Client und Terminal müssen dasselbe Projekt geöffnet haben.
+Suchen Sie Kandidaten für Kohlendioxid-Emissionen in Luft, ohne Daten anzulegen. Zuerst [Skill installieren und anmelden](/de/docs/integration/skills/getting-started/). KI-Client und Terminal müssen im selben Projektverzeichnis arbeiten.
 
-## 1. Anfragedatei vorbereiten
+## Anfragedatei vorbereiten
 
 Laden Sie das [vollständige Anfrage-JSON](/assets/docs/tool-guides-v1/flow-search.request.json) als `flow-search.request.json` in die Projektwurzel oder speichern Sie den folgenden Inhalt im Editor. Es enthält keine Zugangsdaten und darf von der KI gelesen werden.
 
@@ -16,7 +16,7 @@ Laden Sie das [vollständige Anfrage-JSON](/assets/docs/tool-guides-v1/flow-sear
 }
 ```
 
-## 2. Aufgabe und Grenzen nennen
+## Aufgabe und Grenzen nennen
 
 Senden Sie diese Aufgabe an den Client mit geladenem Skill. Englische Suchbegriffe und JSON-Schlüssel unverändert lassen.
 
@@ -29,18 +29,9 @@ Melde Erfolg oder Fehler und die tatsächlich gelesene Anzahl. Zeige höchstens 
 Erläutere Filter und Grenzen. Erfinde keine fehlenden Felder und behandle die Rangfolge nicht als Nachweis wissenschaftlicher Eignung.
 ```
 
-## 3. Den gleichen Vorgang im Terminal prüfen
+## Den gleichen Vorgang im Terminal prüfen
 
 Diese gleichwertigen Befehle starten in der Projektwurzel. Ein eigener Test trennt Probleme beim Laden im Client von Laufzeitproblemen. Für Codex:
-
-Befehle einzeln ausführen. Direkt danach zeigt `echo $?` unter macOS/Linux beziehungsweise `$LASTEXITCODE` in PowerShell 7 den Exit-Code; spätere Befehle können ihn ersetzen. Außer bei ausdrücklich erwarteten Anmelde-/Fehlerbeispielen bei einem Wert ungleich null anhalten und den Fehler zuerst beheben.
-
-| Terminal | Exit-Code sofort abfragen |
-| --- | --- |
-| macOS / Linux | `echo $?` |
-| PowerShell 7 | `$LASTEXITCODE` |
-
-`2>` speichert Fehlerausgaben separat als Text. Vor Weitergabe auf Kontoinformationen, Tokens und private Daten prüfen. Eine leere Ergebnisdatei ist kein Erfolgsnachweis.
 
 ```bash
 node .agents/skills/flow-hybrid-search/scripts/run-flow-hybrid-search.mjs --published-cli --input ./flow-search.request.json --dry-run --json > flow-search.preview.json 2> flow-search.preview-errors.txt
@@ -52,10 +43,19 @@ node .agents/skills/flow-hybrid-search/scripts/run-flow-hybrid-search.mjs --publ
 
 Bei OpenClaw ersetzen Sie das Skriptpräfix `.agents/skills/` durch `skills/`; alle weiteren Argumente bleiben gleich. `--published-cli` wählt die festgelegte veröffentlichte CLI und vermeidet vorhandene lokale Entwicklungsüberschreibungen.
 
-## 4. Belege statt nur die KI-Antwort prüfen
+Befehle einzeln ausführen. Direkt danach zeigt `echo $?` unter macOS/Linux beziehungsweise `$LASTEXITCODE` in PowerShell 7 den Exit-Code; spätere Befehle können ihn ersetzen. Außer bei ausdrücklich erwarteten Anmelde-/Fehlerbeispielen bei einem Wert ungleich null anhalten und den Fehler zuerst beheben.
+
+| Terminal | Exit-Code sofort abfragen |
+| --- | --- |
+| macOS / Linux | `echo $?` |
+| PowerShell 7 | `$LASTEXITCODE` |
+
+`2>` speichert Fehlerausgaben separat als Text. Vor Weitergabe auf Kontoinformationen, Tokens und private Daten prüfen. Eine leere Ergebnisdatei ist kein Erfolgsnachweis.
+
+## Belege statt nur die KI-Antwort prüfen
 
 1. Die Vorschau muss `dryRun: true` und eine passende `request.body` enthalten. Sie sendet keine fachliche Abfrage und beweist keinen Abschluss.
-2. Die echte Suche muss mit Exit `0` enden. `flow-results.json` enthält bei Treffern `{ "data": [...] }`, ohne Treffer gegebenenfalls `[]` oder `{ "data": [] }`.
+2. Die echte Suche muss mit Exit `0` enden. Öffnen Sie `flow-results.json`: Bei Treffern enthält die Datei `{ "data": [...] }`; ohne Treffer liefert eine nicht versionierte Suche das leere Array `[]`, eine versionierte Suche dagegen `{ "data": [], "versionScope": "matched" }`.
 3. Vergleichen Sie die von der KI genannte Anzahl mit der Array-Länge. IDs, Versionen und Namen müssen aus der Rohantwort stammen; fehlende Felder sind als nicht verfügbar zu kennzeichnen.
 4. Vor Auswahl Flusstyp, Klassifikation, Region und Einheit/Flusseigenschaft prüfen. Eine Suche beweist nicht die Eignung für das Modell.
 

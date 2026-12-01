@@ -37,7 +37,7 @@ tiangong-lca publish run --input ./publish-request.json --dry-run --json
 ```
 
 - `identity-preflight` 会把目标过程或流与候选数据对比，输出是否可自动复用、需要人工复核或应阻止新建的判定。
-- `build-plan validate` 用于检查过程或流构建计划是否包含身份判定、证据绑定、名称计划、`unit_of_analysis` 决策和必要的参考流 / 流属性信息。
+- `build-plan validate` 用于检查过程或流构建计划是否包含身份判定、证据绑定、名称计划、分析单位（`unit_of_analysis`）决策和必要的参考流 / 流属性信息。
 - `dataset evidence-search plan/run` 用于规划字段级公开证据检索并记录外部搜索结果；CLI 负责查询矩阵、预算、结果归一化和证据声明制品，来源判断仍需由人工或 agent 工作流完成。
 - `publish run --dry-run` 会输出发布规则集的校验结果，适合在真正写入或发布前做流水线拦截。
 
@@ -46,10 +46,10 @@ tiangong-lca publish run --input ./publish-request.json --dry-run --json
 
 ## 数据与证据边界
 
-写入前仍会拦截 schema-invalid 行，并在输出目录记录 `failures.jsonl` 或校验报告。
+写入前仍会拦截不符合 TIDAS 结构的行，并在输出目录记录 `failures.jsonl` 或校验报告。
 
 `dataset save-draft` 默认阻止把单位组、流属性等仅供引用的基础数据写为账号本地草稿。`--allow-account-local-support` 或 `TIANGONG_ALLOW_ACCOUNT_LOCAL_SUPPORT=1` 只用于明确授权的迁移/修复，不能作为常规绕过方式。
 
-`dataset classification apply --type location` 只在 `target_path` 明确指向 schema 派生的位置字段时允许创建缺失父对象和字段；模糊路径仍会阻断。`dataset evidence-search run` 保存计划、归一化结果、报告和必要的证据声明，但不会代替人工来源判断。
+`dataset classification apply --type location` 只在目标路径（`target_path`）明确指向 schema 派生的位置字段时允许创建缺失父对象和字段；模糊路径仍会阻断。`dataset evidence-search run` 保存计划、归一化结果、报告和必要的证据声明，但不会代替人工来源判断。
 
 要发布 LCI/LCIA 数据包，阅读[数据发布](/zh/docs/integration/cli/publishing/)；账号清理或修复需遵循[数据维护](/zh/docs/integration/cli/maintenance/)，不要用原始 SQL 或高权限密钥绕过受控流程。

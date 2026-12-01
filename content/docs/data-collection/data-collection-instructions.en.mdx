@@ -5,60 +5,61 @@ description: "General principles, acceptable public source types, working steps,
 
 This document outlines general principles, sources, procedures and quality control requirements for data collection.
 
-## Data Collection Process
+## Data collection process
 
-### Data Sources
+### Data sources
 
 Data can be collected from the following types of public literature and materials:
 
-- **Research Papers**: Journal articles, conference papers (recommended platforms: Elsevier, Springer, ACS, CNKI, Google Scholar)
-- **Engineering Manuals**: Such as "Chemical Engineering Design Manual", "Chemical Process Manuals"
-- **Corporate Environmental Impact Reports**: Including EIA reports, feasibility studies, cleaner production audit reports
-- **Government & Industry Publications**: Statistical yearbooks, industry standards, energy statistics, industry development bluebooks
-- **Patents & Standards**: National/industry standards, patent databases (e.g., CNIPA, WIPO)
-- **Field Survey Data**: Actual measurement data from factories, enterprises or research institutions
+- **Research papers**: Journal articles, conference papers (recommended platforms: Elsevier, Springer, ACS, CNKI, Google Scholar)
+- **Engineering manuals**: Such as "Chemical Engineering Design Manual", "Chemical Process Manuals"
+- **Corporate environmental impact reports**: Including EIA reports, feasibility studies, cleaner production audit reports
+- **Government and industry publications**: Statistical yearbooks, industry standards, energy statistics, annual industry development reports
+- **Patents and standards**: National/industry standards, patent databases (e.g., CNIPA, WIPO)
+- **Field survey data**: Actual measurement data from factories, enterprises, or research institutions
 
-Data collection must follow two fundamental principles:
+Data collection follows two fundamental principles:
 
-- Each data point must be **fully traceable**, with source clearly documented (literature/report/database)
-- All entered information should be **complete and detailed** to ensure data quality and reproducibility
+- **Traceability**: Document the source (literature, report, or database) for every data point so all values are traceable
+- **Completeness**: Enter complete, detailed information—at minimum all fields needed for traceability and reproducibility
 
-### Process Flow Analysis
+### Process flow analysis
 
 Before data collection begins, identify the unit process-level industry flow diagram.
 
-### Literature Search & Selection
+### Literature search and selection
 
-Use keywords to search data on platforms like CNKI, WoS, Scopus and Google Scholar. Recommended keyword combinations:
+Use keywords to search data on platforms like CNKI, Web of Science (WoS), Scopus, and Google Scholar. Recommended keyword combinations:
 
+- "甲醇 生命周期评价" (for Chinese-language databases such as CNKI)
 - "Methanol life cycle assessment"
 - "Inventory analysis"
-- "Environmental impact" etc.
+- "Environmental impact"
 
-Prioritize original or high-quality studies with clear input-output data and system boundaries.
+Adapt the product and process keywords to your target system. Prioritize original or high-quality studies with clear input-output data and system boundaries.
 
-### Collection Content
+### Collection content
 
 Main data categories to collect:
 
 - Material inputs (raw materials, water, additives)
 - Energy consumption (electricity, fuels)
-- Product & byproduct outputs (methanol, byproduct gases, waste heat)
-- Emission data (CO₂, NOₓ, wastewater, solid waste)
+- Product and byproduct outputs (methanol, byproduct gases, waste heat)
+- Emissions (CO₂, NOₓ) and waste flows (wastewater, solid waste)
 
-## Data Processing
+## Data processing
 
-### Unit Standardization & Conversion
+### Unit standardization and conversion
 
 Convert units from different sources to standard units to ensure consistency and reusability in the database. Examples:
 
 - Energy conversion: kcal → MJ
 - Volume-mass conversion: Nm³ → kg (based on density or standard conditions)
 
-> Important Note:
-When required units differ from existing flow units, perform **unit conversion** rather than creating new Flow items.
+> Important note:
+> When required units differ from existing flow units, perform **unit conversion** rather than creating new flow items.
 
-### Missing Value Handling
+### Missing value handling
 
 Available strategies:
 
@@ -67,16 +68,16 @@ Available strategies:
 - Engineering estimates (e.g., heat balance, material balance)
 - Clearly document assumptions or uncertainty ranges
 
-### Special Notes & Remarks
+### Special notes and remarks
 
-For lifecycle modeling, document the following in remark fields to ensure standardized dataset structure, clear system boundaries and transparent data processing:
+For lifecycle modeling, document the following in remark fields to ensure standardized dataset structure, clear system boundaries, and transparent data processing:
 
-- **UUID Conflict Notes**: Input/output should not contain duplicate flow items (platform distinguishes by UUID). If literature shows same substance in different forms/phases, merge into single flow item and document rationale.
+- **Duplicate flow items**: Input/output should not contain duplicate flow items (the platform distinguishes flows by UUID). If literature shows the same substance in different forms or phases, merge them into a single flow item and document the rationale.
 
-- **Internal Recycling Notes**: For flows like steam that are internally recycled without additional environmental burden, note: "Internal platform recycling flow, not counted as output emissions".
+- **Internal recycling notes**: For flows such as steam that remain in internal circulation and are not recorded as emissions, note: "Internally recycled within the system; not counted as output emissions."
 
-- **Excluded Emission Notes**: For items like catalyst loss that involve material flow but are contained within system, note: "Catalyst operates in closed loop, not included in material balance output".
+- **Excluded emission notes**: For items such as catalyst loss that involve material flow but remain contained within the system, note: "Catalyst operates in a closed loop; not included in material balance output."
 
-- **Estimation/Completion Notes**: For items completed based on material balance or engineering experience (e.g., wastewater, exhaust), note: "Estimated based on material balance, original data not provided in literature".
+- **Estimation and completion notes**: For items completed based on material balance or engineering experience (e.g., wastewater, exhaust), note: "Estimated based on material balance; original data not provided in literature."
 
-To see how collected data moves through web, CLI, or Data Foundry authoring into Data Check, multi-role review, and formal database releases, continue with [Data Production & Release Pipeline](/en/docs/database/production/).
+To see how collected data moves through web, CLI, or Data Foundry authoring into **Data Check**{/*ui:pages.button.check*/}, multi-role review, and formal database releases, continue with [Data Production & Release Pipeline](/en/docs/database/production/).

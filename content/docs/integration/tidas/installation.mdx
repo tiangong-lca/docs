@@ -3,17 +3,17 @@ title: "安装与检查 tidas"
 description: "从官方发布下载 tidas 0.2.1，核对平台、校验和与命令路径。"
 ---
 
-推荐使用[官方 v0.2.1 发布](https://github.com/tiangong-lca/tidas-tools/releases/tag/v0.2.1)提供的预编译程序。安装脚本会下载对应平台的固定版本归档及 `.sha256`，校验通过后才安装。你可以先下载并检查脚本，再执行。
+推荐使用[官方 v0.2.1 发布](https://github.com/tiangong-lca/tidas-toolkit/releases/tag/v0.2.1)提供的预编译程序。安装脚本会下载对应平台的固定版本归档及 `.sha256`，校验通过后才安装。你可以先下载并检查脚本，再执行。
 
 ## macOS 与 Linux
 
 ```bash
-curl --proto '=https' --tlsv1.2 -fsSLO https://github.com/tiangong-lca/tidas-tools/releases/download/v0.2.1/install.sh
+curl --proto '=https' --tlsv1.2 -fsSLO https://github.com/tiangong-lca/tidas-toolkit/releases/download/v0.2.1/install.sh
 sh install.sh --version 0.2.1 --prefix "$HOME/.local"
 "$HOME/.local/bin/tidas" --version
 ```
 
-当前终端需要把安装目录加入 `PATH`，才能直接输入 `tidas`：
+要在当前终端直接运行 `tidas`，请先将安装目录加入 `PATH`：
 
 ```bash
 export PATH="$HOME/.local/bin:$PATH"
@@ -25,7 +25,7 @@ tidas --version
 ## Windows PowerShell
 
 ```powershell
-Invoke-WebRequest https://github.com/tiangong-lca/tidas-tools/releases/download/v0.2.1/install.ps1 -OutFile install.ps1
+Invoke-WebRequest https://github.com/tiangong-lca/tidas-toolkit/releases/download/v0.2.1/install.ps1 -OutFile install.ps1
 .\install.ps1 -Version 0.2.1
 & "$env:LOCALAPPDATA\Programs\tidas\bin\tidas.exe" --version
 ```

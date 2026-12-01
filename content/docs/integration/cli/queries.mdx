@@ -19,11 +19,9 @@ description: "按描述搜索流，按 ID 与版本读取过程，并判断空�
 }
 ```
 
-`query` 描述你想找的流；`filter` 是可选筛选条件。这里限定基本流（`Elementary flow`）；`asInput: false` 不启用针对输入流的限制，并不保证候选全部是输出流，仍需核对实际分类和用途。查询文字不是修改数据的指令。
+`query` 描述你想找的流；`filter` 是可选筛选条件。这里限定基本流（`Elementary flow`）；`asInput: false` 表示不筛选输入流，也不保证结果都是输出流；选用前仍需核对实际分类和用途。查询文字不是修改数据的指令。
 
 先预检（dry run），检查目标地址和请求内容；再发出真实查询：
-
-逐条运行命令。每条结束后，立即在 macOS/Linux 输入 `echo $?`，或在 PowerShell 7 输入 `$LASTEXITCODE` 查看退出码；之后的命令可能覆盖这个值。除本页明确说明的未登录/错误演示外，非零时先停下处理错误，不执行下一步。
 
 ```bash
 pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca search flow --input ./flow-search.request.json --dry-run --json
@@ -33,13 +31,15 @@ pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca search flow --input ./fl
 pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca search flow --input ./flow-search.request.json --json > flow-results.json
 ```
 
+逐条运行命令。每条结束后，立即在 macOS/Linux 输入 `echo $?`，或在 PowerShell 7 输入 `$LASTEXITCODE` 查看退出码；之后的命令可能覆盖这个值。除本页明确说明的未登录/错误演示外，非零时先停下处理错误，不执行下一步。
+
 `--dry-run` 返回 `dryRun: true` 和脱敏的 `request`，不发出业务查询，也不证明你的登录或权限有效。第二条命令才访问平台；它可能需要比普通列表查询更长的时间。
 
 ## 区分“没找到”和“调用失败”
 
 结果的每条记录用 `id` 和 `version` 标识；完整流内容在 `json.flowDataSet` 中。名称可从其中的 `flowInformation.dataSetInformation.name.baseName` 查看，语言文本使用 `@xml:lang` 和 `#text`。只使用响应实际给出的字段。
 
-成功且有匹配时返回 `{ "data": [...] }`；无匹配时可能返回 `[]` 或 `{ "data": [] }`。不要仅凭数组为空判断失败，也不要把检索顺序当成适用于当前模型和计算的证明。
+成功且有匹配时返回 `{ "data": [...] }`。无匹配时，非版本化检索返回空数组 `[]`，版本化检索返回 `{ "data": [], "versionScope": "matched" }`。不要仅凭空数组判断失败，也不要把检索顺序当成适用于当前模型和计算的证明。
 
 先检查退出码，再看 JSON。没有匹配时，保留原请求作为记录，尝试更具体的名称、化学物质信息，或逐步放宽 `filter`。出现 `400` 时检查 `query` 和 JSON；`401`/`403` 先做身份与权限检查；`500` 是服务端检索失败，不能当作“数据库无此数据”。
 
@@ -62,7 +62,7 @@ pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca process get --id PROCESS
 | 目的 | 选择 |
 | --- | --- |
 | 按状态、ID 或拥有者列出记录 | `process list`；显式指定排序和数量 |
-| 用自然语言寻找相近内容 | `search flow`、`search process`、`search lifecyclemodel` |
+| 用描述性关键词检索相近内容 | `search flow`、`search process`、`search lifecyclemodel` |
 | 已知过程身份，读取完整内容 | `process get --id … --version …` |
 | 受控批量读取 | 先查看 `process list --help`，再决定 `--offset`、`--page-size`、`--all` |
 

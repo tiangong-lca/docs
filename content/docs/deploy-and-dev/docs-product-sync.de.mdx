@@ -8,8 +8,8 @@ Die öffentliche Dokumentation erklärt die Möglichkeiten für Benutzer; das Pr
 ## Maßgebliche Quellen
 
 - Produktverhalten: `../platform`
-- Chinesische Dokumentationsquelle: `content/docs/**/page.mdx`
-- Englisch, Deutsch und Französisch: benachbarte `.en.mdx`-, `.de.mdx`- und `.fr.mdx`-Dateien
+- Chinesische Dokumentationsquelle: `content/docs/**/<slug>.mdx`
+- Englisch, Deutsch und Französisch: benachbarte `<slug>.en.mdx`-, `<slug>.de.mdx`- und `<slug>.fr.mdx`-Dateien
 - Routing und Darstellung: `app/**`, `components/**` und `lib/**`
 - Öffentliche Medien: `public/assets/docs/**`
 
@@ -48,4 +48,4 @@ DEPLOY_ENV=ci CANONICAL_ORIGIN=http://localhost:3000 NEXT_PUBLIC_SEARCH_MODE=sta
 
 Visuelle Änderungen zusätzlich bei 390px, 1440px, ultra-breit sowie in heller und dunkler Darstellung prüfen, einschließlich Tastaturfokus, Suche, Sprachwechsel und mobilem Menü.
 
-Eine bestätigte, jetzt nicht lösbare Lücke muss noch in derselben Sitzung in `TODO.docs-system-gaps.md` oder einem ausführbaren Issue festgehalten werden.
+Eine bestätigte Lücke, die in der aktuellen Änderung nicht behoben werden kann, muss noch in derselben Sitzung in `TODO.docs-system-gaps.md` im Repository-Stammverzeichnis oder in einem ausführbaren Issue festgehalten werden.

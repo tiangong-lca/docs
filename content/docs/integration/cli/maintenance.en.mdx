@@ -38,23 +38,24 @@ were the same hash domain.
 
 ## Flow identity maintenance and recovery
 
-Flow identity maintenance uses the dedicated `dataset maintenance flow-identity` subworkflow, not another maintenance runner. The usual order is: `capture` for production read-only census
-and one database attestation, `plan` from the compatibility policy, review ledger, and live capture,
-`freeze` plus `seal-approval` to bind the exact execution bytes, `run` to submit the next durable
-ordinal serially and finalize only after derivatives are ready, then `verify` to independently
-re-read the terminal scope, source rows, public/support rows, affected processes, and owner-draft
-reference closure. If a response is ambiguous, the wrapper exits without its in-memory permit, or
-derivatives become ready later, continue only with `freeze-recovery`, `seal-recovery-approval`, and
-`run-recovery`; do not replay process writes automatically in the same invocation.
+Flow identity maintenance uses the dedicated `dataset maintenance flow-identity` subworkflow, not another maintenance runner. The usual order is:
+
+1. `capture`: run a production read-only census and record one database attestation.
+2. `plan`: build an immutable plan from the compatibility policy, review ledger, and live capture.
+3. `freeze` and `seal-approval`: bind the exact execution bytes and human approval.
+4. `run`: submit the next durable ordinal serially and finalize only after derivatives are ready.
+5. `verify`: independently re-read the terminal scope, source rows, public/support rows, affected processes, and owner-draft reference closure.
+
+If a response is ambiguous, if the wrapper exits without its in-memory permit, or if derivatives become ready later, continue only with `freeze-recovery`, `seal-recovery-approval`, and `run-recovery`; do not replay process writes automatically in the same invocation.
 
 ## Pagination completeness and concurrency
 
-`--page-size` is the requested maximum, from `1-5000`; PostgREST may still return smaller pages
+`--page-size` is the requested maximum, from `1` to `5000`; PostgREST may still return smaller pages
 because of a server-side cap. The CLI requests `Prefer: count=exact`, validates the exact total and
 returned range from each `Content-Range`, and advances the next offset by the number of rows actually
 returned. An accepted scan must keep strict `id` / `version` ordering, with no missing or duplicate
-identities, and records each table's requested page size, effective page size, page count, fetched
-rows, exact total, and aggregate entity counts.
+identities; the scan must also record each table's requested page size, effective page size, page
+count, fetched rows, exact total, and aggregate entity counts.
 
 This completeness proof means the CLI traversed the filtered result while table membership and
 ordering keys stayed stable. Because the read spans multiple HTTP requests, it is not a
@@ -68,7 +69,7 @@ apply report.
 
 `rebuild-derivatives` can target only one exact-version current-user draft process. The scope must
 declare `action: "rebuild_derivatives"`, `target_mode: "owner_draft"`, the expected current owner,
-expected `state_code: 0`, and the full component set `extracted_md` plus `embedding_ft`. It rebuilds
+the expected draft state, and the full component set `extracted_md` plus `embedding_ft`. It rebuilds
 only derived Markdown and embeddings; it does not change the primary process payload, owner, state,
 or `modified_at`, and it cannot target public/shared rows, foreign owners, non-draft rows, other
 tables, multiple rows, or partial component sets.
@@ -83,3 +84,9 @@ the frozen primary-field preconditions still match; treat `pending` and `failed`
 states.
 
 Every workflow completes only when fresh readback meets the plan and terminal-state requirements. For scope drift, expired approvals, ambiguous responses, or queued derivatives, preserve evidence and use supported recovery. Do not automatically repeat writes.
+
+## Technical reference
+
+| Identifier | Plain meaning | Where you can encounter it |
+| --- | --- | --- |
+| `state_code` | Dataset lifecycle state code (`0` for draft, `100` for public) | Maintenance scope JSON files and process/flow database records |

@@ -49,11 +49,11 @@ tidas validate sample --input-format tidas-json --format json --report ./validat
 
 ## Advanced: export, packaging, and source builds
 
-`tidas export` targets a configured data source. Database access is separate from platform CLI OAuth; do not give database credentials to an AI. `tidas release` builds deterministic local packages and does not replace approvals or publishing through `tiangong-lca release`. Without a reviewed connection configuration or release plan, read help only; do not execute these operations.
+`tidas export` requires a separately audited database connection configuration, which is outside the scope of this guide. Database access is separate from platform CLI OAuth; do not give database credentials to an AI. `tidas release` builds deterministic local packages and does not replace approvals or publishing through `tiangong-lca release`. Without a reviewed connection configuration or release plan, read help only; do not execute these operations.
 
 ```bash
 tidas export --help
 tidas release --help
 ```
 
-Prebuilt executables are the recommended installation. Developers building from source should follow the [official tidas-tools instructions](https://github.com/tiangong-lca/tidas-tools/tree/v0.2.1) for Rust and libxml2/libxslt development dependencies. A source build is not a prerequisite for this guide.
+Prebuilt executables are the recommended installation. Developers building from source should follow the [official tidas-toolkit instructions](https://github.com/tiangong-lca/tidas-toolkit/tree/v0.2.1) for Rust and libxml2/libxslt development dependencies. A source build is not a prerequisite for this guide.

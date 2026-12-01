@@ -5,11 +5,9 @@ description: "Sign in from a terminal, retrieve 3 public processes, and understa
 
 By the end of this page, your working folder will contain `processes.json`: up to 3 public processes ordered by their last modification. This read-only task does not change platform data.
 
-## 1. Prepare a terminal and account
+## Prepare a terminal and account
 
-Open the [TianGong LCA production site](https://lca.tiangong.earth/) first; use its registration entry if you need an account. Windows examples use PowerShell 7 to avoid older PowerShell versions saving `>` output in an encoding unsuitable for later JSON processing.
-
-You need a TianGong LCA account. If you do not have one, follow [Registration and sign-in](/en/docs/quick-start/first-login/) first. Use a macOS/Linux shell or Windows PowerShell.
+You need a TianGong LCA account. Open the [official TianGong LCA site](https://lca.tiangong.earth/), and if you do not have an account yet, use its registration link or follow [Registration and sign-in](/en/docs/quick-start/first-login/) first. Use a macOS/Linux shell or Windows PowerShell 7 (Windows examples use PowerShell 7 to avoid older PowerShell versions saving `>` output in an encoding unsuitable for later JSON processing).
 
 Install [Node.js](https://nodejs.org/download/release/v24.19.0/) `24.19.0` and [pnpm](https://pnpm.io/installation) `11.24.0`. Reopen your terminal and check that the commands below print `v24.19.0` and `11.24.0`. The CLI accepts Node.js `>=24.19.0 <25`; choosing `24.19.0` also meets the later Skills tutorial’s requirements.
 
@@ -45,12 +43,12 @@ The pnpm 11 standalone installer does not support Intel macOS. On that platform,
 
 Run these two commands where you want to store the exercise. They work in macOS/Linux shells and PowerShell 7; choose a new name if the directory exists. All later relative paths start from this practice directory.
 
-```bash
+```text
 mkdir cli-practice
 cd cli-practice
 ```
 
-## 2. Run the pinned version
+## Run the pinned version
 
 The command below downloads and runs CLI `0.1.8`, then reuses the local package cache. No global installation or source checkout is needed; the first download needs network access. Official Production includes its public connection settings, so you do not need an `.env`, client ID, or API Key.
 
@@ -67,7 +65,7 @@ Run commands one at a time. Immediately afterward, use `echo $?` on macOS/Linux 
 | macOS / Linux | `echo $?` |
 | PowerShell 7 | `$LASTEXITCODE` |
 
-## 3. Sign in through your browser
+## Sign in through your browser
 
 Run the following yourself in a trusted terminal. Sign in and approve TianGong CLI in the browser that opens, then return to the terminal. Keep the terminal open while it waits for the callback.
 
@@ -82,7 +80,7 @@ pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca auth doctor-auth --json
 
 `ready` from `auth status` means a local session is available. `passed` from `auth doctor-auth` means the online identity check succeeded. `doctor` alone does not prove sign-in. Never copy passwords, authorization codes, or tokens to an AI.
 
-## 4. Read the most recently modified public processes
+## Read the most recently modified public processes
 
 In the same terminal, run:
 
@@ -94,7 +92,7 @@ pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca process list --state-cod
 
 `>` saves the JSON response in your working folder. Open `processes.json` in a text editor. `--state-code 100` selects public records; `--limit 3` returns at most 3. Ordering is descending `modified_at`, then stable `id` and `version` tie-breakers. Without `--order`, the CLI defaults to `id.asc,version.asc`, not name or modification time.
 
-## 5. Read the result
+## Read the result
 
 A successful response contains these fields. This is an excerpt without the full process payload, not a promise of a fixed number of records:
 

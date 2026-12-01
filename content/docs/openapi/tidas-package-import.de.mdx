@@ -1,6 +1,6 @@
 ---
 title: "TIDAS-Paketimport-API"
-description: "TIDAS-ZIP-Pakete mit einem kurzlebigen Akteur-Token eines registrierten OAuth-Clients über die TianGong-LCA-API importieren."
+description: "TIDAS-ZIP-Pakete über die TianGong-LCA-API mit einem per Authorization Code + PKCE erhaltenen OAuth-Access-Token (oder einem kurzlebigen Akteur-Token für Headless-Workflows) importieren."
 ---
 
 Dieser Leitfaden erklärt, wie Sie ein TIDAS-ZIP-Paket über die TianGong-LCA-
@@ -23,7 +23,7 @@ Authorization: Bearer <OAUTH_ACCESS_TOKEN>
 ```
 
 - Ein registrierter OAuth-Client erhält Access-/Refresh-Tokens über Authorization Code + PKCE und speichert sie in einem genehmigten Secret Store. Tokens gehören nie in KI, Chat, Logs oder öffentliche Repositories
-- Supabase OAuth unterstützt weder Password- noch Client-Credentials-Grant. Headless-Arbeit benötigt eine menschlich autorisierte Refresh-Sitzung, ein kurzlebiges Akteur-Token vom Orchestrator oder eine separat geprüfte Service Capability
+- Supabase OAuth unterstützt weder die Anmeldung mit Benutzername/Passwort (Password Grant) noch den Client-Credentials-Grant. Headless-Arbeit benötigt eine menschlich autorisierte Refresh-Sitzung, ein kurzlebiges Akteur-Token vom Orchestrator oder eine separat geprüfte Service Capability
 - Nutzen Sie für interaktive Imports bevorzugt CLI oder Produkt-UI. Ein eigener Client muss exakten Client/Callback vorregistrieren und seine OAuth-Sitzung sicher verwalten
 
 Beispiel-Basis-URL:
@@ -32,7 +32,7 @@ Beispiel-Basis-URL:
 https://<your-project-ref>.supabase.co/functions/v1
 ```
 
-Nutzen Sie den aktuellen TianGong-LCA-Clouddienst, verwenden Sie:
+Wenn Sie den aktuellen TianGong-LCA-Clouddienst verwenden, nutzen Sie folgende Basis-URL:
 
 ```text
 https://qgzvkongdjqiiamzbbts.supabase.co/functions/v1
@@ -47,8 +47,11 @@ Der vollständige Import-Ablauf umfasst vier Schritte:
 3. `POST /import_tidas_package` mit `action=enqueue` aufrufen
 4. `GET /tidas_package_jobs/{job_id}` abfragen und den Importbericht auswerten
 
-Es empfiehlt sich, `X-Idempotency-Key` bei `prepare_upload` und
-`enqueue` mitzusenden, damit Clients sicher wiederholen können.
+Senden Sie `X-Idempotency-Key` bei `prepare_upload` mit, damit Clients sicher
+wiederholen können (Wiederholungen verwenden den vorbereiteten Upload erneut).
+Die Aktion `enqueue` wertet `X-Idempotency-Key` nicht aus, sondern dedupliziert
+Wiederholungen anhand von `job_id` und `source_artifact_id` (Rückgabe
+`mode: "in_progress"` oder `"completed"`).
 
 ## Lokaler Preflight mit `tidas`
 
@@ -71,7 +74,7 @@ Ein lokaler Preflight erzeugt keinen TianGong-LCA-Importauftrag und ersetzt wede
 serverseitige Validierung, Konfliktprüfungen noch den endgültigen `import_report`. Die
 `tidas`-Executable und die Plattform-API sind getrennte Ausführungsgrenzen.
 
-## 1. Upload vorbereiten
+## Upload vorbereiten
 
 Anfrage:
 
@@ -103,7 +106,7 @@ Beispielantwort:
     "path": "imports/example-package.zip",
     "token": "signed-upload-token",
     "signed_url": "https://example.supabase.co/storage/v1/upload/resumable",
-    "expires_in_seconds": 300,
+    "expires_in_seconds": 3600,
     "filename": "example-package.zip",
     "byte_size": 123456,
     "content_type": "application/zip"
@@ -117,13 +120,14 @@ Wichtige Felder:
 - `source_artifact_id`: im späteren `enqueue`-Aufruf erforderlich
 - `upload.signed_url`: die direkte Upload-URL, die CLI- oder generische HTTP-Clients
   nutzen können
+- `upload.expires_in_seconds`: Gültigkeitsdauer (in Sekunden) der signierten
+  Upload-URL; Clients sollten die vom Server zurückgegebene TTL beachten
 - `upload.bucket` + `upload.path` + `upload.token`: nützlich, wenn Ihr Client
   bereits an das Supabase-Storage-SDK angebunden ist
 
-## 2. Die ZIP-Datei hochladen
+## Die ZIP-Datei hochladen
 
-Liegt `upload.signed_url` vor, ist der empfohlene CLI-freundliche Weg, das
-ZIP direkt hochzuladen:
+Wenn `upload.signed_url` vorliegt, laden Sie das ZIP direkt hoch (empfohlen für CLI- und HTTP-Clients):
 
 ```bash
 curl -i --request PUT "${SIGNED_URL}" \
@@ -147,16 +151,16 @@ const { error } = await supabase.storage
   });
 ```
 
-## 3. In Warteschlange stellen
+## In Warteschlange stellen
 
 Nach erfolgreichem Upload markieren Sie das Quellartefakt als bereit und stellen den asynchronen
-Import-Worker in die Warteschlange:
+Import-Worker in die Warteschlange. Wiederholungen mit derselben Kombination aus `job_id` und
+`source_artifact_id` werden automatisch dedupliziert:
 
 ```bash
 curl -i --location --request POST "${BASE_URL}/import_tidas_package" \
   --header 'Content-Type: application/json' \
   --header "Authorization: Bearer ${OAUTH_ACCESS_TOKEN}" \
-  --header 'X-Idempotency-Key: tidas-import-enqueue-001' \
   --data '{
     "action": "enqueue",
     "job_id": "4a56e7b2-8f18-4f0f-a6b4-cf40f343d8b8",
@@ -185,7 +189,7 @@ Mögliche `mode`-Werte:
 - `in_progress`: derselbe Auftrag läuft bereits
 - `completed`: derselbe Auftrag wurde zuvor bereits abgeschlossen
 
-## 4. Auftragsstatus abfragen
+## Auftragsstatus abfragen
 
 Empfohlene Abfrage:
 
@@ -199,7 +203,7 @@ Die API unterstützt außerdem `GET /tidas_package_jobs?job_id=<job-id>` und
 
 Wichtige Antwortfelder:
 
-- `status`: `queued`, `running`, `completed`, `failed` und verwandte Zustände
+- `status`: `queued`, `running`, `ready`, `completed`, `failed` oder `stale`
 - `artifacts`: die Liste der Auftragsartefakte
 - `artifacts_by_kind.import_report`: das Importbericht-Artefakt
 - `artifacts_by_kind.import_report.signed_download_url`: eine temporäre URL zum
@@ -211,9 +215,8 @@ Wichtige Antwortfelder:
   `download_error_message`: Grund und empfohlene Aktion, wenn
   `signed_download_url` leer oder nicht verfügbar ist
 
-Bei `status=completed` müssen Clients in der Regel noch das
-`import_report`-Artefakt herunterladen und diese Nutzlast als endgültiges Geschäftsergebnis
-auswerten.
+Bei `status=completed` müssen Clients noch das `import_report`-Artefakt
+herunterladen und diese Nutzlast als endgültiges Geschäftsergebnis auswerten.
 Ist `download_status` nicht `available`, entscheiden Sie anhand `download_error_code`, ob ein
 neuer Auftrag angelegt, auf das Artefakt gewartet oder der Speicherpfad / die signierte URL
 untersucht werden soll. Betrachten Sie `status=completed` allein nicht als Beweis,
@@ -221,8 +224,9 @@ dass der Bericht herunterladbar ist.
 
 ## Semantik des Importberichts
 
-Nach Abschluss des Importauftrags gehört die `import_report`-Nutzlast in der Regel zu
-einer dieser Ergebnisklassen:
+Nach Abschluss des Importauftrags (unabhängig davon, ob der Import erfolgreich war,
+auf einen Konflikt stieß oder die Validierung fehlschlug) fällt die `import_report`-Nutzlast
+in eine dieser Ergebnisklassen:
 
 - `IMPORTED`: Import erfolgreich
 - `USER_DATA_CONFLICT`: Import wurde abgelehnt, weil er mit bestehenden
@@ -312,12 +316,6 @@ Client-Empfehlungen:
 - Zeigen Sie zur Fehlersuche zusätzlich rohe `message`, `file_path` und `location` an
 - Nutzen Sie `summary.error_count`, `summary.warning_count` und
   `summary.validation_issue_count` für übergeordnete Zusammenfassungen
-- Für Produktfluss-Klassifikationen prüft die Validierung `@classId`, `@level`,
-  `#text` und die Elternkette gemeinsam. CPC-/ILCD-Produktklassifikationen
-  können spezifischere Issue-Codes zurückgeben wie
-  `product_category_unknown_class_id`, `product_category_level_mismatch`,
-  `product_category_text_mismatch` oder `product_category_parent_mismatch`;
-  extern benannte Klassifikationssysteme erhalten weiterhin strukturelle Validierung.
 
 ### Feldkompatibilität von Prozessdatensätzen
 
@@ -325,25 +323,31 @@ Der Import-Worker validiert `processes/*.json` gegen das aktuelle TIDAS-Schema.
 Beachten Sie bei der Vorbereitung von Prozessdatensätzen diese Felder besonders:
 
 - `processDataSet.modellingAndValidation.dataSourcesTreatmentAndRepresentativeness.annualSupplyOrProductionVolume`
-  ist nun erforderlich und nutzt eine feldspezifische mehrsprachige Textform. Jeder
+  ist erforderlich und nutzt eine feldspezifische mehrsprachige Textform. Jeder
   `#text`-Wert sollte mit einer parsbaren Zahl beginnen und einen Einheiten- oder Kontext-
   Suffix behalten, etwa `"123.45 kg/year"` oder `"1.2E3 kg/year"`.
 - Senden Sie `annualSupplyOrProductionVolume` nicht als alten schlichten numerischen String
   und lassen Sie den Einheiten- oder Kontext-Suffix nicht weg.
 - `processDataSet.exchanges.exchange[].location` sollte nach Möglichkeit einen TIDAS-/ILCD-
   Standortkategoriecode verwenden, etwa `CN`, `CN-BJ`, `RER` oder `GLO`.
-  Nicht-leere Alt-Strings werden aus Kompatibilität mit externen Daten weiterhin akzeptiert.
+  Nicht-leere Alt-Strings werden aus Kompatibilität mit externen Daten akzeptiert.
 - `exchange.location` ist kein mehrsprachiger Text; senden Sie kein `StringMultiLang`-
   Objekt oder Array. Bei Produkteingabe-Austauschvorgängen dient dieses Feld zusätzlich als
   expliziter Versorgungsregions-Anker der nachgelagerten Anbieter-Verknüpfung.
 - Klassifikationsfelder dürfen an ihrer natürlichen Kategorietiefe enden. Fügen Sie keine
   leeren unteren Ebenen hinzu, nur um die Hierarchie zu füllen; gültige Ebene-0- oder
   Ebene-0-1-Pfade können die Validierung bestehen.
-- `common:classification` / `common:category` erzwingen weiterhin maximale Tiefe,
+- `common:classification` / `common:category` erzwingen maximale Tiefe,
   einen Wert je Ebene und gültige Kategoriewerte. Zu tiefe Pfade, doppelte
-  Ebenen oder ungültige Kategoriewerte liefern weiterhin `schema_error` oder
+  Ebenen oder ungültige Kategoriewerte liefern `schema_error` oder
   einen Klassifikationshierarchie-Fehler.
-- Das veröffentlichte Produktfluss-Klassifikationsschema behält weiterhin den vollständigen
+- Für Produktfluss-Klassifikationen prüft die Validierung `@classId`, `@level`,
+  `#text` und die Elternkette gemeinsam. CPC-/ILCD-Produktklassifikationen
+  können spezifischere Issue-Codes zurückgeben wie
+  `product_category_unknown_class_id`, `product_category_level_mismatch`,
+  `product_category_text_mismatch` oder `product_category_parent_mismatch`;
+  extern benannte Klassifikationssysteme erhalten strukturelle Validierung.
+- Das veröffentlichte Produktfluss-Klassifikationsschema behält den vollständigen
   kontrollierten Klassifikationsvertrag. Der Plattform-Validator nutzt einen internen
   Index zur Beschleunigung der Prüfungen von Klassenwert, Ebene, Text und Elternkette; dies
   erweitert nicht die beim API-Import akzeptierten Produktklassifikationen.

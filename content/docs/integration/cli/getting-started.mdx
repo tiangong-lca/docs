@@ -5,11 +5,9 @@ description: "在终端登录 TianGong LCA，读取 3 条公开过程，并理�
 
 完成本页后，你会在当前文件夹得到 `processes.json`：最多 3 条按最近修改时间排列的公开过程。这是一次只读查询，不会改变平台数据。
 
-## 1. 准备终端和账号
+## 准备终端和账号
 
-先打开 [TianGong LCA 正式站点](https://lca.tiangong.earth/)；没有账号时按注册入口和页面提示操作。Windows 示例使用 PowerShell 7，避免旧版 PowerShell 将 `>` 输出保存成不适合后续 JSON 处理的编码。
-
-准备一个可以登录 TianGong LCA 的账号；没有账号时先完成[注册与登录](/zh/docs/quick-start/first-login/)。终端可以使用 macOS/Linux 的 shell 或 Windows PowerShell。
+准备一个可以登录 TianGong LCA 的账号：先打开 [TianGong LCA 官方站点](https://lca.tiangong.earth/)，没有账号时按页面注册入口或[注册与登录](/zh/docs/quick-start/first-login/)完成注册。终端可使用 macOS/Linux 的 shell 或 Windows PowerShell 7（Windows 示例使用 PowerShell 7，避免旧版 PowerShell 将 `>` 输出保存成不适合后续 JSON 处理的编码）。
 
 安装 [Node.js](https://nodejs.org/download/release/v24.19.0/) `24.19.0` 和 [pnpm](https://pnpm.io/installation) `11.24.0`。安装后重新打开终端，确认下面两个命令分别输出 `v24.19.0` 和 `11.24.0`。CLI 支持 Node.js `>=24.19.0 <25`，但固定为 `24.19.0` 也能满足后续 Skills 教程。
 
@@ -45,12 +43,12 @@ $env:PNPM_VERSION = "11.24.0"
 
 在希望保存练习文件的位置执行下面两条命令。它们适用于 macOS/Linux 和 PowerShell 7；目录已存在时换一个新的名称。此后所有相对路径都以这个练习目录为起点。
 
-```bash
+```text
 mkdir cli-practice
 cd cli-practice
 ```
 
-## 2. 运行固定版本
+## 运行固定版本
 
 下面的命令会下载并运行 CLI `0.1.8`，以后复用本地缓存，不需要全局安装或项目源码。首次下载需要网络。官方生产环境已带有公开连接配置，不需要准备 `.env`、client ID 或 API Key。
 
@@ -67,7 +65,7 @@ pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca auth status --json
 | macOS / Linux | `echo $?` |
 | PowerShell 7 | `$LASTEXITCODE` |
 
-## 3. 在浏览器中登录
+## 在浏览器中登录
 
 由你本人在可信终端执行以下命令。在打开的浏览器中登录并确认 TianGong CLI 授权，然后回到终端；不要关闭等待回调的终端窗口。
 
@@ -82,7 +80,7 @@ pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca auth doctor-auth --json
 
 `auth status` 的 `ready` 表示本地会话可用；`auth doctor-auth` 的 `passed` 表示已通过在线身份检查。仅运行 `doctor` 不能证明已登录。不要把密码、授权码或 token 复制给 AI。
 
-## 4. 读取最近修改的公开过程
+## 读取最近修改的公开过程
 
 在同一个终端运行：
 
@@ -94,7 +92,7 @@ pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca process list --state-cod
 
 `>` 把 JSON 结果保存到当前文件夹。用文本编辑器打开 `processes.json`。`--state-code 100` 限定公开记录；`--limit 3` 最多读取 3 条；排序先按 `modified_at` 降序，再用 `id` 和 `version` 稳定排序。未传 `--order` 时，CLI 的默认值是 `id.asc,version.asc`，不是按名称或修改时间。
 
-## 5. 看懂结果
+## 看懂结果
 
 一次成功响应包含以下字段；这里省略了完整过程内容，展示的是字段节选，不是固定的数据数量：
 

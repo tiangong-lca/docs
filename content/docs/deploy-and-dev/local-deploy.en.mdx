@@ -1,20 +1,21 @@
 ---
 title: "Self-Hosting Guide"
+description: "Deploy the TianGong LCA application and full Supabase backend locally or in a self-hosted environment using Docker Compose."
 ---
 
-This document provides instructions for self-hosting the Tiangong LCA application using Docker. The setup includes both the Tiangong LCA Next application and a complete Supabase backend.
+This document provides instructions for self-hosting the TianGong LCA application using Docker. The setup includes both the TianGong LCA Next application and a complete Supabase backend.
 
 ## Prerequisites
 
 - [Docker](https://docs.docker.com/get-docker/) and [Docker Compose](https://docs.docker.com/compose/install/)
 - Git
-- At least 4GB of RAM available for Docker
-- At least 10GB of free disk space
+- At least 4 GB of RAM available for Docker
+- At least 10 GB of free disk space
 - Basic knowledge of terminal/command line operations
 
 ## Installation
 
-### 1. Clone the Repository
+### Clone the repository
 
 ```bash
 # Replace the repository URL with your own fork
@@ -22,7 +23,7 @@ git clone https://github.com/tiangong-lca/platform.git tiangong-lca-next
 cd tiangong-lca-next
 ```
 
-### 2. Configure Environment Variables
+### Configure environment variables
 
 ```bash
 cd docker
@@ -37,10 +38,10 @@ Important variables to configure:
 - `JWT_SECRET`: Set a secure JWT secret (at least 32 characters)
 - `ANON_KEY` and `SERVICE_ROLE_KEY`: JWT tokens for Supabase authentication
 - `DASHBOARD_USERNAME` and `DASHBOARD_PASSWORD`: Credentials for the Supabase dashboard
-- `SMTP_*`: Email configuration must be set to enable email authentication (see [SMTP Service Instructions & Recommendations](#smtp-service-instructions--recommendations))
+- `SMTP_*`: Email configuration must be set to enable email authentication (see [SMTP service instructions and recommendations](#smtp-service-instructions-and-recommendations))
 - `POOLER_TENANT_ID`: The tenant ID for the Pooler service
 
-### 3. Start the Services
+### Start the services
 
 ```bash
 # Start all services
@@ -49,17 +50,17 @@ docker compose up -d
 
 This will start the following services:
 
-- Tiangong LCA Next application
+- TianGong LCA Next application
 - Supabase services (PostgreSQL, Auth, REST API, Realtime, Storage, etc.)
 - Supporting services (Vector, Imgproxy, etc.)
 
-### 4. Access the Application
+### Access the application
 
 Once all services are running, you can access:
 
-- **Tiangong LCA Application**: [http://localhost:8000](http://localhost:8000)
+- **TianGong LCA application**: [http://localhost:8000](http://localhost:8000)
 
-  - To log in to your local Tiangong LCA deployment, you must configure the SMTP service in your `.env` file (see [SMTP Service Instructions & Recommendations](#smtp-service-instructions--recommendations)), and use the SMTP service to send registration and authentication emails.
+  - Logging in to a local TianGong LCA deployment requires configuring SMTP in your `.env` file (see [SMTP service instructions and recommendations](#smtp-service-instructions-and-recommendations)). The platform uses this configuration to send registration and verification emails.
 
 - **Supabase Studio**: [http://localhost:54321](http://localhost:54321)
   - Log in using the `DASHBOARD_USERNAME` and `DASHBOARD_PASSWORD` you set in the `.env` file.
@@ -84,9 +85,9 @@ Once all services are running, you can access:
 
 - See the [Supabase Documentation](https://supabase.com/docs/guides/self-hosting/docker#accessing-postgres) for more information on how to use the Supabase Studio and Postgres.
 
-## Docker Service Management
+## Docker service management
 
-### Starting Services
+### Starting services
 
 There are several ways to start the Docker services:
 
@@ -98,7 +99,7 @@ docker compose up -d
 docker compose up
 ```
 
-### Stopping Services
+### Stopping services
 
 ```bash
 # Stop all services but keep containers
@@ -111,14 +112,14 @@ docker compose down
 docker compose down -v
 ```
 
-### Restarting Services
+### Restarting services
 
 ```bash
 # Restart all services
 docker compose restart
 ```
 
-### Checking Service Status
+### Checking service status
 
 ```bash
 # List all services and their status
@@ -131,9 +132,9 @@ docker compose ps app
 docker stats
 ```
 
-### Rebuilding Services
+### Rebuilding services
 
-If you've made changes to the application code:
+If you have made changes to the application code:
 
 ```bash
 # Rebuild and restart the app service
@@ -143,15 +144,15 @@ docker compose up -d --build app
 docker compose up -d --build
 ```
 
-## Configuration Options
+## Configuration options
 
-### Frontend Customization (Branding & Layout)
+### Frontend customization (branding and layout)
 
 > Configure light/dark primary colors and logos, plus layout and multilingual titles, without changing business logic.
 
-#### Part 1: Branding (Light/Dark Primary & Logo)
+#### Part 1: Branding (light/dark primary color and logo)
 
-##### 1. Configure branding environment variables
+##### Configure branding environment variables
 
 Create `docker/.env` from `docker/.env.example`, then set:
 
@@ -162,7 +163,7 @@ APP_LIGHT_LOGO=/logo.svg
 APP_DARK_LOGO=/logo_dark.svg
 ```
 
-##### 2. Replace logo assets (optional)
+##### Replace logo assets (optional)
 
 If you keep the default paths, replace these files directly:
 
@@ -180,9 +181,9 @@ If you want other paths or URLs, set `APP_LIGHT_LOGO` and `APP_DARK_LOGO`.
 
 ---
 
-#### Part 2: Layout & Multilingual Titles (Layout / Title / Login Subtitle)
+#### Part 2: Layout and multilingual titles (layout / title / login subtitle)
 
-##### 1. Configure environment variables
+##### Configure layout and title environment variables
 
 Set the following in `docker/.env`:
 
@@ -194,12 +195,12 @@ APP_LAYOUT=mix
 APP_TITLE_ZH_CN='天工生命周期数据平台'
 APP_TITLE_EN_US='TianGong LCA Data Platform'
 
-# Login subtitle
-APP_LOGIN_SUBTITLE_ZH_CN='全球最大的开放生命周期数据平台'
-APP_LOGIN_SUBTITLE_EN_US="World's Largest Open LCA Data Platform"
+# Login subtitle (docker/.env.example provides defaults; customize these for your self-hosted instance)
+APP_LOGIN_SUBTITLE_ZH_CN='开放生命周期数据平台'
+APP_LOGIN_SUBTITLE_EN_US='Open LCA Data Platform'
 ```
 
-##### 2. Defaults and fallback rules
+##### Defaults and fallback rules
 
 | Config | Used in | Default/Fallback |
 | --- | --- | --- |
@@ -209,7 +210,7 @@ APP_LOGIN_SUBTITLE_EN_US="World's Largest Open LCA Data Platform"
 | `APP_LOGIN_SUBTITLE_ZH_CN` | Login subtitle in `zh-CN` | Fallback to i18n `pages.login.subTitle` |
 | `APP_LOGIN_SUBTITLE_EN_US` | Login subtitle in `en-US` | Fallback to i18n `pages.login.subTitle` |
 
-##### 3. Resolution order
+##### Resolution order
 
 - Platform title: prefer the current locale's `APP_TITLE_*`, otherwise `pages.name`.
 - Login subtitle: prefer the current locale's `APP_LOGIN_SUBTITLE_*`, otherwise `pages.login.subTitle`.
@@ -238,9 +239,9 @@ cp -r temp_repo/supabase/functions/* supabase/functions/
 rm -rf temp_repo
 ```
 
-### SMTP Service Instructions & Recommendations
+### SMTP service instructions and recommendations
 
-The Tiangong LCA application relies on an SMTP service to send registration and authentication emails. You must correctly configure the SMTP-related variables in your `.env` file. Common variables include:
+The TianGong LCA application relies on an SMTP service to send registration and authentication emails. You must correctly configure the SMTP-related variables in your `.env` file. Common variables include:
 
 - `SMTP_ADMIN_EMAIL`: SMTP administrator email
 - `SMTP_HOST`: SMTP server address
@@ -249,7 +250,7 @@ The Tiangong LCA application relies on an SMTP service to send registration and 
 - `SMTP_PASS`: SMTP login password or authorization code
 - `SMTP_SENDER_NAME`: Sender name
 
-#### Recommended SMTP Services
+#### Recommended SMTP services
 
 You may choose from the following common SMTP services:
 
@@ -259,7 +260,7 @@ You may choose from the following common SMTP services:
 - 163 Enterprise Mail
 - SendGrid, Mailgun, Amazon SES (international third-party services, suitable for large-scale email sending)
 
-#### Example: WeCom Mail SMTP Configuration
+#### Example: WeCom Mail SMTP configuration
 
 For WeCom Mail, your `.env` file should look like:
 
@@ -288,15 +289,15 @@ docker compose pull
 docker compose up -d
 ```
 
-### Backup and Restore
+### Backup and restore
 
-#### Option A: Volume Snapshot (Recommended)
+#### Option A: Volume snapshot (recommended)
 
 The following examples assume the current `docker-compose.yml` service names (the database container is `supabase-db`). Run them in the `docker/` directory.
 
-The most reliable approach is to snapshot the entire `volumes/` directory (Postgres data, Supabase Storage files, Redis/other runtime data). You can migrate or roll back by replacing it directly.
+The recommended approach is to snapshot the entire `volumes/` directory (Postgres data, Supabase Storage files, and Redis/other runtime data). Before migrating or rolling back by replacing the `volumes/` directory with a snapshot, ensure the target environment uses the same code version and `.env` secrets (JWT, Supabase keys, and related settings).
 
-##### 1. Create a snapshot
+##### Create a snapshot
 
 > Stop all containers first to avoid dirty data.
 
@@ -307,7 +308,7 @@ tar -czf tiangong_volumes_snapshot_$(date +%Y-%m-%d_%H-%M-%S).tar.gz volumes
 docker compose up -d
 ```
 
-##### 2. Restore a snapshot (same machine or new machine)
+##### Restore a snapshot (same machine or new machine)
 
 ```bash
 cd docker
@@ -323,16 +324,16 @@ docker compose up -d
 > - Keep snapshots from multiple points in time for safe rollbacks.
 > - If you only want to restore Storage, you can replace `volumes/storage`, but a full restore is recommended to keep the database and files consistent.
 
-#### Option B: PostgreSQL Logical Backup (pg_dumpall)
+#### Option B: PostgreSQL logical backup (pg_dumpall)
 
-##### 1. Create a backup
+##### Create a backup
 
 ```bash
 # Create a backup of the PostgreSQL database
 docker exec -t supabase-db pg_dumpall -c -U postgres > backup_$(date +%Y-%m-%d_%H-%M-%S).sql
 ```
 
-##### 2. Restore a backup
+##### Restore a backup
 
 ```bash
 # Stop the services
@@ -354,7 +355,7 @@ cat your_backup_file.sql | docker exec -i supabase-db psql -U postgres
 docker compose up -d
 ```
 
-### Reset Environment
+### Reset environment
 
 If you need to completely reset your environment:
 
@@ -371,9 +372,9 @@ This script will:
 
 ## Troubleshooting
 
-### Common Issues
+### Common issues
 
-#### Services Not Starting
+#### Services not starting
 
 Check the logs for errors:
 
@@ -388,7 +389,7 @@ docker compose logs app
 docker compose logs db
 ```
 
-#### Database Connection Issues
+#### Database connection issues
 
 Ensure the database is running and healthy:
 
@@ -402,7 +403,7 @@ Check database logs:
 docker compose logs db
 ```
 
-### Viewing Logs
+### Viewing logs
 
 ```bash
 # View all logs
@@ -414,17 +415,17 @@ docker compose logs -f db
 docker compose logs -f auth
 ```
 
-## Security Considerations
+## Security considerations
 
 For production deployments, consider the following security measures:
 
-1. **Change Default Credentials**: Update all default passwords and keys in the `.env` file
+1. **Change default credentials**: Update all default passwords and keys in the `.env` file
 2. **Use HTTPS**: Configure a reverse proxy with SSL/TLS for secure connections
-3. **Restrict Access**: Use firewall rules to limit access to your services
-4. **Regular Backups**: Implement a regular backup strategy
+3. **Restrict access**: Use firewall rules to limit access to your services
+4. **Regular backups**: Implement a regular backup strategy
 5. **Updates**: Keep your Docker images and host system updated
 
-## Additional Resources
+## Additional resources
 
 - [TianGong LCA Next Project](https://github.com/tiangong-lca/platform)
 - [TianGong LCA Platform Website](https://lca.tiangong.earth/welcome)

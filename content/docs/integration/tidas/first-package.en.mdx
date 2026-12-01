@@ -5,7 +5,7 @@ description: "Use a downloadable teaching file for validation, eILCD conversion,
 
 You will convert one complete Flow JSON into eILCD XML, convert it back, and validate it. First [install tidas](/en/docs/integration/tidas/installation/) and confirm `tidas --version` prints `tidas 0.2.1`. Perform all steps in the same new practice folder.
 
-## 1. Download the teaching file
+## Download the teaching file
 
 Run these two commands where you want to store the exercise. They work in macOS/Linux shells and PowerShell 7; choose a new name if the directory exists. All later relative paths start from this practice directory.
 
@@ -14,7 +14,7 @@ mkdir tidas-practice
 cd tidas-practice
 ```
 
-Download the [teaching Flow JSON](/assets/docs/tool-guides-v1/demo-flow.json) to `sample/flows/demo-flow.json`. `flows` is the dataset category directory; do not place the JSON directly at the package root. Create the folders and save the file with your file manager, or use these commands.
+Download the [teaching Flow JSON](/assets/docs/tool-guides-v1/demo-flow.json) to `sample/flows/demo-flow.json`. `flows` is the dataset category directory; JSON files must be placed under their matching category subdirectory (`flows/`) and will not be recognized at the package root. Create the folders and save the file with your file manager, or use these commands.
 
 macOS / Linux:
 
@@ -32,9 +32,9 @@ Invoke-WebRequest https://docs.tiangong.earth/assets/docs/tool-guides-v1/demo-fl
 
 All UUIDs and references in this file are fictional. It demonstrates structure validation and conversion, not a complete production dependency package. Do not upload, publish, or use it for calculations.
 
-## 2. Validate TIDAS JSON
+## Validate TIDAS JSON
 
-Run commands one at a time. Immediately afterward, use `echo $?` on macOS/Linux or `$LASTEXITCODE` in PowerShell 7 to read the exit code; later commands can replace it. Except for explicitly expected sign-in/error demonstrations, stop on a nonzero code and resolve the error before continuing.
+Run commands one at a time. Immediately afterward, use `echo $?` on macOS/Linux or `$LASTEXITCODE` in PowerShell 7 to read the exit code; later commands can replace it. If the exit code is nonzero, stop and check the troubleshooting table at the bottom of this page before continuing.
 
 | Terminal | Read the preceding exit code immediately |
 | --- | --- |
@@ -54,9 +54,9 @@ Success means exit code `0`, `status: succeeded`, and `exit_class: success`. Che
 | `summary.eilcd_projection_validation.ok` | `true`: the eILCD projection passes XSD validation |
 | `summary.semantic_roundtrip.ok` | `true`: conversion can recover the source semantics |
 
-## 3. Convert to eILCD and validate the output
+## Convert to eILCD and validate the output
 
-Keep the `./` prefix in the output path and choose a directory that does not yet exist. Input and output must not overlap. Generated data is in `converted/data/`, not the `converted/` root. Conversion also includes supporting schema assets.
+In `tidas 0.2.1`, `--output` requires a relative path with an explicit directory prefix (such as `./converted`) or an absolute path; omitting `./` with a bare folder name fails path resolution with exit code `74`. Choose a directory that does not yet exist, and ensure input and output do not overlap. Generated data is written under `converted/data/`, not the `converted/` root. Conversion also includes supporting schema assets.
 
 ```bash
 tidas convert sample --output ./converted --to ilcd --format json
@@ -68,7 +68,7 @@ tidas validate converted/data --input-format ilcd-xml --format json
 
 The conversion report should show `summary.conversion.converted_file_count: 1`. The second command should show `summary.validation.document_count: 1` and `error_count: 0`. Creating files is not the same as validating them: check both commands.
 
-## 4. Convert back to TIDAS and validate again
+## Convert back to TIDAS and validate again
 
 ```bash
 tidas convert converted/data --output ./roundtrip --to tidas --format json

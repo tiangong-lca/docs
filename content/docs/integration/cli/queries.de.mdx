@@ -19,11 +19,9 @@ Speichern Sie das vollständige JSON unten in einem Texteditor als `flow-search.
 }
 ```
 
-`query` beschreibt den gesuchten Fluss, `filter` ist optional. Das Beispiel wählt Elementarflüsse (`Elementary flow`). `asInput: false` aktiviert die Einschränkung für Eingabeflüsse nicht und garantiert keine reinen Ausgabeflüsse; prüfen Sie daher Klassifikation und Verwendung. Der Suchtext weist keine Datenänderung an.
+`query` beschreibt den gesuchten Fluss, `filter` ist optional. Das Beispiel wählt Elementarflüsse (`Elementary flow`). Mit `asInput: false` wird die Einschränkung auf Eingabeflüsse nicht aktiviert; reine Ausgabeflüsse sind damit aber nicht garantiert. Prüfen Sie daher Klassifikation und Verwendung. Der Suchtext weist keine Datenänderung an.
 
 Prüfen Sie zuerst Ziel und Anfrage mit einem Probelauf (dry run), und führen Sie anschließend die echte Suche aus:
-
-Befehle einzeln ausführen. Direkt danach zeigt `echo $?` unter macOS/Linux beziehungsweise `$LASTEXITCODE` in PowerShell 7 den Exit-Code; spätere Befehle können ihn ersetzen. Außer bei ausdrücklich erwarteten Anmelde-/Fehlerbeispielen bei einem Wert ungleich null anhalten und den Fehler zuerst beheben.
 
 ```bash
 pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca search flow --input ./flow-search.request.json --dry-run --json
@@ -33,13 +31,15 @@ pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca search flow --input ./fl
 pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca search flow --input ./flow-search.request.json --json > flow-results.json
 ```
 
+Befehle einzeln ausführen. Direkt danach zeigt `echo $?` unter macOS/Linux beziehungsweise `$LASTEXITCODE` in PowerShell 7 den Exit-Code; spätere Befehle können ihn ersetzen. Außer bei ausdrücklich erwarteten Anmelde-/Fehlerbeispielen bei einem Wert ungleich null anhalten und den Fehler zuerst beheben.
+
 `--dry-run` liefert `dryRun: true` und eine maskierte `request`. Es sendet keine fachliche Abfrage und beweist weder Anmeldung noch Berechtigung. Erst der zweite Befehl ruft die Plattform auf; die Suche kann länger als eine normale Listenabfrage dauern.
 
 ## Keine Treffer oder fehlgeschlagener Aufruf?
 
 Jeder Treffer wird durch `id` und `version` identifiziert; der vollständige Fluss steht unter `json.flowDataSet`. Darin steht der Name unter `flowInformation.dataSetInformation.name.baseName`; Sprachtexte verwenden `@xml:lang` und `#text`. Nur tatsächlich gelieferte Felder verwenden.
 
-Bei Erfolg mit Treffern lautet die Form `{ "data": [...] }`. Ohne Treffer sind `[]` oder `{ "data": [] }` möglich. Eine leere Liste allein ist kein Fehler; die Trefferreihenfolge beweist auch nicht die Eignung für Ihr Modell und Ihre Berechnung.
+Bei Erfolg mit Treffern lautet die Form `{ "data": [...] }`. Ohne Treffer liefert eine nicht versionierte Suche `[]`, während eine versionierte Suche `{ "data": [], "versionScope": "matched" }` zurückgibt. Eine leere Liste allein ist kein Fehler; die Trefferreihenfolge beweist auch nicht die Eignung für Ihr Modell und Ihre Berechnung.
 
 Prüfen Sie vor dem JSON den Exit-Code. Ohne Treffer bewahren Sie die ursprüngliche Anfrage auf und versuchen einen genaueren Namen oder Stoffidentifikator oder lockern `filter` schrittweise. Bei `400` prüfen Sie `query` und die JSON-Syntax; bei `401`/`403` Identität und Rechte. `500` ist ein serverseitiger Suchfehler, nicht der Nachweis fehlender Daten.
 
@@ -62,7 +62,7 @@ pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca process get --id PROCESS
 | Ziel | Befehl |
 | --- | --- |
 | Nach Status, ID oder Eigentümer auflisten | `process list`; Sortierung und Anzahl festlegen |
-| Ähnliche Inhalte natürlichsprachlich finden | `search flow`, `search process`, `search lifecyclemodel` |
+| Ähnliche Inhalte mit beschreibenden Stichwörtern suchen | `search flow`, `search process`, `search lifecyclemodel` |
 | Bekannten Prozess vollständig lesen | `process get --id … --version …` |
 | Kontrolliert größere Mengen lesen | Vor `--offset`, `--page-size` oder `--all` die Hilfe `process list --help` lesen |
 

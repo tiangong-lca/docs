@@ -26,7 +26,7 @@ pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca auth doctor-auth --json
 
 默认回调是 `http://127.0.0.1:49191/oauth/callback`。CLI 与完成授权的浏览器应在同一台电脑，终端要保持运行。`127.0.0.1` 指当前电脑，不是远程服务器。
 
-如果端口占用，先确认占用程序；不要随意杀进程或把回调改成公网地址。远程主机、容器、SSH 等情形需要经过审核的回调/客户端配置，不属于普通首次登录流程。不要手工从浏览器复制授权码或 token。
+如果端口占用，先确认占用程序；不要随意杀进程或把回调改成公网地址。远程主机、容器和 SSH 会话不属于普通首次登录流程，需要由环境管理员完成审核并注册对应的客户端与回调配置（见下方“仅用于 Dev、自托管或自定义客户端”）。不要手工从浏览器复制授权码或 token。
 
 ## 退出与撤销是两件事
 
@@ -34,7 +34,7 @@ pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca auth doctor-auth --json
 pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca auth logout
 ```
 
-`auth logout` 只删除这台电脑上的当前本地会话。要阻止后续刷新，请在账号的[已连接应用](/zh/docs/user-guide/account-profile/)中撤销 TianGong CLI 授权。已签发的短期 access token 可能在过期前仍有效；不能把本地退出描述成所有 token 立即失效。
+`auth logout` 只删除这台电脑上的当前本地会话。要阻止后续刷新，请在[账号管理](/zh/docs/user-guide/account-profile/)的**已连接应用**{/*ui:pages.account.oauth.tab*/}中撤销 TianGong CLI 授权。已签发的短期 access token 可能在过期前仍有效；不能把本地退出描述成所有 token 立即失效。
 
 会话文件包含敏感凭据，不要提交到 Git、同步到共享文件夹或粘贴到问题报告。多个账号/项目/客户端应使用不同的私有 `TIANGONG_LCA_SESSION_FILE`；普通单账号用户不需要改这个配置。正常命令输出不会显示 token、完整邮箱或会话路径。
 
@@ -58,7 +58,7 @@ TIANGONG_LCA_REGION=us-east-1
 
 ## 无浏览器自动化的边界
 
-经过批准的自动化必须先明确设置目标 `TIANGONG_LCA_API_BASE_URL`、该项目的 `TIANGONG_LCA_SUPABASE_PUBLISHABLE_KEY` 和 `TIANGONG_LCA_AUTH_MODE=access-token`，再由受信任的调度器注入短期 `TIANGONG_LCA_ACCESS_TOKEN`。只有 token 不会自动选中生产环境。它会在线验证，只留在进程内存，不持久保存、不自动刷新。
+经过批准的自动化必须先明确设置目标 `TIANGONG_LCA_API_BASE_URL`、该项目的 `TIANGONG_LCA_SUPABASE_PUBLISHABLE_KEY` 和 `TIANGONG_LCA_AUTH_MODE=access-token`。随后，再由受信任的调度器注入短期 `TIANGONG_LCA_ACCESS_TOKEN`。仅提供 `TIANGONG_LCA_ACCESS_TOKEN` 时，CLI 不会自动选用生产环境的目标地址与 key。该 token 会在线验证，仅保存在进程内存中，不会持久保存，也不会自动刷新。
 
 这不是给 AI 复制 token 的操作步骤。Supabase OAuth 不提供 password 或 client-credentials grant；不能把人的账号密码塞进无人值守脚本。尚未具备受审计凭据注入方式时，使用交互式登录或暂停自动化。
 

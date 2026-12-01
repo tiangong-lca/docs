@@ -5,15 +5,15 @@ description: "Validate a complete example locally, locate an error, and distingu
 
 This page does not contact the platform or require sign-in. You will validate a teaching-only Flow JSON and produce reports you can read in an editor.
 
-## 1. Prepare a complete input
+## Prepare a complete input
 
 Download the [teaching Flow JSON](/assets/docs/tool-guides-v1/demo-flow.json) as `demo-flow.json` in your practice folder. Its UUIDs and references are fictional. Do not publish it or use it for LCA calculations.
 
 The CLI accepts a single JSON object, a JSON array, an object containing a `rows` array, or JSONL with one complete object per line. This example is a complete JSON document with a `flowDataSet` root. Search-result summaries are not necessarily complete datasets.
 
-## 2. Run validation
+## Run validation
 
-Run commands one at a time. Immediately afterward, use `echo $?` on macOS/Linux or `$LASTEXITCODE` in PowerShell 7 to read the exit code; later commands can replace it. Except for explicitly expected sign-in/error demonstrations, stop on a nonzero code and resolve the error before continuing.
+Run commands one at a time. Immediately afterward, use `echo $?` on macOS/Linux or `$LASTEXITCODE` in PowerShell 7 to read the exit code; later commands can replace it. Except for the intentional validation failure in the error-locating exercise below, stop on a nonzero code and resolve the error before continuing.
 
 ```bash
 pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca dataset validate --input ./demo-flow.json --type flow --out-dir ./flow-validation --json
@@ -28,7 +28,7 @@ Expect exit code `0`. Open `flow-validation/outputs/validation-report.json`; its
 }
 ```
 
-## 3. Act on the report
+## Act on the report
 
 | Result | Next action |
 | --- | --- |
@@ -39,7 +39,7 @@ Expect exit code `0`. Open `flow-validation/outputs/validation-report.json`; its
 
 `outputs/valid-rows.jsonl` contains passing rows and `outputs/invalid-rows.jsonl` contains failures. Each line is a JSON object, not an outer array; either file may be empty.
 
-## 4. Practice locating one error
+## Practice locating one error
 
 Save a copy as `broken-flow.json`. In a text editor, remove `flowDataSet.flowInformation.dataSetInformation.name.baseName`, then run the command below. Keep the original `demo-flow.json` unchanged.
 
@@ -53,6 +53,6 @@ Expect a nonzero exit code, `completed_with_failures`, and `counts.invalid: 1`. 
 
 Before writes, the CLI uses the TIDAS SDK to check structure. When fast validation fails, deeper checks provide more specific paths. This does not replace source review, methodological judgment, reference-closure checks, scientific quality assessment, or publishing authorization. This example has fictional references: it is not production data even though its structure passes.
 
-Classification paths can stop at their natural depth; do not add empty levels. Duplicate levels, excessive depth, and invalid values remain blocked. Repair import placeholders, local paths, and missing-source declarations at their source rather than hiding a real issue just to pass validation.
+Classification paths can stop at the deepest level the taxonomy defines; do not add empty levels. Duplicate levels, excessive depth, and invalid values remain blocked. Repair import placeholders, local paths, and missing-source declarations at their source rather than hiding a real issue just to pass validation.
 
 For eILCD convertibility and round-trip checks on local packages, use the separate [tidas tutorial](/en/docs/integration/tidas/first-package/). Before draft writes, read [Automation and guarded writes](/en/docs/integration/cli/automation/).

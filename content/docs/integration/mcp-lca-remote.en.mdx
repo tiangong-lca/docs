@@ -13,13 +13,15 @@ The remote endpoint is [https://lcamcp.tiangong.earth/mcp](https://lcamcp.tiango
 4. The user signs in at the [TianGong Life Cycle Data Platform](https://lca.tiangong.earth), reviews the application, account, and requested access on the consent page, and allows or denies it.
 5. The browser returns to the host's exact callback. The host exchanges the code directly with Supabase and stores the rotating refresh token in its own protected local credential store. The user never copies an authorization code or views or pastes a token.
 
-Supabase issues a standard short-lived Supabase access JWT. The MCP resource server verifies its ES256 signature through Supabase JWKS and validates `iss`, `aud`, `exp`, `iat`, `sub`, `session_id`, `role`, and the exact admitted `client_id`. It forwards that same JWT to Edge Functions or PostgREST; Edge runs `getClaims()` independently, and database RLS combines `auth.uid()` with `auth.jwt() ->> 'client_id'`. The MCP service stores no OAuth session or refresh token and uses no Redis for authentication.
+Supabase issues a standard short-lived Supabase access JWT. The MCP resource server verifies its ES256 signature through Supabase JWKS and validates `iss`, `aud`, `exp`, `iat`, `sub`, `session_id`, `role`, and the exact admitted `client_id`.
+
+It then forwards that same JWT to Edge Functions or PostgREST: Edge runs `getClaims()` independently, and database RLS combines `auth.uid()` with `auth.jwt() ->> 'client_id'`. The MCP service stores no OAuth session or refresh token and uses no Redis for authentication.
 
 Never give an AI, chat window, command argument, or manual header a username, password, authorization code, access token, or refresh token. The remote service supports only Authorization Code + S256 PKCE and refresh, with neither password nor client-credentials grants.
 
 ## Claude Code
 
-Use the public client ID and fixed callback pair registered by the operator for Claude Code:
+Because Dynamic Client Registration is disabled, request a preregistered public client ID and fixed callback pair for Claude Code from your platform administrator, then run:
 
 ```bash
 claude mcp add --transport http --scope user \
@@ -32,7 +34,7 @@ Open Claude Code, select `tiangong-lca` from `/mcp`, and authenticate in the bro
 
 ## Codex
 
-Before login, put the public client ID, global loopback callback base, and fixed listener port in `~/.codex/config.toml`:
+Before login, put the public client ID registered by your platform administrator, the global loopback callback base, and the fixed listener port in `~/.codex/config.toml`:
 
 ```toml
 mcp_oauth_callback_url = "http://127.0.0.1:49193/callback"
@@ -60,9 +62,9 @@ npx @modelcontextprotocol/inspector
 
 1. Select **Streamable HTTP**.
 2. Enter `https://lcamcp.tiangong.earth/mcp` as the URL.
-3. Use the preregistered client ID supplied by the operator. Do not generate a client or paste a Bearer token.
+3. Use the preregistered client ID supplied by your platform administrator. Do not generate a client or paste a Bearer token.
 4. Connect and complete authorization in the browser that opens.
-5. Open **Tools** → **List Tools** and run a search or another tool.
+5. Open **Tools** → **List Tools** and select a search tool or another tool to run.
 
 The initial fixed-client rollout supports only registered hosts. If Cherry Studio, Dify, or another host supports only manual Authorization headers or requires Dynamic Client Registration, it is not yet a supported path; do not work around this by copying tokens.
 
@@ -70,12 +72,12 @@ The initial fixed-client rollout supports only registered hosts. If Cherry Studi
 
 - Access tokens are short-lived; the host renews them with a rotating refresh token.
 - Disconnecting or signing out locally should remove the host's client-local OAuth credentials, but it does not replace account-side revocation.
-- Revoking the corresponding Claude Code, Codex, or Inspector client under **Connected applications** immediately invalidates its Supabase sessions and refresh tokens. An already issued short-lived access JWT can remain cryptographically valid until expiry when services use local JWKS validation; sensitive operations follow their own online-validation contract.
+- Revoking the corresponding Claude Code, Codex, or Inspector client under **Account Profile**{/*ui:menu.account.profile*/} → **Connected apps**{/*ui:pages.account.oauth.tab*/} (**Connected applications**{/*ui:pages.account.oauth.connected.title*/}) immediately invalidates its Supabase sessions and refresh tokens. An already issued short-lived access JWT can remain cryptographically valid until expiry when services use local JWKS validation; sensitive operations follow their own online-validation contract.
 - After revocation, refresh replay, a client/callback mismatch, or an invalid grant, reconnect and authorize again in the browser.
 
 ## Headless and service identities
 
-Supabase OAuth supports Authorization Code + PKCE and refresh only. An unattended workflow must first receive human authorization for a fixed client and store its refresh session in an approved secret store, or receive a short-lived actor token from its orchestrator. Never let an AI collect account credentials. A truly userless integration uses a separately reviewed service capability instead of pretending to be user OAuth.
+Supabase OAuth supports Authorization Code + PKCE and refresh only. An unattended workflow must first receive human authorization for a fixed client and store its refresh session in an approved secret store, or receive a short-lived actor token from its orchestrator. Never let an AI collect account credentials. A truly userless integration uses a separately reviewed service capability instead of impersonating a user OAuth session.
 
 ## Tool and data boundary
 
