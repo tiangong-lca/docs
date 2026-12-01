@@ -1,9 +1,9 @@
 version: 1
 layout: repo
 lastReviewedAt: "2026-12-01"
-lastReviewedCommit: "63971b3ee35f76760bad6797bd58ea4f398b53bf"
+lastReviewedCommit: "b144029f1da72ced2ce2756c3644a4ef66dd2b89"
 reviewNote: "Docs #228: reviewed the nine-package cohort, scoped fixed RE2JS/KaTeX graph and real consumer contracts; existing Node/pnpm/TypeScript pins, strict policy, four-locale static/search/SEO and publication boundaries remain. Frozen install, parser comparison, consumer/toolchain, audit, lint and typecheck evidence is local; full build and hosted/deployment qualification remain separate."
-lastReviewedNote: "Docs #272: bounded Next.js static-export SSG workers (cpus: 2, memoryBasedWorkersCount: true, staticPageGenerationTimeout: 180) in next.config.ts to prevent EdgeOne build container OOM and reported signal exits in scripts/build.mjs. Existing locale, routing, SEO, validation, and publication contracts remain unchanged."
+lastReviewedNote: "Docs #271 (Phase 5 D4c): applied Round-1 adjudicated revisions across 120 files in data-collection, integration, openapi, and deploy-and-dev, synced 123 platform UI label keys (1,394 verified bindings), achieved 300/300 authored page descriptions, and removed all 44 remaining non-database entries from scripts/editorial-baseline.json. Existing locale, routing, build, and publication contracts remain unchanged."
 
 catalog:
   repos:
