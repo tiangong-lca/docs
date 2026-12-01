@@ -35,9 +35,9 @@ checkPaths:
   - edgeone.json
   - context7.json
   - .github/workflows/**
-lastReviewedAt: 2026-11-30
-lastReviewedCommit: f71d3c06d59482a83b162d5ec8ec9603b7d2372d
-lastReviewedNote: "Docs #240: reviewed Next 16.4.6 framework/env/SWC patch qualification with the existing Fumadocs, React, TypeScript 7, Node 24 and pnpm contracts. Full static export, 86 consumer/contract tests, 26 output checks and 16832 local links passed. Public locale, route, publication and ownership contracts retain their existing requirements."
+lastReviewedAt: 2026-12-01
+lastReviewedCommit: 10aa8ce72e24043ae6c5bbc477b640f77d6f8937
+lastReviewedNote: "Docs #264: expanded database section to 21 logical pages across 4 locales (84 MDX files) with 4 localized Fumadocs separators, updated verify-out separator exclusion, synced 131 platform UI labels, cleared database editorial baseline entries, and logged 3 verified product/docs drifts in TODO.docs-system-gaps.md. Existing locale, route, build, and publication contracts remain unchanged."
 related:
   - AGENTS.md
   - .docpact/config.yaml

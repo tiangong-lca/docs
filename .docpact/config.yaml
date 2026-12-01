@@ -1,9 +1,9 @@
 version: 1
 layout: repo
-lastReviewedAt: "2026-11-30"
-lastReviewedCommit: "f71d3c06d59482a83b162d5ec8ec9603b7d2372d"
+lastReviewedAt: "2026-12-01"
+lastReviewedCommit: "10aa8ce72e24043ae6c5bbc477b640f77d6f8937"
 reviewNote: "Docs #228: reviewed the nine-package cohort, scoped fixed RE2JS/KaTeX graph and real consumer contracts; existing Node/pnpm/TypeScript pins, strict policy, four-locale static/search/SEO and publication boundaries remain. Frozen install, parser comparison, consumer/toolchain, audit, lint and typecheck evidence is local; full build and hosted/deployment qualification remain separate."
-lastReviewedNote: "Docs #240: reviewed Next 16.4.6 framework/env/SWC patch qualification with the existing Fumadocs, React, TypeScript 7, Node 24 and pnpm contracts. Full static export, 86 consumer/contract tests, 26 output checks and 16832 local links passed. Public locale, route, publication and ownership contracts retain their existing requirements."
+lastReviewedNote: "Docs #264: expanded database section to 21 logical pages across 4 locales (84 MDX files) with 4 localized Fumadocs separators, updated verify-out separator exclusion, synced 131 platform UI labels, cleared database editorial baseline entries, and logged 3 verified product/docs drifts in TODO.docs-system-gaps.md. Existing locale, route, build, and publication contracts remain unchanged."
 
 catalog:
   repos:

@@ -28,9 +28,9 @@ checkPaths:
   - context7.json
   - crowdin.yml
   - .github/workflows/**
-lastReviewedAt: 2026-11-27
-lastReviewedCommit: 0e4fa3ee502e26bf05f47d2fb55c9fcd2c2994b1
-lastReviewedNote: "Docs #239 / original PR #233: reviewed pnpm/setup v3.1.2 executable fa36a5e and the exact action expectation correction. Node/pnpm/TypeScript pins, complete action enumeration, cache inputs, frozen graph, locale/static/search/SEO checks and publication boundaries remain unchanged. Newer upstream v3.2.0 is outside this original-proposal repair; hosted and deployment qualification remain separate."
+lastReviewedAt: 2026-12-01
+lastReviewedCommit: 10aa8ce72e24043ae6c5bbc477b640f77d6f8937
+lastReviewedNote: "Docs #264: expanded database section to 21 logical pages across 4 locales (84 MDX files) with 4 localized Fumadocs separators, updated verify-out separator exclusion, synced 131 platform UI labels, cleared database editorial baseline entries, and logged 3 verified product/docs drifts in TODO.docs-system-gaps.md. Existing locale, route, build, and publication contracts remain unchanged."
 related:
   - AGENTS.md
   - .docpact/config.yaml
