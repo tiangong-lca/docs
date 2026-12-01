@@ -49,11 +49,11 @@ tidas validate sample --input-format tidas-json --format json --report ./validat
 
 ## 高级：导出、打包与开发者安装
 
-`tidas export` 面向已配置的数据源；数据库访问权限与平台 CLI OAuth 是不同边界，不要向 AI 提供数据库凭证。`tidas release` 用于本地确定性数据包构建，不会替代平台 `tiangong-lca release` 的审批与发布流程。没有已审核的连接配置或发布计划时，只查阅帮助，不执行这些操作。
+`tidas export` 需要单独审核的数据库连接配置（不在本指南覆盖范围内）；数据库访问权限与平台 CLI OAuth 是不同边界，不要向 AI 提供数据库凭证。`tidas release` 用于本地确定性数据包构建，不会替代平台 `tiangong-lca release` 的审批与发布流程。没有已审核的连接配置或发布计划时，只查阅帮助，不执行这些操作。
 
 ```bash
 tidas export --help
 tidas release --help
 ```
 
-预编译程序是推荐安装方式。需要从源码构建的开发者应按照 [tidas-tools 官方说明](https://github.com/tiangong-lca/tidas-tools/tree/v0.2.1)准备 Rust 和 libxml2/libxslt 开发依赖；源码构建不是使用本指南的前提。
+预编译程序是推荐安装方式。需要从源码构建的开发者应按照 [tidas-toolkit 官方说明](https://github.com/tiangong-lca/tidas-toolkit/tree/v0.2.1)准备 Rust 和 libxml2/libxslt 开发依赖；源码构建不是使用本指南的前提。

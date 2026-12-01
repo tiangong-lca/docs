@@ -22,7 +22,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Le site fonctionne normalement sur `http://localhost:3000`. La racine `/` affiche directement la page d'accueil chinoise complète ; les autres langues utilisent `/en/`, `/de/` et `/fr/`. Le changement de langue ne dépend d'aucune redirection.
+Le site est accessible par défaut sur `http://localhost:3000`. La racine `/` affiche directement la page d'accueil chinoise complète ; les autres langues utilisent `/en/`, `/de/` et `/fr/`. Le changement de langue ne dépend d'aucune redirection.
 
 ## Validation quotidienne
 
@@ -57,7 +57,7 @@ Les builds hors production ajoutent `noindex` et bloquent les robots. La product
 
 ## Contenu en quatre langues
 
-Le chinois utilise `page.mdx` ; les traductions utilisent `page.en.mdx`, `page.de.mdx` et `page.fr.mdx`. Maintenez les quatre fichiers ensemble lorsque la structure, les liens, les exemples ou les faits visibles changent.
+Le chinois utilise `<slug>.mdx` (par exemple `create-my-data.mdx`) ; les traductions utilisent `<slug>.en.mdx`, `<slug>.de.mdx` et `<slug>.fr.mdx` dans le même répertoire. Maintenez les quatre fichiers ensemble lorsque la structure, les liens, les exemples ou les faits visibles changent.
 
 ## Contrôles visuels
 

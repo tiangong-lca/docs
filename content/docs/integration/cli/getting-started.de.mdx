@@ -5,11 +5,9 @@ description: "Im Terminal anmelden, 3 öffentliche Prozesse lesen und die Antwor
 
 Am Ende liegt `processes.json` in Ihrem Arbeitsordner: bis zu 3 öffentliche Prozesse, nach letzter Änderung sortiert. Die Aufgabe liest nur und verändert keine Plattformdaten.
 
-## 1. Terminal und Konto vorbereiten
+## Terminal und Konto vorbereiten
 
-Öffnen Sie zuerst die [TianGong-LCA-Produktionsseite](https://lca.tiangong.earth/) und bei Bedarf die Registrierung. Die Windows-Beispiele verwenden PowerShell 7, damit `>` nicht wie in älteren Versionen eine für weitere JSON-Verarbeitung ungeeignete Kodierung erzeugt.
-
-Sie benötigen ein TianGong-LCA-Konto. Falls noch keines vorhanden ist, folgen Sie zuerst [Registrierung und Anmeldung](/de/docs/quick-start/first-login/). Verwenden Sie eine macOS-/Linux-Shell oder Windows PowerShell.
+Sie benötigen ein TianGong-LCA-Konto. Öffnen Sie die [offizielle TianGong-LCA-Website](https://lca.tiangong.earth/); falls Sie noch kein Konto haben, registrieren Sie sich dort oder folgen Sie zuerst [Registrierung und Anmeldung](/de/docs/quick-start/first-login/). Verwenden Sie eine macOS-/Linux-Shell oder Windows PowerShell 7 (die Windows-Beispiele verwenden PowerShell 7, damit `>` nicht wie in älteren Versionen eine für weitere JSON-Verarbeitung ungeeignete Kodierung erzeugt).
 
 Installieren Sie [Node.js](https://nodejs.org/download/release/v24.19.0/) `24.19.0` und [pnpm](https://pnpm.io/installation) `11.24.0`. Öffnen Sie das Terminal erneut. Die folgenden Befehle müssen `v24.19.0` und `11.24.0` ausgeben. Die CLI unterstützt Node.js `>=24.19.0 <25`; mit `24.19.0` erfüllen Sie auch die Anforderungen des Skills-Tutorials.
 
@@ -45,12 +43,12 @@ Der eigenständige pnpm-11-Installer unterstützt Intel macOS nicht. Dort laut o
 
 Führen Sie diese beiden Befehle am gewünschten Speicherort aus. Sie gelten für macOS/Linux und PowerShell 7; bei vorhandenem Verzeichnis einen neuen Namen wählen. Alle weiteren relativen Pfade beginnen in diesem Übungsordner.
 
-```bash
+```text
 mkdir cli-practice
 cd cli-practice
 ```
 
-## 2. Die festgelegte Version starten
+## Die festgelegte Version starten
 
 Der folgende Befehl lädt CLI `0.1.8` herunter und führt sie aus; spätere Aufrufe verwenden den lokalen Paketcache. Eine globale Installation oder ein Quellcode-Checkout ist nicht nötig. Der erste Download benötigt Netzwerkzugriff. Für die offizielle Produktionsumgebung sind öffentliche Verbindungsdaten bereits enthalten: `.env`, Client-ID oder API Key müssen Sie nicht bereitstellen.
 
@@ -67,7 +65,7 @@ Befehle einzeln ausführen. Direkt danach zeigt `echo $?` unter macOS/Linux bezi
 | macOS / Linux | `echo $?` |
 | PowerShell 7 | `$LASTEXITCODE` |
 
-## 3. Im Browser anmelden
+## Im Browser anmelden
 
 Führen Sie den folgenden Befehl selbst in einem vertrauenswürdigen Terminal aus. Melden Sie sich im geöffneten Browser an und genehmigen Sie TianGong CLI. Kehren Sie danach zum Terminal zurück und lassen Sie es während des Callbacks geöffnet.
 
@@ -82,7 +80,7 @@ pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca auth doctor-auth --json
 
 `ready` bei `auth status` bedeutet, dass eine lokale Sitzung verfügbar ist. `passed` bei `auth doctor-auth` bestätigt die Online-Identitätsprüfung. `doctor` allein bestätigt keine Anmeldung. Geben Sie einer KI niemals Passwörter, Autorisierungscodes oder Tokens.
 
-## 4. Zuletzt geänderte öffentliche Prozesse lesen
+## Zuletzt geänderte öffentliche Prozesse lesen
 
 Führen Sie im selben Terminal aus:
 
@@ -94,7 +92,7 @@ pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca process list --state-cod
 
 `>` speichert die JSON-Antwort im Arbeitsordner. Öffnen Sie `processes.json` in einem Texteditor. `--state-code 100` wählt öffentliche Datensätze; `--limit 3` begrenzt die Antwort auf 3. Sortiert wird nach `modified_at` absteigend, danach stabil nach `id` und `version`. Ohne `--order` gilt `id.asc,version.asc`, nicht Name oder Änderungsdatum.
 
-## 5. Das Ergebnis verstehen
+## Das Ergebnis verstehen
 
 Eine erfolgreiche Antwort enthält diese Felder. Dies ist ein Auszug ohne vollständige Prozessdaten, keine Zusage einer festen Trefferzahl:
 
@@ -114,7 +112,7 @@ Eine erfolgreiche Antwort enthält diese Felder. Dies ist ein Auszug ohne vollst
 | `id` + `version` | Identifizieren gemeinsam einen Datensatz; beide beim Referenzieren behalten |
 | `modified_at` | Zeitpunkt der letzten Änderung, nicht die Datensatzversion |
 
-Die Aufgabe ist abgeschlossen, wenn der Exit-Code `0` und der Status `listed_remote_processes` sind und `count` der Länge von `rows` entspricht, höchstens `3`. Auch `count: 0` und `rows: []` können eine erfolgreiche leere Abfrage sein; die Datenbank muss deshalb nicht leer sein.
+Die Aufgabe ist abgeschlossen, wenn der Exit-Code `0` ist, der Status `listed_remote_processes` lautet und `count` der Länge von `rows` entspricht (höchstens `3`). Auch `count: 0` und `rows: []` können eine erfolgreiche leere Abfrage sein; die Datenbank muss deshalb nicht leer sein.
 
 ## Bei Problemen
 
@@ -130,7 +128,7 @@ Weiter: [Daten suchen und abrufen](/de/docs/integration/cli/queries/) zeigt die 
 
 ## Optional: kurzen Befehl installieren
 
-Für die regelmäßige Nutzung können Sie global installieren. Meldet pnpm ein fehlendes globales Befehlsverzeichnis, führen Sie `pnpm setup` aus, öffnen das Terminal erneut und wiederholen die Installation. Die fortgeschrittenen Kapitel verwenden diese Kurzform.
+Für die regelmäßige Nutzung können Sie global installieren. Meldet pnpm ein fehlendes globales Befehlsverzeichnis, führen Sie `pnpm setup` aus, öffnen Sie das Terminal erneut und wiederholen Sie die Installation. Die fortgeschrittenen Kapitel verwenden diese Kurzform.
 
 ```bash
 pnpm add --global @tiangong-lca/cli@0.1.8

@@ -3,11 +3,11 @@ title: "Install one search skill"
 description: "Install Flow Hybrid Search in your project and check its files, runtime, and CLI sign-in."
 ---
 
-This page uses `flow-hybrid-search`. Install one project-scoped skill so its behavior is easy to inspect. You do not need the full catalogue or a server key.
+This page uses `flow-hybrid-search`. Install one project-scoped skill so its behavior is easy to inspect. You do not need the full catalog or a server key.
 
-## 1. Check prerequisites
+## Check prerequisites
 
-- A Skills-capable client that can execute local commands. This guide covers Codex and OpenClaw locations; a plain chat webpage cannot run these local scripts.
+- A Skills-capable client that can execute local commands. This guide covers Codex and OpenClaw skill directories; a plain chat webpage cannot run these local scripts.
 - **Exactly Node.js `24.19.0`** and **pnpm `11.24.0`**. The current launcher checks both exact versions; not every Node 24 version works.
 - Git and network access for the installer to retrieve the Skills repository; first execution also downloads the pinned CLI.
 - A TianGong LCA account and a local project folder you allow the AI to access.
@@ -20,7 +20,7 @@ pnpm --version
 git --version
 ```
 
-## 2. Choose your client and run one installation
+## Choose your client and run one installation
 
 Codex:
 
@@ -36,7 +36,7 @@ pnpm dlx skills@1.5.23 add tiangong-lca/agent-skills --skill flow-hybrid-search 
 
 Install for both only if you use both. `--skill` selects the named skill, `--agent` selects the client, and `--copy` copies its runtime files. These are project-scoped installations. `--yes` skips installer confirmation, so check the source and skill name before running it.
 
-## 3. Confirm the project installation
+## Confirm the project installation
 
 | Client | Skill directory in this project |
 | --- | --- |
@@ -68,11 +68,17 @@ Do not execute a business command yet. Confirm you can read flow-hybrid-search�
 The Codex path is .agents/skills/flow-hybrid-search/SKILL.md; the OpenClaw path is skills/flow-hybrid-search/SKILL.md. Read only the path for this client.
 ```
 
-If there is no read activity or discovery still fails, explicitly attach the appropriate local `SKILL.md` and ask the client to follow it. If the client cannot read project files or run local commands, use the CLI tutorial instead; do not claim Skills acceptance is complete.
+If something goes wrong:
 
-## 4. Sign in to the CLI yourself
+- Missing read trace or skill still not discovered: explicitly attach the appropriate local `SKILL.md` and ask the client to follow it.
+- Client cannot read project files or run local commands: use the CLI tutorial directly instead.
+- Unverified file reading or local execution: do not claim Skills installation acceptance is complete.
+
+## Sign in to the CLI yourself
 
 Remote search uses the CLI’s private local session. Check status first. For `login-required`, sign in yourself from a trusted terminal and complete browser authorization; do not send a password or token to the AI.
+
+> Note: The standalone CLI guide pins `@tiangong-lca/cli@0.1.8`, while the Skills and Foundry guides pin `@tiangong-lca/cli@0.1.13` to match the baseline verified with the current skill launchers.
 
 ```bash
 pnpm dlx --package=@tiangong-lca/cli@0.1.13 tiangong-lca auth status --json
@@ -80,6 +86,6 @@ pnpm dlx --package=@tiangong-lca/cli@0.1.13 tiangong-lca auth login
 pnpm dlx --package=@tiangong-lca/cli@0.1.13 tiangong-lca auth doctor-auth --json
 ```
 
-The script’s OS user and environment must be able to use the same sign-in context. Official Production needs no `.env`, public client ID, or local CLI source. Only custom environments need [complete matching configuration](/en/docs/integration/cli/authentication/). Skills do not store a second OAuth session.
+The OS account under which the AI client runs scripts should match the terminal user signed in to the CLI and have access to the same local CLI session file. Official Production needs no `.env`, public client ID, or local CLI source. Only custom environments need [complete matching configuration](/en/docs/integration/cli/authentication/). Skills do not store a second OAuth session.
 
 Next: [Run your first flow search](/en/docs/integration/skills/first-task/).

@@ -1,14 +1,14 @@
 ---
 title: "数据评估"
+description: "以生物质制甲醇文献案例说明 LCA 数据的可用性评估、系统边界梳理、参考流设定与预处理流程。"
 ---
 
-数据收集指南可参考 [数据收集-数据收集说明](/zh/docs/data-collection/data-collection-instructions/)
+数据收集指南可参考 [数据收集-数据收集说明](/zh/docs/data-collection/data-collection-instructions/)。
 
-本案例基于文献  [Comparative environmental assessment of methanol production technologies](https://doi.org/10.1016/j.enconman.2024.118128)，展示如何从文献中提取数据、预处理并在 LCA 平台（TianGong LCA Data Platform）中建立生物质制甲醇的生命周期模型。
+本案例基于文献 [Comparative environmental assessment of methanol production technologies](https://doi.org/10.1016/j.enconman.2024.118128)。本文展示如何从文献中提取数据、完成预处理，并在 TianGong LCA 数据平台中建立生物质制甲醇的生命周期模型。
 
->注意点：  
-红色框线表示需特别关注的填写规范与注意事项，蓝色框线为可参考的示例。
----
+> 注意点：
+> 红色框线表示需特别关注的填写规范与注意事项，蓝色框线为可参考的示例。
 
 ## 数据可用性评估
 
@@ -19,31 +19,38 @@ title: "数据评估"
 | 编号 | 路径名称 | 数据是否可用 | 不可用原因说明 |
 | --- | --- | --- | --- |
 | 1 | 煤气化制甲醇 | ✅ 可用 | — |
-| 2 | 煤焦化制甲醇 | ✅ 部分可用 | 煤炭开采加工过程输出大于输入，难以进行平衡修正；煤炭生产和甲醇生产过程数据可用。 |
+| 2 | 煤焦化制甲醇 | ⚠️ 部分可用 | 煤炭开采加工过程输出大于输入，难以进行平衡修正；煤炭生产和甲醇生产过程数据可用。 |
 | 3 | 天然气制甲醇 | ❌ 不可用 | 输入输出差异过大，物料不守恒，无法进行平衡修正，予以剔除，避免录入。 |
 | 4 | 生物质制甲醇 | ✅ 可用 | — |
 | 5 | 二氧化碳捕集制甲醇 | ✅ 可用 | — |
 
-选取—— **生物质制甲醇（BOTM）**  为例进行说明。
+本文选取**生物质制甲醇（BOTM）**路径为例进行说明。
 
 ## 工艺流程图梳理
 
 文献已提供完整的工艺流程图，流程边界明确，可直接作为建模依据使用。
 
-见文献Fig. 6. System boundary of methanol production from biomass.
+见文献 Fig. 6（System boundary of methanol production from biomass，生物质制甲醇系统边界）。
 
-![替代文字](/assets/docs/e76c1998/system-boundary-diagram.png)
+![文献 Fig. 6 中的生物质制甲醇系统边界图，涵盖原料获取、原料运输、合成气气化与甲醇生产阶段](/assets/docs/e76c1998/system-boundary-diagram.png)
 
 ## 数据处理
 
 从文献中提取的物料能量流：
 
-![替代文字](/assets/docs/802f0f08/data-list.png)
+![文献 Table 4 中的生物质制甲醇生命周期清单数据表，列出生物质加工、生物质气化与甲醇生产的输入和输出](/assets/docs/802f0f08/data-list.png)
 
-**结合流程图与数据内容可知，本案例建模流程包括两个层级：[单元过程构建](/zh/docs/data-collection/case-introduction/unit-process-construction/)（三个单一过程）和[模型构建](/zh/docs/data-collection/case-introduction/model-building/)
-每个子过程都需分别指定**参考流（Reference flow）**，**生物质加工**：1kg 处理后生物质； **生物质气化**：1kg CO；**甲醇合成**1kg 甲醇。即在每个过程中明确输入输出的参考量值，确保系统正确计算。
+结合流程图与数据内容可知，本案例建模流程包括两个层级：[单元过程构建](/zh/docs/data-collection/case-introduction/unit-process-construction/)（三个单一过程）和[模型构建](/zh/docs/data-collection/case-introduction/model-building/)。
 
-整体模型为部分终止系统，选定基准过程为第三个单元过程【甲醇生产】，功能单位设定为 1 kg 甲醇产品（或1 t 均可，建模者可自主选择，但应确保各单元过程保持一致）。
+每个子过程都需分别指定**参考流（Reference flow）**：
+
+- 生物质加工：1 kg 处理后生物质
+- 生物质气化：1 kg CO
+- 甲醇合成：1 kg 甲醇
+
+在每个过程中明确输入输出的参考量值，以确保系统正确计算。
+
+整体模型为部分终止系统，选定第三个单元过程【甲醇生产】为基准过程，功能单位设定为 1 kg 甲醇产品（若改为 1 t，需按比例缩放模型，并确保各单元过程的参考单位保持一致）。
 
 **处理说明：**
 
@@ -51,6 +58,6 @@ title: "数据评估"
 
 > **注意点**：
 >
-> - 当所需单位与流的单位不一致时，应进行**单位换算**，而**不应新建 Flow 项**
-> - 确保所有数据来源在**使用的数据来源**中正确标注
+> - 当所需单位与流的单位不一致时，应进行**单位换算**，而**不应新建流项**
+> - 确保所有数据来源在**使用的数据来源**{/*ui:pages.process.view.modellingAndValidation.referenceToDataSource*/}中正确标注
 > - 交叉验证关键数据点与原始文献的一致性

@@ -1,13 +1,16 @@
 ---
 title: "Modélisation du système partiellement terminé"
+description: "Construire un modèle de cycle de vie partiellement terminé dans TianGong LCA en reliant trois processus élémentaires de la filière biomasse vers méthanol, avec un exemple complémentaire multi-processus."
 ---
 
-Cette section décrit la structure globale du système composé de trois processus unitaires et
-explique brièvement leur intégration dans le modèle de cycle de vie. Le diagramme du modèle
-correspondant montre également les liens entre ces trois processus unitaires et reflète les
-trajectoires complètes de flux de matière et d'énergie à l'intérieur de la limite du système.
+Ce modèle de cycle de vie partiellement terminé relie trois processus élémentaires successifs —
+Prétraitement de la biomasse → Gazéification de la biomasse → Production de méthanol — avec la
+Production de méthanol comme processus de référence (unité fonctionnelle : 1 kg de méthanol). Le
+schéma du modèle montre comment les flux de produits intermédiaires relient ces trois processus
+élémentaires et représentent les trajectoires de matière et d'énergie à l'intérieur de la frontière
+du système.
 
-Un modèle se compose de processus et de leurs connexions ; le [schéma des relations TIDAS](https://tidas.tiangong.earth/fr/docs/core-modules/data-relationships/) présente les relations générales. Pour enregistrer les résultats calculés sur la plateforme et les utiliser dans d’autres modèles, consultez [Enregistrer et réutiliser les résultats de modèle sur la plateforme](/fr/docs/overview/data-relationships/), et pour les règles de mise à l'échelle, d'allocation et de calcul matriciel, consultez [Conventions de modélisation et de calcul](/fr/docs/database/modeling/).
+Un modèle se compose de processus et de leurs connexions ; le [schéma des relations TIDAS](https://tidas.tiangong.earth/fr/docs/core-modules/data-relationships/) présente les relations générales. Pour enregistrer les résultats calculés sur la plateforme et les utiliser dans d'autres modèles, consultez [Enregistrer et réutiliser les résultats de modèle sur la plateforme](/fr/docs/overview/data-relationships/). Les règles de mise à l'échelle, d'allocation et de calcul matriciel sont détaillées dans [Conventions de modélisation et de calcul](/fr/docs/database/modeling/).
 
 Référence de modélisation sur la plateforme :
 
@@ -15,17 +18,20 @@ Référence de modélisation sur la plateforme :
 
 ## Démonstration de modélisation
 
-![Alt text](/assets/docs/a02df392/view-model.png)
+La vue Modèle ci-dessous présente la connexion en série des trois processus élémentaires de la filière biomasse vers méthanol ainsi que le repère du processus de référence :
+
+![Schéma du modèle de cycle de vie biomasse vers méthanol dans la vue Modèle reliant les processus élémentaires Prétraitement de la biomasse, Gazéification de la biomasse et Production de méthanol marquée de l'étoile de processus de référence](/assets/docs/a02df392/view-model.png)
 
 Référence de l'aperçu des informations de base :
 
-![Alt text](/assets/docs/293b165c/pts-description.png)
+![Panneau d'informations de base du modèle présentant le commentaire général bilingue qui résume l'unité fonctionnelle, la frontière du système et les trois processus élémentaires du modèle BOTM](/assets/docs/293b165c/pts-description.png)
 
 ## Considérations de modélisation complémentaires
 
-### Prêter attention aux connexions entre processus unitaires
+### Connexions entre processus élémentaires
 
-Pour la modélisation de [Capture de CO₂ vers méthanol], les connexions des processus unitaires sont
-les suivantes :
+À titre d'exemple complémentaire issu de la voie 5 de la même publication, le modèle
+[Capture de CO₂ vers méthanol] ci-dessous illustre comment plusieurs processus élémentaires amont
+se raccordent à un même processus aval :
 
-![Alt text](/assets/docs/a8939377/carbon-dioxide-capture-model.png)
+![Schéma du modèle de cycle de vie capture de CO₂ vers méthanol montrant les deux processus élémentaires amont de capture du CO₂ (DAC) et de production d'hydrogène par électrolyse de l'eau reliés à la production de méthanol](/assets/docs/a8939377/carbon-dioxide-capture-model.png)

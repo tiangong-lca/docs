@@ -1,6 +1,6 @@
 ---
 title: "TIDAS 数据包导入 API"
-description: "使用注册 OAuth client 的短期 actor token 调用 TianGong LCA TIDAS 数据包导入流程。"
+description: "使用注册 OAuth 客户端通过 Authorization Code + PKCE 获取的访问令牌（或无头场景下的短期 actor token）调用 TianGong LCA TIDAS 数据包导入流程。"
 ---
 
 本文档说明如何通过 TianGong LCA 的 Edge Function API 导入 TIDAS ZIP 数据包。
@@ -45,7 +45,7 @@ https://qgzvkongdjqiiamzbbts.supabase.co/functions/v1
 3. 再次调用 `POST /import_tidas_package`，`action=enqueue`
 4. 轮询 `GET /tidas_package_jobs/{job_id}`，读取导入结果与报告制品
 
-建议为 `prepare_upload` 和 `enqueue` 请求带上 `X-Idempotency-Key`，便于客户端重试。
+为 `prepare_upload` 请求携带 `X-Idempotency-Key` 以支持安全重试（重复请求会按幂等键复用已创建的上传任务）；`enqueue` 请求不读取 `X-Idempotency-Key`，而是按 `job_id` 与 `source_artifact_id` 自动去重（返回 `mode: "in_progress"` 或 `"completed"`）。
 
 ## 上传前使用 `tidas` 做本地预检
 
@@ -66,7 +66,7 @@ JSON 报告和 `validation-issues.jsonl`，只在本地校验通过后继续上�
 本地预检不会创建 TianGong LCA 导入任务，也不会替代服务端校验、冲突检查和最终
 `import_report`。`tidas` 与平台 API 是两个独立执行边界。
 
-## 1. Prepare Upload
+## 准备上传（prepare_upload）
 
 请求：
 
@@ -98,7 +98,7 @@ curl -i --location --request POST "${BASE_URL}/import_tidas_package" \
     "path": "imports/example-package.zip",
     "token": "signed-upload-token",
     "signed_url": "https://example.supabase.co/storage/v1/upload/resumable",
-    "expires_in_seconds": 300,
+    "expires_in_seconds": 3600,
     "filename": "example-package.zip",
     "byte_size": 123456,
     "content_type": "application/zip"
@@ -111,10 +111,11 @@ curl -i --location --request POST "${BASE_URL}/import_tidas_package" \
 - `job_id`：后续轮询任务状态时使用
 - `source_artifact_id`：后续 `enqueue` 时必须回传
 - `upload.signed_url`：命令行或通用 HTTP 客户端可直接使用的上传地址
+- `upload.expires_in_seconds`：签名上传链接的有效期（秒），客户端应以服务端返回的实际 TTL 为准
 - `upload.bucket` + `upload.path` + `upload.token`：适合已接入 Supabase Storage
   SDK 的客户端
 
-## 2. 上传 ZIP 数据
+## 上传 ZIP 数据
 
 如果返回的 `upload.signed_url` 不为空，推荐直接上传 ZIP：
 
@@ -138,15 +139,15 @@ const { error } = await supabase.storage
   });
 ```
 
-## 3. Enqueue
+## 入队异步导入（enqueue）
 
-上传完成后，将源制品标记为可消费并入队异步导入任务。
+上传完成后，将源制品标记为可消费并入队异步导入任务。`enqueue` 按 `job_id` 与
+`source_artifact_id` 去重，客户端重试同一组合时不会重复入队。
 
 ```bash
 curl -i --location --request POST "${BASE_URL}/import_tidas_package" \
   --header 'Content-Type: application/json' \
   --header "Authorization: Bearer ${OAUTH_ACCESS_TOKEN}" \
-  --header 'X-Idempotency-Key: tidas-import-enqueue-001' \
   --data '{
     "action": "enqueue",
     "job_id": "4a56e7b2-8f18-4f0f-a6b4-cf40f343d8b8",
@@ -175,7 +176,7 @@ curl -i --location --request POST "${BASE_URL}/import_tidas_package" \
 - `in_progress`：同一任务已在执行
 - `completed`：同一任务之前已完成，可直接进入查询阶段
 
-## 4. 轮询任务状态
+## 轮询任务状态
 
 推荐轮询：
 
@@ -189,7 +190,7 @@ curl -i --location --request GET "${BASE_URL}/tidas_package_jobs/<job-id>" \
 
 响应重点字段：
 
-- `status`：`queued`、`running`、`completed`、`failed` 等
+- `status`：`queued`、`running`、`ready`、`completed`、`failed`、`stale`
 - `artifacts`：任务关联制品列表
 - `artifacts_by_kind.import_report`：导入报告制品
 - `artifacts_by_kind.import_report.signed_download_url`：导入报告 JSON 的临时下载地址
@@ -199,13 +200,13 @@ curl -i --location --request GET "${BASE_URL}/tidas_package_jobs/<job-id>" \
 - `artifacts_by_kind.import_report.download_error_code` /
   `download_error_message`：当 `signed_download_url` 为空或不可用时，说明原因与建议操作
 
-当 `status=completed` 时，通常需要继续下载 `import_report`，并以报告内容作为最终业务结果。
+当 `status=completed` 时，客户端仍需继续下载 `import_report`，并以报告内容作为最终业务结果。
 如果 `download_status` 不是 `available`，请根据 `download_error_code` 重新创建任务、等待制品就绪，
 或排查对象存储路径 / 签名 URL 问题；不要只依赖 `status=completed` 判断报告已经可下载。
 
 ## 导入报告与结果语义
 
-导入任务成功完成后，`import_report` 的业务结果通常分为以下几类：
+导入任务执行完成后（无论导入成功、冲突还是校验失败），`import_report` 的业务结果分为以下几类：
 
 - `IMPORTED`：导入成功
 - `USER_DATA_CONFLICT`：与当前用户已有数据冲突，导入被拒绝
@@ -291,28 +292,28 @@ curl -i --location --request GET "${BASE_URL}/tidas_package_jobs/<job-id>" \
 - 同时展示 `message`、`file_path`、`location` 等原始字段，便于排查
 - 使用 `summary.error_count`、`summary.warning_count`、`summary.validation_issue_count`
   做顶部汇总
-- 当流程数据集使用 Product flow 分类时，校验会同时检查 `@classId`、`@level`、`#text` 和父级链路。
-  对 CPC / ILCD Product 分类，报告可能返回 `product_category_unknown_class_id`、
-  `product_category_level_mismatch`、`product_category_text_mismatch` 或
-  `product_category_parent_mismatch` 等更具体的问题码；外部命名分类系统仍按结构校验处理。
 
 ### 流程数据集字段兼容性
 
 导入流程会按照当前 TIDAS schema 校验 `processes/*.json`。准备流程数据集时，特别注意以下字段：
 
 - `processDataSet.modellingAndValidation.dataSourcesTreatmentAndRepresentativeness.annualSupplyOrProductionVolume`
-  现在是必填项，值应使用字段专用的多语言文本结构。每个 `#text` 需要以可解析的数字开头，并保留
+  为必填项，值应使用字段专用的多语言文本结构。每个 `#text` 需要以可解析的数字开头，并保留
   单位或上下文后缀，例如 `"123.45 kg/year"` 或 `"1.2E3 kg/year"`。
 - 不要把 `annualSupplyOrProductionVolume` 写成只有数字的旧字符串，也不要省略单位 / 上下文后缀。
 - `processDataSet.exchanges.exchange[].location` 推荐使用 TIDAS / ILCD location category code，例如
-  `CN`、`CN-BJ`、`RER` 或 `GLO`。为兼容外部历史数据，系统仍接受非空普通字符串。
+  `CN`、`CN-BJ`、`RER` 或 `GLO`。为兼容外部历史数据，系统接受非空普通字符串。
 - `exchange.location` 不是多语言文本；不要提交 `StringMultiLang` 对象或数组。对于产品输入交换，
-  该字段还会作为后续 provider linking 的显式 supply-region anchor。
+  该字段还会作为后续供应过程匹配（provider linking）的显式供应区域锚点。
 - 分类字段允许停在自然分类深度，不需要为了补齐层级而提交空的下级分类。例如只有 level 0 或
   level 0-1 的合法分类路径可以通过校验。
-- `common:classification` / `common:category` 仍会限制最大层级数、同一层级的唯一性和分类值；超过
-  schema 定义的层级深度、重复层级或无效分类值仍会返回 `schema_error` 或分类层级错误。
-- 已发布的 Product flow 分类 schema 仍保留完整受控分类契约；平台校验器会使用内部索引加速分类值、
+- `common:classification` / `common:category` 限制最大层级数、同一层级的唯一性和分类值；超过
+  schema 定义的层级深度、重复层级或无效分类值会返回 `schema_error` 或分类层级错误。
+- 当流程数据集使用产品流（Product flow）分类时，校验会同时检查 `@classId`、`@level`、`#text`
+  和父级链路。对 CPC / ILCD Product 分类，报告可能返回 `product_category_unknown_class_id`、
+  `product_category_level_mismatch`、`product_category_text_mismatch` 或
+  `product_category_parent_mismatch` 等更具体的问题码；外部命名分类系统按结构校验处理。
+- 已发布的产品流分类 schema 保留完整受控分类契约；平台校验器会使用内部索引加速分类值、
   层级、文本和父级链路检查。这不会放宽 API 导入接受的 Product 分类范围。
 
 如果字段形状或取值不符合当前 schema，导入报告会返回 `schema_error`，并在 `file_path`、

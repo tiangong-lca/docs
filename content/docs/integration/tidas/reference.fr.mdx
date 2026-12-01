@@ -49,11 +49,11 @@ tidas validate sample --input-format tidas-json --format json --report ./validat
 
 ## Avancé : export, paquets et compilation
 
-`tidas export` utilise une source de données configurée. L’accès à la base est distinct de l’OAuth du CLI de plateforme ; ne transmettez pas ses identifiants à une IA. `tidas release` construit des paquets locaux déterministes et ne remplace pas les validations et la publication de `tiangong-lca release`. Sans configuration de connexion ou plan de publication approuvé, consultez seulement l’aide.
+`tidas export` nécessite une configuration de connexion à la base de données auditée séparément, hors du périmètre de ce guide. L’accès à la base est distinct de l’OAuth du CLI de plateforme ; ne transmettez pas ses identifiants à une IA. `tidas release` construit des paquets locaux déterministes et ne remplace pas les validations et la publication de `tiangong-lca release`. Sans configuration de connexion ou plan de publication approuvé, consultez seulement l’aide.
 
 ```bash
 tidas export --help
 tidas release --help
 ```
 
-Les exécutables précompilés sont recommandés. Les développeurs qui compilent les sources doivent suivre les [instructions officielles tidas-tools](https://github.com/tiangong-lca/tidas-tools/tree/v0.2.1) pour Rust et les dépendances libxml2/libxslt. Compiler n’est pas un prérequis de ce guide.
+Les exécutables précompilés sont recommandés. Les développeurs qui compilent les sources doivent suivre les [instructions officielles tidas-toolkit](https://github.com/tiangong-lca/tidas-toolkit/tree/v0.2.1) pour Rust et les dépendances libxml2/libxslt. Compiler n’est pas un prérequis de ce guide.

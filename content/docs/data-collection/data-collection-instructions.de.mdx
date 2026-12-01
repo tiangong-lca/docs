@@ -13,31 +13,32 @@ für die Datensammlung.
 Daten können aus folgenden Arten öffentlicher Literatur und Materialien erhoben werden:
 
 - **Wissenschaftliche Arbeiten**: Zeitschriftenartikel, Konferenzbeiträge (empfohlene Plattformen: Elsevier, Springer, ACS, CNKI, Google Scholar)
-- **Ingenieurhandbücher**: Etwa „Chemical Engineering Design Manual", „Chemical Process Manuals"
+- **Ingenieurhandbücher**: etwa „Chemical Engineering Design Manual“, „Chemical Process Manuals“
 - **Unternehmensberichte zu Umweltauswirkungen**: Einschließlich UVP-Berichte, Machbarkeitsstudien, Gutachten zur sauberen Produktion
-- **Regierungs- und Branchenpublikationen**: Statistische Jahrbücher, Branchenstandards, Energiestatistiken, Branchen-Blaubücher
+- **Regierungs- und Branchenpublikationen**: Statistische Jahrbücher, Branchenstandards, Energiestatistiken, jährliche Branchenentwicklungsberichte
 - **Patente und Normen**: Nationale/Branchennormen, Patentdatenbanken (z. B. CNIPA, WIPO)
 - **Felddaten**: Messdaten aus Fabriken, Unternehmen oder Forschungseinrichtungen
 
-Die Datensammlung muss zwei Grundprinzipien folgen:
+Die Datensammlung folgt zwei Grundprinzipien:
 
-- Jeder Datenpunkt muss **vollständig rückverfolgbar** sein, mit klar dokumentierter Quelle (Literatur/Bericht/Datenbank)
-- Alle erfassten Informationen sollen **vollständig und detailliert** sein, um Datenqualität und Reproduzierbarkeit zu sichern
+- **Rückverfolgbarkeit**: Dokumentieren Sie für jeden Datenpunkt die Quelle (Literatur, Bericht oder Datenbank), damit alle Werte rückverfolgbar bleiben
+- **Vollständigkeit**: Erfassen Sie vollständige und detaillierte Angaben — mindestens alle für Rückverfolgbarkeit und Reproduzierbarkeit erforderlichen Felder
 
 ### Prozessflussanalyse
 
-Vor Beginn der Datensammlung ist das Industrie-Flussdiagramm auf Unit-Prozess-Ebene zu ermitteln.
+Vor Beginn der Datensammlung ist das Industrie-Flussdiagramm auf Einheitsprozess-Ebene zu ermitteln.
 
 ### Literatursuche und -auswahl
 
-Nutzen Sie Schlüsselwörter zur Datensuche auf Plattformen wie CNKI, WoS, Scopus und Google Scholar.
+Nutzen Sie Schlüsselwörter zur Datensuche auf Plattformen wie CNKI, Web of Science (WoS), Scopus und Google Scholar.
 Empfohlene Schlüsselwortkombinationen:
 
-- „Methanol life cycle assessment"
-- „Inventory analysis"
-- „Environmental impact" usw.
+- „甲醇 生命周期评价“ (für chinesischsprachige Datenbanken wie CNKI)
+- „Methanol life cycle assessment“
+- „Inventory analysis“
+- „Environmental impact“
 
-Priorisieren Sie originäre oder hochwertige Studien mit klaren Eingabe-Ausgabe-Daten und
+Passen Sie die Produkt- und Prozessbegriffe an Ihr Zielsystem an. Priorisieren Sie originäre oder hochwertige Studien mit klaren Eingabe-Ausgabe-Daten und
 Systemgrenzen.
 
 ### Erfassungsinhalte
@@ -47,7 +48,7 @@ Hauptdatenkategorien:
 - Materialeingaben (Rohstoffe, Wasser, Zusatzstoffe)
 - Energieverbrauch (Strom, Brennstoffe)
 - Produkt- und Nebenprodukt-Ausgaben (Methanol, Nebengase, Abwärme)
-- Emissionsdaten (CO₂, NOₓ, Abwasser, feste Abfälle)
+- Emissionen (CO₂, NOₓ) und Abfallströme (Abwasser, feste Abfälle)
 
 ## Datenverarbeitung
 
@@ -60,8 +61,8 @@ Wiederverwendbarkeit in der Datenbank zu gewährleisten. Beispiele:
 - Volumen-Masse-Umrechnung: Nm³ → kg (auf Basis von Dichte oder Normbedingungen)
 
 > Wichtiger Hinweis:
-Weichen benötigte Einheiten von bestehenden Flusseinheiten ab, führen Sie eine **Einheitenumrechnung**
-durch, statt neue Flusselemente anzulegen.
+> Weichen benötigte Einheiten von bestehenden Flusseinheiten ab, führen Sie eine **Einheitenumrechnung**
+> durch, statt neue Flusselemente anzulegen.
 
 ### Umgang mit fehlenden Werten
 
@@ -78,12 +79,12 @@ Dokumentieren Sie für die Lebenszyklusmodellierung Folgendes in Anmerkungsfelde
 standardisierte Datensatzstruktur, klare Systemgrenzen und transparente Datenverarbeitung zu
 sichern:
 
-- **UUID-Konflikthinweise**: Eingaben/Ausgaben dürfen keine doppelten Flusselemente enthalten (die Plattform unterscheidet nach UUID). Zeigt die Literatur dieselbe Substanz in verschiedenen Formen/Phasen, führen Sie sie zu einem Flusselement zusammen und dokumentieren Sie die Begründung.
+- **Doppelte Flusselemente**: Eingaben/Ausgaben dürfen keine doppelten Flusselemente enthalten (die Plattform unterscheidet nach UUID). Zeigt die Literatur dieselbe Substanz in verschiedenen Formen/Phasen, führen Sie sie zu einem Flusselement zusammen und dokumentieren Sie die Begründung.
 
-- **Interne Recyclinghinweise**: Für Flüsse wie Dampf, die intern recycelt werden, ohne zusätzliche Umweltbelastung zu erzeugen, vermerken Sie: „Interner Plattform-Recyclingfluss, nicht als Ausgabemission gezählt".
+- **Interne Recyclinghinweise**: Für Flüsse wie Dampf, die im System verbleiben und nicht als Emission erfasst werden, vermerken Sie: „Interner Kreislauffluss im System, nicht als Emission gezählt.“
 
-- **Ausgeschlossene Emissionen**: Für Posten wie Katalysatorverlust, die Materialfluss betreffen, aber im System verbleiben, vermerken Sie: „Katalysator läuft im geschlossenen Kreislauf, nicht in der Stoffbilanz-Ausgabe enthalten".
+- **Ausgeschlossene Emissionen**: Für Posten wie Katalysatorverlust, die Materialfluss betreffen, aber im System verbleiben, vermerken Sie: „Katalysator läuft im geschlossenen Kreislauf, nicht in der Stoffbilanz-Ausgabe enthalten.“
 
-- **Schätzungs-/Ergänzungshinweise**: Für Posten, die auf Stoffbilanz oder Ingenieurserfahrung basieren (z. B. Abwasser, Abluft), vermerken Sie: „Auf Basis der Stoffbilanz geschätzt, Originaldaten in der Literatur nicht angegeben".
+- **Schätzungs-/Ergänzungshinweise**: Für Posten, die auf Stoffbilanz oder Ingenieurserfahrung basieren (z. B. Abwasser, Abluft), vermerken Sie: „Auf Basis der Stoffbilanz geschätzt, Originaldaten in der Literatur nicht angegeben.“
 
-Wie erhobene Daten anschließend über Web, CLI oder Data Foundry in Data Check, Datenprüfung und formelle Releases gelangen, beschreibt [Datenproduktion & Release-Pipeline](/de/docs/database/production/).
+Wie erhobene Daten anschließend über Web, CLI oder Data Foundry in die Selbstprüfung (**Daten prüfen**{/*ui:pages.button.check*/}), die mehrstufige Datenprüfung und formelle Releases gelangen, beschreibt [Datenproduktion & Release-Pipeline](/de/docs/database/production/).

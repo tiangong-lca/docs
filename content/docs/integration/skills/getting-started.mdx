@@ -5,7 +5,7 @@ description: "在当前项目安装 Flow Hybrid Search，核对文件、运行�
 
 本页以 `flow-hybrid-search` 为例。只安装一个项目级技能，便于检查它会做什么；不需要安装整套技能，也不需要服务端密钥。
 
-## 1. 确认运行条件
+## 确认运行条件
 
 - 一个支持 Skills 且允许本地命令执行的客户端。本页给出 Codex 与 OpenClaw 两种安装位置；纯聊天网页不能直接执行这些本地脚本。
 - Node.js **精确版本 `24.19.0`**、pnpm **`11.24.0`**。当前技能启动器会检查这两个精确版本；并非任意 Node 24 都能运行。
@@ -20,7 +20,7 @@ pnpm --version
 git --version
 ```
 
-## 2. 选择你的客户端，只执行一组
+## 选择你的客户端，只执行一组
 
 Codex：
 
@@ -36,7 +36,7 @@ pnpm dlx skills@1.5.23 add tiangong-lca/agent-skills --skill flow-hybrid-search 
 
 只有同时需要两个客户端时才分别安装。`--skill` 明确选择技能，`--agent` 指定客户端，`--copy` 复制运行所需文件。这里没有启用全局安装；`--yes` 跳过安装器确认，因此执行前先核对命令中的来源和技能名。
 
-## 3. 确认安装到了当前项目
+## 确认安装到了当前项目
 
 | 客户端 | 本项目的技能目录 |
 | --- | --- |
@@ -68,11 +68,17 @@ pnpm dlx skills@1.5.23 list --json
 Codex 路径是 .agents/skills/flow-hybrid-search/SKILL.md；OpenClaw 路径是 skills/flow-hybrid-search/SKILL.md。只读取与当前客户端对应的路径。
 ```
 
-若没有读取记录或客户端仍找不到技能，显式附上对应的本地 `SKILL.md` 文件，让客户端按文件中的任务说明工作；若它不支持读取项目文件或执行本地命令，改用 CLI 教程，不要声称已完成 Skills 安装验收。
+遇到异常时按以下情况处理：
 
-## 4. 由本人完成 CLI 登录
+- 没有读取记录或客户端仍找不到技能：显式附上对应的本地 `SKILL.md` 文件，让客户端按文件中的任务说明工作。
+- 客户端不支持读取项目文件或执行本地命令：改用 CLI 教程直接操作。
+- 尚未验证读取与本地执行能力：不要声称已完成 Skills 安装验收。
+
+## 由本人完成 CLI 登录
 
 远程检索共用 CLI 的私有本地会话。先查状态；遇到 `login-required` 时，由你本人在可信终端登录并完成浏览器授权，不要把账号密码或 token 发给 AI。
+
+> 说明：独立 CLI 指南固定使用 `@tiangong-lca/cli@0.1.8`；Skills 与 Foundry 指南固定使用 `@tiangong-lca/cli@0.1.13`，以匹配当前技能启动器所验证的版本基线。
 
 ```bash
 pnpm dlx --package=@tiangong-lca/cli@0.1.13 tiangong-lca auth status --json
@@ -80,6 +86,6 @@ pnpm dlx --package=@tiangong-lca/cli@0.1.13 tiangong-lca auth login
 pnpm dlx --package=@tiangong-lca/cli@0.1.13 tiangong-lca auth doctor-auth --json
 ```
 
-AI 执行脚本的系统用户和环境应能使用同一登录上下文。官方生产环境不需要 `.env`、公开 client ID 或本地 CLI 源码；自定义环境才需要[完整匹配配置](/zh/docs/integration/cli/authentication/)。Skills 不另存一份 OAuth 会话。
+AI 客户端运行脚本的操作系统账号应与终端登录 CLI 时一致，并能读取同一份本地 CLI 会话文件。官方生产环境不需要 `.env`、公开 client ID 或本地 CLI 源码；自定义环境才需要[完整匹配配置](/zh/docs/integration/cli/authentication/)。Skills 不另存一份 OAuth 会话。
 
 接下来：[完成第一次流检索](/zh/docs/integration/skills/first-task/)。

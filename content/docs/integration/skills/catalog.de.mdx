@@ -3,11 +3,11 @@ title: "Skill-Katalog und Voraussetzungen"
 description: "Nach Aufgabe wählen und unabhängige Suchpakete von Repository- und Foundry-Workflows unterscheiden."
 ---
 
-Wählen Sie nach vorhandenen Eingaben und gewünschtem Ergebnis, dann nach Voraussetzungen und Schreibrisiken. Diese 23 Einträge stammen aus dem [geprüften Skills-Stand](https://github.com/tiangong-lca/skills/tree/0a33db1df81f9bd3ce52d356178fa35adc40b67c). Der Katalog verspricht nicht, dass nach Gesamtinstallation jeder Ablauf bereit ist.
+Wählen Sie nach vorhandenen Eingaben und gewünschtem Ergebnis, dann nach Voraussetzungen und Schreibrisiken. Diese 23 Einträge stammen aus dem [geprüften Skills-Stand](https://github.com/tiangong-lca/agent-skills/tree/0a33db1df81f9bd3ce52d356178fa35adc40b67c). Der Katalog verspricht nicht, dass nach Gesamtinstallation jeder Ablauf bereit ist.
 
 ## Unabhängig installierbar: TianGong Foundry
 
-Installieren Sie den vollständigen Einstieg nach der [Foundry-Anleitung](/de/docs/integration/skills/foundry/) und prüfen Sie den Fingerabdruck. Der mitgelieferte vertrauenswürdige Lock verwaltet Laufzeitkomponenten ohne globales Node/pnpm/Git.
+Installieren Sie den vollständigen Einstieg nach der [Foundry-Anleitung](/de/docs/integration/skills/foundry/) und prüfen Sie den Fingerabdruck. Die mitgelieferte vertrauenswürdige Datei `bootstrap-lock.json` verwaltet die Laufzeitkomponenten ohne globales Node/pnpm/Git.
 
 | Skill | Eingabe → Ergebnis | Voraussetzung oder Grenze |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ Diese Wrapper verwenden weiterhin den gemeinsamen Repository-Starter, teilweise 
 | `lifecyclemodel-automated-builder` | Vorhandene Prozessaufbauten → Lebenszyklusmodell und Verbindungen | Benötigt vorgelagerte Build-Verzeichnisse |
 | `lifecyclemodel-resulting-process-builder` | Vorhandenes Modell und Prozessdaten → aggregierter Prozess und Beziehungen | Gegebenenfalls Remote-Lesen; Veröffentlichung separat freigeben |
 | `lifecyclemodel-recursive-orchestrator` | Vorbereitete Kandidaten und Auftrag → mehrstufige Modelle, Graph und Herkunft | Benötigt weitere Builder und vollständige Laufzeitstruktur |
-| `lifecycleinventory-review` | Lokale Builds oder feste Remote-Snapshots → Inventarqualitätsbericht | Prüfergebnis ist keine Veröffentlichungsfreigabe |
+| `lifecycleinventory-review` | Lokale Builds oder feste Remote-Snapshots → Sachbilanz-Qualitätsbericht (LCI) | Prüfergebnis ist keine Veröffentlichungsfreigabe |
 | `flow-governance-review` | Flusssnapshots und Reparaturplan → Prüfung, Reparatur und Veröffentlichungsvorbereitung | Einige Unterbefehle schreiben; Schritte einzeln freigeben |
 | `process-dedup-review` | Gruppierte Duplikatsnapshots → Behalten-/Löschen-Empfehlungen mit Belegen | Empfehlung ist keine Löschberechtigung |
 | `process-scope-statistics` | Autorisierter Prozessumfang → Snapshot, Abdeckungsstatistik und Berichte | Remote-Lesen; Umfang und Zählung dokumentieren |

@@ -5,11 +5,9 @@ description: "Se connecter depuis un terminal, lire 3 procédés publics et comp
 
 À la fin de cette page, votre dossier de travail contient `processes.json` : jusqu’à 3 procédés publics, classés par dernière modification. Cette tâche en lecture seule ne change aucune donnée de la plateforme.
 
-## 1. Préparer un terminal et un compte
+## Préparer un terminal et un compte
 
-Ouvrez d’abord le [site de production TianGong LCA](https://lca.tiangong.earth/) et l’inscription si nécessaire. Les exemples Windows utilisent PowerShell 7 pour éviter que les anciennes versions enregistrent `>` avec un encodage inadapté au traitement JSON suivant.
-
-Vous avez besoin d’un compte TianGong LCA. Si nécessaire, suivez d’abord [Inscription et connexion](/fr/docs/quick-start/first-login/). Utilisez un shell macOS/Linux ou Windows PowerShell.
+Vous avez besoin d’un compte TianGong LCA. Ouvrez le [site officiel TianGong LCA](https://lca.tiangong.earth/) ; si vous n’avez pas encore de compte, utilisez le lien d’inscription ou suivez d’abord [Inscription et connexion](/fr/docs/quick-start/first-login/). Utilisez un shell macOS/Linux ou Windows PowerShell 7 (les exemples Windows utilisent PowerShell 7 afin d’éviter que les anciennes versions n’enregistrent `>` dans un encodage inadapté au traitement JSON suivant).
 
 Installez [Node.js](https://nodejs.org/download/release/v24.19.0/) `24.19.0` et [pnpm](https://pnpm.io/installation) `11.24.0`. Rouvrez le terminal et vérifiez que les commandes ci-dessous affichent `v24.19.0` et `11.24.0`. Le CLI accepte Node.js `>=24.19.0 <25` ; choisir `24.19.0` satisfait aussi les exigences du tutoriel Skills.
 
@@ -45,12 +43,12 @@ L’installateur autonome pnpm 11 ne prend pas en charge Intel macOS. Sur cette 
 
 Exécutez ces deux commandes à l’endroit où vous souhaitez conserver l’exercice. Elles conviennent à macOS/Linux et PowerShell 7 ; choisissez un autre nom si le dossier existe. Tous les chemins relatifs suivants partent de ce dossier.
 
-```bash
+```text
 mkdir cli-practice
 cd cli-practice
 ```
 
-## 2. Exécuter la version fixée
+## Exécuter la version fixée
 
 La commande suivante télécharge et exécute le CLI `0.1.8`, puis réutilise le cache local. Aucune installation globale ni copie du code source n’est nécessaire. Le premier téléchargement nécessite un accès réseau. La Production officielle inclut ses paramètres publics : aucun `.env`, identifiant client ou API Key n’est à préparer.
 
@@ -67,7 +65,7 @@ Exécutez les commandes une à une. Immédiatement après, `echo $?` sur macOS/L
 | macOS / Linux | `echo $?` |
 | PowerShell 7 | `$LASTEXITCODE` |
 
-## 3. Se connecter dans le navigateur
+## Se connecter dans le navigateur
 
 Exécutez vous-même la commande suivante dans un terminal de confiance. Connectez-vous et autorisez TianGong CLI dans le navigateur qui s’ouvre, puis revenez au terminal. Laissez ce dernier ouvert pendant l’attente du callback.
 
@@ -82,7 +80,7 @@ pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca auth doctor-auth --json
 
 `ready` dans `auth status` indique une session locale disponible. `passed` dans `auth doctor-auth` confirme la vérification d’identité en ligne. `doctor` seul ne prouve pas la connexion. Ne transmettez jamais de mot de passe, code d’autorisation ou jeton à une IA.
 
-## 4. Lire les procédés publics récemment modifiés
+## Lire les procédés publics récemment modifiés
 
 Dans le même terminal, exécutez :
 
@@ -94,7 +92,7 @@ pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca process list --state-cod
 
 `>` enregistre la réponse JSON dans votre dossier de travail. Ouvrez `processes.json` dans un éditeur de texte. `--state-code 100` sélectionne les données publiques et `--limit 3` limite la réponse à 3 enregistrements. Le tri est décroissant sur `modified_at`, puis stable sur `id` et `version`. Sans `--order`, le CLI utilise `id.asc,version.asc`, pas le nom ni la date de modification.
 
-## 5. Comprendre le résultat
+## Comprendre le résultat
 
 Une réponse réussie contient ces champs. Il s’agit d’un extrait sans le contenu complet des procédés, pas d’une promesse sur le nombre de résultats :
 

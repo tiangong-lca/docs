@@ -5,7 +5,7 @@ description: "Utiliser un fichier pédagogique pour la validation, la conversion
 
 Vous allez convertir un Flow JSON complet en eILCD XML, le reconvertir puis le valider. [Installez d’abord tidas](/fr/docs/integration/tidas/installation/) et confirmez `tidas 0.2.1` avec `tidas --version`. Réalisez toutes les étapes dans un même dossier d’exercice neuf.
 
-## 1. Télécharger le fichier pédagogique
+## Télécharger le fichier pédagogique
 
 Exécutez ces deux commandes à l’endroit où vous souhaitez conserver l’exercice. Elles conviennent à macOS/Linux et PowerShell 7 ; choisissez un autre nom si le dossier existe. Tous les chemins relatifs suivants partent de ce dossier.
 
@@ -14,7 +14,7 @@ mkdir tidas-practice
 cd tidas-practice
 ```
 
-Enregistrez le [Flow JSON pédagogique](/assets/docs/tool-guides-v1/demo-flow.json) dans `sample/flows/demo-flow.json`. `flows` est le dossier de catégorie ; ne placez pas le JSON directement à la racine du paquet. Créez les dossiers et enregistrez le fichier avec votre gestionnaire de fichiers, ou utilisez les commandes suivantes.
+Enregistrez le [Flow JSON pédagogique](/assets/docs/tool-guides-v1/demo-flow.json) dans `sample/flows/demo-flow.json`. `flows` est le dossier de catégorie ; les fichiers JSON doivent être placés dans le sous-dossier correspondant à leur type (`flows/`) et ne sont pas reconnus à la racine du paquet. Créez les dossiers et enregistrez le fichier avec votre gestionnaire de fichiers, ou utilisez les commandes suivantes.
 
 macOS / Linux :
 
@@ -32,9 +32,9 @@ Invoke-WebRequest https://docs.tiangong.earth/assets/docs/tool-guides-v1/demo-fl
 
 Tous les UUID et références sont fictifs. Le fichier montre la validation de structure et la conversion, pas un paquet de production aux dépendances complètes. Ne le téléversez pas, ne le publiez pas et ne l’utilisez pas pour des calculs.
 
-## 2. Valider le TIDAS JSON
+## Valider le TIDAS JSON
 
-Exécutez les commandes une à une. Immédiatement après, `echo $?` sur macOS/Linux ou `$LASTEXITCODE` dans PowerShell 7 donne le code de sortie ; une commande suivante peut le remplacer. Sauf démonstration explicite de connexion manquante ou d’erreur, arrêtez-vous sur un code non nul et corrigez avant de continuer.
+Exécutez les commandes une à une. Immédiatement après, `echo $?` sur macOS/Linux ou `$LASTEXITCODE` dans PowerShell 7 donne le code de sortie ; une commande suivante peut le remplacer. Si le code est non nul, arrêtez-vous et consultez le tableau d’interprétation des erreurs en bas de page avant de continuer.
 
 | Terminal | Lire immédiatement le code précédent |
 | --- | --- |
@@ -54,9 +54,9 @@ La réussite correspond au code `0`, à `status: succeeded` et à `exit_class: s
 | `summary.eilcd_projection_validation.ok` | `true` : la projection eILCD passe la validation XSD |
 | `summary.semantic_roundtrip.ok` | `true` : la sémantique source peut être restituée |
 
-## 3. Convertir en eILCD et valider la sortie
+## Convertir en eILCD et valider la sortie
 
-Conservez le préfixe `./` du chemin de sortie et choisissez un dossier qui n’existe pas encore. Entrée et sortie ne doivent pas se chevaucher. Les données sont dans `converted/data/`, pas à la racine `converted/`. Les ressources de schéma associées sont également produites.
+Dans `tidas 0.2.1`, `--output` exige un chemin relatif avec un préfixe de répertoire explicite (comme `./converted`) ou un chemin absolu ; omettre `./` pour un nom de dossier simple fait échouer la résolution du chemin avec le code de sortie `74`. Choisissez un dossier qui n’existe pas encore ; entrée et sortie ne doivent pas se chevaucher. Les données sont dans `converted/data/`, pas à la racine `converted/`. Les ressources de schéma associées sont également produites.
 
 ```bash
 tidas convert sample --output ./converted --to ilcd --format json
@@ -68,7 +68,7 @@ tidas validate converted/data --input-format ilcd-xml --format json
 
 Le rapport de conversion doit afficher `summary.conversion.converted_file_count: 1`. La seconde commande doit afficher `summary.validation.document_count: 1` et `error_count: 0`. Créer des fichiers n’équivaut pas à les valider : contrôlez les deux commandes.
 
-## 4. Reconvertir en TIDAS et valider à nouveau
+## Reconvertir en TIDAS et valider à nouveau
 
 ```bash
 tidas convert converted/data --output ./roundtrip --to tidas --format json

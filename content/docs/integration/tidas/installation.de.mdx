@@ -3,12 +3,12 @@ title: "tidas installieren und prüfen"
 description: "Die offizielle Version 0.2.1 installieren und Plattform, Prüfsumme sowie Befehlspfad prüfen."
 ---
 
-Verwenden Sie die vorgefertigten Programme der [offiziellen Version v0.2.1](https://github.com/tiangong-lca/tidas-tools/releases/tag/v0.2.1). Die Installationsskripte laden das passende Versionsarchiv und seine `.sha256` herunter und installieren erst nach erfolgreicher Prüfung. Sie können das Skript vor der Ausführung herunterladen und prüfen.
+Verwenden Sie die vorgefertigten Programme der [offiziellen Version v0.2.1](https://github.com/tiangong-lca/tidas-toolkit/releases/tag/v0.2.1). Die Installationsskripte laden das passende Versionsarchiv und seine `.sha256` herunter und installieren erst nach erfolgreicher Prüfung. Sie können das Skript vor der Ausführung herunterladen und prüfen.
 
 ## macOS und Linux
 
 ```bash
-curl --proto '=https' --tlsv1.2 -fsSLO https://github.com/tiangong-lca/tidas-tools/releases/download/v0.2.1/install.sh
+curl --proto '=https' --tlsv1.2 -fsSLO https://github.com/tiangong-lca/tidas-toolkit/releases/download/v0.2.1/install.sh
 sh install.sh --version 0.2.1 --prefix "$HOME/.local"
 "$HOME/.local/bin/tidas" --version
 ```
@@ -25,7 +25,7 @@ Dieses `export` gilt nur im aktuellen Terminal. Für dauerhafte Nutzung überneh
 ## Windows PowerShell
 
 ```powershell
-Invoke-WebRequest https://github.com/tiangong-lca/tidas-tools/releases/download/v0.2.1/install.ps1 -OutFile install.ps1
+Invoke-WebRequest https://github.com/tiangong-lca/tidas-toolkit/releases/download/v0.2.1/install.ps1 -OutFile install.ps1
 .\install.ps1 -Version 0.2.1
 & "$env:LOCALAPPDATA\Programs\tidas\bin\tidas.exe" --version
 ```

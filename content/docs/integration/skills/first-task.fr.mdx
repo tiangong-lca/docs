@@ -5,7 +5,7 @@ description: "Faire rechercher des émissions de dioxyde de carbone dans l’air
 
 Recherchez des flux candidats pour des émissions de dioxyde de carbone dans l’air, sans créer de données. Terminez [l’installation et la connexion](/fr/docs/integration/skills/getting-started/), puis ouvrez le même projet dans le client IA et le terminal.
 
-## 1. Préparer le fichier de requête
+## Préparer le fichier de requête
 
 Téléchargez la [requête JSON complète](/assets/docs/tool-guides-v1/flow-search.request.json) à la racine sous `flow-search.request.json`, ou enregistrez le contenu suivant dans un éditeur. Il ne contient pas d’identifiants sensibles et peut être lu par l’IA.
 
@@ -16,7 +16,7 @@ Téléchargez la [requête JSON complète](/assets/docs/tool-guides-v1/flow-sear
 }
 ```
 
-## 2. Définir tâche et limites pour l’IA
+## Définir tâche et limites pour l’IA
 
 Envoyez cette tâche au client ayant chargé le Skill. Ne traduisez pas les termes de recherche anglais ni les clés JSON.
 
@@ -29,18 +29,9 @@ Indique réussite ou échec et nombre réellement renvoyé. Affiche au plus 5 ca
 Explique filtres et limites. N’invente aucun champ absent et ne présente pas le classement comme une preuve de pertinence scientifique.
 ```
 
-## 3. Vérifier la même opération dans un terminal
+## Vérifier la même opération dans un terminal
 
 Ces commandes équivalentes partent de la racine du projet. Les lancer vous-même permet de distinguer chargement dans le client et problème d’exécution. Pour Codex :
-
-Exécutez les commandes une à une. Immédiatement après, `echo $?` sur macOS/Linux ou `$LASTEXITCODE` dans PowerShell 7 donne le code de sortie ; une commande suivante peut le remplacer. Sauf démonstration explicite de connexion manquante ou d’erreur, arrêtez-vous sur un code non nul et corrigez avant de continuer.
-
-| Terminal | Lire immédiatement le code précédent |
-| --- | --- |
-| macOS / Linux | `echo $?` |
-| PowerShell 7 | `$LASTEXITCODE` |
-
-`2>` enregistre séparément les erreurs en texte. Avant partage, vérifiez l’absence de données de compte, jetons ou contenu privé. Un fichier résultat vide ne prouve pas la réussite.
 
 ```bash
 node .agents/skills/flow-hybrid-search/scripts/run-flow-hybrid-search.mjs --published-cli --input ./flow-search.request.json --dry-run --json > flow-search.preview.json 2> flow-search.preview-errors.txt
@@ -52,10 +43,19 @@ node .agents/skills/flow-hybrid-search/scripts/run-flow-hybrid-search.mjs --publ
 
 Pour OpenClaw, remplacez le préfixe du script `.agents/skills/` par `skills/`, sans changer les autres arguments. `--published-cli` choisit explicitement le CLI publié fixé et évite une surcharge locale de développement déjà présente.
 
-## 4. Contrôler les preuves, pas seulement la réponse de l’IA
+Exécutez les commandes une à une. Immédiatement après, `echo $?` sur macOS/Linux ou `$LASTEXITCODE` dans PowerShell 7 donne le code de sortie ; une commande suivante peut le remplacer. Sauf démonstration explicite de connexion manquante ou d’erreur, arrêtez-vous sur un code non nul et corrigez avant de continuer.
+
+| Terminal | Lire immédiatement le code précédent |
+| --- | --- |
+| macOS / Linux | `echo $?` |
+| PowerShell 7 | `$LASTEXITCODE` |
+
+`2>` enregistre séparément les erreurs en texte. Avant partage, vérifiez l’absence de données de compte, jetons ou contenu privé. Un fichier résultat vide ne prouve pas la réussite.
+
+## Contrôler les preuves, pas seulement la réponse de l’IA
 
 1. La simulation doit contenir `dryRun: true` et une `request.body` identique au fichier. Elle ne lance aucune recherche métier et ne prouve pas la fin de tâche.
-2. La vraie requête doit sortir avec le code `0`. `flow-results.json` contient `{ "data": [...] }` avec des résultats, éventuellement `[]` ou `{ "data": [] }` sans correspondance.
+2. La vraie requête doit sortir avec le code `0`. Ouvrez `flow-results.json` : avec des résultats, la réponse utilise `{ "data": [...] }` ; sans correspondance, une recherche sans version renvoie `[]`, tandis qu’une recherche versionnée renvoie `{ "data": [], "versionScope": "matched" }`.
 3. Comparez le nombre annoncé à la longueur du tableau brut. ID, versions et noms doivent venir de cette réponse ; les champs absents doivent être signalés comme indisponibles.
 4. Avant sélection, vérifiez type de flux, classification, géographie et unité/propriété. Une recherche ne prouve pas l’adéquation au modèle.
 

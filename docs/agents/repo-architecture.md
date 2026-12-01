@@ -36,8 +36,8 @@ checkPaths:
   - context7.json
   - .github/workflows/**
 lastReviewedAt: 2026-12-01
-lastReviewedCommit: 63971b3ee35f76760bad6797bd58ea4f398b53bf
-lastReviewedNote: "Docs #272: bounded Next.js static-export SSG workers (cpus: 2, memoryBasedWorkersCount: true, staticPageGenerationTimeout: 180) in next.config.ts to prevent EdgeOne build container OOM and reported signal exits in scripts/build.mjs. Existing locale, routing, SEO, validation, and publication contracts remain unchanged."
+lastReviewedCommit: b144029f1da72ced2ce2756c3644a4ef66dd2b89
+lastReviewedNote: "Docs #271 (Phase 5 D4c): applied Round-1 adjudicated revisions across 120 files in data-collection, integration, openapi, and deploy-and-dev, synced 123 platform UI label keys (1,394 verified bindings), achieved 300/300 authored page descriptions, and removed all 44 remaining non-database entries from scripts/editorial-baseline.json. Existing locale, routing, build, and publication contracts remain unchanged."
 related:
   - AGENTS.md
   - .docpact/config.yaml

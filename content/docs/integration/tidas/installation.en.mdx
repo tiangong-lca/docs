@@ -3,12 +3,12 @@ title: "Install and check tidas"
 description: "Install official tidas 0.2.1 and check the platform, checksum, and command path."
 ---
 
-Use the prebuilt executables from the [official v0.2.1 release](https://github.com/tiangong-lca/tidas-tools/releases/tag/v0.2.1). The installers download the fixed platform archive and its `.sha256`, then install only after verification. You may download and inspect the script before running it.
+Use the prebuilt executables from the [official v0.2.1 release](https://github.com/tiangong-lca/tidas-toolkit/releases/tag/v0.2.1). The installers download the fixed platform archive and its `.sha256`, then install only after verification. You may download and inspect the script before running it.
 
 ## macOS and Linux
 
 ```bash
-curl --proto '=https' --tlsv1.2 -fsSLO https://github.com/tiangong-lca/tidas-tools/releases/download/v0.2.1/install.sh
+curl --proto '=https' --tlsv1.2 -fsSLO https://github.com/tiangong-lca/tidas-toolkit/releases/download/v0.2.1/install.sh
 sh install.sh --version 0.2.1 --prefix "$HOME/.local"
 "$HOME/.local/bin/tidas" --version
 ```
@@ -25,7 +25,7 @@ This `export` affects only the current terminal. For persistent use, add the sam
 ## Windows PowerShell
 
 ```powershell
-Invoke-WebRequest https://github.com/tiangong-lca/tidas-tools/releases/download/v0.2.1/install.ps1 -OutFile install.ps1
+Invoke-WebRequest https://github.com/tiangong-lca/tidas-toolkit/releases/download/v0.2.1/install.ps1 -OutFile install.ps1
 .\install.ps1 -Version 0.2.1
 & "$env:LOCALAPPDATA\Programs\tidas\bin\tidas.exe" --version
 ```

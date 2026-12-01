@@ -13,7 +13,7 @@ Hier wird der global installierte Kurzbefehl `tiangong-lca` verwendet; die Insta
 2. Vollständige Eingaben prüfen; fehlerhafte Zeilen, Evidenzlücken und Blockaden zuerst beheben.
 3. Bei unterstützten Befehlen `--dry-run` verwenden und Bericht speichern. Ein Probelauf schreibt nicht und beweist weder Zugriff noch Endergebnis.
 4. Der verantwortlichen Person tatsächlichen Umfang, Risiken und Freigabedetails zeigen. Vor echten Änderungen ausdrückliche Zustimmung einholen.
-5. Identität, Eigentümer, Inhalt und Anzahl unabhängig zurücklesen. Angenommen, eingereiht oder teilweise abgeschlossen bedeutet noch nicht abgenommen.
+5. Identität, Eigentümer, Inhalt und Anzahl unabhängig zurücklesen. Angenommen, eingereiht oder teilweise abgeschlossen zu sein, bedeutet noch nicht, dass der Vorgang abgenommen ist.
 
 ## Entwurfsschreibvorgang vorprüfen
 
@@ -22,7 +22,7 @@ tiangong-lca process save-draft --input ./patched-processes.jsonl --out-dir ./pr
 tiangong-lca lifecyclemodel validate-build --run-dir ./lifecyclemodel-run --json
 ```
 
-Entscheiden Sie anhand von `status`, `counts`, `issues`, `files` und Ergebnispfaden, nicht allein nach Terminaltext. Für echte Batch-Prozessentwürfe `--target-user-id` angeben und Authentifizierung, Eigentümerprüfung sowie Rücklesen beibehalten. Dieses Handbuch erteilt keine kopierbare Schreibfreigabe.
+Entscheiden Sie anhand von `status`, `counts`, `issues`, `files` und Ergebnispfaden, nicht allein nach Terminaltext. Für echte Batch-Prozessentwürfe `--target-user-id` angeben und Authentifizierung, Eigentümerprüfung sowie Rücklesen beibehalten. Dieses Handbuch enthält keine Freigabe, Schreibvorgänge ungeprüft auszuführen.
 
 ## Qualitätsprüfungen vor dem Schreiben
 
@@ -38,7 +38,7 @@ tiangong-lca publish run --input ./publish-request.json --dry-run --json
 ```
 
 - `identity-preflight` vergleicht einen Zielprozess oder -fluss mit Kandidatendaten und meldet, ob die Automatisierung ihn wiederverwenden kann, an die manuelle Prüfung weiterleiten oder eine Neuanlage blockieren sollte.
-- `build-plan validate` prüft, ob ein Prozess- oder Fluss-Bauplan Identitätsentscheidungen, Evidenz-Bindungen, Benennungspläne, `unit_of_analysis`-Entscheidungen sowie die erforderlichen Referenzfluss- oder Flusseigenschaftsfelder enthält.
+- `build-plan validate` prüft, ob ein Prozess- oder Fluss-Erstellungsplan (build plan) Identitätsentscheidungen, Evidenzverknüpfungen, Benennungspläne, `unit_of_analysis`-Entscheidungen sowie die erforderlichen Referenzfluss- oder Flusseigenschaftsfelder enthält.
 - `dataset evidence-search plan/run` plant den feldweisen Abruf öffentlicher Evidenz und zeichnet externe Suchergebnisse auf; das CLI besitzt Abfragematrix, Budget, Ergebnis-Normalisierung und die Artefakte der Evidenzdeklaration, während Menschen- oder Agenten-Workflows weiterhin die Quellenbewertung verantworten.
 - `publish run --dry-run` meldet die Ergebnisse des Veröffentlichungs-Regelwerks vor einem echten Schreib- oder Veröffentlichungsschritt.
 

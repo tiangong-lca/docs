@@ -3,7 +3,7 @@ title: "Development environment"
 description: "Maintain TianGong LCA Docs with Node.js, pnpm, and its static build contract."
 ---
 
-This page covers local development, validation, and publishing boundaries for `tiangong-lca-next-docs`. If you also need to verify product behaviour, continue with the [Docs / Product Sync Guide](/en/docs/deploy-and-dev/docs-product-sync/).
+This page covers local development, validation, and publishing boundaries for `tiangong-lca-next-docs`. If you also need to verify product behavior, continue with the [Docs / Product Sync Guide](/en/docs/deploy-and-dev/docs-product-sync/).
 
 ## Environment baseline
 
@@ -41,7 +41,7 @@ NEXT_PUBLIC_SEARCH_MODE=static \
 pnpm build
 ```
 
-The build validates its environment, creates `out/`, checks deterministic routes and public endpoints, then scans every generated local page, fragment, and media reference. A broken link fails the build.
+The build validates its environment, creates `out/`, checks deterministic routes and public endpoints, then scans every generated local page, anchor (fragment), and media reference. A broken link fails the build.
 
 ## Build variables
 
@@ -57,7 +57,7 @@ Non-production builds add `noindex` and disallow crawlers. Production emits cano
 
 ## Four-language content
 
-Chinese uses `page.mdx`; the maintained translations use `page.en.mdx`, `page.de.mdx`, and `page.fr.mdx`. Keep all four files aligned whenever structure, links, examples, or user-visible facts change.
+Chinese uses `<slug>.mdx` (for example, `create-my-data.mdx`); the maintained translations use `<slug>.en.mdx`, `<slug>.de.mdx`, and `<slug>.fr.mdx` in the same directory. Keep all four files aligned whenever structure, links, examples, or user-visible facts change.
 
 ## Visual checks
 
@@ -71,4 +71,4 @@ For home, navigation, search, or styling changes, inspect a real browser at:
 
 ## Publishing
 
-After a merge to `main`, EdgeOne Makers builds and publishes the static site from Git. GitHub Actions then waits until live `/llms.txt` exposes the same source commit, validates public endpoints, synchronises Algolia, and requests a Context7 refresh. Production write credentials stay in the GitHub production environment and never enter static output.
+After a merge to `main`, EdgeOne Makers builds and publishes the static site from Git. GitHub Actions then waits until live `/llms.txt` exposes the same source commit, validates public endpoints, synchronizes Algolia, and requests a Context7 refresh. Production write credentials stay in the GitHub production environment and never enter static output.

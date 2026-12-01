@@ -1,13 +1,13 @@
 ---
-title: "Skill catalogue and prerequisites"
+title: "Skill catalog and prerequisites"
 description: "Choose by task and distinguish standalone search packages, full-repository workflows, and Data Foundry requirements."
 ---
 
-Choose by the input you have and the result you need, then check prerequisites and write risks. These 23 entries come from the [reviewed Skills revision](https://github.com/tiangong-lca/skills/tree/0a33db1df81f9bd3ce52d356178fa35adc40b67c). This is not a promise that installing everything makes every workflow ready.
+Choose by the input you have and the result you need, then check prerequisites and write risks. These 23 entries come from the [reviewed Skills revision](https://github.com/tiangong-lca/agent-skills/tree/0a33db1df81f9bd3ce52d356178fa35adc40b67c). Installing every skill does not make every workflow ready.
 
 ## Independently installable: TianGong Foundry
 
-Use the [Foundry guide](/en/docs/integration/skills/foundry/) to install the complete entry and check its fingerprint. Its shipped trusted lock manages runtime components without global Node/pnpm/Git.
+Use the [Foundry guide](/en/docs/integration/skills/foundry/) to install the complete entry and check its fingerprint. Its shipped trusted `bootstrap-lock.json` manages runtime components without global Node/pnpm/Git.
 
 | Skill | Input → result | Prerequisite or boundary |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ These wrappers still use the repository-level shared launcher, and some read oth
 | Skill | Input → result | Prerequisite or boundary |
 | --- | --- | --- |
 | `process-automated-builder` | Reference flow, evidence, and plan → local process build and publishing handoff | Building and publishing are separate; publishing needs approval |
-| `lifecyclemodel-automated-builder` | Existing process builds → life-cycle model and connections | Requires upstream build directories |
+| `lifecyclemodel-automated-builder` | Existing process builds → lifecycle model and connections | Requires upstream build directories |
 | `lifecyclemodel-resulting-process-builder` | Existing model and process data → aggregated process and relations | May read remote data; publishing needs separate authorization |
 | `lifecyclemodel-recursive-orchestrator` | Prepared candidates and build request → multi-layer models, graph, and lineage | Depends on other builders and the complete runtime layout |
 | `lifecycleinventory-review` | Local builds or frozen remote snapshots → inventory quality report | Review output is not publishing approval |

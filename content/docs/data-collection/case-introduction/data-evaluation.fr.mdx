@@ -1,14 +1,14 @@
 ---
 title: "Évaluation des données"
+description: "Étude de cas sur l'évaluation de la disponibilité des données, l'analyse des frontières du système, la définition des flux de référence et le prétraitement à partir de la filière biomasse vers méthanol."
 ---
 
-Pour les instructions de collecte, voir [Instructions de collecte de données](/fr/docs/data-collection/data-collection-instructions/)
+Pour les instructions de collecte, voir [Instructions de collecte de données](/fr/docs/data-collection/data-collection-instructions/).
 
-Cette étude de cas s'appuie sur la littérature [Comparative environmental assessment of methanol production technologies](https://doi.org/10.1016/j.enconman.2024.118128) et montre comment extraire des données de la littérature, les prétraiter et établir un modèle de cycle de vie pour la production de méthanol à partir de biomasse sur la plateforme de données TianGong LCA.
+Cette étude de cas s'appuie sur la publication [Comparative environmental assessment of methanol production technologies](https://doi.org/10.1016/j.enconman.2024.118128). Elle montre comment extraire et prétraiter les données de la littérature, puis construire un modèle de cycle de vie de la production de méthanol à partir de biomasse sur la plateforme de données TianGong LCA.
 
 > Remarques :
-Les cadres rouges signalent les points nécessitant une attention et des exigences particulières ; les cadres bleus montrent des exemples de référence.
----
+> Les cadres rouges signalent les points nécessitant une attention et des exigences particulières ; les cadres bleus montrent des exemples de référence.
 
 ## Évaluation de la disponibilité des données
 
@@ -18,7 +18,7 @@ de la littérature ou des connaissances de procédé, et déterminez si des ajus
 (complément, normalisation, estimation) peuvent satisfaire les exigences de modélisation. Sinon,
 écartez les données.
 
-- **Évaluation de la disponibilité des données des voies de production de méthanol**
+### Évaluation de la disponibilité des données des voies de production de méthanol
 
 | ID | Nom de la voie | Disponibilité | Motif d'indisponibilité |
 | --- | --- | --- | --- |
@@ -32,22 +32,22 @@ La voie **Biomasse vers méthanol (BOTM)** a été retenue comme cas d'exemple.
 
 ## Diagramme de flux de processus
 
-La littérature fournit un diagramme de flux complet aux limites de système claires, directement
+La littérature fournit un diagramme de flux complet aux frontières du système claires, directement
 utilisable comme référence de modélisation.
 
-Voir la figure 6 de la littérature. Limite du système de production de méthanol à partir de biomasse.
+Voir la figure 6 de la littérature : frontière du système de production de méthanol à partir de biomasse.
 
-![Alt text](/assets/docs/e76c1998/system-boundary-diagram.png)
+![Schéma des frontières du système de production de méthanol à partir de biomasse tiré de la figure 6 de la littérature, couvrant l'acquisition des matières premières, le transport, la gazéification du gaz de synthèse et la production de méthanol](/assets/docs/e76c1998/system-boundary-diagram.png)
 
 ## Traitement des données
 
 Flux de matière/énergie extraits de la littérature :
 
-![Alt text](/assets/docs/802f0f08/data-list.png)
+![Tableau d'inventaire du cycle de vie (Tableau 4) issu de la littérature listant les entrées et sorties pour le prétraitement de la biomasse, la gazéification de la biomasse et la production de méthanol](/assets/docs/802f0f08/data-list.png)
 
-**En combinant le diagramme de flux et le contenu des données, la modélisation du cas comprend deux
-niveaux : [Construction du processus unitaire](/fr/docs/data-collection/case-introduction/unit-process-construction/)
-(trois processus simples) et [Construction du modèle](/fr/docs/data-collection/case-introduction/model-building/)**
+En combinant le diagramme de flux et le contenu des données, la modélisation du cas comprend deux
+niveaux : [Construction du processus élémentaire](/fr/docs/data-collection/case-introduction/unit-process-construction/)
+(trois processus simples) et [Construction du modèle](/fr/docs/data-collection/case-introduction/model-building/).
 
 Chaque sous-processus exige de préciser :
 
@@ -57,13 +57,17 @@ Chaque sous-processus exige de préciser :
   - Synthèse du méthanol : 1 kg de méthanol
 - Veillez à des quantités de référence cohérentes entre tous les processus pour des calculs de système corrects
 
-Le modèle global est un système partiellement terminé, avec le troisième processus unitaire
-[Production de méthanol] comme référence. L'unité fonctionnelle est fixée à 1 kg de méthanol produit
-(ou 1 tonne — au choix du modélisateur, mais avec cohérence entre processus unitaires).
+Le modèle global est un système partiellement terminé, avec le troisième processus élémentaire
+(Production de méthanol) comme processus de référence. L'unité fonctionnelle est fixée à 1 kg de
+méthanol produit (il est également possible de choisir 1 t en mettant le modèle à l'échelle et en
+maintenant la cohérence des unités de référence entre tous les processus élémentaires).
 
 **Notes de traitement :**
 
-- **Données manquantes** : le volume d'eaux usées n'est pas fourni — estimé à partir du bilan matière (détails dans [Construction du processus unitaire](/fr/docs/data-collection/case-introduction/unit-process-construction/)).
+- **Données manquantes** : le volume d'eaux usées n'est pas fourni — estimé à partir du bilan matière (détails dans [Construction du processus élémentaire](/fr/docs/data-collection/case-introduction/unit-process-construction/)).
 
-> Remarque importante :
-Lorsque les unités requises diffèrent des unités de flux, effectuez une **conversion d'unités** plutôt que de créer de nouveaux éléments de flux.
+> **Remarque importante** :
+>
+> - Lorsque les unités requises diffèrent des unités de flux existantes, effectuez une **conversion d'unités** plutôt que de créer de nouveaux éléments de flux
+> - Indiquez correctement toutes les sources de données dans **Source(s) de données utilisée(s) pour ce jeu de données**{/*ui:pages.process.view.modellingAndValidation.referenceToDataSource*/}
+> - Vérifiez la cohérence des données clés avec la littérature d'origine

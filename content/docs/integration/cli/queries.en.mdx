@@ -23,8 +23,6 @@ Save the complete JSON below as `flow-search.request.json` in a text editor usin
 
 First run a dry run to inspect the destination and request, then make the real query:
 
-Run commands one at a time. Immediately afterward, use `echo $?` on macOS/Linux or `$LASTEXITCODE` in PowerShell 7 to read the exit code; later commands can replace it. Except for explicitly expected sign-in/error demonstrations, stop on a nonzero code and resolve the error before continuing.
-
 ```bash
 pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca search flow --input ./flow-search.request.json --dry-run --json
 ```
@@ -33,13 +31,15 @@ pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca search flow --input ./fl
 pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca search flow --input ./flow-search.request.json --json > flow-results.json
 ```
 
+Run commands one at a time. Immediately afterward, use `echo $?` on macOS/Linux or `$LASTEXITCODE` in PowerShell 7 to read the exit code; later commands can replace it. Except for explicitly expected sign-in/error demonstrations, stop on a nonzero code and resolve the error before continuing.
+
 `--dry-run` returns `dryRun: true` and a masked `request`. It makes no business query and does not prove that sign-in or access works. Only the second command contacts the platform; search can take longer than an ordinary list request.
 
 ## Distinguish no matches from a failed request
 
 Each result uses `id` and `version` for identity; the full flow is under `json.flowDataSet`. Within it, find the name at `flowInformation.dataSetInformation.name.baseName`; language text uses `@xml:lang` and `#text`. Use only fields actually returned.
 
-A successful nonempty result is `{ "data": [...] }`. No matches may be represented as `[]` or `{ "data": [] }`. An empty array alone is not a failure, and retrieval order is not proof that a record fits your model and calculation.
+A successful nonempty result is `{ "data": [...] }`. When nothing matches, a non-versioned search returns `[]`, whereas a versioned search returns `{ "data": [], "versionScope": "matched" }`. An empty array alone is not a failure, and retrieval order is not proof that a record fits your model and calculation.
 
 Check the exit code before interpreting JSON. If nothing matches, retain the original request and try a more precise name or chemical identifier, or relax `filter` step by step. For `400`, check `query` and JSON syntax. For `401`/`403`, check identity and permissions. `500` means a server-side search failure, not “the database contains no such data.”
 
@@ -62,7 +62,7 @@ pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca process get --id PROCESS
 | Purpose | Command |
 | --- | --- |
 | List records by state, ID, or owner | `process list`; set ordering and a limit explicitly |
-| Find similar content with natural language | `search flow`, `search process`, `search lifecyclemodel` |
+| Find similar content with descriptive keywords | `search flow`, `search process`, `search lifecyclemodel` |
 | Retrieve a known process in full | `process get --id … --version …` |
 | Read a controlled batch | Read `process list --help` before choosing `--offset`, `--page-size`, or `--all` |
 

@@ -7,11 +7,11 @@ description: "了解数据包发布的权限、阶段、文件校验和读回验
 
 本页使用全局安装后的 `tiangong-lca` 短命令；安装方式见[入门页](/zh/docs/integration/cli/getting-started/)。
 
-下列命令展示阶段顺序，不是一组可直接复制执行的练习。`prepare`、`upload`、`finalize`、`approve`、`publish` 会推进真实的远程发布工作；每一步都需要对应授权和成功证明。
+下列命令展示阶段顺序，不是一组可直接复制执行的练习。`release prepare`、`release upload`、`release finalize`、`release approve`、`release publish` 会推进真实的远程发布工作；每一步都需要对应授权和成功证明。
 
 `tiangong-lca release ...` 是面向 LCI/LCIA 数据发布控制面的远程命令族，不是 npm 包发布流程，
 也不是本地 `tidas` 包构建命令的别名。它使用本指南所述的 OAuth 用户会话；私有读取和写入操作仍由
-服务端校验 `data_product_manager` 权限，不接受 service-role key。
+服务端校验数据产品经理权限，不接受 service-role key。
 
 常用顺序如下：
 
@@ -26,7 +26,7 @@ tiangong-lca release status --release-run-id <release-run-id> --json
 ```
 
 发布文件以本地文件为准：上传请求必须声明每个 ZIP 的 profile、格式、路径、字节数和 SHA-256。
-CLI 会先校验本地字节，再请求签名上传地址；回执、下载和 Calculation Bundle 投影都写入私有
+CLI 会先校验本地字节，再请求签名上传地址；回执、下载和计算包（Calculation Bundle）投影都写入私有
 文件，而不是把大载荷输出到 stdout。
 
 ```bash
@@ -52,3 +52,9 @@ tiangong-lca release --help
 ## 怎样才算发布完成
 
 只有提交成功或看到 ZIP 文件不够。保留各阶段回执与 SHA-256，确认服务端终态，再使用 `readback-verify` 独立验收，并核对实际可读取的包身份、版本及制品摘要。任何未通过或部分完成的报告都不能宣布发布成功。
+
+## 技术参考
+
+| 标识符 | 含义说明 | 用户可见位置 |
+| --- | --- | --- |
+| `data_product_manager` | 数据产品经理角色标识，用于校验私有读取与发布控制面写入权限 | 服务端权限校验响应、角色配置与 CLI 权限排查日志 |

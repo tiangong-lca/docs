@@ -13,13 +13,15 @@ description: "通过标准 MCP OAuth 2.1 浏览器授权连接天工 LCA 远程�
 4. 用户在 [天工生命周期数据平台](https://lca.tiangong.earth)登录，并在授权页核对应用、账号和权限后选择允许或拒绝。
 5. 浏览器回到 host 的精确回调地址；host 直接与 Supabase 交换 code，并把 rotating refresh token 保存在自己的本地受保护凭据存储中。用户不复制 authorization code，也不查看或粘贴 token。
 
-Supabase 签发标准的短期 Supabase access JWT。MCP resource server 通过 Supabase JWKS 验证 ES256 签名，并校验 `iss`、`aud`、`exp`、`iat`、`sub`、`session_id`、`role` 和精确准入的 `client_id`。随后它把同一个 JWT 转交给 Edge Functions 或 PostgREST；Edge 独立执行 `getClaims()`，数据库 RLS 同时使用 `auth.uid()` 和 `auth.jwt() ->> 'client_id'`。MCP 服务不保存 OAuth session 或 refresh token，认证也不使用 Redis。
+Supabase 签发标准的短期 Supabase access JWT。MCP resource server 通过 Supabase JWKS 验证 ES256 签名，并校验 `iss`、`aud`、`exp`、`iat`、`sub`、`session_id`、`role` 和精确准入的 `client_id`。
+
+随后它把同一个 JWT 转交给 Edge Functions 或 PostgREST：Edge 独立执行 `getClaims()`，数据库 RLS 同时使用 `auth.uid()` 和 `auth.jwt() ->> 'client_id'`。MCP 服务不保存 OAuth session 或 refresh token，认证也不使用 Redis。
 
 不要把用户名、密码、authorization code、access token 或 refresh token 交给 AI、聊天窗口、命令参数或手工 Header。远程服务只支持 Authorization Code + S256 PKCE 与 refresh，不支持 password 或 client-credentials grant。
 
 ## Claude Code
 
-使用运维为 Claude Code 登记的 public client ID 与固定 callback：
+由于当前关闭 Dynamic Client Registration，请先向平台管理员申请为 Claude Code 预登记的 public client ID 与固定 callback，再执行：
 
 ```bash
 claude mcp add --transport http --scope user \
@@ -32,7 +34,7 @@ claude mcp add --transport http --scope user \
 
 ## Codex
 
-登录前，把运维登记的 public client ID、全局 loopback callback base 与固定监听端口写入 `~/.codex/config.toml`：
+登录前，将平台管理员为 Codex 预登记的 public client ID、全局 loopback callback base 与固定监听端口写入 `~/.codex/config.toml`：
 
 ```toml
 mcp_oauth_callback_url = "http://127.0.0.1:49193/callback"
@@ -60,9 +62,9 @@ npx @modelcontextprotocol/inspector
 
 1. 选择 **Streamable HTTP**。
 2. URL 填写 `https://lcamcp.tiangong.earth/mcp`。
-3. 使用运维提供的预注册 client ID；不要自行生成 client 或粘贴 Bearer token。
+3. 使用向平台管理员申请的预注册 client ID；不要自行生成 client 或粘贴 Bearer token。
 4. 点击连接并在打开的浏览器中完成授权。
-5. 连接后打开 **Tools** → **List Tools**，运行搜索等工具。
+5. 连接后打开 **Tools** → **List Tools**，选择并运行搜索类工具。
 
 初始固定 client rollout 只保证登记过的 host。若 Cherry Studio、Dify 或其他 host 只能手工填写 Authorization Header，或强制使用 Dynamic Client Registration，则暂不属于受支持路径；不要用复制 token 的方式绕过。
 
@@ -70,7 +72,7 @@ npx @modelcontextprotocol/inspector
 
 - access token 是短期凭据；host 使用 rotating refresh token 自动续期。
 - host 本地“断开/登出”应删除自己的客户端本地 OAuth 凭据，但不会替代账号侧撤销。
-- 在账号页 **已连接应用** 中撤销对应的 Claude Code、Codex 或 Inspector client，会立即使其 Supabase session 和 refresh token 失效。服务只做本地 JWKS 验证时，已签发的短期 access JWT 在密码学上仍可能有效到到期；敏感操作按自身契约执行在线校验。
+- 在 **账号信息**{/*ui:menu.account.profile*/} → **已连接应用**{/*ui:pages.account.oauth.tab*/} 中撤销对应的 Claude Code、Codex 或 Inspector client，会立即使其 Supabase session 和 refresh token 失效。服务只做本地 JWKS 验证时，已签发的短期 access JWT 在自然过期前仍可能通过签名校验；敏感操作按自身契约执行在线校验。
 - 撤销、refresh replay、client/回调不匹配或账号 grant 失效后，重新连接并在浏览器中授权。
 
 ## Headless 与服务身份
@@ -79,4 +81,4 @@ Supabase OAuth 只支持 Authorization Code + PKCE 与 refresh。无人值守任
 
 ## 工具与数据边界
 
-工具列表通常包含 Flow、Process、LifecycleModel 搜索和受 RLS 保护的数据操作。若部署启用了 GLAD，还会出现 `Search_GLAD_Datasets_Tool` 与 `Get_GLAD_Dataset_Tool`；GLAD API Key 只在远程服务端配置。GLAD 工具只查询外部数据集元数据，不会自动写入天工 LCA。
+工具列表通常包含流（Flow）、过程（Process）和生命周期模型（LifecycleModel）搜索，以及受 RLS 保护的数据操作。若部署启用了 GLAD，还会出现 `Search_GLAD_Datasets_Tool` 与 `Get_GLAD_Dataset_Tool`；GLAD API Key 只在远程服务端配置。GLAD 工具只查询外部数据集元数据，不会自动写入天工 LCA。

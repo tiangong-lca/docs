@@ -41,20 +41,19 @@ du même domaine de hash.
 
 ## Maintenance de l’identité des flux et reprise
 
-La maintenance d’identité de flux utilise le sous-workflow dédié `dataset maintenance flow-identity`, et non un autre exécuteur de maintenance. L'ordre habituel est :
-`capture` pour un recensement production en lecture seule et une attestation base de données, `plan`
-à partir de la politique de compatibilité, du ledger de revue et du live capture, `freeze` puis
-`seal-approval` pour lier les octets exacts d'exécution, `run` pour soumettre en série le prochain
-durable ordinal et finaliser seulement lorsque les dérivés sont prêts, puis `verify` pour relire
-indépendamment le périmètre terminal, les lignes sources, les lignes publiques/support, les processus
-affectés et la fermeture de références owner-draft. Si une réponse est ambiguë, si le wrapper se
-termine sans son permit en mémoire, ou si les dérivés deviennent prêts plus tard, continuez seulement
-avec `freeze-recovery`, `seal-recovery-approval` et `run-recovery` ; ne rejouez pas automatiquement
-les écritures de processus dans la même invocation.
+La maintenance d’identité de flux utilise le sous-workflow dédié `dataset maintenance flow-identity`, et non un autre exécuteur de maintenance. L’ordre habituel est :
+
+1. `capture` : effectuer un recensement production en lecture seule et enregistrer une attestation base de données.
+2. `plan` : construire un plan immuable à partir de la politique de compatibilité, du ledger de revue et du live capture.
+3. `freeze` et `seal-approval` : lier les octets exacts d’exécution et l’approbation humaine.
+4. `run` : soumettre en série le prochain durable ordinal et finaliser seulement lorsque les dérivés sont prêts.
+5. `verify` : relire indépendamment le périmètre terminal, les lignes sources, les lignes publiques/support, les processus affectés et la fermeture de références owner-draft.
+
+Si une réponse est ambiguë, si le wrapper se termine sans son permit en mémoire, ou si les dérivés deviennent prêts plus tard, continuez seulement avec `freeze-recovery`, `seal-recovery-approval` et `run-recovery` ; ne rejouez pas automatiquement les écritures de processus dans la même invocation.
 
 ## Complétude de pagination et concurrence
 
-`--page-size` est le maximum demandé, de `1-5000` ; PostgREST peut tout de même renvoyer des pages
+`--page-size` est le maximum demandé, de `1` à `5000` ; PostgREST peut tout de même renvoyer des pages
 plus petites à cause d'une limite côté serveur. Le CLI demande `Prefer: count=exact`, valide le total
 exact et la plage retournée depuis chaque `Content-Range`, puis avance l'offset suivant du nombre de
 lignes réellement renvoyées. Un scan accepté doit conserver un ordre strict `id` / `version`, sans
@@ -74,7 +73,7 @@ complète au lieu de faire confiance au seul rapport apply.
 
 `rebuild-derivatives` ne peut cibler qu'un seul processus brouillon de l'utilisateur courant, à une
 version exacte. Le scope doit déclarer `action: "rebuild_derivatives"`, `target_mode: "owner_draft"`,
-le propriétaire courant attendu, le `state_code: 0` attendu, ainsi que l'ensemble complet de
+le propriétaire courant attendu, l’état brouillon attendu, ainsi que l'ensemble complet de
 composants `extracted_md` et `embedding_ft`. L'opération reconstruit uniquement le Markdown et les
 embeddings dérivés ; elle ne modifie pas la charge utile principale du processus, son propriétaire,
 son état ni `modified_at`, et ne peut pas cibler de ligne publique/partagée, de propriétaire tiers,
@@ -91,3 +90,9 @@ gelées des champs primaires correspondent toujours ; traitez `pending` et `fail
 non réussis.
 
 Chaque workflow réussit seulement quand une nouvelle relecture satisfait le plan et l’état final requis. En cas de dérive du périmètre, d’approbation expirée, de réponse ambiguë ou de dérivés en file, conservez les preuves et utilisez la reprise prévue. Ne répétez pas automatiquement les écritures.
+
+## Référence technique
+
+| Identifiant | Signification | Où l’utilisateur peut le rencontrer |
+| --- | --- | --- |
+| `state_code` | Code d’état du cycle de vie d’un jeu de données (`0` pour brouillon, `100` pour public) | Fichiers JSON de périmètre de maintenance et enregistrements de base de données de processus/flux |

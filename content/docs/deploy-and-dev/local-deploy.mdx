@@ -1,5 +1,6 @@
 ---
 title: "私有部署"
+description: "使用 Docker Compose 在本地或私有环境部署 TianGong LCA 应用与完整 Supabase 后端的指南。"
 ---
 
 本文档提供使用 Docker 私有部署 TianGong LCA 应用的说明。该设置包括 TianGong LCA Next 应用以及完整的 Supabase 后端。
@@ -8,13 +9,13 @@ title: "私有部署"
 
 - [Docker](https://docs.docker.com/get-docker/) 和 [Docker Compose](https://docs.docker.com/compose/install/)
 - Git
-- Docker 至少需要 4GB 可用内存
-- 至少 10GB 可用磁盘空间
+- 运行 Docker 的宿主机至少需要 4 GB 可用内存
+- 至少 10 GB 可用磁盘空间
 - 基本终端/命令行操作知识
 
 ## 安装
 
-### 1. 克隆仓库
+### 克隆仓库
 
 ```bash
 # 将下方仓库 URL 替换为你自己的 fork
@@ -22,7 +23,7 @@ git clone https://github.com/tiangong-lca/platform.git tiangong-lca-next
 cd tiangong-lca-next
 ```
 
-### 2. 配置环境变量
+### 配置环境变量
 
 ```bash
 cd docker
@@ -37,10 +38,10 @@ cp .env.example .env
 - `JWT_SECRET`：设置一个安全的 JWT 密钥（至少 32 个字符）
 - `ANON_KEY` 和 `SERVICE_ROLE_KEY`：用于 Supabase 认证的 JWT 令牌
 - `DASHBOARD_USERNAME` 和 `DASHBOARD_PASSWORD`：Supabase 仪表板的登录凭据
-- `SMTP_*`：需要配置邮件设置以启用邮件认证
+- `SMTP_*`：需要配置邮件设置以启用邮件认证（参见 [SMTP 服务说明与推荐](#smtp-服务说明与推荐)）
 - `POOLER_TENANT_ID`：Pooler 服务的租户 ID
 
-### 3. 启动服务
+### 启动所有服务
 
 ```bash
 # 启动所有服务
@@ -53,24 +54,24 @@ docker compose up -d
 - Supabase 服务（包括 PostgreSQL、认证、REST API、实时、存储等）
 - 辅助服务（如 Vector、Imgproxy 等）
 
-### 4. 访问应用
+### 访问应用
 
 在所有服务运行后，你可以访问：
 
 - **TianGong LCA 应用**：[http://localhost:8000](http://localhost:8000)
 
-  - 为登录本地部署的TianGong LCA应用，需在`.env`文件中配置SMTP服务(参考[SMTP 服务说明与推荐](#smtp-服务说明与推荐))，并使用SMTP服务发送邮件进行注册认证。
+  - 为登录本地部署的 TianGong LCA 应用，需先在 `.env` 文件中配置 SMTP 服务（参见 [SMTP 服务说明与推荐](#smtp-服务说明与推荐)）。配置完成后，系统会通过该 SMTP 服务发送注册和认证邮件。
 
 - **Supabase Studio**：[http://localhost:54321](http://localhost:54321)
-  - 使用在 `.env` 文件中配置的 `DASHBOARD_USERNAME` 和 `DASHBOARD_PASSWORD` 作为用户名和密码 登录。
+  - 使用在 `.env` 文件中配置的 `DASHBOARD_USERNAME` 和 `DASHBOARD_PASSWORD` 作为用户名和密码登录。
 
-  ```bash
-  DASHBOARD_USERNAME=supabase
-  DASHBOARD_PASSWORD=this_password_is_insecure_and_should_be_updated
-  ```
+    ```bash
+    DASHBOARD_USERNAME=supabase
+    DASHBOARD_PASSWORD=this_password_is_insecure_and_should_be_updated
+    ```
 
 - **Postgres**：
-  - 用于基于会话的连接（相当于直接连接 Postgres）:
+  - 用于基于会话的连接（相当于直接连接 Postgres）：
 
     ```bash
     psql 'postgres://postgres.your-tenant-id:your-super-secret-and-long-postgres-password@localhost:5432/postgres'
@@ -151,7 +152,7 @@ docker compose up -d --build
 
 #### 第一部分：品牌定制（Light/Dark 主色与 Logo）
 
-##### 1. 配置品牌环境变量
+##### 配置品牌环境变量
 
 使用 `docker/.env.example` 来创建 `docker/.env`，并配置：
 
@@ -162,7 +163,7 @@ APP_LIGHT_LOGO=/logo.svg
 APP_DARK_LOGO=/logo_dark.svg
 ```
 
-##### 2. 替换 Logo 资源（可选）
+##### 替换 Logo 资源（可选）
 
 如果沿用默认路径，直接替换以下文件：
 
@@ -180,7 +181,7 @@ APP_DARK_LOGO=/logo_dark.svg
 
 #### 第二部分：布局与多语言标题定制（Layout / Title / Login Subtitle）
 
-##### 1. 配置环境变量
+##### 配置布局与标题环境变量
 
 在 `docker/.env` 中配置：
 
@@ -192,12 +193,12 @@ APP_LAYOUT=mix
 APP_TITLE_ZH_CN='天工生命周期数据平台'
 APP_TITLE_EN_US='TianGong LCA Data Platform'
 
-# 登录页副标题
-APP_LOGIN_SUBTITLE_ZH_CN='全球最大的开放生命周期数据平台'
-APP_LOGIN_SUBTITLE_EN_US="World's Largest Open LCA Data Platform"
+# 登录页副标题（docker/.env.example 提供默认值，私有部署时请按实际场景自定义）
+APP_LOGIN_SUBTITLE_ZH_CN='开放生命周期数据平台'
+APP_LOGIN_SUBTITLE_EN_US='Open LCA Data Platform'
 ```
 
-##### 2. 默认值与回退规则
+##### 默认值与回退规则
 
 | 配置项 | 作用位置 | 默认/回退 |
 | ---- | ---- | ---- |
@@ -207,7 +208,7 @@ APP_LOGIN_SUBTITLE_EN_US="World's Largest Open LCA Data Platform"
 | `APP_LOGIN_SUBTITLE_ZH_CN` | `zh-CN` 下登录页副标题 | 未配置时回退到 i18n `pages.login.subTitle` |
 | `APP_LOGIN_SUBTITLE_EN_US` | `en-US` 下登录页副标题 | 未配置时回退到 i18n `pages.login.subTitle` |
 
-##### 3. 标题解析顺序
+##### 标题解析顺序
 
 - 平台标题：优先使用当前语言对应的 `APP_TITLE_*`，否则回退 `pages.name`。
 - 登录页副标题：优先使用当前语言对应的 `APP_LOGIN_SUBTITLE_*`，否则回退 `pages.login.subTitle`。
@@ -251,7 +252,7 @@ TianGong LCA 应用依赖 SMTP 服务发送注册和认证邮件。你需要在 
 
 你可以选择以下常见的 SMTP 服务：
 
-- 企业微信邮箱（推荐，支持 SSL/TLS，适合企业用户）[企业微信邮箱SMTP配置](https://open.work.weixin.qq.com/help2/pc/19886)
+- 企业微信邮箱（推荐，支持 SSL/TLS，适合企业用户）[企业微信邮箱 SMTP 配置](https://open.work.weixin.qq.com/help2/pc/19886)
 - QQ 企业邮箱
 - 阿里云邮箱
 - 163 企业邮箱
@@ -270,7 +271,7 @@ SMTP_PASS=your_password_or_auth_code
 SMTP_SENDER_NAME=your_account@yourcompany.com
 ```
 
-> 注意：部分邮箱服务（如 QQ、163）需开启“SMTP服务”并使用授权码而非登录密码。请参考对应邮箱服务的官方文档获取详细配置方法。
+> 注意：部分邮箱服务（如 QQ、163）需开启“SMTP 服务”并使用授权码而非登录密码。请参考对应邮箱服务的官方文档获取详细配置方法。
 
 ## 维护
 
@@ -292,9 +293,9 @@ docker compose up -d
 
 以下示例基于当前 `docker-compose.yml` 的容器名称（数据库容器为 `supabase-db`）。建议在 `docker/` 目录下执行。
 
-最可靠的做法是快照整个 `volumes/` 目录（包含 Postgres 数据、Supabase Storage 文件以及 Redis/其他运行态数据）。需要迁移或回滚时直接替换即可。
+推荐做法是快照整个 `volumes/` 目录（包含 Postgres 数据、Supabase Storage 文件以及 Redis/其他运行态数据）。迁移或回滚时，需先确保目标环境使用相同的代码版本和 `.env` 密钥（如 JWT、Supabase KEY），再用快照替换 `volumes/` 目录。
 
-##### 1. 创建快照
+##### 创建快照
 
 > 先停止所有容器，避免写入造成脏数据。
 
@@ -305,7 +306,7 @@ tar -czf tiangong_volumes_snapshot_$(date +%Y-%m-%d_%H-%M-%S).tar.gz volumes
 docker compose up -d
 ```
 
-##### 2. 恢复快照（本机或新机器）
+##### 恢复快照（本机或新机器）
 
 ```bash
 cd docker
@@ -323,14 +324,14 @@ docker compose up -d
 
 #### 方案 B：PostgreSQL 逻辑备份（pg_dumpall）
 
-##### 1. 创建备份
+##### 创建备份
 
 ```bash
 # 创建 PostgreSQL 数据库备份
 docker exec -t supabase-db pg_dumpall -c -U postgres > backup_$(date +%Y-%m-%d_%H-%M-%S).sql
 ```
 
-##### 2. 恢复备份
+##### 恢复备份
 
 ```bash
 # 停止服务

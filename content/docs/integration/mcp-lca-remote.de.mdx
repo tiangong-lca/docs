@@ -10,16 +10,18 @@ Der Remote-Endpunkt ist [https://lcamcp.tiangong.earth/mcp](https://lcamcp.tiang
 1. Wählen Sie im MCP-Host **Streamable HTTP** und tragen Sie den Remote-Endpunkt ein.
 2. Die erste Verbindung erhält `401` mit `resource_metadata`. Der Host liest automatisch `/.well-known/oauth-protected-resource/mcp` und die Metadaten des Autorisierungsservers.
 3. Der Host öffnet den Browser mit einer vorregistrierten öffentlichen Client-ID und S256-PKCE. Dynamic Client Registration ist in der ersten Produktionsversion deaktiviert; nicht registrierte Clients oder Callbacks können keine Verbindung herstellen.
-4. Der Nutzer meldet sich auf der [TianGong Life Cycle Data Platform](https://lca.tiangong.earth) an, prüft Anwendung, Konto und Zugriff auf der Einwilligungsseite und erlaubt oder verweigert die Anfrage.
-5. Der Browser kehrt zum exakten Callback des Hosts zurück. Der Host tauscht den Code direkt mit Supabase aus und speichert das rotierende Refresh-Token in seinem geschützten lokalen Anmeldedatenspeicher. Der Nutzer kopiert keinen Autorisierungscode und sieht oder fügt kein Token ein.
+4. Melden Sie sich auf der [TianGong Life Cycle Data Platform](https://lca.tiangong.earth) an, prüfen Sie Anwendung, Konto und Zugriff auf der Einwilligungsseite und erlauben oder verweigern Sie die Anfrage.
+5. Der Browser kehrt zum exakten Callback des Hosts zurück. Der Host tauscht den Code direkt mit Supabase aus und speichert das rotierende Refresh-Token in seinem geschützten lokalen Anmeldedatenspeicher. Sie kopieren keinen Autorisierungscode und sehen oder fügen kein Token ein.
 
-Supabase stellt ein standardmäßiges kurzlebiges Supabase access JWT aus. Der MCP Resource Server prüft die ES256-Signatur über Supabase JWKS sowie `iss`, `aud`, `exp`, `iat`, `sub`, `session_id`, `role` und die exakt zugelassene `client_id`. Anschließend leitet er dasselbe JWT an Edge Functions oder PostgREST weiter; Edge führt unabhängig `getClaims()` aus, und die Datenbank-RLS kombiniert `auth.uid()` mit `auth.jwt() ->> 'client_id'`. Der MCP-Dienst speichert weder OAuth-Sitzung noch Refresh-Token und verwendet kein Redis für die Authentifizierung.
+Supabase stellt ein standardmäßiges kurzlebiges Supabase access JWT aus. Der MCP Resource Server prüft die ES256-Signatur über Supabase JWKS sowie `iss`, `aud`, `exp`, `iat`, `sub`, `session_id`, `role` und die exakt zugelassene `client_id`.
 
-Geben Sie KI, Chat, Kommandoargumenten oder manuellen Headern niemals Benutzername, Passwort, Autorisierungscode oder Access-/Refresh-Token. Der Remote-Dienst unterstützt nur Authorization Code + S256-PKCE und Refresh, weder Password- noch Client-Credentials-Grant.
+Anschließend leitet er dasselbe JWT an Edge Functions oder PostgREST weiter: Edge führt unabhängig `getClaims()` aus, und die Datenbank-RLS kombiniert `auth.uid()` mit `auth.jwt() ->> 'client_id'`. Der MCP-Dienst speichert weder OAuth-Sitzung noch Refresh-Token und verwendet kein Redis für die Authentifizierung.
+
+Geben Sie Benutzername, Passwort, Autorisierungscode oder Access-/Refresh-Token niemals an eine KI, in Chat-Nachrichten, in Kommandoargumente oder in manuelle Header weiter. Der Remote-Dienst unterstützt nur Authorization Code + S256-PKCE und Refresh, weder Password- noch Client-Credentials-Grant.
 
 ## Claude Code
 
-Verwenden Sie die vom Betreiber für Claude Code registrierte öffentliche Client-ID mit festem Callback:
+Da Dynamic Client Registration deaktiviert ist, fordern Sie bei der Plattformadministration eine vorregistrierte öffentliche Client-ID und den festen Callback für Claude Code an und führen Sie anschließend aus:
 
 ```bash
 claude mcp add --transport http --scope user \
@@ -32,7 +34,7 @@ claude mcp add --transport http --scope user \
 
 ## Codex
 
-Tragen Sie vor der Anmeldung die öffentliche Client-ID, die globale Loopback-Callback-Basis und den festen Listener-Port in `~/.codex/config.toml` ein:
+Tragen Sie vor der Anmeldung die von der Plattformadministration registrierte öffentliche Client-ID, die globale Loopback-Callback-Basis und den festen Listener-Port in `~/.codex/config.toml` ein:
 
 ```toml
 mcp_oauth_callback_url = "http://127.0.0.1:49193/callback"
@@ -50,7 +52,7 @@ client_id = "<registered-codex-client-id>"
 codex mcp login tiangong_lca --scopes openid,email,profile
 ```
 
-Codex kombiniert diese Basis mit der stabilen Callback-ID der MCP-URL und erzeugt `http://127.0.0.1:49193/callback/sB-dwg9ebTQE`, die in Supabase bytegenau registrierte endgültige Redirect-URI. Ein expliziter URL-Port konfiguriert den Listener nicht; deshalb muss auch `mcp_oauth_callback_port` auf `49193` bleiben. Codex öffnet den Browser und speichert das rotierende Refresh-Token lokal. Aktivieren Sie nicht DCR, fügen Sie kein Client Secret und kein Bearer-Token ein.
+Codex kombiniert diese Basis mit der stabilen Callback-ID der MCP-URL und erzeugt `http://127.0.0.1:49193/callback/sB-dwg9ebTQE`; diese URI muss mit der in Supabase bytegenau registrierten Redirect-URI übereinstimmen. Ein expliziter URL-Port konfiguriert den Listener nicht; deshalb muss auch `mcp_oauth_callback_port` auf `49193` bleiben. Codex öffnet den Browser und speichert das rotierende Refresh-Token lokal. Aktivieren Sie nicht DCR, fügen Sie kein Client Secret und kein Bearer-Token ein.
 
 ## MCP Inspector
 
@@ -60,9 +62,9 @@ npx @modelcontextprotocol/inspector
 
 1. Wählen Sie **Streamable HTTP**.
 2. Tragen Sie `https://lcamcp.tiangong.earth/mcp` als URL ein.
-3. Verwenden Sie die vom Betreiber bereitgestellte vorregistrierte Client-ID. Erzeugen Sie keinen Client und fügen Sie kein Bearer-Token ein.
+3. Verwenden Sie die von der Plattformadministration bereitgestellte vorregistrierte Client-ID. Erzeugen Sie keinen Client und fügen Sie kein Bearer-Token ein.
 4. Stellen Sie die Verbindung her und schließen Sie die Browserautorisierung ab.
-5. Öffnen Sie **Tools** → **List Tools** und führen Sie eine Suche oder ein anderes Werkzeug aus.
+5. Öffnen Sie **Tools** → **List Tools** und wählen Sie ein Suchwerkzeug oder ein anderes Werkzeug zum Ausführen.
 
 Das anfängliche Fixed-Client-Rollout unterstützt nur registrierte Hosts. Wenn Cherry Studio, Dify oder ein anderer Host nur manuelle Authorization-Header unterstützt oder Dynamic Client Registration erzwingt, ist dies noch kein unterstützter Pfad; umgehen Sie dies nicht durch Kopieren von Tokens.
 
@@ -70,7 +72,7 @@ Das anfängliche Fixed-Client-Rollout unterstützt nur registrierte Hosts. Wenn 
 
 - Access-Tokens sind kurzlebig; der Host erneuert sie mit einem rotierenden Refresh-Token.
 - Lokales Trennen oder Abmelden soll die lokalen OAuth-Anmeldedaten des Clients löschen, ersetzt aber nicht den kontoseitigen Widerruf.
-- Der Widerruf des entsprechenden Claude-Code-, Codex- oder Inspector-Clients unter **Verbundene Anwendungen** invalidiert sofort dessen Supabase-Sitzungen und Refresh-Tokens. Bei rein lokaler JWKS-Prüfung kann ein bereits ausgestelltes kurzlebiges Access JWT kryptografisch bis zum Ablauf gültig bleiben; sensible Vorgänge folgen ihrem eigenen Online-Validierungsvertrag.
+- Der Widerruf des entsprechenden Claude-Code-, Codex- oder Inspector-Clients unter **Kontoprofil**{/*ui:menu.account.profile*/} → **Verbundene Apps**{/*ui:pages.account.oauth.tab*/} (**Verbundene Anwendungen**{/*ui:pages.account.oauth.connected.title*/}) invalidiert sofort dessen Supabase-Sitzungen und Refresh-Tokens. Bei rein lokaler JWKS-Prüfung kann ein bereits ausgestelltes kurzlebiges Access JWT kryptografisch bis zum Ablauf gültig bleiben; sensible Vorgänge folgen ihrem eigenen Online-Validierungsvertrag.
 - Nach Widerruf, Refresh-Replay, Client-/Callback-Fehler oder ungültigem Grant erneut verbinden und im Browser autorisieren.
 
 ## Headless- und Dienstidentitäten

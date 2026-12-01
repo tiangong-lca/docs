@@ -23,8 +23,6 @@ Enregistrez le JSON complet ci-dessous dans `flow-search.request.json` avec un �
 
 Effectuez d’abord une simulation (dry run) pour inspecter la destination et la requête, puis lancez la recherche réelle :
 
-Exécutez les commandes une à une. Immédiatement après, `echo $?` sur macOS/Linux ou `$LASTEXITCODE` dans PowerShell 7 donne le code de sortie ; une commande suivante peut le remplacer. Sauf démonstration explicite de connexion manquante ou d’erreur, arrêtez-vous sur un code non nul et corrigez avant de continuer.
-
 ```bash
 pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca search flow --input ./flow-search.request.json --dry-run --json
 ```
@@ -33,13 +31,15 @@ pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca search flow --input ./fl
 pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca search flow --input ./flow-search.request.json --json > flow-results.json
 ```
 
+Exécutez les commandes une à une. Immédiatement après, `echo $?` sur macOS/Linux ou `$LASTEXITCODE` dans PowerShell 7 donne le code de sortie ; une commande suivante peut le remplacer. Sauf démonstration explicite de connexion manquante ou d’erreur, arrêtez-vous sur un code non nul et corrigez avant de continuer.
+
 `--dry-run` renvoie `dryRun: true` et une `request` masquée. Il n’effectue pas de requête métier et ne prouve ni la connexion ni les droits. Seule la seconde commande contacte la plateforme ; une recherche peut prendre plus de temps qu’une simple liste.
 
 ## Distinguer absence de résultat et échec
 
 Chaque résultat est identifié par `id` et `version` ; le flux complet se trouve dans `json.flowDataSet`. Son nom se lit dans `flowInformation.dataSetInformation.name.baseName` ; les textes multilingues utilisent `@xml:lang` et `#text`. N’utilisez que les champs réellement renvoyés.
 
-Une réponse réussie non vide a la forme `{ "data": [...] }`. Sans résultat, la réponse peut être `[]` ou `{ "data": [] }`. Un tableau vide seul n’est pas un échec, et l’ordre des résultats ne prouve pas leur pertinence pour votre modèle et votre calcul.
+Une réponse réussie non vide a la forme `{ "data": [...] }`. Sans résultat, une recherche non versionnée renvoie `[]`, tandis qu’une recherche versionnée renvoie `{ "data": [], "versionScope": "matched" }`. Un tableau vide seul n’est pas un échec, et l’ordre des résultats ne prouve pas leur pertinence pour votre modèle et votre calcul.
 
 Vérifiez le code de sortie avant le JSON. Sans correspondance, conservez la requête originale puis essayez un nom ou identifiant chimique plus précis, ou assouplissez `filter` progressivement. Pour `400`, vérifiez `query` et la syntaxe JSON ; pour `401`/`403`, l’identité et les droits. `500` indique un échec serveur, pas l’absence de données dans la base.
 
@@ -62,7 +62,7 @@ pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca process get --id PROCESS
 | Objectif | Commande |
 | --- | --- |
 | Lister selon l’état, l’ID ou le propriétaire | `process list` avec tri et limite explicites |
-| Trouver un contenu similaire en langage naturel | `search flow`, `search process`, `search lifecyclemodel` |
+| Rechercher un contenu similaire par mots-clés descriptifs | `search flow`, `search process`, `search lifecyclemodel` |
 | Lire entièrement un procédé connu | `process get --id … --version …` |
 | Lire un lot contrôlé | Consulter `process list --help` avant `--offset`, `--page-size` ou `--all` |
 
