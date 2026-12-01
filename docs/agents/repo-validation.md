@@ -31,9 +31,9 @@ checkPaths:
   - context7.json
   - .github/workflows/**
   - .githooks/**
-lastReviewedAt: 2026-11-30
-lastReviewedCommit: f71d3c06d59482a83b162d5ec8ec9603b7d2372d
-lastReviewedNote: "Docs #240: reviewed Next 16.4.6 framework/env/SWC patch qualification with the existing Fumadocs, React, TypeScript 7, Node 24 and pnpm contracts. Full static export, 86 consumer/contract tests, 26 output checks and 16832 local links passed. Public locale, route, publication and ownership contracts retain their existing requirements."
+lastReviewedAt: 2026-12-01
+lastReviewedCommit: 8d49a072d0944ca8f81f1ecee14fcaaae16c4d57
+lastReviewedNote: "Docs #265: added fumadocs-localized-v1 screenshot validator support alongside retained fumadocs-shared-v1 in scripts/check-screenshots.{mjs,test.mjs} (19/19 pass), added manifests/screenshots/classification.json classifying all 86 public PNGs (74 ui-localized, 12 neutral), and registered manifests/screenshots/** in .docpact/config.yaml. Existing locale, routing, build, and publication contracts remain unchanged."
 related:
   - AGENTS.md
   - .docpact/config.yaml
