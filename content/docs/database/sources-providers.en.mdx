@@ -1,0 +1,86 @@
+---
+title: "Data sources and providers"
+description: "Explains the five dataset source categories in TianGong LCA, provenance requirements across four ingestion paths, strict boundaries between Open Data and commercial providers, a three-layer provenance audit checklist, and how traceability differs from certification."
+---
+
+Deciding whether an LCA dataset is suitable for academic publication, corporate carbon accounting, or supply-chain disclosure depends as much on its provenance, ingestion path, authoring organization, review independence, and redistribution rights as on its numbers. This page explains TianGong LCA's data source ecosystem, ingestion provenance rules, provider boundaries, and how to audit a dataset's traceability chain.
+
+## Five dataset source categories in the database
+
+Rather than a closed static database compiled by one commercial vendor, TianGong LCA is an open platform built on the TIDAS specification that integrates multiple governed sources:
+
+| Source category | Typical creation path | Workspace and visibility | Verification and usage notes |
+| --- | --- | --- | --- |
+| **Institutional and academic open contributions** | Universities, research institutes, and industry groups compiling literature, primary measurements, or public statistics via **My Data**{/*ui:menu.mydata*/}, CLI, or TIDAS ZIP and passing platform review | **Open Data**{/*ui:menu.tgdata*/} and public Portal | Each record links specific source references and contacts; cite both the exact dataset version and the primary literature |
+| **Governed AI-assisted data production (Data Foundry)** | Literature extraction, unit-process authoring, validation repair, and release preparation guided by PCRs and methodology rules under human review and evidence constraints | Enters **Open Data**{/*ui:menu.tgdata*/} only after human review | Inspect linked source citations, review logs, and data quality ratings; automated drafting never substitutes for scientific review |
+| **Standard foundational reference dictionaries** | International and EU reference packages (EF 3.1 / ILCD classifications and elementary flows, UNSD CPC 3.0, ISIC Rev. 5, ILCD location codes, 25 static LCIA methods) | Platform built-in catalogs and **Open Data**{/*ui:menu.tgdata*/} | Shared across all processes and flows, maintained by system administrators and release control plane; ordinary users reuse rather than recreate them |
+| **Commercial database metadata providers** | Public catalog summaries and licensing contact paths supplied by third-party commercial LCA providers (such as HiQLCD) | **Commercial Data**{/*ui:menu.codata*/} | The platform displays metadata and provider contacts only and does not host complete commercial inventories; obtain full data and licenses directly from providers |
+| **User and team private foreground data** | Site-specific measurements and internal company records maintained by enterprises, consultancies, or research groups | **My Data**{/*ui:menu.mydata*/} and **Team Data**{/*ui:menu.tedata*/} | Visible only to the owner or team members; never enters the public catalog or other users' solves unless formally submitted and approved |
+
+## Four ingestion paths and provenance constraints
+
+Whether authored by hand, bulk-imported, or drafted with AI assistance, every dataset targeting Open Data faces identical structural checks and multi-role review gates—no ingestion path bypasses provenance requirements:
+
+| Ingestion path | Typical use case | Metadata and provenance obligations | Review and publication flow |
+| --- | --- | --- | --- |
+| **Web UI authoring** (**My Data**{/*ui:menu.mydata*/}) | Primary facility processes, teaching examples, single-record revisions | Select flows, unit groups, **Sources**{/*ui:menu.tgdata.sources*/}, and **Contacts**{/*ui:menu.tgdata.contacts*/} directly from platform dictionaries; declare representativeness and license terms | Run **Data Check**{/*ui:pages.button.check*/}, save as draft, share to team, or submit to **Review Management**{/*ui:menu.review*/} |
+| **TIDAS ZIP / eILCD bulk import** (Web UI or OpenAPI) | Migrating complete dataset packages from openLCA, partner teams, or ILCD archives | Packages must carry referenced flow, source, and contact dependencies; preserve original permanent URIs, versions, and compliance declarations | Lands in the uploader's private workspace; verify flow mapping and allocation before submitting for review |
+| **CLI batch operations** | Automated retrieval, bulk updates, and scripted data governance by engineering teams | Authenticated sessions read and write by exact UUID and version, preserving structured references and version lineage | Enforces the same server-side permissions and review state machine as the web UI |
+| **AI-assisted data production (Data Foundry)** | Large-scale compilation of sector unit processes from PCRs and published literature | Every quantitative entry must retain source page/table provenance, unit-conversion notes, and open-gap logs verified by human authors | Outputs land in private or team workspaces and still require independent human review before entering **Open Data**{/*ui:menu.tgdata*/} |
+
+## Responsibilities across platform, providers, and distribution channels
+
+When inspecting or downloading a public dataset, keep four distinct roles separate:
+
+1. **Primary literature or measurement authors**: Researchers, plants, or statistical agencies that produced the underlying process measurements and statistics, recorded in linked **Sources**{/*ui:menu.tgdata.sources*/}.
+2. **Dataset generators and maintainers**: Individuals or teams who compiled the primary materials into a TIDAS/ILCD process or model, recorded in **Administrative information**{/*ui:pages.process.view.administrativeInformation*/} and linked **Contacts**{/*ui:menu.tgdata.contacts*/}.
+3. **Copyright and license holders**: Rightsholders deciding which license and access restrictions govern reuse. Hosting on TianGong does not transfer a contributor's copyright; binding license terms travel in each dataset's own metadata (see [Licensing and citation](/en/docs/database/licensing-citation/)).
+4. **Hosting and distribution nodes**:
+   - **TianGong LCA Platform** handles online modelling, review, calculation, and package exchange;
+   - **[TianGong Public Portal](https://www.tiangong.earth/en/lca-database)** provides anonymous catalog search, visibility badges, and summary guidance;
+   - **[TianGong LCDN Node](https://lcdn.tiangong.earth/)** distributes public data over the ILCD network protocol for external tools.
+
+## Strict boundaries for commercial provider datasets
+
+To prevent the misconception that searching a commercial record makes it computable inside TianGong, the platform enforces clear architectural isolation:
+
+- **Directory-level metadata only**: **Commercial Data**{/*ui:menu.codata*/} exposes third-party database scope descriptions, record metadata, and provider contact details without hosting complete matrix-solvable exchange inventories.
+- **Excluded from automatic background linking**: Public solve snapshots read Open Data only; they never query commercial metadata rows and never fall back silently to commercial stubs when an Open Data supplier is missing.
+- **Licensing and delivery remain provider-owned**: Full commercial inventories, technical support, and enterprise redistribution rights must be arranged directly with each provider via the published contact details (see [Commercial Database Access](/en/docs/faq/commercial-database/)).
+- **Separate release gate for private third-party reference dictionaries**: If a team maintains private flow properties or unit groups derived from an external library (such as Swiss BAFU) inside private workspaces, those dictionaries remain isolated from public catalogs. Any later public release requires an explicit publication review documenting exact IDs, versions, method manifest hash, conversion decisions, and impact-method coverage effects—having a characterization factor alone never qualifies a private dictionary for public release.
+
+## Three-layer provenance audit checklist for a single dataset
+
+Before using an Open Data process as background inventory, verify its traceability across three detail tabs (see [How to read a dataset](/en/docs/database/reading-a-dataset/) for a full field walkthrough):
+
+1. **Layer 1 — Primary literature and source references**: Under **Modelling and validation**{/*ui:pages.process.view.modellingAndValidation*/} → **Data sources, treatment, and representativeness**{/*ui:pages.process.view.modellingAndValidation.dataSourcesTreatmentAndRepresentativeness*/}, confirm linked **Sources**{/*ui:menu.tgdata.sources*/} records provide title, publication year, DOI/URL, or attachments, and verify that sampling and data-treatment notes are explicit. Treat unreferenced records with caution in formal studies.
+2. **Layer 2 — Review authority and quality declarations**: Under **Validation**{/*ui:pages.process.validation*/}, check review type (independent external review, internal review, or review panel), reviewer **Contacts**{/*ui:menu.tgdata.contacts*/}, review method, and the seven data quality indicators; check **Compliance declarations**{/*ui:pages.process.complianceDeclarations*/} to verify which methodological system is declared and whether inventory values—not just schema syntax—were reviewed.
+3. **Layer 3 — Generation ownership and publication metadata**: Under **Administrative information**{/*ui:pages.process.view.administrativeInformation*/}, inspect dataset generator, **Data entry by**{/*ui:pages.process.view.administrativeInformation.dataEntryBy*/}, **Publication and ownership**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/}, **License type**{/*ui:pages.process.view.administrativeInformation.licenseType*/}, **Access and use restrictions**{/*ui:pages.process.view.administrativeInformation.accessRestrictions*/}, and **Permanent data set URI**{/*ui:pages.process.view.administrativeInformation.permanentDataSetURI*/} to confirm public release status and predecessor links.
+
+### Key verification fields on linked Source and Contact records
+
+When opening a linked **Sources**{/*ui:menu.tgdata.sources*/} or **Contacts**{/*ui:menu.tgdata.contacts*/} record, these fields determine whether the provenance trail is truly auditable:
+
+| Linked entity | Core verification fields | Verification focus and common gaps |
+| --- | --- | --- |
+| **Source** | **Short name of source**{/*ui:pages.source.view.sourceInformation.shortName*/}, **Publication type**{/*ui:pages.source.view.sourceInformation.publicationType*/}, **Source citation**{/*ui:pages.source.view.sourceInformation.sourceCitation*/}, **Link to digital file**{/*ui:pages.source.view.sourceInformation.referenceToDigitalFile*/} | Supports nine controlled publication types (article in periodical, chapter in anthology, monograph, direct measurement, oral communication, personal written communication, questionnaire, software or database, other unpublished and grey literature); a short name without full citation, year, or accessible file weakens audit reproducibility |
+| **Contact** | **Name of contact**{/*ui:pages.contact.name*/}, **E-mail**{/*ui:pages.contact.email*/}, **Classification**{/*ui:pages.contact.classification*/}, **Contact address**{/*ui:pages.contact.contactAddress*/}, **WWW-Address**{/*ui:pages.contact.WWWAddress*/} | Generators, reviewers, and dataset owners are bound by exact Contact versions; reviewers must publish a valid reviewer profile Contact record before the platform allows them to process review assignments |
+
+## Provenance transparency vs. scientific endorsement
+
+Under TianGong's governance model, **source traceability**, **schema validation**, **platform review admission**, and **third-party ISO/EPD certification** are four independent facts:
+
+- Passing TIDAS JSON Schema checks confirms structural validity, not authoritative literature sourcing;
+- Complete source and contact records establish an auditable trail, not freedom from primary sampling bias;
+- Admission into **Open Data**{/*ui:menu.tgdata*/} confirms multi-role platform review and baseline traceability checks, but users must still evaluate fitness for their study's goal, geography, year, and technology;
+- Public comparative assertions and Product Environmental Footprint compliance reports still require independent third-party critical review under ISO 14040/14044 or the governing PCR.
+
+## Technical reference
+
+| Identifier | Plain meaning | Where a user can encounter it |
+| --- | --- | --- |
+| `state_code` | Runtime partition code (`100` Open Data, `200` commercial metadata, `0` personal draft) | CLI output and backend API contracts |
+| `common:permanentDataSetURI` | LCDN-style permanent dataset URI generated by entity type | Exported TIDAS/ILCD JSON and XML files |
+| `referenceToDataSource` | Structured UUID + version link from a process or flow to a standalone Source record | TIDAS JSON source and validation reports |
+| `referenceToOwnershipOfDataSet` | Administrative metadata link identifying the dataset's copyright/ownership contact | TIDAS JSON source and Portal metadata API |
+| `referenceToPersonOrEntityGeneratingTheDataSet` | Structured contact link identifying the person or organization that compiled the dataset | Exported TIDAS/ILCD JSON source |

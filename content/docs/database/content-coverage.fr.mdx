@@ -1,0 +1,113 @@
+---
+title: "Contenu et couverture"
+description: "Explique les dimensions de couverture sectorielle, géographique, temporelle, par entité et par forme de processus de TianGong LCA, les raisons pour lesquelles la documentation statique ne fige pas les totaux en direct, les règles de déduplication par UUID, les quatre types de référence quantitative et la vérification de la couverture cible."
+---
+
+Avant d'adopter une base de données d'ACV d'arrière-plan, vous devez répondre à une question concrète : quels secteurs, quelles régions et quelles années sont couverts, et existe-t-il déjà des jeux de données exploitables et calculables pour vos filières technologiques cibles ? Cette page présente les cinq dimensions de couverture de TianGong LCA, les formes de processus et niveaux de calculabilité, les règles de comptage du catalogue et les étapes pratiques de vérification, tout en séparant clairement cette orientation qualitative actuelle des futurs instantanés de couverture par publication.
+
+## Pourquoi cette documentation ne fige pas les totaux en direct des jeux de données
+
+`docs.tiangong.earth` est un site documentaire compilé statiquement et publié depuis Git, sans identifiants de base de données de production ni requêtes en direct. Figer le nombre total de processus ou de flux dans des pages statiques les rendrait immédiatement obsolètes à mesure que de nouveaux jeux de données revus rejoignent les Données ouvertes et créerait une contradiction avec les chiffres en direct du catalogue public.
+
+TianGong répartit donc la communication sur la couverture en deux couches :
+
+1. **La couverture en direct du catalogue réside sur le portail public** : le [Catalogue public de données TianGong LCA](https://www.tiangong.earth/fr/lca-database) affiche les totaux publics en direct des processus et des flux (dédupliqués par UUID de jeu de données afin d'éviter le double comptage des révisions historiques d'un même enregistrement) et permet la recherche anonyme par mot-clé, région et fournisseur sans connexion.
+2. **Les instantanés statistiques statiques par publication attendent la sortie officielle de la base** : à l'image du Database Overview annuel d'ecoinvent, TianGong prévoit de publier un instantané de couverture statique et immuable pour chaque publication officielle de la base de données (ventilé par classification, géographie, année de référence et notes de qualité) et de le référencer ici dès le lancement de la publication officielle. D'ici là, cette page fournit un cadre qualitatif structuré de couverture et de vérification.
+
+## Cinq dimensions pour évaluer la couverture
+
+Plutôt que de vous fier aux seuls totaux globaux d'enregistrements, évaluez la couverture de TianGong pour une étude selon cinq dimensions orthogonales :
+
+| Dimension d'évaluation | Représentation dans la base de données | Repères de vérification et pièges courants |
+| --- | --- | --- |
+| **Dimension des entités de données** | Huit types TIDAS standards (processus, flux, modèle de cycle de vie, propriété de flux, groupe d'unités, source, contact, méthode ÉICV) | L'existence d'une fiche de flux n'implique pas celle d'un processus fournisseur amont ; la résolution d'arrière-plan exige un processus éligible dont la référence quantitative correspond à cette version exacte du flux |
+| **Dimension de forme de processus** | Processus élémentaires (opération unique), systèmes partiellement terminés et processus de résultat agrégés (ICV/ÉICV) | Un même produit peut disposer à la fois de processus élémentaires et de processus de résultat générés par un modèle ; le catalogue public affiche des indicateurs de visibilité distincts pour l'inventaire et pour les résultats ÉICV |
+| **Dimension de classification sectorielle et produit** | Référentiels intégrés UNSD CPC 3.0 (4 586 nœuds), ISIC Rev. 5 (830 nœuds), classification ILCD (243 nœuds) et catégorisation des flux élémentaires ILCD (56 nœuds) | Les contributeurs peuvent associer différents systèmes de classification ; combinez mots-clés produit en anglais et en chinois avec les codes de classification lors de vos recherches (voir [Nommage, classification et géographie](/fr/docs/database/naming-classification/)) |
+| **Dimension géographique** | 647 codes de localisation compatibles ILCD couvrant les régions infranationales (provinces ou réseaux électriques régionaux), les pays, les régions multinationales (comme `RER`/`RAS`), le niveau mondial (`GLO`) et le reste du monde (`RoW`) | Un jeu `GLO` ne garantit pas une couverture nationale ou provinciale ; la liaison automatique d'approvisionnement gravit l'échelle géographique à cinq niveaux dès que les processus locaux font défaut (voir [Liaison d'approvisionnement et mécanisme de marché](/fr/docs/database/supply-markets/)) |
+| **Représentativité temporelle et technologique** | Champs de processus **Année de référence**{/*ui:pages.process.view.processInformation.referenceYear*/}, **Jeu de données valide jusqu’au :**{/*ui:pages.process.view.processInformation.dataSetValidUntil*/}, description de filière et **Fonction technique du produit ou du procédé**{/*ui:pages.process.view.processInformation.technologicalApplicability*/} | L'admission dans les Données ouvertes ne garantit ni l'année la plus récente ni la technologie exacte d'une usine ; vérifiez toujours l'année de référence et le périmètre technologique avant adoption |
+
+## Formes de processus, types de référence quantitative et niveaux de calculabilité
+
+Deux enregistrements tous deux visibles dans le catalogue public peuvent jouer des rôles très différents dans les calculs matriciels. Vérifiez toujours à la fois la **forme du processus** et le **type de référence quantitative** :
+
+### Formes de processus et différences de frontière
+
+| Forme de processus | Contenu de l'inventaire | Éligible à la liaison automatique d'approvisionnement | Usage typique |
+| --- | --- | --- | --- |
+| **Processus élémentaire (opération unique)** | Uniquement les échanges directs de matières, d'énergie, de déchets et d'émissions d'une seule opération | Oui (s'il figure dans les Données ouvertes avec un échange de référence quantitative valide) | Construire des modèles de premier plan ou des chaînes d'approvisionnement personnalisées transparents et traçables |
+| **Système partiellement terminé** | Résultat enregistré d'un modèle où les arêtes internes sont compensées tandis que des échanges externes de produits ou de déchets restent ouverts à la frontière | Oui (les solveurs aval résolvent ses échanges ouverts restants selon la politique de frontière active) | Réutiliser une sous-chaîne encapsulée (par exemple des intermédiaires chimiques) tout en gardant ouverts les ports externes d'électricité ou de matières premières |
+| **Résultat ICV complet / résultat ICV + ÉICV** | Tous les échanges de la technosphère sont fermés, ne conservant que la référence quantitative et les flux élémentaires agrégés (plus les scores ÉICV facultatifs sur 25 méthodes) | Éligible s'il figure dans les Données ouvertes ; exclu de la liaison automatique d'approvisionnement une fois archivé dans la partition de publication isolée | Citation directe, inspection ou comparaison d'audit de résultats de bout en bout |
+| **Enregistrement de coefficients sans type de jeu de données** | Le schéma TIDAS autorise l'omission de l'énumération de type de jeu de données afin de ne pas contraindre les fiches purement composées de coefficients à revendiquer le statut de processus élémentaire | Doit tout de même être vérifié pour la présence d'un échange de référence quantitative valide à valeur finie non nulle | Coefficients statistiques spécialisés ou enregistrements de référence ne représentant pas des processus élémentaires complets |
+
+### Limites normatives des quatre types de référence quantitative
+
+Selon la spécification de processus TIDAS, chaque **Référence quantitative**{/*ui:pages.process.exchange.quantitativeReference*/} de processus doit déclarer un type discriminant, assorti de champs obligatoires et d'une éligibilité au solveur distincts :
+
+| Type de référence quantitative | Champ obligatoire | Directement utilisable dans la résolution matricielle | Signification typique |
+| --- | --- | --- | --- |
+| **Flux de référence** | Doit référencer l'identifiant interne d'un échange précis (texte facultatif d'unité fonctionnelle autorisé) | **Oui** (le solveur exige une référence unique vers un échange fini et non nul) | Fabrication standard de produit (par exemple sortie de `100 kg` de méthanol raffiné) ou traitement de déchet (entrée de `1 kg` de déchet dangereux) |
+| **Unité fonctionnelle** | Doit fournir un texte multilingue d'unité fonctionnelle (référence d'échange facultative) | Ne peut pas servir de port d'approvisionnement automatique sans être associé à un échange de référence valide | Spécification orientée service (par exemple « protéger 1 m² de surface murale pendant 10 ans ») |
+| **Autre paramètre** | Doit fournir un texte multilingue de dénominateur (référence d'échange facultative) | Ne peut pas servir de port d'approvisionnement automatique sans être associé à un échange de référence valide | Enregistrements à dénominateur non standard (tel l'exemple de la spécification « 1 t de charbon brut non lavé ») |
+| **Période de production** | Doit fournir un texte multilingue de période de production (référence d'échange facultative) | Ne peut pas servir de port d'approvisionnement automatique sans être associé à un échange de référence valide | Totaux au niveau d'un site agrégés sur une période de production annuelle ou saisonnière |
+
+Cette distinction explique pourquoi un jeu de données peut réussir la validation de schéma et apparaître dans la recherche sans jamais être sélectionné automatiquement comme fournisseur d'arrière-plan : la liaison automatique d'approvisionnement n'accepte que les processus des Données ouvertes porteurs d'un unique échange de référence quantitative valide.
+
+## Limites de couverture entre les quatre espaces de travail
+
+Les jeux de données visibles et les viviers d'arrière-plan calculables diffèrent selon l'espace de travail de la plateforme :
+
+- **Données ouvertes**{/*ui:menu.tgdata*/} : visibles publiquement par tous les utilisateurs après une revue multi-rôles, et unique vivier public d'arrière-plan pour la résolution publique ordinaire et la liaison automatique d'approvisionnement.
+- **Données commerciales**{/*ui:menu.codata*/} : expose uniquement des métadonnées de répertoire (titres, descriptions de périmètre et contacts fournisseurs) pour des bases commerciales tierces ; n'héberge aucun inventaire complet et n'ajoute aucun enregistrement à la matrice d'arrière-plan calculable.
+- **Mes données**{/*ui:menu.mydata*/} et **Données de l’équipe**{/*ui:menu.tedata*/} : conservent les inventaires de premier plan et les compléments d'arrière-plan privés rédigés par les utilisateurs ou les équipes. Les propriétaires authentifiés peuvent combiner leurs propres brouillons avec les Données ouvertes dans le périmètre d'analyse des brouillons du propriétaire, sans exposer les brouillons privés aux autres utilisateurs ni modifier les comptages du catalogue public.
+- **Jeux de données d'exemple sélectionnés** : échantillons pédagogiques en lecture seule exclus des statistiques de couverture du catalogue public et de la résolution d'arrière-plan ordinaire.
+
+## Conventions de comptage du catalogue et instantanés statiques prévus par publication
+
+Gardez trois règles de comptage à l'esprit lorsque vous lisez les totaux du portail ou préparez une évaluation de couverture :
+
+1. **Totaux dédupliqués par UUID** : les comptages publics de processus et de flux sur le portail sont dédupliqués par UUID unique de jeu de données. La publication des versions `01.00.000` et `01.01.000` d'un même processus électrique incrémente le compteur global de `1`, tandis que les deux versions exactes restent consultables et citables indépendamment.
+2. **Visibilité de l'inventaire et visibilité ÉICV distinctes** : les fiches du catalogue du portail indiquent séparément si une version expose son inventaire d'intrants et d'extrants et si des résultats ÉICV précalculés sont disponibles. L'absence de fiche ÉICV précalculée n'empêche pas le calcul après connexion à partir des 25 méthodes statiques intégrées.
+3. **Périmètre des futurs instantanés de publication officielle** : dès qu'une version officielle de la base sera publiée, chaque instantané de publication fixe rapportera des comptages immuables par secteur UNSD ISIC Rev. 5 / CPC 3.0, par niveau géographique (infranational, national, régional, mondial), par distribution d'années de référence, par forme de processus et par couverture des méthodes ÉICV. D'ici là, considérez la recherche en direct sur le portail comme référence faisant autorité pour les comptages actuels.
+
+## Compatibilité structurelle ILCD et couverture des champs répétables
+
+Pour évaluer si des paquets externes ILCD/eILCD s'intègrent fidèlement dans TianGong, reportez-vous à la **comparaison bornée des chemins d'occurrence** de la spécification TIDAS portant sur 1 512 chemins d'éléments nommés et d'attributs accessibles à travers les huit racines de jeux de données (cet inventaire rend compte des chemins mappés et de la prise en charge des valeurs répétées sans revendiquer une équivalence sémantique complète ; les charges génériques, contraintes d'identité, textes à contenu simple et obligations conditionnelles requièrent des preuves de conformité distinctes) :
+
+| Entité de jeu de données | Structures répétées et multivaluées prises en charge | Limites de validation et conseils d'importation |
+| --- | --- | --- |
+| **Processus** | Flux de référence multiples, paramètres variables nommés, sous-localisations, approches multiples de méthode ICV, enregistrements d'exhaustivité des flux élémentaires, résultats ÉICV multiples | Les tableaux nommés de classification multi-systèmes et les singletons historiques sont tous deux acceptés ; les objets incomplets dépourvus de nom d'unité, de nom de paramètre ou de valeur échouent explicitement plutôt que de fabriquer des valeurs par défaut |
+| **Flux** | Catégorisations multiples de flux élémentaires et localisations d'approvisionnement | Doit conserver des liens valides vers la propriété de flux de référence et le groupe d'unités pour permettre la normalisation des échanges |
+| **Méthode ÉICV** | Méthodologies multiples, catégories d'impact, domaines de protection, principes de méthode, enregistrements de revue et sous-localisations d'intervention | Les schémas hors ligne acceptent des clés d'alias historiques déclarées par compatibilité, mais fournir simultanément la clé canonique et la clé historique au même emplacement est rejeté |
+| **Modèle de cycle de vie** | Conteneurs multiples de déclarations de conformité (en plus de déclarations multiples dans un même conteneur) et conteneurs de connexion facultatifs | Lorsqu'un conteneur de connexion est présent, il doit être renseigné ; les règles d'obligation conditionnelle restent appliquées |
+| **Contact, Propriété de flux, Source, Groupe d'unités** | Tableaux nommés de classification multi-systèmes alignés sur Processus et Flux | Les URI des systèmes de classification servent uniquement d'identifiants ; les validateurs de schéma hors ligne ne récupèrent jamais d'URI distante |
+
+Gardez à l'esprit que la couverture structurelle au niveau du schéma démontre la représentabilité et la vérification de conformité — elle n'exécute pas de migration XML automatisée ni ne déclenche de publication. La conversion effective et l'échange de paquets sont pris en charge par [Outils tidas locaux](/fr/docs/integration/tidas/) et les workflows web de paquets.
+
+## Démarche en quatre étapes pour vérifier la couverture cible
+
+Exécutez ce contrôle en quatre étapes avant d'engager une modélisation complète afin de déceler tôt les processus d'arrière-plan manquants ou les périmètres discordants :
+
+1. **Effectuer un premier repérage rapide sur le portail public** : ouvrez le [Catalogue public de données TianGong LCA](https://www.tiangong.earth/fr/lca-database), consultez les totaux dédupliqués en direct, recherchez vos produits ou matières premières cibles en anglais et en chinois, et vérifiez les badges de visibilité d'inventaire et de résultats ÉICV.
+2. **Vérifier le flux de référence, la géographie, l'année et la frontière** : ouvrez les détails de la version candidate pour confirmer le flux de référence quantitative, l'unité de mesure, le code de localisation, l'année de référence, la date de fin de validité et la frontière (du berceau à la porte ou de porte à porte). Lorsque plusieurs révisions existent, comparez la révision la plus récente à l'année de référence de votre étude.
+3. **Vérifier les dictionnaires de référence associés** : connectez-vous et contrôlez dans **Données ouvertes**{/*ui:menu.tgdata*/} → **Flux**{/*ui:menu.tgdata.flows*/}, **Propriétés de flux**{/*ui:menu.tgdata.flowproperties*/} et **Groupes d’unités**{/*ui:menu.tgdata.unitgroups*/} que les versions exactes de flux de matières premières et de flux élémentaires nécessaires existent déjà, afin d'éviter toute discordance silencieuse de version avec les fournisseurs d'arrière-plan ou les facteurs ÉICV.
+4. **Combler explicitement les lacunes identifiées** : lorsqu'un intrant amont ne dispose d'aucun fournisseur dans les Données ouvertes ou uniquement d'une moyenne mondiale, choisissez l'une des trois voies conformes : rédiger un processus élémentaire basé sur des données primaires ou la littérature dans **Mes données**{/*ui:menu.mydata*/}, importer un paquet conforme via [Import/export TIDAS ZIP et centre de tâches](/fr/docs/user-guide/tidas-zip-workflows/) ou acquérir sous licence des données commerciales directement auprès du fournisseur concerné (voir [Accès aux bases commerciales](/fr/docs/faq/commercial-database/)).
+
+## Relation entre couverture de la base de données et couverture PCR
+
+La couverture de la base de données et la couverture des règles de catégorie de produit (PCR) répondent à deux questions distinctes :
+
+- **La couverture du catalogue de la base** indique si des jeux de données d'inventaire revus existent déjà sur la plateforme pour un produit ou un processus donné.
+- **L'indexation de couverture PCR** (maintenue dans la [Bibliothèque PCR TianGong](https://pcr.tiangong.earth/en/)) indique si une feuille de classification CPC 3.0 dispose d'une arête positive de correspondance acceptée vers une PCR canonique ; les suggestions candidates et les états de revue manuelle n'établissent pas une règle active.
+
+Lorsque vous rédigez de nouveaux jeux de données pour un secteur non couvert, consultez d'abord la [Bibliothèque PCR TianGong](https://pcr.tiangong.earth/en/) et les [Règles de modélisation des données](/fr/docs/database/modeling-rules/) afin d'aligner les frontières du système, les unités fonctionnelles et l'allocation sur les conventions sectorielles.
+
+## Référence technique
+
+| Identifiant | Signification claire | Où l'utilisateur peut le rencontrer |
+| --- | --- | --- |
+| `state_code` | Code d'éligibilité d'exécution en base de données (`100` pour les Données ouvertes et les résolutions publiques, `200` pour les métadonnées commerciales) | Résultats de requêtes CLI et contrats d'architecture |
+| `public_plus_owner_draft` | Périmètre d'analyse combinant les Données ouvertes avec les propres processus brouillons de l'utilisateur authentifié | API d'analyse backend et contrats d'autorisation |
+| `Partly terminated system` | Type de jeu de données de processus dont les flux internes sont compensés tandis que des échanges externes de produits ou de déchets restent ouverts | JSON TIDAS exporté et métadonnées de résultat de modèle |
+| `LCI result` | Type de jeu de données d'inventaire agrégé dont les échanges de la technosphère sont entièrement fermés à la frontière | JSON TIDAS exporté et vues détaillées de résultats |
+| `quantitativeReference.@type` | Discriminant des quatre formes de référence quantitative de processus (flux de référence, unité fonctionnelle, autre paramètre, période de production) | Source JSON de processus TIDAS et documentation de spécification |
+| `typeOfDataSet` | Champ d'énumération du type de jeu de données de processus (facultatif dans la spécification TIDAS pour les enregistrements de coefficients) | Source JSON TIDAS/ILCD exportée |

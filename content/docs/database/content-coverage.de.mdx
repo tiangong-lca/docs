@@ -1,0 +1,113 @@
+---
+title: "Inhalte & Abdeckung"
+description: "Erläutert die Abdeckungsdimensionen von TianGong LCA nach Branchen, Geografie, Zeitraum, Entitäten und Prozessformen, warum statische Dokumentation keine Live-Zahlen fest einträgt, UUID-Deduplizierungsregeln, vier Typen des quantitativen Bezugs und die Zielabdeckungsprüfung."
+---
+
+Vor dem Einsatz einer Ökobilanz-Hintergrunddatenbank müssen Forschende eine praktische Frage beantworten: Welche Branchen, Regionen und Jahre sind abgedeckt, und stehen für die eigenen Ziel-Verfahrensrouten bereits nutzbare, berechenbare Datensätze bereit? Diese Seite erläutert die fünf Abdeckungsdimensionen von TianGong LCA, Prozessformen und Berechenbarkeitsstufen, Katalog-Zählregeln sowie praktische Prüfschritte und trennt die aktuelle qualitative Orientierung klar von künftigen statistischen Abdeckungs-Snapshots pro Release.
+
+## Warum diese Dokumentation keine tagesaktuellen Datensatzzahlen fest einträgt
+
+`docs.tiangong.earth` ist eine statisch gebaute Dokumentationswebsite, die aus Git veröffentlicht wird, ohne Produktions-Datenbankzugangsdaten oder Live-Abfragen zu verwenden. Fest in statische Seiten eingetragene Summen von Prozessen oder Flüssen würden sofort veralten, sobald neu geprüfte Datensätze in die Offenen Daten gelangen, und den Live-Zahlen im öffentlichen Katalog widersprechen.
+
+TianGong trennt die Abdeckungsberichterstattung daher in zwei Ebenen:
+
+1. **Die tagesaktuelle Katalogabdeckung liegt im öffentlichen Portal**: Der [öffentliche TianGong-LCA-Datenkatalog](https://www.tiangong.earth/de/lca-database) zeigt tagesaktuelle öffentliche Summen für Prozesse und Flüsse (dedupliziert nach Datensatz-UUID, sodass historische Revisionen desselben Datensatzes nicht doppelt gezählt werden) und unterstützt eine anonyme Suche nach Stichwort, Region und Anbieter ohne Anmeldung.
+2. **Statische Abdeckungs-Snapshots pro Release folgen dem offiziellen Datenbank-Release**: Analog zum jährlichen Database Overview von ecoinvent plant TianGong, für jedes offizielle Datenbank-Release einen unveränderlichen statischen Abdeckungs-Snapshot zu veröffentlichen (aufgeschlüsselt nach Klassifikation, Geografie, Referenzjahr und Qualitätsbewertungen) und hier zu verlinken, sobald die offizielle Datenbankveröffentlichung startet. Bis dahin bietet diese Seite eine strukturierte qualitative Abdeckungs- und Prüfanleitung.
+
+## Fünf Dimensionen zur Bewertung der Abdeckung
+
+Stützen Sie die Bewertung der Abdeckung von TianGong für eine Studie nicht allein auf Gesamtdatensatzzahlen, sondern prüfen Sie fünf voneinander unabhängige Dimensionen:
+
+| Bewertungsdimension | Abbildung in der Datenbank | Prüfpunkte und typische Fallstricke |
+| --- | --- | --- |
+| **Datensatz-Entitätsdimension** | Acht standardisierte TIDAS-Typen (Prozess, Fluss, Lebenszyklusmodell, Flusseigenschaft, Einheitengruppe, Quelle, Kontakt, LCIA-Methode) | Ein vorhandener Flussdatensatz bedeutet nicht, dass ein vorgelagerter Anbieterprozess existiert; die Hintergrundberechnung erfordert einen zulässigen Prozess, dessen quantitativer Bezug exakt diese Flussversion ist |
+| **Prozessform-Dimension** | Einheitsprozesse (einzelner Vorgang), teilweise abgeschlossene Systeme und aggregierte Ergebnisprozesse (LCI/LCIA) | Ein einzelnes Produkt kann sowohl Einheitsprozesse als auch modellgenerierte Ergebnisprozesse besitzen; der öffentliche Katalog zeigt getrennte Sichtbarkeitskennzeichen für Sachbilanz- und LCIA-Ergebnisse |
+| **Branchen- und Produktklassifikations-Dimension** | Integrierte Kataloge UNSD CPC 3.0 (4.586 Knoten), ISIC Rev. 5 (830 Knoten), ILCD-Klassifikation (243 Knoten) und ILCD-Elementarfluss-Kategorisierung (56 Knoten) | Beitragende können unterschiedliche Klassifikationssysteme zuordnen; kombinieren Sie bei der Suche englische und chinesische Produktstichwörter mit Klassifikationscodes (siehe [Benennung, Klassifikation & Geografie](/de/docs/database/naming-classification/)) |
+| **Geografische Abdeckungsdimension** | 647 ILCD-kompatible Standortcodes für subnationale Regionen (wie Provinzen oder regionale Stromnetze), Länder, länderübergreifende Regionen (wie `RER`/`RAS`), global (`GLO`) und übrige Welt (`RoW`) | Ein `GLO`-Datensatz garantiert keine nationale oder provinzbezogene Abdeckung; fehlen lokale Prozesse, steigt die automatische Versorgungsverknüpfung die fünfstufige Geografieleiter hinauf (siehe [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/)) |
+| **Zeitliche und technologische Repräsentativität** | Prozessfelder **Referenzjahr**{/*ui:pages.process.view.processInformation.referenceYear*/}, **Datensatz gültig bis:**{/*ui:pages.process.view.processInformation.dataSetValidUntil*/}, Verfahrensbeschreibung sowie **Technischer Zweck des Produkts oder Prozesses**{/*ui:pages.process.view.processInformation.technologicalApplicability*/} | Die Aufnahme in die Offenen Daten garantiert weder das aktuellste Jahr noch genau Ihre Werkstechnologie; prüfen Sie vor der Übernahme stets Referenzjahre und technologische Abgrenzung |
+
+## Prozessformen, Typen des quantitativen Bezugs und Berechenbarkeitsstufen
+
+Zwei im öffentlichen Katalog gleichermaßen sichtbare Datensätze können in Matrixberechnungen sehr unterschiedliche Rollen spielen. Prüfen Sie stets sowohl die **Prozessform** als auch den **Typ des quantitativen Bezugs**:
+
+### Prozessformen und Systemgrenzen-Unterschiede
+
+| Prozessform | Inhalt der Sachbilanz | Zulässig für automatische Versorgungsverknüpfung | Typische Verwendung |
+| --- | --- | --- | --- |
+| **Einheitsprozess (einzelner Vorgang)** | Ausschließlich direkte Material-, Energie-, Abfall- und Emissionsaustausche eines einzelnen Vorgangs | Ja (sofern in Offenen Daten mit gültigem quantitativem Referenzaustausch) | Aufbau transparenter, nachvollziehbarer Vordergrund- oder individueller Lieferkettenmodelle |
+| **Teilweise abgeschlossenes System** | Aus einem Modell gespeichertes Ergebnis, bei dem interne Kanten saldiert sind, während externe Produkt- oder Abfallaustausche an der Systemgrenze offen bleiben | Ja (nachgelagerte Solver lösen die verbleibenden offenen Austausche gemäß aktiver Systemgrenzenrichtlinie auf) | Wiederverwendung einer gekapselten Teilkette (etwa chemischer Zwischenprodukte) bei offenen Schnittstellen für externen Strom oder Rohstoffe |
+| **Vollständiges LCI-Ergebnis / LCI- + LCIA-Ergebnis** | Alle Technosphäre-Austausche geschlossen; erhalten bleiben nur der quantitative Bezug und aggregierte Elementarflüsse (zuzüglich optionaler 25-Methoden-LCIA-Werte) | Zulässig, sofern in Offenen Daten; nach Archivierung in der isolierten Release-Partition von der automatischen Versorgungsverknüpfung ausgeschlossen | Direkte Zitation, Prüfung oder Audit-Vergleich von End-to-End-Ergebnissen |
+| **Reiner Koeffizientendatensatz ohne Datensatztyp** | Das TIDAS-Schema erlaubt das Weglassen der Datensatztyp-Aufzählung, damit reine Koeffizientendatensätze keinen Einheitsprozess-Status beanspruchen müssen | Muss weiterhin auf einen gültigen quantitativen Referenzaustausch mit endlicher Menge ungleich null geprüft werden | Spezielle statistische Koeffizienten oder Referenzdatensätze, die keine vollständigen Einheitsprozesse abbilden |
+
+### Spezifikationsgrenzen der vier Typen des quantitativen Bezugs
+
+Nach der TIDAS-Prozessspezifikation muss jedes Prozessfeld **Quantitative Referenz**{/*ui:pages.process.exchange.quantitativeReference*/} einen Unterscheidungstyp angeben, der jeweils eigene Pflichtfelder und eine eigene Solver-Zulassung bestimmt:
+
+| Typ des quantitativen Bezugs | Pflichtfeld | Direkt in der Matrixlösung verwendbar | Typische Bedeutung |
+| --- | --- | --- | --- |
+| **Referenzfluss/-flüsse** | Muss auf eine konkrete interne Austausch-ID verweisen (optionaler Text zur funktionellen Einheit zulässig) | **Ja** (der Solver verlangt einen eindeutigen Verweis auf genau einen endlichen Austausch ungleich null) | Standard-Produktherstellung (zum Beispiel `100 kg` raffiniertes Methanol als Output) oder Abfallbehandlung (`1 kg` gefährlicher Abfall als Input) |
+| **Funktionelle Einheit** | Muss mehrsprachigen Text zur funktionellen Einheit enthalten (Austauschverweis optional) | Kann ohne gültigen Referenzaustausch nicht als automatischer Versorgungsport dienen | Dienstleistungsorientierte Spezifikation (zum Beispiel „Schutz von 1 m² Wandfläche für 10 Jahre“) |
+| **Anderer Parameter** | Muss mehrsprachigen Nennertext enthalten (Austauschverweis optional) | Kann ohne gültigen Referenzaustausch nicht als automatischer Versorgungsport dienen | Datensätze mit nicht standardisiertem Nenner (wie das Spezifikationsbeispiel „1 t ungewaschene Rohkohle“) |
+| **Produktionszeitraum** | Muss mehrsprachigen Text zum Produktionszeitraum enthalten (Austauschverweis optional) | Kann ohne gültigen Referenzaustausch nicht als automatischer Versorgungsport dienen | Über einen jährlichen oder saisonalen Produktionszeitraum aggregierte Standortsummen |
+
+Diese Unterscheidung erklärt, warum ein Datensatz die Schemavalidierung bestehen und in der Suche erscheinen kann, ohne jemals automatisch als Hintergrundanbieter gewählt zu werden: Die automatische Versorgungsverknüpfung akzeptiert ausschließlich Prozesse aus den Offenen Daten mit genau einem gültigen quantitativen Referenzaustausch.
+
+## Abdeckungsgrenzen der vier Arbeitsbereiche
+
+Sichtbare Datensätze und berechenbare Hintergrundpools unterscheiden sich je nach Arbeitsbereich der Plattform:
+
+- **Open-Data-Katalog**{/*ui:menu.tgdata*/}: Nach mehrstufiger Prüfung für alle Nutzenden öffentlich sichtbar und einziger öffentlicher Hintergrundpool für reguläre öffentliche Berechnungen und automatische Versorgungsverknüpfung.
+- **Kommerzielle Daten**{/*ui:menu.codata*/}: Stellt ausschließlich Metadaten auf Verzeichnisebene (Titel, Umfangsbeschreibungen und Anbieterkontakte) für kommerzielle Drittanbieter-Datenbanken bereit; vollständige Sachbilanzen werden nicht gehostet, und zur berechenbaren Hintergrundmatrix werden null Datensätze beigetragen.
+- **Meine Daten**{/*ui:menu.mydata*/} und **Teamdaten**{/*ui:menu.tedata*/}: Speichern von Nutzenden und Teams erstellte Vordergrund-Sachbilanzen sowie private Hintergrundergänzungen. Angemeldete Eigentümer können ihre eigenen Entwürfe im Eigentümer-Entwurfs-Analyseumfang mit Offenen Daten kombinieren, ohne private Entwürfe für andere Nutzende sichtbar zu machen oder öffentliche Katalogzahlen zu verändern.
+- **Ausgewählte Beispieldatensätze**: Schreibgeschützte Einarbeitungsbeispiele, ausgeschlossen von öffentlichen Katalog-Abdeckungsstatistiken und regulären Hintergrundberechnungen.
+
+## Katalog-Zählkonventionen und geplante Release-Snapshots
+
+Beachten Sie beim Lesen der Portalzahlen und bei der Planung von Abdeckungsbewertungen drei Zählregeln:
+
+1. **Nach UUID deduplizierte Gesamtzahlen**: Öffentliche Prozess- und Flusszahlen im Portal werden nach eindeutiger Datensatz-UUID dedupliziert. Die Veröffentlichung der Versionen `01.00.000` und `01.01.000` desselben Stromprozesses erhöht die Gesamtzahl um `1`, während beide exakten Versionen unabhängig durchsuchbar und zitierbar bleiben.
+2. **Sichtbarkeit der Sachbilanz vs. LCIA-Sichtbarkeit**: Katalogkarten im Portal zeigen getrennt an, ob eine Version ihre Input-/Output-Sachbilanz offenlegt und ob vorausberechnete LCIA-Ergebnisse verfügbar sind. Das Fehlen einer vorausberechneten LCIA-Karte verhindert nach der Anmeldung keine Berechnung mit den 25 integrierten statischen Methoden.
+3. **Umfang künftiger offizieller Release-Snapshots**: Sobald ein offizielles Datenbank-Release erscheint, weist jeder feste Release-Snapshot unveränderliche Anzahlen nach UNSD ISIC Rev. 5 / CPC 3.0, Geografieebene (subnational, national, regional, global), Referenzjahr-Verteilung, Prozessform und LCIA-Methodenabdeckung aus. Bis dahin gilt die Live-Suche im Portal als maßgeblich für aktuelle Bestandszahlen.
+
+## ILCD-Strukturkompatibilität und Abdeckung wiederholbarer Felder
+
+Wenn Sie prüfen, ob externe ILCD-/eILCD-Pakete sauber in TianGong abgebildet werden, orientieren Sie sich am **begrenzten Vorkommenspfad-Abgleich** der TIDAS-Spezifikation über `1.512` erreichbare benannte Element- und Attributpfade aller acht Datensatzwurzeln (dieser dokumentiert abgebildete Pfade und die Unterstützung wiederholbarer Werte, erhebt jedoch keinen Anspruch auf vollständige semantische Äquivalenz; Platzhalter-Nutzdaten, Identitätsbeschränkungen, einfacher Textinhalt und bedingte Pflichtangaben erfordern gesonderte Konformitätsnachweise):
+
+| Datensatzobjekt | Unterstützte wiederholbare und mehrwertige Strukturen | Validierungsgrenze und Importhinweise |
+| --- | --- | --- |
+| **Prozess** | Mehrere Referenzflüsse, benannte variable Parameter, Teilstandorte, mehrere LCI-Methodenansätze, Elementarfluss-Vollständigkeitsangaben, mehrere LCIA-Ergebnisse | Sowohl benannte Mehrsystem-Klassifikationsarrays als auch klassische Einzelwerte werden akzeptiert; unvollständige Objekte ohne Einheitsnamen, Parameternamen oder Werte schlagen kontrolliert fehl, statt Standardwerte zu erfinden |
+| **Fluss** | Mehrere Elementarfluss-Kategorisierungen und Versorgungsstandorte | Gültige Verknüpfungen zu Referenz-Flusseigenschaft und Einheitengruppe müssen erhalten bleiben, bevor Austausche normiert werden können |
+| **LCIA-Methode** | Mehrere Methodiken, Wirkungskategorien, Schutzgüter, Methodenprinzipien, Prüfdatensätze und Interventions-Teilstandorte | Offline-Schemas akzeptieren deklarierte Legacy-Aliasschlüssel aus Kompatibilitätsgründen; die gleichzeitige Angabe von kanonischem Schlüssel und Legacy-Schlüssel an derselben Stelle wird jedoch abgelehnt |
+| **Lebenszyklusmodell** | Mehrere Konformitätserklärungs-Container (zusätzlich zu mehreren Erklärungen innerhalb eines Containers) sowie optionale Verbindungscontainer | Ist ein Verbindungscontainer vorhanden, muss er befüllt sein; bedingte Pflichtregeln bleiben durchgesetzt |
+| **Kontakt, Flusseigenschaft, Quelle, Einheitengruppe** | Benannte Mehrsystem-Klassifikationsarrays analog zu Prozess und Fluss | Klassifikationssystem-URIs dienen ausschließlich als Kennungen; Offline-Schemavalidatoren rufen niemals entfernte URIs ab |
+
+Beachten Sie, dass die strukturelle Abdeckung auf Schemaebene Darstellbarkeit und Konformitätsprüfung nachweist — sie führt weder automatische XML-Migration durch noch löst sie eine Veröffentlichung aus. Die eigentliche Konvertierung und den Paketaustausch übernehmen [Lokale tidas-Werkzeuge](/de/docs/integration/tidas/) sowie die Web-Paketworkflows.
+
+## Vierstufiger Prüfablauf für die Zielabdeckung
+
+Führen Sie diese vierstufige Prüfung vor Beginn einer umfangreichen Modellierung durch, damit fehlende Hintergrundprozesse oder abweichende Systemgrenzen früh sichtbar werden:
+
+1. **Schnellprüfung im öffentlichen Portal**: Öffnen Sie den [öffentlichen TianGong-LCA-Datenkatalog](https://www.tiangong.earth/de/lca-database), prüfen Sie die tagesaktuellen deduplizierten Gesamtzahlen, suchen Sie Zielprodukte oder Rohstoffe auf Englisch und Chinesisch und kontrollieren Sie die Sichtbarkeitskennzeichen für Sachbilanz und LCIA.
+2. **Referenzfluss, Geografie, Jahr und Systemgrenze prüfen**: Öffnen Sie die Versionsdetails geeigneter Kandidaten, um quantitativen Referenzfluss, Maßeinheit, Standortcode, Referenzjahr, Gültigkeitsende und Systemgrenze (Cradle-to-Gate vs. Gate-to-Gate) zu bestätigen. Bei mehreren Revisionen vergleichen Sie die neueste Revision mit dem Bezugsjahr Ihrer Studie.
+3. **Zugehörige Basiswörterbücher prüfen**: Melden Sie sich an und verifizieren Sie unter **Open-Data-Katalog**{/*ui:menu.tgdata*/} → **Flüsse**{/*ui:menu.tgdata.flows*/}, **Flusseigenschaften**{/*ui:menu.tgdata.flowproperties*/} und **Einheitengruppen**{/*ui:menu.tgdata.unitgroups*/}, dass die benötigten exakten Rohstoff- und Elementarflussversionen bereits existieren, um stille Versionsabweichungen gegenüber Hintergrundanbietern oder LCIA-Faktoren zu vermeiden.
+4. **Identifizierte Abdeckungslücken schließen**: Fehlt für einen vorgelagerten Input ein Anbieterprozess in den Offenen Daten oder liegt nur ein globaler Durchschnitt vor, wählen Sie einen von drei konformen Wegen: Erstellen Sie einen Primär- oder Literatur-Einheitsprozess in **Meine Daten**{/*ui:menu.mydata*/}, importieren Sie ein konformes Paket über die [TIDAS-ZIP-Workflows](/de/docs/user-guide/tidas-zip-workflows/) oder lizenzieren Sie kommerzielle Daten direkt beim jeweiligen Anbieter (siehe [Zugriff auf kommerzielle Datenbanken](/de/docs/faq/commercial-database/)).
+
+## Zusammenhang zwischen Datenbankabdeckung und PCR-Abdeckung
+
+Datenbankabdeckung und Abdeckung durch Produktkategorieregeln (PCR) beantworten zwei unterschiedliche Fragen:
+
+- **Datenbank-Katalogabdeckung** fragt, ob auf der Plattform bereits geprüfte Sachbilanzdatensätze für ein bestimmtes Produkt oder einen Prozess existieren.
+- **PCR-Abdeckungsindexierung** (gepflegt in der [TianGong-PCR-Bibliothek](https://pcr.tiangong.earth/en/)) fragt, ob ein CPC-3.0-Klassifikations-Blattknoten über eine akzeptierte positive Zuordnungskante mit einer kanonischen PCR verknüpft ist; Kandidatenvorschläge und Zustände zur manuellen Prüfung begründen keine aktive Regel.
+
+Wenn Sie neue Datensätze für eine nicht abgedeckte Branche erstellen, prüfen Sie zuerst die [TianGong-PCR-Bibliothek](https://pcr.tiangong.earth/en/) und die [Datenmodellierungsregeln](/de/docs/database/modeling-rules/), damit Systemgrenzen, funktionelle Einheiten und Allokation den Branchenkonventionen entsprechen.
+
+## Technische Referenz
+
+| Bezeichner | Verständliche Bedeutung | Wo Nutzende ihm begegnen können |
+| --- | --- | --- |
+| `state_code` | Laufzeit-Zulassungscode der Datenbank (`100` für Offene Daten und öffentliche Berechnungen, `200` für kommerzielle Metadaten) | CLI-Abfrageergebnisse und Architekturverträge |
+| `public_plus_owner_draft` | Analyseumfang, der Offene Daten mit den eigenen Entwurfsprozessen der angemeldeten Person kombiniert | Backend-Analyse-APIs und Berechtigungsverträge |
+| `Partly terminated system` | Prozessdatensatztyp, dessen interne Flüsse saldiert sind, während externe Produkt- oder Abfallaustausche offen bleiben | Exportiertes TIDAS-JSON und Modellergebnis-Metadaten |
+| `LCI result` | Aggregierter Sachbilanzdatensatztyp, dessen Technosphäre-Austausche an der Systemgrenze vollständig geschlossen sind | Exportiertes TIDAS-JSON und Ergebnis-Detailansichten |
+| `quantitativeReference.@type` | Unterscheidungsfeld für die vier Formen des quantitativen Prozessbezugs (Referenzfluss, funktionelle Einheit, anderer Parameter, Produktionszeitraum) | TIDAS-Prozess-JSON-Quelltext und Spezifikationsdokumentation |
+| `typeOfDataSet` | Aufzählungsfeld für den Prozessdatensatztyp (nach TIDAS-Spezifikation für reine Koeffizientendatensätze optional) | Exportierter TIDAS/ILCD-JSON-Quelltext |

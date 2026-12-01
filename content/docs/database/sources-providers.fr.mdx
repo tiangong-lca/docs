@@ -1,0 +1,86 @@
+---
+title: "Sources et fournisseurs"
+description: "Explique les cinq catégories de sources de jeux de données dans TianGong LCA, les exigences de provenance selon quatre voies d'ingestion, les limites strictes entre Données ouvertes et fournisseurs commerciaux, la liste de contrôle d'audit de provenance en trois couches et la distinction entre traçabilité et certification."
+---
+
+Déterminer si un jeu de données d'ACV convient à une publication académique, à la comptabilité carbone d'entreprise ou à une publication chaîne d'approvisionnement dépend tout autant de sa provenance, de sa voie d'ingestion, de l'organisation rédactrice, de l'indépendance de la revue et des droits de redistribution que de ses valeurs chiffrées. Cette page présente l'écosystème des sources de données de TianGong LCA, les règles de provenance à l'ingestion, les limites des fournisseurs et la méthode d'audit de la chaîne de traçabilité d'un jeu de données.
+
+## Cinq catégories de sources de données dans la base
+
+Plutôt qu'une base statique fermée compilée par un unique éditeur commercial, TianGong LCA est une plateforme ouverte fondée sur la spécification TIDAS qui intègre plusieurs sources gouvernées :
+
+| Catégorie de source | Parcours de création typique | Espace de travail et visibilité | Points de vérification et d'usage |
+| --- | --- | --- | --- |
+| **Contributions ouvertes institutionnelles et académiques** | Universités, instituts de recherche et groupes sectoriels compilant la littérature, des mesures primaires ou des statistiques publiques via **Mes données**{/*ui:menu.mydata*/}, la CLI ou TIDAS ZIP, puis réussissant la revue de la plateforme | **Données ouvertes**{/*ui:menu.tgdata*/} et portail public | Chaque enregistrement relie des références de sources et des contacts précis ; citez à la fois la version exacte du jeu de données et la littérature primaire |
+| **Production de données gouvernée assistée par IA (Data Foundry)** | Extraction de littérature, rédaction de processus élémentaires, réparation de validation et préparation de publication guidées par des PCR et des règles méthodologiques sous revue humaine et contraintes de preuves | Intègre **Données ouvertes**{/*ui:menu.tgdata*/} uniquement après revue humaine | Vérifiez les citations de sources liées, les journaux de revue et les notes de qualité des données ; la rédaction automatisée ne remplace jamais la revue scientifique |
+| **Dictionnaires de référence de base standards** | Paquets de référence internationaux et européens (classifications et flux élémentaires EF 3.1 / ILCD, UNSD CPC 3.0, ISIC Rev. 5, codes de localisation ILCD, 25 méthodes ÉICV statiques) | Catalogues intégrés de la plateforme et **Données ouvertes**{/*ui:menu.tgdata*/} | Partagés entre tous les processus et flux, maintenus par les administrateurs système et le plan de contrôle de publication ; les utilisateurs ordinaires les réutilisent au lieu de les recréer |
+| **Fournisseurs de métadonnées de bases commerciales** | Résumés de catalogue public et coordonnées d'acquisition de licence fournis par des éditeurs tiers de bases d'ACV commerciales (tels que HiQLCD) | **Données commerciales**{/*ui:menu.codata*/} | La plateforme n'affiche que les métadonnées et contacts fournisseurs sans héberger les inventaires commerciaux complets ; obtenez les données complètes et les licences directement auprès des fournisseurs |
+| **Données de premier plan privées d'utilisateurs et d'équipes** | Mesures spécifiques à un site et relevés internes d'entreprise maintenus par des entreprises, cabinets de conseil ou groupes de recherche | **Mes données**{/*ui:menu.mydata*/} et **Données de l’équipe**{/*ui:menu.tedata*/} | Visibles uniquement par le propriétaire ou les membres de l'équipe ; n'entrent jamais dans le catalogue public ni dans les résolutions d'autres utilisateurs sans soumission et approbation formelles |
+
+## Quatre voies d'ingestion et exigences de provenance
+
+Qu'un jeu de données soit rédigé manuellement, importé par lots ou préparé avec assistance IA, tout jeu visant les Données ouvertes subit les mêmes contrôles structurels et les mêmes étapes de revue multi-rôles — aucune voie d'ingestion ne contourne les exigences de provenance :
+
+| Voie d'ingestion | Cas d'usage typique | Obligations de métadonnées et de provenance | Flux de revue et de publication |
+| --- | --- | --- | --- |
+| **Rédaction via l'interface web** (**Mes données**{/*ui:menu.mydata*/}) | Processus primaires de site, exemples pédagogiques, révisions d'enregistrements unitaires | Sélectionnez les flux, groupes d'unités, **Sources**{/*ui:menu.tgdata.sources*/} et **Contacts**{/*ui:menu.tgdata.contacts*/} directement depuis les dictionnaires de la plateforme ; déclarez la représentativité et les conditions de licence | Exécutez **Vérifier les données**{/*ui:pages.button.check*/}, enregistrez en brouillon, partagez à l'équipe ou soumettez à **Gestion des revues**{/*ui:menu.review*/} |
+| **Importation par lots TIDAS ZIP / eILCD** (interface web ou OpenAPI) | Migration de paquets complets de jeux de données depuis openLCA, des équipes partenaires ou des archives ILCD | Les paquets doivent embarquer les dépendances référencées de flux, de sources et de contacts ; conservez les URI permanentes, versions et déclarations de conformité d'origine | Atterrit dans l'espace privé de l'utilisateur qui importe ; vérifiez la correspondance de flux et l'allocation avant de soumettre en revue |
+| **Opérations par lots en CLI** | Récupération automatisée, mises à jour en masse et gouvernance scriptée des données par les équipes d'ingénierie | Les sessions authentifiées lisent et écrivent par UUID et version exacts, en préservant les références structurées et la lignée des versions | Applique les mêmes autorisations côté serveur et la même machine à états de revue que l'interface web |
+| **Production de données assistée par IA (Data Foundry)** | Compilation à grande échelle de processus élémentaires sectoriels à partir de PCR et de littérature publiée | Chaque valeur quantitative doit conserver la provenance page/tableau de la source, les notes de conversion d'unités et les journaux de lacunes ouverts vérifiés par des auteurs humains | Les sorties arrivent dans des espaces privés ou d'équipe et exigent toujours une revue humaine indépendante avant d'entrer dans **Données ouvertes**{/*ui:menu.tgdata*/} |
+
+## Répartition des responsabilités entre la plateforme, les fournisseurs et les canaux de distribution
+
+Lorsque vous examinez ou téléchargez un jeu de données public, distinguez clairement quatre rôles indépendants :
+
+1. **Auteurs de la littérature primaire ou des mesures** : chercheurs, usines ou organismes statistiques ayant produit les mesures de procédé et les statistiques sous-jacentes, consignés dans les **Sources**{/*ui:menu.tgdata.sources*/} liées.
+2. **Producteurs et mainteneurs du jeu de données** : personnes ou équipes ayant compilé les matériaux primaires en un processus ou modèle TIDAS/ILCD, consignés dans **Informations administratives**{/*ui:pages.process.view.administrativeInformation*/} et dans les **Contacts**{/*ui:menu.tgdata.contacts*/} liés.
+3. **Titulaires des droits d'auteur et de la licence** : ayants droit décidant quelle licence et quelles restrictions d'accès régissent la réutilisation. L'hébergement sur TianGong ne transfère pas le droit d'auteur d'un contributeur ; les conditions de licence contraignantes voyagent dans les métadonnées propres à chaque jeu de données (voir [Licences et citation](/fr/docs/database/licensing-citation/)).
+4. **Nœuds d'hébergement et de distribution** :
+   - la **plateforme TianGong LCA** prend en charge la modélisation en ligne, la revue, le calcul et l'échange de paquets ;
+   - le **[portail public TianGong](https://www.tiangong.earth/fr/lca-database)** assure la recherche anonyme dans le catalogue, les badges de visibilité et l'orientation de synthèse ;
+   - le **[nœud TianGong LCDN](https://lcdn.tiangong.earth/)** distribue les données publiques selon le protocole réseau ILCD pour les outils externes.
+
+## Limites strictes applicables aux données des fournisseurs commerciaux
+
+Pour écarter l'idée reçue selon laquelle retrouver une fiche commerciale dans la recherche la rendrait calculable dans TianGong, la plateforme applique une isolation architecturale stricte :
+
+- **Métadonnées de répertoire uniquement** : **Données commerciales**{/*ui:menu.codata*/} expose les descriptions de périmètre des bases tierces, les métadonnées d'enregistrements et les coordonnées des fournisseurs sans héberger d'inventaires d'échanges complets résolubles en matrice.
+- **Exclusion de la liaison automatique d'arrière-plan** : les instantanés de résolution publique lisent uniquement les Données ouvertes ; ils n'interrogent jamais les lignes de métadonnées commerciales et ne basculent jamais silencieusement vers des fiches commerciales lorsqu'un fournisseur des Données ouvertes fait défaut.
+- **Licences et livraison restent sous la responsabilité du fournisseur** : les inventaires commerciaux complets, le support technique et les droits de redistribution d'entreprise doivent être convenus directement avec chaque fournisseur via les coordonnées publiées (voir [Accès aux bases commerciales](/fr/docs/faq/commercial-database/)).
+- **Porte de publication distincte pour les dictionnaires de référence tiers privés** : si une équipe maintient des propriétés de flux ou des groupes d'unités privés issus d'une bibliothèque externe (comme la base suisse BAFU) dans des espaces privés, ces dictionnaires restent isolés des catalogues publics. Toute publication publique ultérieure requiert une revue de publication explicite documentant les identifiants exacts, les versions, l'empreinte du manifeste de méthode, les décisions de conversion et les effets sur la couverture des méthodes d'impact — disposer d'un facteur de caractérisation ne suffit jamais à qualifier un dictionnaire privé pour une publication publique.
+
+## Liste de contrôle d'audit de provenance en trois couches pour un jeu de données
+
+Avant d'utiliser un processus des Données ouvertes comme inventaire d'arrière-plan, vérifiez sa traçabilité dans trois onglets détaillés (voir [Lire un jeu de données](/fr/docs/database/reading-a-dataset/) pour un parcours complet champ par champ) :
+
+1. **Couche 1 — Littérature primaire et références de sources** : sous **Modélisation et validation**{/*ui:pages.process.view.modellingAndValidation*/} → **Sources de données, traitement et représentativité**{/*ui:pages.process.view.modellingAndValidation.dataSourcesTreatmentAndRepresentativeness*/}, confirmez que les fiches **Sources**{/*ui:menu.tgdata.sources*/} liées indiquent le titre, l'année de publication, le DOI/URL ou les pièces jointes, et vérifiez que les notes d'échantillonnage et de traitement des données sont explicites. Traitez avec prudence les enregistrements non référencés dans les études formelles.
+2. **Couche 2 — Autorité de revue et déclarations de qualité** : sous **Validation**{/*ui:pages.process.validation*/}, contrôlez le type de revue (revue externe indépendante, revue interne ou comité de revue), les **Contacts**{/*ui:menu.tgdata.contacts*/} des relecteurs, la méthode de revue et les sept indicateurs de qualité des données ; vérifiez dans **Déclarations de conformité**{/*ui:pages.process.complianceDeclarations*/} quel système méthodologique est déclaré et si les valeurs d'inventaire — et non la seule syntaxe du schéma — ont été revues.
+3. **Couche 3 — Propriété de génération et métadonnées de publication** : sous **Informations administratives**{/*ui:pages.process.view.administrativeInformation*/}, examinez le producteur du jeu de données, **Saisie des données par**{/*ui:pages.process.view.administrativeInformation.dataEntryBy*/}, **Publication et propriété**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/}, **Type de licence**{/*ui:pages.process.view.administrativeInformation.licenseType*/}, **Restrictions d’accès et d’utilisation**{/*ui:pages.process.view.administrativeInformation.accessRestrictions*/} et **URI permanent du jeu de données**{/*ui:pages.process.view.administrativeInformation.permanentDataSetURI*/} afin de confirmer le statut de publication publique et les liens vers les versions précédentes.
+
+### Champs de vérification clés sur les fiches Source et Contact liées
+
+Lorsque vous ouvrez une fiche **Sources**{/*ui:menu.tgdata.sources*/} ou **Contacts**{/*ui:menu.tgdata.contacts*/} liée, ces champs déterminent si la piste de provenance est véritablement auditable :
+
+| Entité liée | Champs de vérification essentiels | Points de contrôle et lacunes courantes |
+| --- | --- | --- |
+| **Source** | **Nom abrégé de la source**{/*ui:pages.source.view.sourceInformation.shortName*/}, **Type de publication**{/*ui:pages.source.view.sourceInformation.publicationType*/}, **Référence bibliographique de la source**{/*ui:pages.source.view.sourceInformation.sourceCitation*/}, **Lien vers le fichier numérique**{/*ui:pages.source.view.sourceInformation.referenceToDigitalFile*/} | Prend en charge neuf types contrôlés de publication (article dans un périodique, chapitre d'ouvrage collectif, monographie, mesure directe, communication orale, communication écrite personnelle, questionnaire, logiciel ou base de données, autre document non publié et littérature grise) ; un nom abrégé dépourvu de citation complète, d'année ou de fichier accessible affaiblit la reproductibilité de l'audit |
+| **Contact** | **Nom du contact**{/*ui:pages.contact.name*/}, **E-mail**{/*ui:pages.contact.email*/}, **Classification**{/*ui:pages.contact.classification*/}, **Adresse du contact**{/*ui:pages.contact.contactAddress*/}, **Adresse Web**{/*ui:pages.contact.WWWAddress*/} | Les producteurs, relecteurs et propriétaires de jeux de données sont liés par version exacte de Contact ; les relecteurs doivent publier une fiche Contact valide de profil de relecteur avant que la plateforme ne les autorise à traiter des missions de revue |
+
+## Transparence de la provenance et validation scientifique
+
+Dans le modèle de gouvernance de TianGong, la **traçabilité des sources**, la **validation de schéma**, l'**admission par revue sur la plateforme** et la **certification tierce ISO/EPD** constituent quatre faits indépendants :
+
+- Réussir les contrôles du schéma JSON TIDAS confirme la validité structurelle, et non la qualité d'une source bibliographique faisant autorité ;
+- Des fiches Source et Contact complètes établissent une piste auditable, sans garantir l'absence de biais d'échantillonnage primaire ;
+- L'admission dans **Données ouvertes**{/*ui:menu.tgdata*/} confirme la revue multi-rôles sur la plateforme et les vérifications de traçabilité de base, mais vous devez toujours évaluer l'adéquation aux objectifs, à la géographie, à l'année et à la technologie de votre étude ;
+- Les affirmations comparatives publiques et les rapports de conformité Product Environmental Footprint exigent toujours une revue critique indépendante par une tierce partie conformément à la norme ISO 14040/14044 ou aux PCR applicables.
+
+## Référence technique
+
+| Identifiant | Signification claire | Où l'utilisateur peut le rencontrer |
+| --- | --- | --- |
+| `state_code` | Code de partition d'exécution (`100` Données ouvertes, `200` métadonnées commerciales, `0` brouillon personnel) | Sorties CLI et contrats d'API backend |
+| `common:permanentDataSetURI` | URI permanente de jeu de données de style LCDN générée par type d'entité | Fichiers TIDAS/ILCD exportés aux formats JSON et XML |
+| `referenceToDataSource` | Lien structuré par UUID et version reliant un processus ou un flux à une fiche Source autonome | Source JSON TIDAS et rapports de validation |
+| `referenceToOwnershipOfDataSet` | Lien de métadonnées administratives identifiant le Contact titulaire des droits d'auteur ou de la propriété du jeu de données | Source JSON TIDAS et API de métadonnées du portail |
+| `referenceToPersonOrEntityGeneratingTheDataSet` | Lien de contact structuré identifiant la personne ou l'organisation ayant compilé le jeu de données | Source JSON TIDAS/ILCD exportée |

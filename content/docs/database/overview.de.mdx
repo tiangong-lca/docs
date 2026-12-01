@@ -1,133 +1,126 @@
 ---
 title: "Datenbanküberblick"
-description: "Kompakter Gesamtleitfaden zur TianGong-LCA-Datenbank: Datensatztypen, Datenräume, die 25 integrierten LCIA-Methoden, Datenqualität und Unsicherheit, Live-Abdeckung sowie Nutzungsbedingungen."
+description: "Erläutert die acht zentralen Datensatztypen von TianGong LCA, den Referenz-Abhängigkeitsgraphen und die Spezifikationsidentitäten, vier Arbeitsbereiche, 25 integrierte LCIA-Methoden, aktuelle Grenzen bei Datenqualität und Unsicherheit sowie die Rollenverteilung im Dokumentationsökosystem."
 ---
 
-Bevor Sie Datensätze in TianGong LCA suchen, zitieren oder in eigene Modelle einbinden, beantwortet diese Seite die fünf wichtigsten Einstiegsfragen aus der Praxis: **Welche Daten enthält die Datenbank, wie hängen die Objekte zusammen, welche Wirkungsabschätzungsmethoden sind integriert, wo finden sich aktuelle Bestandszahlen und welche Nutzungsgrenzen gelten?**
+Bevor Sie TianGong-LCA-Datensätze durchsuchen, für Modelle verwenden oder zitieren, benötigen Fachleute in der Regel klare Antworten auf sechs grundlegende Fragen: Wie teilen die Partner-Dokumentationsseiten von TianGong ihre Zuständigkeiten auf, welche acht Datensatztypen und Versionsabhängigkeiten gibt es, wie unterscheiden sich Zugriffs- und Berechnungsberechtigungen zwischen den Arbeitsbereichen, warum existieren keine Marktdatensätze nach dem Muster von ecoinvent, welche Regeln gelten für die integrierten Wirkungsabschätzungsmethoden und wo stehen Datenqualität und Unsicherheit heute? Diese Seite liefert die vollständige Übersicht und führt Sie zu jeder vertiefenden Fachseite.
 
-> **TianGong-LCA-Datenbank auf einen Blick**
->
-> - **Offenes, standardisiertes Datenmodell**: Alle Datensätze folgen der offenen [TIDAS](https://tidas.tiangong.earth/de/)-JSON-Spezifikation, sind eng an ILCD/eILCD angelehnt und lassen sich über Webplattform, CLI, OpenAPI und [LCDN](https://lcdn.tiangong.earth/) austauschen.
-> - **Keine eigenständigen Marktdatensätze wie in ecoinvent**: Nicht explizit verknüpfte vorgelagerte Produkteingaben werden erst zur Rechenzeit über einen **impliziten regionalen Versorgungsmix** aufgelöst, statt auf vorab erstellte `market`-Prozesse zu verweisen (siehe [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/)).
-> - **Klare Trennung zwischen Offenen und Kommerziellen Daten**: Offene Daten durchlaufen eine mehrstufige Prüfung und sind direkt nutz- und berechenbar; Kommerzielle Daten zeigen auf der Plattform nur Metadaten und Anbieterkontakte und erfordern eine separate Lizenzierung beim Anbieter.
-> - **Aktuelle Bestandszahlen im Live-Katalog**: Da der Datenbestand laufend wächst, nennt diese Dokumentation keine fest eingetragenen Datensatzzahlen. Aktuelle Anzahlen, Regionen und Quellen zeigt der [öffentliche TianGong-LCA-Datenkatalog](https://www.tiangong.earth/de/lca-database).
+## Rollenverteilung im TianGong-Dokumentationsökosystem
 
-## 1. Rollenverteilung im TianGong-Dokumentationsökosystem
+TianGong trennt Datenbankfakten der Plattform, tagesaktuelle öffentliche Katalogzahlen, Datenformatspezifikationen, Produktkategorieregeln und allgemeine Ökobilanztheorie auf dedizierte maßgebliche Websites, damit Angaben nicht über parallele Kopien auseinanderlaufen.
 
-Um Doppelpflege und veraltete Inhalte zu vermeiden, trennt TianGong datenbankspezifische Plattformfakten klar von allgemeiner Ökobilanztheorie, Schemadefinitionen und Produktkategorieregeln:
-
-| Ihre Frage | Maßgebliche Quelle | Inhaltlicher Schwerpunkt |
+| Informationsbedarf | Maßgebliche Website und Einstieg | Verantworteter Bereich |
 | --- | --- | --- |
-| Aufbau der TianGong-Datenbank, Versorgungslogik, Versionen, Lizenzen, Zitierung und Datenbankvergleiche | Dieser Abschnitt (**Datenbank & Methodik**) | Plattformspezifische Datenbankfakten, Modellierungskonventionen und Anwendungsgrenzen |
-| Aktuelle Anzahl öffentlicher Prozesse und Flüsse sowie Sichtbarkeit von Austauschen und LCIA je Version | [Öffentlicher TianGong-LCA-Datenkatalog](https://www.tiangong.earth/de/lca-database) und [Über die Daten](https://www.tiangong.earth/de/methodology) | Live-Suche ohne Anmeldung, nach UUID deduplizierte Bestandszahlen, genaue Versionsseiten und Verfügbarkeitshinweise |
-| Exakte Felddefinitionen, JSON-Schemas und kontrollierte Vokabulare | [TIDAS-Datensystem](https://tidas.tiangong.earth/de/) | Datenstrukturspezifikation, Objektbeziehungen und Prüfregeln |
-| Allgemeine Ökobilanzmethodik (attributional vs. konsequentiell, Allokation, Marktreaktion, Unsicherheit) | [TianGong-LCA-Wissensbasis (Englisch)](https://prism.tiangong.earth/en/docs/book/lca-database-landscape-and-history/) | Vertiefende Fachmonografie und Rahmenvergleiche |
-| Branchenspezifische Systemgrenzen und Datenerstellungsregeln | [TianGong-PCR-Dokumentation (Englisch)](https://pcr.tiangong.earth/en/) | Produktkategorieregeln (PCR) für konkrete Produktgruppen |
-| Anbindung externer ILCD-fähiger Ökobilanzsoftware | [TianGong Life Cycle Data Network (LCDN)](https://lcdn.tiangong.earth/) | Öffentlicher ILCD-Datenknoten für Software und Datennetzwerke |
+| Aufbau der TianGong-Datenbank, Produktionspipeline, Versorgungsverknüpfung, LCIA-Umsetzung, Versionen, Lizenzen, Zitierung und Datenbankunterschiede | Dieser Abschnitt (Datenbank & Methodik) | Datenbankfakten der Plattform, Modellierungskonventionen, Berechnungsregeln und Nutzungsgrenzen |
+| Tagesaktuelle öffentliche Katalogsummen, versionsspezifische Suche und Sichtbarkeitskennzeichen für Sachbilanz und LCIA | [Öffentlicher TianGong-LCA-Datenkatalog](https://www.tiangong.earth/de/lca-database) und [Methodik-Übersicht im Portal](https://www.tiangong.earth/de/methodology) | Anonymer öffentlicher Katalog, live deduplizierte Bestandszahlen, Sichtbarkeitskennzeichen je Version und zusammenfassende Hinweise |
+| JSON-Schemas, Feldsemantik und kontrollierte Vokabulare für alle acht Datensatztypen | [TIDAS-Spezifikationswebsite](https://tidas.tiangong.earth/de/) | Offene Datenstrukturspezifikation, zentrale Entitätsbeziehungen und öffentliche Prüfregeln |
+| Attributionale vs. konsequenzielle Ökobilanz, Allokationstheorie, Marktreaktion, Dateneignung und Unsicherheitstheorie | [TianGong-LCA-Wissensbasis](https://prism.tiangong.earth/en/docs/book/lca-database-landscape-and-history/) | Allgemeine Ökobilanz-Fachmonografien, wissenschaftlicher Hintergrund und rahmenübergreifende Begriffsvergleiche |
+| Produktspezifische Systemgrenzen, funktionelle Einheiten und Erstellungsregeln (zum Beispiel Bauwesen, Chemie, Energie) | [TianGong-PCR-Bibliothek](https://pcr.tiangong.earth/en/) | Produktkategorieregeln (PCR), CPC-Klassifikationszuordnungen und branchenspezifische Erstellungsregeln |
+| Anbindung öffentlicher Datensätze im ILCD-Format an Desktop-Software wie openLCA | [TianGong Life Cycle Data Network (LCDN)](https://lcdn.tiangong.earth/) | Netzwerkverteilung nach dem ILCD-Protokoll und Anbindung externer Software |
 
-## 2. Die sechs zentralen Objekttypen der Datenbank
+## Acht zentrale Datensatztypen
 
-TianGong LCA strukturiert Lebenszyklusdaten nach dem [TIDAS-Objektmodell](https://tidas.tiangong.earth/de/docs/core-modules/data-relationships/). Am Beispiel der Herstellung von **1 Tonne Methanol** wird das Zusammenspiel unmittelbar greifbar:
+TianGong LCA strukturiert acht standardisierte Datensatztypen nach der offenen [TIDAS-Spezifikation](https://tidas.tiangong.earth/de/) (kompatibel mit EU ILCD/eILCD). Am konkreten Beispiel „Herstellung von 1 Tonne Methanol“ übernimmt jedes Objekt eine eigene Aufgabe:
 
-- **Prozess (Process)** ist das „Rezept- und Emissionsblatt“: Er dokumentiert, wie viel Erdgas, Strom und Dampf für 1 Tonne Methanol eingesetzt werden und welche Emissionen in Luft, Wasser oder Boden entstehen — ergänzt um Region, Bezugsjahr, Technologie, Quellen und Prüfinformationen. Dabei unterscheidet die Plattform zwei Formen:
-  - **Unit-Prozess (`U(P)`)**: Enthält ausschließlich die direkten Inputs und Emissionen dieser einzelnen Prozessstufe.
-  - **Ergebnisprozess (`R(P)`)**: Enthält die aggregierte Sachbilanz (und gegebenenfalls LCIA-Ergebnisse), nachdem die vorgelagerte Lieferkette für eine definierte Systemgrenze berechnet wurde.
-- **Fluss (Flow)** bildet das gemeinsame „Stoff- und Produktverzeichnis“: Jedes Produkt, jeder Energieträger, jeder Abfall und jede Umweltemission erhält eine dauerhafte UUID, Version und Referenz-Flusseigenschaft, sodass „Kohlendioxid in Luft“ oder „Industriestrom“ überall eindeutig zugeordnet werden. Flüsse gehören zu vier Kategorien:
-  - **Produktflüsse (Product)** und **Abfallflüsse (Waste)** zirkulieren innerhalb des technischen Produktionssystems (Technosphäre) und verbinden Prozesse miteinander.
-  - **Elementarflüsse (Elementary)** überschreiten die Grenze zur Umwelt (Ressourcenentnahmen und Emissionen in die Biosphäre) und bestimmen die Umweltwirkungen.
-  - **Sonstige Flüsse (Other)** dienen rein informativen Angaben und fließen weder in die Matrixberechnung noch in die Wirkungsabschätzung ein.
-- **Lebenszyklusmodell (Lifecycle Model, `M(P)`)** ist der „Bauplan des Produktsystems“: Es ordnet Unit- oder Ergebnisprozesse auf der Arbeitsfläche an, verbindet ihre Austausche und legt die funktionelle Einheit fest. Beim **Speichern** berechnet und sichert die Plattform sowohl das Modell als auch die daraus entstehenden Ergebnisprozesse (siehe [Modellergebnisse auf der Plattform speichern und wiederverwenden](/de/docs/overview/data-relationships/)).
-- **Flusseigenschaft (Flow Property) & Einheitengruppe (Unit Group)** stellen die „Maß- und Umrechnungsregeln“ bereit — etwa die Verknüpfung von Masse mit `kg`, `t` und `g`. Normale Nutzer verwenden einfach die Standardkonfiguration der Plattform weiter.
-- **Quelle (Source) & Kontakt (Contact)** bilden das „Literatur- und Verantwortungsarchiv“ für Publikationen, Messberichte, Fragebögen, Ersteller, Prüfer und Rechteinhaber.
-- **LCIA-Methoden** liefern die Charakterisierungsfaktoren, mit denen Elementarflüsse (z. B. Methan, Schwefeldioxid oder Wasserverbrauch) in Wirkungsindikatoren wie Klimawandel, Versauerung oder Wasserknappheit umgerechnet werden.
-
-| Objekttyp | Zentrale Frage | Typische Rolle auf der Plattform |
+| Datensatztyp | Beantwortete Kernfrage | Hauptrolle und Formen auf der Plattform |
 | --- | --- | --- |
-| **Unit-Prozess `U(P)`** | Was verbraucht und emittiert diese einzelne Aktivität direkt? | Grundbaustein für Produktsysteme und Standardform in Offenen Daten |
-| **Lebenszyklusmodell `M(P)`** | Wie sind die Prozesse zur Erfüllung der funktionellen Einheit verbunden? | Dokumentiert Lieferkettenstruktur und erzeugt beim Speichern Haupt- und weitere Produktergebnisse |
-| **Ergebnisprozess `R(P)`** | Wie hoch sind kumulierte Sachbilanz und Wirkungen inklusive Vorkette? | Einsicht in Modellergebnissen oder Wiederverwendung als aggregierter Vorkettenprozess (Hinweis: formal veröffentlichte schreibgeschützte Ergebnisprozesse mit `state_code = 120` bleiben strikt von regulären Modellierungseingaben getrennt; siehe [Versionen, Lizenzen & Zitierung](/de/docs/database/versions-citation/)) |
-| **Fluss / Flusseigenschaft / Einheitengruppe** | Welcher Stoff oder welches Produkt wird in welcher Einheit ausgetauscht? | Ermöglicht eindeutige Prozessverknüpfung und exakte LCIA-Faktorzuordnung |
-| **Quelle / Kontakt** | Woher stammen die Werte, wer hat sie erstellt und wer hält die Rechte? | Grundlage für Nachvollziehbarkeit, Datenprüfung und korrekte Zitierung |
+| **Prozess** | Was nimmt eine industrielle Aktivität oder Behandlungsleistung auf, was erzeugt und was emittiert sie? | Unterteilt in **Einheitsprozesse** (direkte Inputs und Emissionen eines einzelnen Vorgangs) und **Ergebnisprozesse** (aggregierte vorgelagerte Sachbilanz und optionale LCIA-Ergebnisse) |
+| **Fluss** | Welches genaue Material, welcher Energieträger, welcher Abfall oder welche Umweltemission wird ausgetauscht? | Einheitliches Wörterbuchobjekt, unterteilt in Produktflüsse, Abfallflüsse (Technosphäre), Elementarflüsse (Biosphäre) und sonstige Flüsse (beschreibende Einträge) |
+| **Lebenszyklusmodell** | Wie werden mehrere Prozesse verbunden, um eine funktionelle Einheit zu liefern? | Aufbaugraph des Produktsystems; ein Klick auf **Speichern**{/*ui:pages.button.save*/} löst den Graphen und persistiert sowohl die Modellstruktur als auch den primären Ergebnisprozess |
+| **Flusseigenschaft** | Welche physikalische, chemische oder wirtschaftliche Größe misst einen Fluss? | Zum Beispiel Masse, unterer Heizwert, Volumen oder monetärer Wert; ermöglicht die Umrechnung zwischen Maßeigenschaften |
+| **Einheitengruppe** | Wie werden Einheiten innerhalb einer Dimension in eine Referenzeinheit umgerechnet? | Bindet `kg`, `t`, `g` und verwandte Einheiten an eine gemeinsame Referenzeinheit; Standardgruppen sind zur Wiederverwendung vorinstalliert |
+| **Quelle** | Welcher Fachartikel, Messbericht oder welche Branchenerhebung belegt die Daten? | Speichert bibliografische Metadaten, Erscheinungsjahr, DOI/URL und Dateianhänge für Prüf- und Zitationsnachvollziehbarkeit |
+| **Kontakt** | Wer hat den Datensatz erstellt, geprüft oder hält die Rechte daran? | Dokumentiert verantwortliche Personen, Organisationen und Kontaktstellen für Eigentumsprüfung und Konformität |
+| **LCIA-Methode** | Wie viel Umweltwirkung entspricht einer Einheit eines Elementarflusses? | Liefert Charakterisierungsfaktoren, die Elementarfluss-Sachbilanzen in Klimawandel, Versauerung, Wassernutzung und weitere Indikatoren übersetzen |
 
-## 3. Integrierte LCIA-Methoden (25 Wirkungskategorien)
+Jeder Datensatz wird durch eine unveränderliche Kombination aus **globaler UUID + dreiteiliger Version** adressiert (zum Beispiel `<UUID>@01.01.000`). Gleichlautende Namen oder mehrere Revisionen derselben UUID werden niemals als austauschbar behandelt; siehe [Versionen, Änderungen & Lebenszyklusstatus](/de/docs/database/versions-citation/) und [Lizenzen & Zitierung](/de/docs/database/licensing-citation/).
 
-Plattform und Rechenkern arbeiten mit einem geprüften **statischen Paket aus 25 LCIA-Methoden**, das sich am europäischen Environmental-Footprint-Rahmen (EF) sowie etablierten Fachmodellen (IPCC, USEtox, AWARE, LOTOS-EUROS u. a.) über 12 Wirkungsbereiche orientiert:
+## Objekt-Abhängigkeitsgraph und Spezifikationsidentitäten
 
-| Wirkungsbereich | Enthaltene Indikatoren | Referenzeinheit | Zugrunde liegendes Modell / Quelle |
+Wer versteht, wie die acht Datensatztypen aufeinander verweisen, vermeidet defekte Referenzen beim Paketimport, beim Modellbau und bei der Einreichung zur Prüfung. Referenzen folgen einem strikten gerichteten Abhängigkeitsgraphen von oben nach unten:
+
+| Referenzierendes Objekt | Erforderliche oder typische nachgelagerte Referenzen | Unmittelbare Folge einer defekten Referenz |
+| --- | --- | --- |
+| **Lebenszyklusmodell** | Teilprozesse (Einheits- oder Ergebnisprozesse), verknüpfte Produkt-/Abfallflüsse, materialisierter primärer Ergebnisprozess | Das Modell lässt sich nicht speichern oder neu berechnen; versionsübergreifende Referenzen werden strikt über die exakte Version aufgelöst |
+| **Prozess** | Austauschflüsse (einschließlich des quantitativen Referenzflusses), Datenquellen, Kontakte für Erstellung, Eingabe, Eigentum und Prüfung, Quellen der Konformitätssysteme | Ein fehlender gültiger quantitativer Referenzfluss oder fehlende Kernreferenzen blockieren **Daten prüfen**{/*ui:pages.button.check*/} oder die Matrixbereitschaft |
+| **Fluss** | Referenz-Flusseigenschaft (plus optionale zusätzliche Flusseigenschaften), Quellen, Kontakte | Fehlende Flusseigenschaften verhindern die Normierung von Austauschen auf eine gemeinsame Mengenbasis |
+| **Flusseigenschaft** | Ziel-Einheitengruppe, Quellen, Kontakte | Fehlende Einheitengruppen blockieren die Umrechnung zwischen Maßeinheiten |
+| **LCIA-Methode** | Exakte Elementarflussversionen für Charakterisierungsfaktoren, Methodenquellen, Prüfkontakte | Faktoren greifen nur dann, wenn Methodenversion, Elementarfluss-UUID, Flussversion und Richtung exakt übereinstimmen |
+
+Auf Ebene der Spezifikations-Governance liefert das veröffentlichte TIDAS-Paket (`@tiangong-lca/tidas-spec` `0.3.0`, mit `0.3.1` als unveröffentlichtem Kandidaten im Quellcode) 18 englische und 18 chinesische Draft-7-JSON-Schemas aus, die strukturell äquivalent sind — keine Sprachfassung überschreibt die andere — und vier Spezifikationsidentitäten bewusst getrennt hält:
+
+1. **Quell-Importidentität**: Dokumentiert, welcher Upstream-Tool-Commit die importierten Dateien ursprünglich erzeugt hat, zusammen mit dem SHA-256-Prüfwert jeder Datei.
+2. **Paket-Quellrevision**: Dokumentiert den Commit des Spezifikations-Repositorys selbst, aus dem ein Release Candidate gebaut wurde.
+3. **Inhaltsidentität**: Berechnet SHA-256 je ausgelieferter Datei sowie zwei aggregierte Prüfwerte über die unveränderten Rohbytes und über zeilenumbruch-normalisierte Bytes.
+4. **Artefaktidentität**: Dokumentiert den SHA-256-Prüfwert des gepackten Archivs selbst.
+
+Durch diese Trennung binden nachgelagerte Konsumenten (SDK, CLI, Toolkit und Plattform) exakt geprüfte Archive, statt eine reine Versionsanhebung im Repository mit einer offiziellen Veröffentlichung zu verwechseln.
+
+## Vier Arbeitsbereiche und das isolierte Release-Archiv
+
+Nach der Anmeldung liegen Datensätze entsprechend Zweck, Prüfphase und Berechtigungen in vier Arbeitsbereichen, während formell veröffentlichte Ergebnisarchive darunter isoliert bleiben (siehe [Überblick Datenplattform](/de/docs/user-guide/data/) und [Berechtigungen und Datenräume](/de/docs/user-guide/permissions-and-data-scopes/)):
+
+| Arbeitsbereich oder Partition | Plattform-Einstieg | Zielgruppe | Lese-/Schreib- und Berechnungszulassung |
 | --- | --- | --- | --- |
-| **Klimawandel (4)** | Gesamt; Biogen; Fossil; Landnutzung und Landnutzungsänderung (LULUC) | `kg CO2 eq` | IPCC 100-Jahres-Basismodell (GWP100) |
-| **Humantoxizität — kanzerogen (3)** | Gesamt; Anorganisch; Organisch | `CTUh` | USEtox |
-| **Humantoxizität — nicht kanzerogen (3)** | Gesamt; Anorganisch; Organisch | `CTUh` | USEtox 2.1 |
-| **Ökotoxizität — Süßwasser (3)** | Gesamt; Anorganisch; Organisch | `CTUe` | USEtox |
-| **Eutrophierung (3)** | Süßwasser; Meerwasser; Terrestrisch | `kg P eq`; `kg N eq`; `mol N eq` | CARMEN / EUTREND; Accumulated Exceedance |
-| **Ressourcenverbrauch (2)** | Fossile Energieträger; Minerale und Metalle | `MJ`; `kg Sb eq` | Abiotischer Ressourcenverbrauch (ADP fossil / ultimate reserve) |
-| **Wassernutzung (1)** | Wassernutzung | `m3-world eq` | AWARE 100 |
-| **Landnutzung (1)** | Landnutzung | dimensionslos (`pt`) | Bodenqualitätsindex (Soil quality index) |
-| **Versauerung (1)** | Versauerung | `mol H+ eq` | Accumulated Exceedance |
-| **Ozonabbau (1)** | Ozonabbau | `kg CFC11 eq` | WMO-Ozonabbaubewertung |
-| **Ionisierende Strahlung (1)** | Ionisierende Strahlung — menschliche Gesundheit | `kBq U235 eq` | EF-Indikator für ionisierende Strahlung |
-| **Photochemische Ozonbildung (1)** | Photochemische Ozonbildung — menschliche Gesundheit | `kg NMVOC eq` | LOTOS-EUROS |
-| **Feinstaub (1)** | Feinstaub (EF-particulate Matter) | `disease incidence` | EF-Gesundheitsmodell für Feinstaub |
+| **Offene Daten** | **Open-Data-Katalog**{/*ui:menu.tgdata*/} | Alle angemeldeten Nutzenden (öffentliche Zusammenfassungen im Portal gespiegelt) | Schreibgeschützt; nach mehrstufiger [Datenprüfung](/de/docs/user-guide/data-review/) aufgenommen, durchsuchbar, verknüpfbar, als JSON exportierbar, nach Meine Daten kopierbar und einziger öffentlicher Datenpool für reguläre öffentliche Berechnungen |
+| **Meine Daten** | **Meine Daten**{/*ui:menu.mydata*/} | Datensatzautorinnen, -autoren und Pflegeverantwortliche | Lese- und Schreibarbeitsbereich (Basis-Einheitengruppen und Flusseigenschaften werden weiterhin von Systemadministratoren gepflegt); für Entwurf, Import, Prüfung, Weitergabe an Teams oder Einreichung zur Prüfung; Eigentümer können eigene Entwürfe im Eigentümer-Entwurfs-Analyseumfang einbeziehen |
+| **Teamdaten** | **Teamdaten**{/*ui:menu.tedata*/} | Mitglieder desselben Teams | Schreibgeschützte gemeinsame Mitgliederansicht zum Schutz vor parallelem Überschreiben; zum Überarbeiten nach **Meine Daten**{/*ui:menu.mydata*/} kopieren und anschließend erneut beitragen |
+| **Kommerzielle Daten** | **Kommerzielle Daten**{/*ui:menu.codata*/} | Nutzende, die lizenzierte Drittanbieter-Datenbanken bewerten | Zeigt Umfangszusammenfassungen, Metadaten und Anbieterkontakte für Drittanbieter-Datenbanken (wie HiQLCD), ohne vollständige Input-/Output-Sachbilanzen zu hosten; lässt sich nicht in Modelle ziehen (siehe [Datenquellen & Datenanbieter](/de/docs/database/sources-providers/)) |
+| **Isolierte archivierte Ergebnisprozesse** | Ansicht über Lesefelder für veröffentlichte Releases | Lesende und Prüfende formeller Releases | Schreibgeschützte Ergebnisprozesse aus der formellen Release-Pipeline; getrennt von regulären Listen der Offenen Daten, Standardexporten und der automatischen Hintergrund-Anbieterverknüpfung (siehe [Generierte Daten & Release-Artefakte](/de/docs/database/generated-data/)) |
 
-Beachten Sie bei der Auswertung drei feste Rechenregeln (Details und Fehlerbehebung unter [LCIA-Berechnung und Ergebnisse](/de/docs/user-guide/lcia/)):
+Die Plattform stellt zudem schreibgeschützte ausgewählte Beispieldatensätze für die Einarbeitung bereit; diese Beispiele sind von öffentlichen Katalog-Abdeckungszahlen und regulären öffentlichen Hintergrundberechnungen ausgeschlossen. Für den Eigentümer-Entwurfs-Analyseumfang gilt als exaktes Einschlusskriterium: sämtliche Offenen Daten zuzüglich sämtlicher Entwürfe der angemeldeten Person unabhängig von Team- oder Prüfworkflow-Metadaten — und der Lesezugriff auf einen privaten Entwurf veröffentlicht diesen niemals und macht seine Faktoren nicht kanonisch.
 
-1. **Nicht-regionalisiertes Standardprofil**: Die Berechnung nutzt jeweils den globalen bzw. ortsunabhängigen Standardfaktor jeder Methode. Die Geografie eines Prozesses schaltet Faktoren **nicht** automatisch auf länder- oder einzugsgebietsspezifische Werte um.
-2. **Exakter Abgleich von Flussversion und Richtung**: Faktoren werden nur bei exakter Übereinstimmung von Elementarfluss-UUID, Version und Austauschrichtung zugeordnet — niemals per unscharfem Namensvergleich.
-3. **Fehlende Faktoren gelten niemals als Nullwirkung**: Fehlt für einen Elementarfluss ein Charakterisierungsfaktor, meldet die Oberfläche ausdrücklich eine **unvollständige Abdeckung** samt Detailangaben statt stillschweigend `0` auszuweisen.
+## Keine eigenständigen Marktdatensätze: impliziter regionaler Versorgungsmix
 
-## 4. Vier Datenräume und Abgrenzung zu kommerziellen Daten
+Fachleute mit Erfahrung in ecoinvent v3 suchen häufig nach expliziten Marktaktivitäten und vier vorgegebenen Systemmodellen (Cut-off, Cut-off EN15804, APOS, Consequential). TianGong LCA verfolgt eine andere Architektur:
 
-Auf der Plattform sind Datensätze nach Sichtbarkeit und Bearbeitungsrechten in vier Datenräume unterteilt (siehe [Überblick Datenplattform](/de/docs/user-guide/data/) und [Berechtigungen und Datenräume](/de/docs/user-guide/permissions-and-data-scopes/)):
+- **Kein eigenständiger Marktdatensatztyp**: Die Datenbank kompiliert keine expliziten Marktprozesse vorab über den gesamten Katalog; auf einer Modell-Arbeitsfläche explizit gezogene Anbieterkanten werden direkt aggregiert.
+- **Impliziter regionaler Versorgungsmix zur Berechnungszeit**: Für Produkt- oder Abfallaustausche der Technosphäre, die an einer Prozess- oder Modellgrenze unverknüpft bleiben, verknüpft der Backend-Solver beim Erstellen eines Solver-Snapshots automatisch zulässige Referenzprozesse aus den Offenen Daten in der Reihenfolge exakte Flussversion und entgegengesetztes Vorzeichen → Versorgungsregions-Anker → fünfstufige Geografieleiter → Gewichtung nach jährlichem Produktionsvolumen innerhalb der Ebene.
+- **Materialisierte Berechnungsartefakte statt Ad-hoc-Marktsynthese**: Generierte Daten bezeichnen in TianGong aus Modellen gespeicherte Ergebnisprozesse sowie Calculation Bundles, materialisierte Datensätze und Release-Archive aus der Datenverarbeitung und den Release-Workflows — niemals bei der Suche spontan synthetisierte Marktprozesse.
 
-| Datenraum | Zielgruppe | Typischer Inhalt | Was möglich ist und was nicht |
-| --- | --- | --- | --- |
-| **Offene Daten (Open Data)** | Alle angemeldeten Nutzer | Über die [Datenprüfung](/de/docs/user-guide/data-review/) freigegebene öffentliche Datensätze | Schreibgeschützt; durchsuchen, prüfen, in Modellen referenzieren, als JSON exportieren oder nach „Meine Daten“ kopieren; einzige öffentliche Datenbasis für Standardberechnungen |
-| **Kommerzielle Daten (Commercial Data)** | Nutzer mit Bedarf an lizenzierten Drittdatenbanken | Beschreibende Metadaten kommerzieller Datenbanken (z. B. HiQLCD) | Zeigt ausschließlich Umfang, Beschreibung und Anbieterkontakte ohne vollständige Sachbilanz; **nicht direkt in Modellen zitierbar** — für Vollzugang und Lizenz den Anbieter kontaktieren (siehe [Zugriff auf kommerzielle Datenbanken](/de/docs/faq/commercial-database/)) |
-| **Meine Daten (My Data)** | Autoren und Pflegeverantwortliche | Eigene Entwürfe, Datensätze in Prüfung und eigene Versionen | Lese-/Schreibbereich (Standard-Einheitengruppen und Flusseigenschaften pflegen Systemadministratoren); Ausgangspunkt für Datenprüfung, Teamfreigabe und Einreichung |
-| **Teamdaten (Team Data)** | Teammitglieder | Im Team geteilte Projekt- und Prüfergebnisse | Für Mitglieder schreibgeschützt, damit parallele Bearbeitungen sich nicht überschreiben; zum Ändern nach „Meine Daten“ kopieren und anschließend erneut teilen |
+Exakte Gleichungen, Diagnosegrenzen und Rechenbeispiele finden Sie unter [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/), direkte Vergleiche mit ecoinvent, openLCA, SimaPro, USLCI und BAFU unter [Datenbankvergleich & Interoperabilität](/de/docs/database/comparison/).
 
-> Angemeldete Nutzer erhalten zudem schreibgeschützten Zugriff auf **kuratierte Beispieldatensätze** für Einstieg und Übungen; sie werden bei den Bestandszahlen der Offenen Daten nicht mitgezählt.
+## Überblick über die 25 integrierten LCIA-Methoden
 
-## 5. Vier-Schritte-Workflow: Daten finden, prüfen, nutzen und absichern
+Web-Frontend und Backend-Solver teilen ein einzelnes, per SHA-256 gesichertes statisches LCIA-Methodenpaket (Paketversion `1.2.4`) mit **25 Methodenkennungen**, ausgerichtet am EU-Environmental-Footprint-Rahmen (EF 3.1) und Modellen wie IPCC, USEtox, AWARE und LOTOS-EUROS über **12 Wirkungsbereiche** (13 Gruppen bei getrennter Auflistung von kanzerogener und nicht kanzerogener Humantoxizität):
 
-Für Forschung, Produkt-CO₂-Fußabdrücke oder Unternehmensmodelle empfiehlt sich dieser durchgängige Ablauf:
+- **Klimawandel (4)**: Gesamt, biogen, fossil sowie Landnutzung und Landnutzungsänderung (`kg CO2 eq`).
+- **Humantoxizität (6: 3 kanzerogen + 3 nicht kanzerogen)**: Kanzerogen gesamt/anorganisch/organisch sowie nicht kanzerogen gesamt/anorganisch/organisch (`CTUh`).
+- **Ökotoxizität, Süßwasser (3)**: Gesamt, anorganisch, organisch (`CTUe`).
+- **Eutrophierung (3)**: Süßwasser (`kg P eq`), Meerwasser (`kg N eq`), terrestrisch (`mol N eq`).
+- **Ressourcenverbrauch (2)**: Fossile Energieträger (`MJ`), Minerale und Metalle (`kg Sb eq`).
+- **Sieben Einzelindikator-Bereiche**: Wassernutzung (`m3-world eq`), Landnutzung (dimensionslos `pt`), Versauerung (`mol H+ eq`), Ozonabbau (`kg CFC11 eq`), ionisierende Strahlung (`kBq U235 eq`), photochemische Ozonbildung (`kg NMVOC eq`) und Feinstaub (`disease incidence`).
 
-1. **Aktuelle Abdeckung prüfen und Kandidaten suchen (ohne Konto)**
-   Öffnen Sie den [öffentlichen TianGong-LCA-Datenkatalog](https://www.tiangong.earth/de/lca-database), um die aktuellen Anzahlen öffentlicher Prozess- und Flussdatensätze zu prüfen (gezählt wird einmal je UUID über alle Versionen) und gezielt nach Stichwort, Region oder Quelle zu filtern.
-2. **Eignung auf der genauen Versionsseite prüfen**
-   Kontrollieren Sie vor jeder Auswahl fünf Kernpunkte: Referenzprodukt und funktionelle Einheit, Geografie und Bezugsjahr, Technologie und Systemgrenze, Originalquellen und Prüfstatus sowie die getrennten Verfügbarkeitsangaben für **Austausche** und **LCIA-Ergebnisse**.
-3. **Lizenz klären und passenden Zugangsweg wählen**
-   Prüfen Sie Urheberrecht, Lizenztyp und Nutzungsbeschränkungen der konkreten Version (siehe [Versionen, Lizenzen & Zitierung](/de/docs/database/versions-citation/)) und nutzen Sie den passenden Weg:
-   - **Interaktive Modellierung**: Auf der [TianGong-LCA-Plattform](https://lca.tiangong.earth/) anmelden, Offene Daten direkt referenzieren oder in „Meine Daten“ kopieren (siehe [Anleitung zur Datennutzung](/de/docs/user-guide/data-use/)).
-   - **Paket-Austausch und Automatisierung**: Web-[TIDAS-ZIP-Workflows](/de/docs/user-guide/tidas-zip-workflows/) oder das [CLI-Benutzerhandbuch](/de/docs/integration/cli/) für wiederholbare Abfragen und Datenpakete verwenden.
-   - **Externe ILCD-Software**: Über das [TianGong Life Cycle Data Network (LCDN)](https://lcdn.tiangong.earth/) ILCD-Pakete prüfen und abrufen.
-4. **Nach der Berechnung Anbieterverknüpfung und Faktorabdeckung kontrollieren**
-   Prüfen Sie nach jedem Rechenlauf, welche Lieferanten tatsächlich gewählt wurden und ob alle relevanten Elementarflüsse durch Charakterisierungsfaktoren abgedeckt sind.
+Überall gelten drei Berechnungsregeln (die vollständige Tabelle aller 25 Methoden mit Versionen und Faktoranzahlen finden Sie unter [LCIA-Methodenumsetzung](/de/docs/database/lcia-methods/)):
 
-## 6. Datenqualität, Prüfung und Unsicherheit: aktueller Stand
+1. **Nicht-regionalisiertes Standardprofil**: Für jedes Tupel aus `(Methode, exakte Elementarflussversion, Richtung)` wählt das Paket deterministisch genau einen nicht-regionalisierten Standardfaktor — regionalisierte Varianten werden niemals addiert, und Austauschorte schalten Faktoren nicht auf nationale oder einzugsgebietsspezifische Standardwerte um.
+2. **Exakter Abgleich, niemals unscharfer Namensabgleich**: Die Zuordnung verlangt exakte Übereinstimmung von Methodenkennung, Methodenversion, Elementarfluss-UUID, Flussversion und Input-/Output-Richtung.
+3. **Fehlende Faktoren gelten niemals als Null**: Nicht zugeordnete Elementarflüsse werden in den Berechnungsnachweisen als Abdeckungslücken protokolliert statt stillschweigend mit Nullwirkung bewertet. Beachten Sie außerdem, dass die Webansicht für Prozessergebnisse Fehler- und Methodenquellen-Abweichungshinweise anzeigt, jedoch kein Inline-Banner für unvollständige Abdeckung und keinen Lückenzähler darstellt; prüfen Sie zur Abdeckungsprüfung Calculation Bundles oder die JSON-Berechnungsnachweise.
 
-Häufig fragen Anwender, wie Datenqualität in TianGong dokumentiert wird und ob Monte-Carlo-Simulationen automatisch laufen. Der aktuelle Stand im Überblick:
+## Aktuelle Grenzen bei Datenqualität, Prüfung und Unsicherheit
 
-### Heute verfügbare strukturierte Nachweise
+TianGong dokumentiert sowohl die unterstützten Qualitätsmechanismen als auch Funktionen, die in gehosteten Berechnungen derzeit noch nicht aktiviert sind:
 
-- **Sieben TIDAS-Datenqualitätsindikatoren (DQI)**: Prüfdatensätze erfassen die sieben ILCD/TIDAS-Standarddimensionen — **Technologische Repräsentativität, Zeitliche Repräsentativität, Geografische Repräsentativität, Vollständigkeit, Genauigkeit, Methodische Eignung und Konsistenz sowie Gesamtqualität** — auf einer fünfstufigen Skala (`Very good`, `Good`, `Fair`, `Poor`, `Very poor`, ergänzt um `Not evaluated / unknown` und `Not applicable`).
-- **Prüfunabhängigkeit und Prüfmethoden**: Datensätze dokumentieren Unabhängigkeitsstufe (intern, extern unabhängig, akkreditierte Drittprüfung, unabhängiges Prüfgremium), durchgeführte Prüfungen (Massen-, Energie- und Elementbilanz, Quellenabgleich, ISO-14040/14044-Prüfung) sowie die rollengetrennte [Datenprüfung](/de/docs/user-guide/data-review/).
-- **Unsicherheitsfelder je Austausch**: Das TIDAS-Schema sieht Verteilungsformen (`log-normal`, `normal`, `triangular`, `uniform`, `undefined`) und die relative 95-%-Standardabweichung (`relativeStandardDeviation95In`) für Austausche und LCIA-Ergebnisse vor.
-- **Diagnosen für Rechentransparenz**: Ergebnisansichten weisen fehlende Charakterisierungsfaktoren, Fallbacks bei fehlendem Jahresvolumen und geografische Trefferebenen offen aus.
+- **Sieben qualitative Datenqualitätsindikatoren (DQI)**: Prozess-Prüfdatensätze unterstützen sieben Kriterien — technologische, zeitliche und geografische Repräsentativität, Vollständigkeit, Genauigkeit, methodische Eignung und Konsistenz sowie Gesamtqualität — auf einer fünfstufigen qualitativen Skala zuzüglich „Nicht bewertet / unbekannt“ und „Nicht anwendbar“ (siehe [Datenqualität & Prüfung](/de/docs/database/data-quality/)).
+- **Strukturierte Prüfung und manuelle Verbunddiagnose**: Die öffentliche Aufnahme erfordert eine mehrstufige Plattformprüfung. Prüfadministratoren können zudem eine manuelle, nicht blockierende, informative Diagnose über die gemeinsame Matrix aller ausstehenden Prüfprozesse und Prozesse der Offenen Daten auslösen, um Vollständigkeit und numerische Stabilität zu prüfen, ohne Prüfstatus zu sperren oder zu verändern.
+- **Unsicherheitsfelder gespeichert, gehostete Berechnungen deterministisch**: Austausche, Flusseigenschaften und Parameter speichern Verteilungstypen (nicht definiert, Log-Normal-, Normal-, Dreiecks- und Gleichverteilung), die relative 95-%-Standardabweichung sowie Unter- und Obergrenzen, während gehostete Modellspeicherungen, Einzelprozess-LCIA und Backend-Stapelberechnungen deterministische Punktschätzungen ohne automatische datenbankweite Monte-Carlo-Fortpflanzung oder Pedigree-Varianzerhöhung ausführen (siehe [Unsicherheit](/de/docs/database/uncertainty/)).
 
-### Klare heutige Grenzen
+## Lesepfad nach Rolle wählen
 
-- **Verfügbarkeit oder erfolgreiche Berechnung ersetzen keine Eignungsprüfung**: Dass ein Datensatz in Offenen Daten steht oder ein Modell fehlerfrei rechnet, belegt **nicht automatisch**, dass Bezugsjahr, Technologie und Region zu Ihrer Studie passen.
-- **Keine datenbankweite automatische Monte-Carlo-Fortpflanzung**: Obwohl TIDAS Unsicherheitsparameter speichern kann, ist deren Befüllungsgrad je nach Datenquelle unterschiedlich, und die Plattform berechnet derzeit nicht standardmäßig Monte-Carlo-Konfidenzintervalle.
+| Leserolle oder aktuelle Aufgabe | Empfohlener Lesepfad | Inhaltlicher Schwerpunkt |
+| --- | --- | --- |
+| **LCA-Modellierende und Forschende** | [Inhalte & Abdeckung](/de/docs/database/content-coverage/) → [Modellierungs- und Berechnungskonventionen](/de/docs/database/modeling/) → [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/) → [Durchgängiges Rechenbeispiel](/de/docs/database/worked-example/) | Explizite Verknüpfung vs. implizite Versorgungsmischung, Allokationsgleichungen, Einzel-Hauptergebnis-Speicherung und Nachrechnung von Hand |
+| **PCF-/EPD-Autorinnen, -Autoren und Drittprüfende** | [Einen Datensatz lesen](/de/docs/database/reading-a-dataset/) → [Datenqualität & Prüfung](/de/docs/database/data-quality/) → [LCIA-Methodenumsetzung](/de/docs/database/lcia-methods/) → [Lizenzen & Zitierung](/de/docs/database/licensing-citation/) | Herkunftsprüfungen, Grenzen zwischen DQI und Zertifizierung, 25 nicht-regionalisierte Methoden, Nachweise zu uncharakterisierten Flüssen und Doppelzitationen |
+| **Datensatzautorinnen, -autoren, Prüfende und Datenproduktmanager** | [Datenproduktion & Release-Pipeline](/de/docs/database/production/) → [Benennung, Klassifikation & Geografie](/de/docs/database/naming-classification/) → [Datenmodellierungsregeln](/de/docs/database/modeling-rules/) → [Generierte Daten & Release-Artefakte](/de/docs/database/generated-data/) | Vierteilige Benennung, EF-Prozessregeln, Prüfrollen-Matrix, Calculation Bundles und unveränderliche Kandidaten-Rückleseprüfung |
+| **Softwareentwickelnde und Datenbank-Integratoren** | [Elementarfluss- & Faktorzuordnung](/de/docs/database/flow-mapping/) → [Versionen, Änderungen & Lebenszyklusstatus](/de/docs/database/versions-citation/) → [Datenbankvergleich & Interoperabilität](/de/docs/database/comparison/) → [Fachglossar & Begriffsübersicht](/de/docs/database/glossary/) | Exakte Fünf-Tupel-Zuordnung, sieben Punkte umfassende Konvertierungsverlust-Prüfliste, Laufzeit-Statuscodes und CLI-/OpenAPI-Interoperabilität |
 
-Vertiefende Methodik zu Dateneignung, Pedigree-Matrizen, Qualitätsbewertung (DQR) und Unsicherheitsanalyse bieten [Data Applicability (Englisch)](https://prism.tiangong.earth/en/docs/book/data-applicability/) und [Data Quality Scores and Probability (Englisch)](https://prism.tiangong.earth/en/docs/book/data-quality-and-probability/) in der TianGong-LCA-Wissensbasis.
+## Technische Referenz
 
-## Weiterführende Seiten
-
-- Durchgängige Produktionskette von Erhebung und Web-/CLI-/Foundry-Erstellung über Datenprüfung und Datenverarbeitung bis zum Release: [Datenproduktion & Release-Pipeline](/de/docs/database/production/)
-- Lineare Skalierung, Mehrprodukt-Allokation mit Rechenbeispiel, Matrixlösung `(I − A)x = y` und Haupt- vs. weitere Produktergebnisse: [Modellierungs- und Berechnungskonventionen](/de/docs/database/modeling/)
-- Warum TianGong keine eigenständigen `market`-Datensätze führt, wie der implizite regionale Versorgungsmix Anteile berechnet und drei vollständige Rechenbeispiele: [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/)
-- Abgrenzung von Solver-Snapshots, Modellspeicher-Ergebnissen, Calculation Bundles, `U(P)/R(P)/M(P)` und `state_code = 120`-Readback: [Generierte Daten & Release-Artefakte](/de/docs/database/generated-data/)
-- Versionsnummerierung, permanente URIs, Lebenszyklusstatus, Lizenzmatrix und direkt nutzbare Zitiervorlagen: [Versionen, Lizenzen & Zitierung](/de/docs/database/versions-citation/)
-- Detaillierter Vergleich mit den vier Systemmodellen von ecoinvent v3, Desktop-LCA-Tools, öffentlichen Datenbanken und Formatkonvertierungsgrenzen: [Datenbankvergleich & Interoperabilität](/de/docs/database/comparison/)
-- Zentrale Begriffe, Statuscodes und Diagnosesignale auf einen Blick: [Fachglossar & Begriffsübersicht](/de/docs/database/glossary/)
+| Bezeichner | Verständliche Bedeutung | Wo Nutzende ihm begegnen können |
+| --- | --- | --- |
+| `state_code` | Laufzeitcode für Datenbankberechtigung und Berechnungszulassung (`0` Entwurf, `20` in Prüfung, `100` Offene Daten, `120` isolierte archivierte Ergebnisse, `200` kommerzielle Metadaten) | CLI-Ausgaben, exportierte Diagnosen und Datenbank-API-Verträge |
+| `lcia.static_cache_bundle.v1` | Manifest-Schemakennung des gemeinsamen statischen 25-Methoden-LCIA-Pakets (aktuelle Paketversion `1.2.4`) | Nachweisdateien von Calculation Bundles und Plattformmanifest |
+| `lca.calculation_evidence.v2` | Standardisierte Backend-Nachweisstruktur für LCIA-Abdeckung und Methodenherkunft | Aus der Datenverarbeitung exportierte Prüfdateien |
+| `public_plus_owner_draft` | Berechnungszulassungs-Umfang, der alle Offenen Daten mit den eigenen Entwürfen der angemeldeten Person kombiniert | Backend-Analyseverträge und erweiterte Aufgabenprotokolle |
+| `review.quality_diagnostic` | Manuell von Prüfadministratoren ausgelöster, informativer Verbundmatrix-Diagnoseauftrag über ausstehende Prüfprozesse | Aufgabenprotokolle der Prüfverwaltung und Worker-Vertrag |
+| `filesSha256` / `filesContentSha256` | Aggregierte SHA-256-Prüfwerte über ausgelieferte Rohbytes und zeilenumbruch-normalisierte Bytes im TIDAS-Spezifikationsmanifest | `@tiangong-lca/tidas-spec`-Manifest und Konformitätsberichte |
