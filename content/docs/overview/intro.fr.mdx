@@ -3,19 +3,15 @@ title: "Introduction"
 description: "Découvrez comment TianGong LCA s’appuie sur TIDAS pour proposer un accès en ligne, un déploiement auto-hébergé, la création et la réutilisation de données d’ACV, ainsi que la collaboration."
 ---
 
-TianGong LCA est une plateforme open source de données d'analyse de cycle de vie (ACV) construite sur le système de données TIDAS (**T**Iangong **DA**ta **S**ystem). La plateforme propose des modes d'utilisation flexibles : vous pouvez accéder au [**système en ligne**](https://lca.tiangong.earth/) ou procéder à un [**déploiement local**](/fr/docs/deploy-and-dev/local-deploy/). TianGong LCA prend en charge la collaboration multi-équipes et multi-utilisateurs, permettant aux membres d'une équipe de travailler ensemble sur des projets complexes de préparation de données d'ACV.
+TianGong LCA est une plateforme open source de données d’analyse du cycle de vie (ACV) fondée sur la spécification [**TIDAS**](https://tidas.tiangong.earth/fr/) (**TI**angong **DA**ta **S**ystem). La plateforme s’utilise via le [**système en ligne**](https://lca.tiangong.earth/) ou en [**déploiement local**](/fr/docs/deploy-and-dev/local-deploy/). TianGong LCA prend en charge la collaboration multi-équipes et multi-utilisateurs sur des projets de préparation de données d’ACV.
 
 La plateforme TianGong LCA offre les fonctions clés suivantes :
 
-  **Création** : créez et gérez vos données d'inventaire de cycle de vie (ICV) sur la plateforme TianGong LCA — notamment les processus unitaires, les flux et les propriétés de flux — en garantissant l'exactitude et l'exhaustivité des données.
-
-  **Référence** : accédez aux jeux de données ICV standardisés de la base TianGong et exploitez-les afin d'assurer la cohérence et la traçabilité des données.
-
-  **Collaboration** : tirez parti des fonctions multi-utilisateurs de la plateforme pour permettre aux membres de l'équipe de travailler ensemble sur des projets d'ACV complexes, favorisant une gestion de projet efficace et une communication transparente.
-
-  **Sécurité** : protégez vos données sensibles grâce à des technologies de chiffrement avancées et à des mécanismes de contrôle d'accès, garantissant l'intégrité et la sécurité des données.
-
-  **Mises à jour** : bénéficiez des mises à jour régulières de la base de données et de la méthodologie, afin de travailler en permanence avec les dernières normes d'ACV et les meilleures pratiques du secteur.
+- **Création** : créez et gérez des données d’inventaire du cycle de vie (ICV) sur la plateforme TianGong LCA, notamment les processus élémentaires, les flux et les propriétés de flux.
+- **Référence** : consultez et référencez des jeux de données ICV standardisés issus de la base TianGong afin de favoriser la cohérence et la traçabilité des données.
+- **Collaboration** : utilisez les espaces d’équipe multi-utilisateurs et les procédures de revue pour coordonner des projets d’ACV complexes.
+- **Sécurité** : l’authentification ainsi que le contrôle d’accès par rôle et par espace de données protègent les données sensibles ; la protection en transit et au stockage dépend de l’environnement de déploiement.
+- **Mises à jour** : le contenu de la base de données et les méthodes ÉICV intégrées sont mis à jour au fil des versions ; vérifiez les versions exactes des jeux de données et des méthodes utilisées dans votre étude.
 
 TianGong LCA permet de gérer les données d’ACV, de construire des modèles et de calculer les impacts environnementaux. Vous pouvez consulter les résultats ainsi que les données et méthodes sur lesquelles ils reposent.
 
@@ -23,64 +19,70 @@ TianGong LCA permet de gérer les données d’ACV, de construire des modèles e
 
 La section **Démarrage rapide** aide les nouveaux utilisateurs à accomplir leurs premières tâches essentielles sur la plateforme :
 
-- **[Inscription et connexion](/fr/docs/quick-start/first-login/)** : créer un compte, se connecter et se familiariser avec l'organisation de l'espace de travail principal.
-- **[Démonstrations](/fr/docs/quick-start/demonstrations/)** : suivre des visites guidées présentant des actions courantes telles que la recherche de jeux de données ou le déclenchement d'opérations d'exemple.
+- **[Inscription et connexion](/fr/docs/quick-start/first-login/)** : créer un compte, se connecter et se familiariser avec l’organisation de l’espace de travail principal.
+- **[Démonstrations](/fr/docs/quick-start/demonstrations/)** : suivre des exemples guidés couvrant les opérations de base telles que la consultation et le téléchargement de jeux de données.
 
-## Guide de l'utilisateur
+## Guide de l’utilisateur
 
-Le **Guide de l'utilisateur** est la référence centrale pour le travail quotidien sur TianGong LCA. Entrées recommandées :
+Le **Guide de l’utilisateur** est la référence centrale pour le travail quotidien sur TianGong LCA. Entrées recommandées :
 
-- **[Notions essentielles de l'interface](/fr/docs/user-guide/key-functions-introduction/)** : découvrir la barre supérieure globale, le menu du profil, les contrôles de liste et les actions courantes.
-- **[Import/export TIDAS ZIP et centre de tâches](/fr/docs/user-guide/tidas-zip-workflows/)** : utiliser le workflow global de packages ZIP et suivre les tâches asynchrones.
-- **[Vue d'ensemble de la plateforme de données](/fr/docs/user-guide/data/)** : comprendre le périmètre et les autorisations des Données ouvertes, Mes données, Données commerciales et Données d'équipe.
-- **[Création de données](/fr/docs/user-guide/create-my-data/)** et **[Utilisation des données](/fr/docs/user-guide/data-use/)** : parcourir le workflow quotidien de création, copie, citation et réutilisation.
+- **[Notions essentielles de l’interface](/fr/docs/user-guide/key-functions-introduction/)** : découvrir la barre supérieure globale, le menu du profil, les contrôles de liste et les actions courantes.
+- **[Import/export TIDAS ZIP et centre de tâches](/fr/docs/user-guide/tidas-zip-workflows/)** : utiliser la procédure globale de paquets ZIP et suivre les tâches asynchrones.
+- **[Vue d’ensemble de la plateforme de données](/fr/docs/user-guide/data/)** : comprendre le périmètre et les autorisations des espaces **Données ouvertes**{/*ui:menu.tgdata*/}, **Mes données**{/*ui:menu.mydata*/}, **Données commerciales**{/*ui:menu.codata*/} et **Données de l’équipe**{/*ui:menu.tedata*/}.
+- **[Création de données](/fr/docs/user-guide/create-my-data/)** et **[Utilisation des données](/fr/docs/user-guide/data-use/)** : parcourir la procédure quotidienne de création, copie, citation et réutilisation.
 - **[Revue de données](/fr/docs/user-guide/data-review/)** : comprendre comment les auteurs, les membres relecteurs et les administrateurs de revue collaborent dans les différents onglets de revue.
-- **[Espace d'analyse de processus](/fr/docs/user-guide/process-analysis/)** et **[Calcul LCIA et résultats](/fr/docs/user-guide/lcia/)** : distinguer l'analyse avancée des processus de la lecture directe des résultats de processus/modèles.
-- **[Autorisations et espaces de données](/fr/docs/user-guide/permissions-and-data-scopes/)** : comparer en un seul lieu les espaces de données, rôles d'équipe, rôles de revue et rôles système.
-- **[Gestion du compte et applications connectées](/fr/docs/user-guide/account-profile/)** : gérer le profil, le mot de passe, l'e-mail et les autorisations OAuth CLI/MCP.
-- **[Fonctions d'équipe](/fr/docs/user-guide/team-function/)** et **[Espace d'administration système](/fr/docs/user-guide/system-management/)** : couvrir la collaboration d'équipe et les points d'entrée de maintenance de la plateforme.
+- **[Espace d’analyse de processus](/fr/docs/user-guide/process-analysis/)** et **[Calcul ÉICV et résultats](/fr/docs/user-guide/lcia/)** : distinguer l’analyse avancée dans la vue **Analyse des processus**{/*ui:menu.mydata.processAnalysis*/} de la lecture directe des résultats de processus et de modèles.
+- **[Autorisations et espaces de données](/fr/docs/user-guide/permissions-and-data-scopes/)** : comparer en un seul lieu les espaces de données, rôles d’équipe, rôles de revue et rôles système.
+- **[Gestion du compte et applications connectées](/fr/docs/user-guide/account-profile/)** : gérer le profil, le mot de passe, l’e-mail et les autorisations OAuth CLI/MCP.
+- **[Fonctions d’équipe](/fr/docs/user-guide/team-function/)** et **[Espace d’administration système](/fr/docs/user-guide/system-management/)** : couvrir la collaboration d’équipe et les points d’entrée de maintenance de la plateforme.
 
 ## Base de données et méthodologie
 
-La rubrique **Base de données et méthodologie** présente de façon complète la composition de la base TianGong LCA, son pipeline de production et de publication, ses règles de modélisation et ses limites d'utilisation :
+La rubrique **Base de données et méthodologie** présente la composition de la base TianGong LCA, son pipeline de production et de publication, ses règles de modélisation et ses limites d’utilisation :
 
-- **[Vue d'ensemble de la base de données](/fr/docs/database/overview/)** : six types d'objets, 25 méthodes LCIA intégrées, quatre espaces de données, couverture en direct et qualité des données.
-- **[Production des données et pipeline de publication](/fr/docs/database/production/)** : de la collecte et saisie web/CLI/Foundry au Data Check, à la revue multi-rôles (`0→20→100`), à Traitement des données et aux Releases déterministes.
-- **[Conventions de modélisation et de calcul](/fr/docs/database/modeling/)** : mise à l'échelle linéaire, allocation multi-produits, résolution matricielle `(I − A)x = y` avec boucles et résultats principal / autres produits.
-- **[Liaison d'approvisionnement et mécanisme de marché](/fr/docs/database/supply-markets/)** : pourquoi TianGong n'a pas de jeux `market` à la ecoinvent, comment fonctionne le mix régional implicite et quand modéliser explicitement.
-- **[Données générées et artefacts de publication](/fr/docs/database/generated-data/)** : distinction entre instantanés du solveur, sorties de modèle, Calculation Bundles, matérialisation `U(P)/R(P)/M(P)`, archives `.7z`/HDF5 et relecture `state_code = 120`.
-- **[Versions, licences et citation](/fr/docs/database/versions-citation/)** : sémantique `(UUID, version)`, URI permanents, cycle de vie, matrice des licences et quatre modèles de citation prêts à l'emploi.
+- **[Vue d’ensemble de la base de données](/fr/docs/database/overview/)** : six types d’objets, 25 méthodes ÉICV intégrées, quatre espaces de données, couverture en direct et qualité des données.
+- **[Production des données et pipeline de publication](/fr/docs/database/production/)** : de la collecte et saisie web/CLI/Foundry à **Vérifier les données**{/*ui:pages.button.check*/}, à la revue multi-rôles (brouillon → en revue → publié), à l’espace Traitement des données et aux publications déterministes (Releases).
+- **[Conventions de modélisation et de calcul](/fr/docs/database/modeling/)** : mise à l’échelle linéaire, allocation multi-produits, résolution matricielle `(I − A)x = y` avec boucles et résultats principal / autres produits.
+- **[Liaison d’approvisionnement et mécanisme de marché](/fr/docs/database/supply-markets/)** : pourquoi TianGong n’a pas de jeux `market` à la ecoinvent, comment fonctionne le mix régional implicite et quand modéliser explicitement.
+- **[Données générées et artefacts de publication](/fr/docs/database/generated-data/)** : distinction entre instantanés du solveur, sorties de modèle, paquets de calcul, matérialisation `U(P)/R(P)/M(P)`, archives `.7z`/HDF5 et vérification par relecture des processus de résultat archivés isolés.
+- **[Versions, licences et citation](/fr/docs/database/versions-citation/)** : sémantique `(UUID, version)`, URI permanentes, cycle de vie, matrice des licences et quatre modèles de citation prêts à l’emploi.
 - **[Comparaison des bases et interopérabilité](/fr/docs/database/comparison/)** : comparaison avec ecoinvent, ILCD/EF, USLCI, BAFU et AGRIBALYSE, ainsi que les limites de conversion et de comparabilité.
-- **[Glossaire et repères terminologiques](/fr/docs/database/glossary/)** : définitions rapides des termes clés TianGong, TIDAS et ACV, codes d'état et diagnostics.
+- **[Glossaire et repères terminologiques](/fr/docs/database/glossary/)** : définitions rapides des termes clés TianGong, TIDAS et ACV, codes d’état et diagnostics.
 
 ## Collecte de données
 
-- **[Instructions de collecte de données](/fr/docs/data-collection/data-collection-instructions/)** : principes généraux, sources de données, workflows et contrôle qualité de la collecte.
-- **[Études de cas](/fr/docs/data-collection/case-introduction/data-evaluation/)** : exemples pratiques de traitement de données issues de la littérature ou d'enquêtes, y compris la construction de processus unitaires et de modèles.
+- **[Instructions de collecte de données](/fr/docs/data-collection/data-collection-instructions/)** : principes généraux, sources de données, procédures et contrôle qualité de la collecte.
+- **[Études de cas](/fr/docs/data-collection/case-introduction/data-evaluation/)** : exemples pratiques de traitement de données issues de la littérature ou d’enquêtes, y compris la construction de processus élémentaires et de modèles.
 
 ## Intégrations et extensions
 
 - **[TianGong LCA MCP – local](/fr/docs/integration/mcp-lca-local/)** : configurer le serveur MCP en local et le connecter à des outils comme openLCA ou Cherry Studio.
-- **[TianGong LCA MCP – distant](/fr/docs/integration/mcp-lca-remote/)** : s'authentifier auprès du service MCP hébergé et découvrir les workflows d'appel courants.
+- **[TianGong LCA MCP – distant](/fr/docs/integration/mcp-lca-remote/)** : s’authentifier auprès du service MCP hébergé et découvrir les procédures d’appel courantes.
 
 ## Déploiement et développement
 
 - **[Déploiement auto-hébergé](/fr/docs/deploy-and-dev/local-deploy/)** : lancer TianGong LCA et la pile Supabase associée avec Docker.
 - **[Environnement de développement](/fr/docs/deploy-and-dev/dev-env/)** : configurer le projet localement pour des personnalisations ou des contributions.
-- **[Guide de synchronisation docs/produit](/fr/docs/deploy-and-dev/docs-product-sync/)** : expliquer comment les mainteneurs maintiennent le site de documentation aligné sur le dépôt du produit.
+- **[Guide de synchronisation docs/produit](/fr/docs/deploy-and-dev/docs-product-sync/)** : expliquer comment les mainteneurs gardent le site de documentation aligné sur le dépôt du produit.
 
 ## Journal des modifications
 
-- **[Mises à jour des fonctionnalités](/fr/docs/changelog/function-update/)** : suivre les nouvelles capacités, les dates de publication et les guides d'utilisation associés.
+- **[Mises à jour des fonctionnalités](/fr/docs/changelog/function-update/)** : suivre les nouvelles capacités, les dates de publication et les guides d’utilisation associés.
 
 ## FAQ
 
-Trouvez rapidement des réponses classées par thème :
+Trouvez des réponses classées par thème :
 
-- **[Modélisation du système](/fr/docs/faq/system-models/)** : conseils sur la construction de modèles et comparaison de TianGong LCA avec les autres outils d'ACV.
+- **[Modélisation du système](/fr/docs/faq/system-models/)** : conseils sur la construction de modèles et comparaison de TianGong LCA avec les autres outils d’ACV.
 - **[Sources et citation](/fr/docs/faq/sources-and-citation/)** : pratiques de citation, traçabilité et formats de référence recommandés.
-- **Autres questions fréquentes** : explorez les autres entrées sur la gestion de compte, la vérification et divers sujets d'assistance.
+- **Autres questions fréquentes** : explorez les autres entrées sur la gestion de compte, la vérification et divers sujets d’assistance.
 
 ## Ressources et assistance
 
-- **[Ressources et assistance](/fr/docs/overview/resources-and-support/)** : découvrez l'initiative TianGong, le cadre de données TIDAS et les principales normes d'ACV et d'empreinte carbone pour approfondir vos connaissances ou participer aux programmes partenaires.
+- **[Ressources et assistance](/fr/docs/overview/resources-and-support/)** : découvrez l’initiative TianGong, le cadre de données TIDAS et les principales normes d’ACV et d’empreinte carbone pour approfondir vos connaissances ou participer aux programmes partenaires.
+
+## Référence technique
+
+| Identifiant | Signification courante | Où vous pouvez le rencontrer |
+| --- | --- | --- |
+| `state_code` | Code d’état du cycle de vie d’un jeu de données dans la base : `0` pour brouillon, `20` pour en revue, `100` pour Données ouvertes publiées et `120` pour un processus de résultat archivé isolé. | Requêtes en base de données, exports CLI/API, journaux du pipeline de publication et relevés de vérification par relecture. |

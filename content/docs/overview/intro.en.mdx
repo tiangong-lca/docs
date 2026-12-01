@@ -3,19 +3,15 @@ title: "Introduction"
 description: "Learn how TianGong LCA builds on TIDAS to support online access, self-hosted deployment, LCA data creation and reference, and team collaboration."
 ---
 
-TianGong LCA is an open-source LCA data platform built upon the TIDAS (**T**Iangong **DA**ta **S**ystem) data system. The platform offers flexible usage options, allowing users to either access the [**online system**](https://lca.tiangong.earth/) or implement [**local deployment**](/en/docs/deploy-and-dev/local-deploy/). TianGong LCA supports multi-team and multi-user collaboration, enabling team members to work together on complex LCA data preparation projects.
+TianGong LCA is an open-source LCA data platform built on the [**TIDAS**](https://tidas.tiangong.earth/en/) (**TI**angong **DA**ta **S**ystem) data specification. The platform can be used through the [**online system**](https://lca.tiangong.earth/) or via a [**local deployment**](/en/docs/deploy-and-dev/local-deploy/). TianGong LCA supports multi-team and multi-user collaboration on LCA data preparation projects.
 
 The TianGong LCA platform supports the following key functions:
 
-  **Creation**: Build and manage your life cycle inventory (LCI) data using the TianGong LCA platform, including unit processes, flows, and flow properties, ensuring data accuracy and completeness.
-
-  **Reference**: Access and utilize standardized LCI datasets from the TianGong database, ensuring data consistency and traceability.
-
-  **Collaboration**: Leverage the platform's multi-user collaboration features to enable team members to work together on complex LCA projects, facilitating efficient project management and transparent communication.
-
-  **Security**: Protect your sensitive data with advanced encryption technology and access control mechanisms, ensuring data integrity and security.
-
-  **Updates**: Benefit from regular database and methodology updates, ensuring that you are always working with the latest LCA standards and industry best practices.
+- **Creation**: Build and manage life cycle inventory (LCI) data on the TianGong LCA platform, including unit processes, flows, and flow properties.
+- **Reference**: Browse and reference standardized LCI datasets from the TianGong database to support data consistency and traceability.
+- **Collaboration**: Use multi-user team workspaces and review workflows to coordinate complex LCA projects.
+- **Security**: Protect sensitive data through authentication and role- and space-based access control; transport and storage protection depend on the deployment environment.
+- **Updates**: Database content and built-in LCIA methods are updated across releases; verify the exact dataset and method versions used in your study.
 
 TianGong LCA supports LCA data management, model building, and environmental impact calculations, helping you inspect results and their data and method basis.
 
@@ -24,7 +20,7 @@ TianGong LCA supports LCA data management, model building, and environmental imp
 The **Quick Start** section helps new users complete their first essential tasks on the platform:
 
 - **[Registration & Login](/en/docs/quick-start/first-login/)**: Create an account, sign in, and get familiar with the main workspace layout.
-- **[Demonstrations](/en/docs/quick-start/demonstrations/)**: Follow guided walkthroughs that showcase common actions such as browsing datasets or triggering sample operations.
+- **[Demonstrations](/en/docs/quick-start/demonstrations/)**: Follow walkthrough examples covering basic actions such as browsing and downloading datasets.
 
 ## User Guide
 
@@ -32,23 +28,23 @@ The **User Guide** is the core reference for daily work on TianGong LCA. Recomme
 
 - **[Interface Essentials](/en/docs/user-guide/key-functions-introduction/)**: Learn the global top bar, avatar menu, list controls, and common actions.
 - **[TIDAS ZIP Import, Export, and Task Center](/en/docs/user-guide/tidas-zip-workflows/)**: Use the global ZIP-package workflow and monitor asynchronous jobs.
-- **[Data Platform Overview](/en/docs/user-guide/data/)**: Understand the scope and permissions of Open Data, My Data, Commercial Data, and Team Data.
+- **[Data Platform Overview](/en/docs/user-guide/data/)**: Understand the scope and permissions of **Open Data**{/*ui:menu.tgdata*/}, **My Data**{/*ui:menu.mydata*/}, **Commercial Data**{/*ui:menu.codata*/}, and **Team Data**{/*ui:menu.tedata*/}.
 - **[Data Creation](/en/docs/user-guide/create-my-data/)** and **[Data Use](/en/docs/user-guide/data-use/)**: Move through the everyday create, copy, cite, and reuse workflow.
 - **[Data Review](/en/docs/user-guide/data-review/)**: Understand how authors, review members, and review admins work across different review tabs.
-- **[Process Analysis Workspace](/en/docs/user-guide/process-analysis/)** and **[LCIA Calculation & Results](/en/docs/user-guide/lcia/)**: Separate advanced process analysis from direct process/model result reading.
+- **[Process Analysis Workspace](/en/docs/user-guide/process-analysis/)** and **[LCIA Calculation & Results](/en/docs/user-guide/lcia/)**: Separate advanced analysis in the **Process Analysis**{/*ui:menu.mydata.processAnalysis*/} view from direct process and model result reading.
 - **[Permissions & Data Spaces](/en/docs/user-guide/permissions-and-data-scopes/)**: Compare data spaces, team roles, review roles, and system roles in one place.
 - **[Account Management & Connected Applications](/en/docs/user-guide/account-profile/)**: Manage profile data, password, email, and CLI/MCP OAuth grants.
 - **[Team Functions](/en/docs/user-guide/team-function/)** and **[System Management Workspace](/en/docs/user-guide/system-management/)**: Cover team collaboration and platform-level maintenance entry points.
 
 ## Database & Methodology
 
-The **Database & Methodology** section is a one-stop guide to TianGong LCA database composition, production and release workflows, modeling rules, and usage boundaries:
+The **Database & Methodology** section documents TianGong LCA database composition, production and release workflows, modeling rules, and usage boundaries:
 
 - **[Database Overview](/en/docs/database/overview/)**: Understand the six object types, 25 built-in LCIA methods, four data spaces, live public catalog coverage, and data quality boundaries.
-- **[Data Production & Release Pipeline](/en/docs/database/production/)**: Follow datasets from collection and web/CLI/Foundry authoring through Data Check, multi-role review (`0→20→100`), the Data Processing workspace, and deterministic Releases.
+- **[Data Production & Release Pipeline](/en/docs/database/production/)**: Follow datasets from collection and web/CLI/Foundry authoring through **Data Check**{/*ui:pages.button.check*/}, multi-role review (draft → under review → published), the Data Processing workspace, and deterministic Releases.
 - **[Platform Modeling & Calculation Conventions](/en/docs/database/modeling/)**: Learn linear scaling, multi-product allocation, `(I − A)x = y` matrix solving with feedback loops, and Primary vs. Other Product Results.
 - **[Supply Linking & Market Mechanism](/en/docs/database/supply-markets/)**: Learn why TianGong has no ecoinvent-style `market` datasets, how the implicit regional supply mix routes unlinked inputs, and when to model explicitly.
-- **[Generated Data & Release Artifacts](/en/docs/database/generated-data/)**: Distinguish Solver Snapshots, Model Save outputs, Calculation Bundles, `U(P)/R(P)/M(P)` materialization, `.7z`/HDF5 archives, and `state_code = 120` readback.
+- **[Generated Data & Release Artifacts](/en/docs/database/generated-data/)**: Distinguish Solver Snapshots, Model Save outputs, Calculation Bundles, `U(P)/R(P)/M(P)` materialization, `.7z`/HDF5 archives, and isolated archived result readback.
 - **[Versions, Licensing & Citation](/en/docs/database/versions-citation/)**: Review `(UUID, version)` semantics, permanent URIs, lifecycle states, the five-type licensing matrix, and four ready-to-use citation templates.
 - **[Cross-Database Comparison & Interoperability](/en/docs/database/comparison/)**: Compare TianGong with ecoinvent, ILCD/EF, USLCI, BAFU, and AGRIBALYSE, and check format conversion and comparability limits.
 - **[Core Terminology & Glossary](/en/docs/database/glossary/)**: Look up TianGong, TIDAS, and international LCA terms, state codes, and diagnostic signals in one place.
@@ -75,7 +71,7 @@ The **Database & Methodology** section is a one-stop guide to TianGong LCA datab
 
 ## FAQ
 
-Quickly discover answers organized by topic:
+Find answers organized by topic:
 
 - **[System Modeling](/en/docs/faq/system-models/)**: Guidance on model construction and how TianGong LCA compares to other LCA tools.
 - **[Sources & Citation](/en/docs/faq/sources-and-citation/)**: Citation practices, traceability, and recommended reference formats.
@@ -83,4 +79,10 @@ Quickly discover answers organized by topic:
 
 ## Resources & Support
 
-- **[Resources & Support](/en/docs/overview/resources-and-support/)**: Learn about the TianGong Initiative, the TIDAS data framework, and key LCA/carbon footprint standards to deepen your understanding or engage with partner programs.
+- **[Resources & Support](/en/docs/overview/resources-and-support/)**: Learn about the TianGong Initiative, the TIDAS data framework, and key LCA and carbon-footprint standards to deepen your understanding or engage with partner programs.
+
+## Technical reference
+
+| Identifier | Plain meaning | Where a user can encounter it |
+| --- | --- | --- |
+| `state_code` | Database-level dataset lifecycle status code: `0` for draft, `20` for under review, `100` for published Open Data, and `120` for an isolated archived result process. | Database queries, CLI/API exports, release pipeline logs, and readback verification records. |

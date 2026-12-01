@@ -3,67 +3,61 @@ title: "简介"
 description: "了解 TianGong LCA 如何基于 TIDAS 支持在线使用、私有化部署，以及 LCA 数据创建、引用和团队协作。"
 ---
 
-TianGong LCA 是一个基于 [**TIDAS**](https://tidas.tiangong.earth/)（**TI**angong **DA**ta **S**ystem）数据系统的开源LCA数据平台。该平台提供灵活的使用方式，用户既可选择[**在线系统**](https://lca.tiangong.earth/)，也可在本地进行[**私有化部署**](/zh/docs/deploy-and-dev/local-deploy/)。TianGong LCA平台支持多团队多用户协作，团队成员可以共同执行复杂的LCA数据制备项目。
+TianGong LCA 是基于 [**TIDAS**](https://tidas.tiangong.earth/)（**TI**angong **DA**ta **S**ystem）数据规范的开源 LCA 数据平台，支持通过[**在线系统**](https://lca.tiangong.earth/)使用或本地[**私有化部署**](/zh/docs/deploy-and-dev/local-deploy/)，并支持多团队、多用户协作编制 LCA 数据。
 
 TianGong LCA 平台支持以下关键功能：
 
-- **创建**: 您可以使用 TianGong LCA 平台，构建和管理生命周期清单 (LCI) 数据，包括单元过程、物质流和流属性等，确保数据的准确性和完整性。
-
-- **引用**: 平台允许您浏览和引用 TianGong 数据库中的标准化 LCI 数据集，确保数据的一致性和可追溯性。
-
-- **协作**: 利用平台的多用户协作功能，团队成员可以共同执行复杂的 LCA 项目，实现高效的项目管理和透明的沟通。
-
-- **安全**: 平台采用先进的加密技术和访问控制机制，保护您的敏感数据安全，并确保数据的完整性。
-
-- **更新**: TianGong LCA 平台提供定期的数据库和方法更新，确保您始终使用符合最新 LCA 标准和行业最佳实践的数据和方法。
+- **创建**：构建和管理生命周期清单（LCI）数据，包括单元过程、流和流属性。
+- **引用**：浏览和引用 TianGong 数据库中的标准化 LCI 数据集，支持数据一致性与可追溯性。
+- **协作**：使用多用户团队工作区和审核流程，协同开展复杂的 LCA 项目。
+- **安全**：通过身份认证以及基于角色和数据空间的访问控制保护敏感数据；传输与存储安全取决于具体的托管或私有化部署环境。
+- **更新**：开放数据集与内置 LCIA 评价方法随版本发布持续更新；使用前请核对研究所引用的具体数据集与方法版本。
 
 TianGong LCA 平台支持 LCA 数据管理、模型构建与环境影响计算，帮助您查看计算结果及其数据和方法依据。
 
 ## 快速开始
 
-**快速开始**模块旨在帮助您迅速上手 TianGong LCA 平台，完成关键的初始操作：
+**快速开始**模块帮助新用户完成关键的初始操作：
 
-- **[注册与登录](/zh/docs/quick-start/first-login/)**: 学习如何创建账户、登录平台，并了解主界面的基本布局，快速定位所需功能。
-
-- **[操作演示](/zh/docs/quick-start/demonstrations/)**: 通过示例操作，了解如何执行基础数据操作，例如简单的数据集下载或数据浏览。这将帮助您熟悉平台的核心功能。
+- **[注册与登录](/zh/docs/quick-start/first-login/)**：学习如何创建账户、登录平台，并了解主界面的基本布局。
+- **[操作演示](/zh/docs/quick-start/demonstrations/)**：通过示例演示了解数据浏览、下载与建模等基础操作。
 
 ## 用户指引
 
-**用户指引**模块详细介绍 TianGong LCA 平台的各项核心功能，帮助您全面掌握平台的使用方法：
+**用户指引**模块详细介绍 TianGong LCA 平台的各项核心功能：
 
 - **[按键功能介绍](/zh/docs/user-guide/key-functions-introduction/)**：先了解顶部全局控件、头像菜单、列表视图和常见操作入口。
 - **[TIDAS ZIP 导入、导出与任务中心](/zh/docs/user-guide/tidas-zip-workflows/)**：掌握全局 ZIP 包导入导出流程，以及后台任务的查看与下载方式。
-- **[数据平台介绍](/zh/docs/user-guide/data/)**：理解 Open Data、Commercial Data、My Data、Team Data 的差异。
+- **[数据平台介绍](/zh/docs/user-guide/data/)**：理解 **开放数据**{/*ui:menu.tgdata*/}、**商业数据**{/*ui:menu.codata*/}、**我的数据**{/*ui:menu.mydata*/} 与 **团队数据**{/*ui:menu.tedata*/} 的差异。
 - **[数据新建](/zh/docs/user-guide/create-my-data/)** 与 **[数据使用](/zh/docs/user-guide/data-use/)**：完成从创建、复制、引用到复用的常见数据工作流。
 - **[数据审核](/zh/docs/user-guide/data-review/)**：理解提交者、审核成员、审核管理员各自的工作区和流程。
-- **[过程分析工作区](/zh/docs/user-guide/process-analysis/)** 与 **[LCIA 计算与结果查看](/zh/docs/user-guide/lcia/)**：分别处理高级过程分析和单个过程 / 模型的结果查看。
+- **[过程分析工作区](/zh/docs/user-guide/process-analysis/)** 与 **[LCIA 计算与结果查看](/zh/docs/user-guide/lcia/)**：分别介绍 **过程分析**{/*ui:menu.mydata.processAnalysis*/} 视图的高级分析和单个过程或模型的结果查看。
 - **[权限与数据空间矩阵](/zh/docs/user-guide/permissions-and-data-scopes/)**：快速对照数据空间、团队角色、审核角色和系统角色。
 - **[账号管理与已连接应用](/zh/docs/user-guide/account-profile/)**：管理账号资料、密码、邮箱和 CLI/MCP OAuth 授权。
 - **[团队功能介绍](/zh/docs/user-guide/team-function/)** 与 **[系统管理工作区](/zh/docs/user-guide/system-management/)**：分别说明团队协作和平台级维护入口。
 
 ## 数据库与方法
 
-**数据库与方法**栏目一站式说明 TianGong LCA 数据库的数据构成、生产发布、建模计算约定与使用边界：
+**数据库与方法**栏目说明 TianGong LCA 数据库的数据构成、生产发布、建模计算约定与使用边界：
 
 - **[数据库总览](/zh/docs/database/overview/)**：了解 6 类数据对象、25 项内置 LCIA 方法、四大空间、实时公开目录覆盖与数据质量边界。
-- **[数据生产与发布流水线](/zh/docs/database/production/)**：掌握数据从采集、网页/CLI/Foundry 编制、Data Check、多角色审核（`0→20→100`）到数据处理工作区与确定性 Release 的完整链路。
+- **[数据生产与发布流水线](/zh/docs/database/production/)**：掌握数据从采集、网页/CLI/Foundry 编制、**数据校验**{/*ui:pages.button.check*/}、多角色审核（草稿 → 待审核 → 已发布）到数据处理工作区与确定性正式发布（Release）的完整链路。
 - **[平台建模与计算约定](/zh/docs/database/modeling/)**：理解线性缩放、多产品分配、矩阵求解 `(I − A)x = y`、循环反馈与主/其他产品结果规则。
 - **[供应连接与市场机制](/zh/docs/database/supply-markets/)**：理解为什么平台没有 ecoinvent 式 `market` 数据集、隐式区域供应组合如何路由以及何时需要显式建模。
-- **[生成数据与发布制品](/zh/docs/database/generated-data/)**：厘清求解快照、模型保存产物、Calculation Bundle、`U(P)/R(P)/M(P)`、`.7z`/HDF5 发行包与 `state_code = 120` 回读校验。
+- **[生成数据与发布制品](/zh/docs/database/generated-data/)**：厘清求解快照、模型保存产物、计算包（Calculation Bundle）、`U(P)/R(P)/M(P)`、`.7z`/HDF5 发行包与隔离归档结果过程的回读校验。
 - **[版本、许可与引用](/zh/docs/database/versions-citation/)**：查阅 `(UUID, version)` 版本语义、永久 URI、发布状态机、许可矩阵与四套规范引用模板。
 - **[跨库比较与格式互通](/zh/docs/database/comparison/)**：对照 ecoinvent、ILCD/EF、USLCI、BAFU、AGRIBALYSE 等数据库以及格式转换与可比性前提。
 - **[核心术语与概念对照](/zh/docs/database/glossary/)**：按主题速查 TianGong、TIDAS 与国际 LCA 核心术语、状态码与诊断标识。
 
 ## 数据收集
 
-- **[数据收集说明](/zh/docs/data-collection/data-collection-instructions/)**: 说明数据收集工作的通用原则、来源渠道、操作流程及质量控制要求。
-
-- **[案例介绍](/zh/docs/data-collection/case-introduction/data-evaluation/)**: 通过实际案例，深入了解 TianGong LCA 平台的应用场景和数据处理流程，帮助您更好地理解平台的功能和优势。
+- **[数据收集说明](/zh/docs/data-collection/data-collection-instructions/)**：说明数据收集工作的通用原则、来源渠道、操作流程及质量控制要求。
+- **[案例介绍](/zh/docs/data-collection/case-introduction/data-evaluation/)**：通过实际案例，了解文献或调研数据的处理流程，以及单元过程与模型构建步骤。
 
 ## 集成与扩展
 
-- **[天工LCA MCP（本地）](/zh/docs/integration/mcp-lca-local/)**：了解如何在本地环境部署 MCP Server 并与 openLCA、Cherry Studio 等工具配合使用。
-- **[天工LCA MCP（远程）](/zh/docs/integration/mcp-lca-remote/)**：掌握远程服务的认证方式与常见调用流程。
+- **[天工 LCA MCP（本地）](/zh/docs/integration/mcp-lca-local/)**：了解如何在本地环境部署 MCP Server 并与 openLCA、Cherry Studio 等工具配合使用。
+- **[天工 LCA MCP（远程）](/zh/docs/integration/mcp-lca-remote/)**：掌握远程服务的认证方式与常见调用流程。
 
 ## 部署与开发
 
@@ -73,18 +67,22 @@ TianGong LCA 平台支持 LCA 数据管理、模型构建与环境影响计算�
 
 ## 更新日志
 
-- **[功能更新](/zh/docs/changelog/function-update/)**：通过更新日志详细记录平台功能的最新进展。
+- **[功能更新](/zh/docs/changelog/function-update/)**：通过更新日志记录平台功能的最新进展。
 
 ## 常见问题
 
-**常见问题**模块帮助您快速找到关于 TianGong LCA 平台的解答。以下是我们涵盖的主要问题类别，点击相关链接查看详细解答：
+**常见问题**模块按主题汇集 TianGong LCA 平台的常见解答：
 
-- **[系统建模问题](/zh/docs/faq/system-models/)**：了解如何创建和管理模型，包括单元过程、物质流和流属性等方面的常见问题和解决方案。
-
-- **[数据来源和引用问题](/zh/docs/faq/sources-and-citation/)**：获取关于数据集来源、引用规范，以及如何确保数据可靠性的常见问题解答。
-
+- **[系统建模问题](/zh/docs/faq/system-models/)**：了解模型构建方法，以及单元过程、流和流属性等方面的常见问题。
+- **[数据来源和引用问题](/zh/docs/faq/sources-and-citation/)**：获取关于数据集来源、引用规范及可追溯性的常见问题解答。
 - **更多问题**：访问完整 FAQ 页面获取账号管理、验证和其他支持问题的详细解答。
 
 ## 资源与支持
 
-- **[资源与支持](/zh/docs/overview/resources-and-support/)**：了解天工计划的背景、TIDAS 数据体系，以及常用的 LCA/碳足迹标准与导则，便于延伸阅读或对接合作资源。
+- **[资源与支持](/zh/docs/overview/resources-and-support/)**：了解天工计划的背景、TIDAS 数据体系，以及常用的 LCA 与碳足迹标准和导则，便于延伸阅读或对接合作资源。
+
+## 技术参考
+
+| 标识符 | 通俗含义 | 用户可能在何处见到 |
+| --- | --- | --- |
+| `state_code` | 数据库层的数据集生命周期状态码：`0` 为草稿、`20` 为审核中、`100` 为开放数据已发布、`120` 为隔离归档结果过程。 | 数据库查询、CLI/API 导出结果、发布流水线日志与回读校验记录。 |
