@@ -1,108 +1,92 @@
 ---
-title: "Cross-Database Comparison & Interoperability"
-description: "A practical comparison of TianGong LCA with major LCA software (openLCA, SimaPro, GaBi, Brightway), all four ecoinvent v3 system models, seven background databases, format-conversion loss disclosure, post-import verification steps, and a six-dimension comparability audit."
+title: "Cross-database comparison and interoperability"
+description: "Separates software tools, background databases, and exchange formats/networks, systematically compares TianGong LCA with ecoinvent v3, openLCA, SimaPro, GaBi/LCA for Experts, USLCI, and BAFU, and lists format conversion losses."
 ---
 
-Comparing life cycle inventory (LCI) or impact assessment (LCIA) results across different software tools and background databases is one of the easiest places for subtle, high-impact errors to creep into an LCA study.
+When evaluating TianGong LCA alongside international LCA tools and databases, the most frequent source of confusion is blending desktop modelling software, background inventory databases, and data exchange formats or distribution networks into a single bucket. This page separates those three architectural layers, compares TianGong LCA in detail against ecoinvent v3, major LCA software platforms, and public/government databases, and concludes with a practical **semantic mapping and conversion-loss checklist** for cross-database migration (for broader international database history and general methodology, see [TianGong LCA Knowledge Base: Database Landscape](https://prism.tiangong.earth/en/docs/book/lca-database-landscape-and-history/)).
 
-This guide gives you a clear framework across six areas: **how software tools, databases, and format networks divide responsibilities; a deep comparison with ecoinvent v3; a seven-database landscape table; format interoperability and conversion losses; a four-step post-import verification workflow; and a six-dimension comparability audit.**
+## Separating three layers: software tools, background databases, and exchange networks
 
-> **At a Glance**
->
-> - **Separate three layers before comparing**: **Software tools** (openLCA, SimaPro, Brightway) explain how to encode models; **background databases** (ecoinvent, BAFU, AGRIBALYSE, USLCI) define how data are compiled and linked; **format and network standards** (ILCD/LCDN, TIDAS, FEDEFL) govern exchange. Because TianGong LCA is both a cloud modeling platform and an open/commercial data host, operational guides and this database section work together.
-> - **"Supports import/export" never means lossless equivalence**: Flow naming, compartments, allocation semantics, and market structures vary widely across formats. Always audit import reports, mapping files, and LCIA coverage after conversion.
-> - **Different numbers across databases rarely mean a calculation bug**: A 20%+ gap for the same product across two databases usually stems from system boundaries, allocation rules, market assumptions, reference years, or LCIA characterization factor versions.
-
-## 1. Three Distinct Layers: Software, Databases, and Format Networks
-
-Users comparing TianGong documentation with openLCA or SimaPro manuals sometimes expect desktop software guides to contain complete background-database methodology. In practice, the LCA ecosystem separates these responsibilities cleanly:
-
-| Platform / Tool | Role | What its documentation focuses on | Who owns database methodology & system models |
+| Architectural layer | Core question answered | Representative systems | Role in the TianGong ecosystem |
 | --- | --- | --- | --- |
-| **openLCA** | Open-source desktop LCA software | Software workflows and in-tool modeling mechanics (allocation options, parameters, nested product systems, waste modeling, aggregation, Monte Carlo, ISO validation mapping) | Delegated to external database providers (such as ecoinvent or AGRIBALYSE) and Nexus dataset notes; the manual does not define market chapters or system models |
-| **SimaPro** | Commercial desktop LCA software | Desktop help articles, tutorials, LCIA method documentation, and practical usage guides (unit vs. system libraries, market vs. transformation processes) | Data production and system-model documentation stay with each background database publisher |
-| **Sphera / GaBi** | Commercial software + proprietary database | Software manuals paired with the extensive *GaBi Databases & Modeling Principles* report (portions behind login or form gates) | Sphera's database team publishes unified modeling rules, DQIs, and annual review documentation |
-| **Brightway** | Open-source Python LCA framework | Library APIs, matrix algebra, and coding tutorials | No built-in methodology or database content guide; relies entirely on user-imported background libraries |
-| **TianGong LCA** | Open-source cloud platform + open/commercial data host | Combines operational guides (see [System Modelling FAQ](/en/docs/faq/system-models/)) with this dedicated Database & Methodology section covering platform data facts, implicit supply linking, versions, and interoperability (see [Database Overview](/en/docs/database/overview/)) | Platform database facts live here; general LCA theory lives in the Knowledge Base, schemas in [TIDAS](https://tidas.tiangong.earth/en/), and sector rules in PCR |
+| **Software and calculation layer** | Which UI or engine builds graphs, solves matrices, computes LCIA, and exports reports | openLCA, SimaPro, LCA for Experts (formerly GaBi), Umberto, Brightway2 | TianGong LCA Platform (web modeller, CLI, OpenAPI, Worker solver engine) |
+| **Background inventory database layer** | Where process inventories come from, which market/system model links them, and who reviews them | ecoinvent v3, Sphera MLC, Agribalyse, USLCI, BAFU, EF 3.1 datasets | TianGong **Open Data**{/*ui:menu.tgdata*/} and formal release archives (solved via implicit regional supply mixes and 25 static methods) |
+| **Data format and distribution network layer** | Which schema serializes records and how datasets are exchanged across platforms | ecoSpold2, ILCD / eILCD, openLCA JSON-LD, LCDN, GLAD | [TIDAS Data Specification](https://tidas.tiangong.earth/) (ILCD/eILCD-compatible) and [TianGong LCDN Node](https://lcdn.tiangong.earth/) |
 
-## 2. Deep Dive: TianGong LCA vs. ecoinvent v3
+Once these three layers are separated, common misconceptions disappear quickly: for example, the openLCA manual does not document market system models because database providers such as ecoinvent define them. Because TianGong operates an open-source software platform, a TIDAS-based open database, and an LCDN distribution node simultaneously, its documentation covers both platform mechanics and database conventions.
 
-Because ecoinvent v3 is the most extensively documented commercial background database—and the primary reference point for many LCA practitioners—it helps to compare its architecture directly with TianGong LCA.
+## Key comparison: TianGong LCA vs. ecoinvent v3
 
-### 1. The Four Named System Models in ecoinvent v3
+ecoinvent v3 is one of the most extensively documented commercial background databases and the most familiar reference point for many practitioners. The table below compares both designs point by point:
 
-ecoinvent v3 compiles the same underlying unlinked unit processes into four distinct system-model editions, leaving the choice of edition to the practitioner:
-
-- **Cut-off by Classification**: Primary producers bear the burdens of recyclable waste; recycled materials enter subsequent life cycles burden-free aside from recycling treatment (the most common starting point for corporate and introductory studies).
-- **Cut-off, EN15804**: A cut-off variant extended for European construction EPDs (EN 15804+A2) with additional indicator and flow classifications.
-- **APOS (Allocation at the Point of Substitution)**: Shares treatment and by-product burdens across producers and users at the point of substitution, reflecting shared responsibility.
-- **Consequential**: Uses system expansion and marginal suppliers; here, `market activity` datasets represent **marginal consumption mixes** responding to demand changes rather than historical averages.
-
-Each annual ecoinvent release also ships with a **Report of Changes**, **Correspondence File**, **Database Overview**, and **LCIA Implementation Report**, and encodes trade imports, freight transport distances/modes, losses, and multi-level `market groups` inside explicit `market activity` datasets.
-
-### 2. How TianGong LCA Differs
-
-- **No named system models or standalone `market` datasets**: TianGong does not ship the four named models above and does not claim attributional or consequential status. Unlinked upstream inputs resolve through the **implicit regional supply mix** (`split_by_process_volume`) paired with explicit `closed` / `open` / `cutoff` boundary policies (see [Supply Linking & Market Mechanism](/en/docs/database/supply-markets/)).
-- **No automatic freight transport or loss additions**: Implicit routing allocates supplier shares by geography tier and annual volume only; it **never injects transport distances or transmission losses automatically**. Add transport and losses explicitly whenever they matter to your study.
-- **Live catalog transparency**: Real-time open coverage is always read from the [Public Data Catalog](https://www.tiangong.earth/en/lca-database), with every record locked to exact `(UUID, version)` and explicit license fields (see [Versions, Licensing & Citation](/en/docs/database/versions-citation/)).
-
-## 3. Seven Major LCA Databases at a Glance
-
-The table below places TianGong LCA alongside six widely used database ecosystems; for deeper historical context and methodological lineages, see [LCA Database Landscape and History](https://prism.tiangong.earth/en/docs/book/lca-database-landscape-and-history/) in the TianGong LCA Knowledge Base:
-
-| Database / Ecosystem | Primary exchange format | Market & system-model approach | Typical coverage, documentation & governance |
+| Dimension | ecoinvent v3 | TianGong LCA | Practical guidance for cross-database users |
 | --- | --- | --- | --- |
-| **TianGong LCA** | [TIDAS](https://tidas.tiangong.earth/en/) JSON (ILCD/eILCD aligned, LCDN enabled) | No standalone `market` datasets; calculation-time implicit regional supply mix (`split_by_process_volume`) and `closed`/`open`/`cutoff` boundaries | Open Data reviewed across roles before publication; Commercial Data exposes metadata only; live coverage in the [Public Data Catalog](https://www.tiangong.earth/en/lca-database) |
-| **ecoinvent v3** | ecoSpold2 | Explicit `market activity` and `market groups` (imports, transport, losses); Cut-off, Cut-off EN15804, APOS, and Consequential named models | Broad commercial background library with annual Report of Changes, Correspondence File, Overview, and LCIA Implementation Report |
-| **ILCD / EU EF & LCDN** | ILCD / eILCD XML | Governed by the ILCD Handbook, EU EF compliance rules, and individual data nodes; nodes emphasize format and distribution governance | International and EU interoperability backbone; TianGong connects to this ecosystem via [LCDN](https://lcdn.tiangong.earth/) |
-| **USLCI / FLCAC** | JSON-LD / ILCD (backed by FEDEFL elementary flows) | Public US LCI repository focused on submission guidelines, metadata rules, and FEDEFL mapping rather than a single enforced system model | Public North American datasets with quarterly release notes |
-| **BAFU (Switzerland)** | ecoSpold / ILCD-compatible exports | Public background LCI tailored for Swiss public-policy assessment | Published with DQRv2.1 scoring, methodology reports, external ISO 14040 review, annual changelogs, and developer manuals |
-| **AGRIBALYSE** | openLCA / SimaPro adapted packages | Sector-wide French agri-food methodology with unified boundary, allocation, and quality rules | Public GitBook covering methodology, terms of use, DQR, release calendar, and Dataverse DOIs |
-| **worldsteel** | Industry LCI packs (Excel / software packages) | Industry-weighted cradle-to-gate steel inventories with documented closed-loop recycling methodology | Global steel association sector database focused on representative steel production and scrap recovery |
+| **Market mechanism** | Pre-compiled explicit market activities across the entire database (combining local production, imports, default transport, and losses) plus market groups | **No standalone market dataset type**; unlinked technosphere inputs are resolved dynamically during solve-snapshot construction via **implicit regional supply mixes** along a five-tier geography ladder weighted by annual production volume | TianGong's implicit supply mix does not automatically inject default transport distances or storage/distribution losses; model freight and losses explicitly in processes or models whenever material |
+| **System models** | Four named system models: Cut-off by classification, Cut-off EN15804, APOS, and Consequential (linked to marginal suppliers) | No four-way system model toggle; default calculation performs attributional matrix solving using average process inventories, per-exchange explicit target allocation, and implicit regional supply mixes | For consequential marginal-supplier studies or specific EN 15804 boundaries, select marginal or scenario processes explicitly in your model and verify against the applicable PCR |
+| **Multifunctionality** | Automatically applies cut-off, allocation, or substitution when linking unlinked unit processes into each system model | Allocation fractions are stored in process exchange metadata (standard per-exchange target allocation summing to `100%`); automatic supply linking accepts only quantitative reference exchanges | If a co-product needs to supply other processes automatically across the database, publish a dedicated allocated process whose quantitative reference is that co-product |
+| **Uncertainty propagation** | Most exchanges carry basic uncertainty and pedigree-matrix variance for Monte Carlo sampling in external software | Stores distribution type, 95% relative standard deviation, and min/max bounds; **current hosted calculations run deterministic point solves** without database-wide Monte Carlo propagation | When probabilistic confidence intervals are required, export eILCD packages to desktop tools such as openLCA for sampling, or report robustness via multi-version scenario sensitivity |
+| **Releases and change logs** | Annual major versions accompanied by a Report of Changes, Correspondence File, Database Overview, and LCIA Implementation Report | Individual three-segment versions `XX.XX.XXX` are immutable; formal releases use immutable `.7z` + HDF5 candidates verified by dual-hash readback; per-release static coverage snapshots are deferred until official database release | Upgrading upstream versions requires explicit replacement and recalculation in models rather than silent cross-version jumps |
+| **Licensing and access** | Paid commercial subscription with strict limits on raw inventory redistribution | Open platform model governed record-by-record by five standard license types; commercial databases expose metadata and provider contact paths only in **Commercial Data**{/*ui:menu.codata*/} | Check each record's license type and access restrictions individually; do not equate open searchability with unrestricted commercial redistribution |
 
-## 4. Format Interoperability and Conversion Loss Disclosure
+## Comparison across major LCA software platforms
 
-When moving datasets between TianGong LCA and openLCA, SimaPro, GaBi, or ecoinvent, check both the supported toolchain and the known semantic limits—**a clean import exit does not guarantee lossless methodology transfer**:
+| Dimension | TianGong LCA | openLCA 2 | SimaPro | LCA for Experts (GaBi) | Brightway2 / 2.5 |
+| --- | --- | --- | --- | --- | --- |
+| **Deployment and form factor** | Open-source cloud web platform + CLI + MCP + OpenAPI | Open-source desktop app (with Derby / Collaboration Server) | Commercial desktop / cloud (Flow) | Commercial desktop and enterprise suite | Open-source Python framework |
+| **Native data format** | TIDAS JSON (ILCD/eILCD-compatible) | openLCA JSON-LD, ILCD, ecoSpold | SimaPro CSV / proprietary format | Proprietary format + ILCD export | Python / sparse matrices / multi-importer |
+| **Supply linking mode** | Explicit model edges + solve-time implicit regional supply mixes | Explicit provider linking + product-system auto-linking rules | Explicit links to database activities (including markets) | Explicit Plans and parameterized connections | Explicit database edges driven by imported libraries |
+| **Built-in LCIA methods** | 25 SHA-256-locked static methods (EF 3.1-aligned, non-regionalized default) | User imports method packs freely from Nexus | Pre-installed method packs (ReCiPe, EF, IPCC, and more) | Pre-installed method packs (including commercial extensions) | Open imports with programmable regionalized matrices |
+| **Collaboration and AI integration** | Built-in team spaces, multi-role review, CLI, MCP, and Data Foundry | openLCA Collaboration Server | Cloud collaborative edition | Enterprise database collaboration | Custom workflows via Git and Python ecosystem |
 
-| External format / channel | Supported entry point | What transfers reliably | Conversion differences & loss boundaries to verify |
-| --- | --- | --- | --- |
-| **TIDAS JSON / ZIP** | Web [TIDAS ZIP Workflows](/en/docs/user-guide/tidas-zip-workflows/), CLI, API | Full six-object structure, exact version references, and validation rules | Native lossless format—preferred whenever collaborating across TianGong tools |
-| **ILCD / eILCD XML** | Local [`tidas` CLI](/en/docs/integration/tidas/) (`tidas convert` / `tidas import`), web ZIP validator, and [LCDN](https://lcdn.tiangong.earth/) | Closely aligned with TIDAS; `tidas convert` emits deterministic `.tidas-envelope.json` and `.tidas-recovery.json` sidecars enabling verified lossless round-trip conversion | Third-party ILCD nodes may still introduce custom extensions, classification mismatches, or invalid CAS check digits |
-| **EcoSpold 1 / EcoSpold 2** | Local [`tidas` CLI](/en/docs/integration/tidas/) (`tidas import`) | Preserves source process, flow, exchange IDs, geography, CAS numbers, and raw numeric text; fields without a direct target stay in import `trace` | **Does not** recreate ecoinvent's built-in `market` semantics inside TianGong; source system-model assumptions (Cut-off / APOS / Consequential) must be documented and audited manually |
-| **openLCA JSON-LD / process XLSX** | Local [`tidas` CLI](/en/docs/integration/tidas/) (`tidas import`) | Resolvable `defaultProvider` links convert into candidate Lifecycle Models; exchange amounts normalize to flow reference base units; `Occupation, ...` and `Transformation, from/to ...` land-use flows map to `Land use` elementary flows | **Direct `.zolca` binary archives are not accepted**—export from openLCA as JSON-LD or process XLSX first; unconvertible units or unmapped fields remain in `trace` and require manual review |
-| **SimaPro CSV** | Local [`tidas` CLI](/en/docs/integration/tidas/) (`tidas import`) | Parses standard process, flow, and exchange tables | SimaPro flow naming, compartments, custom units, and waste/allocation syntax diverge noticeably from ILCD/TIDAS; review directions, classifications, and LCIA factor matching carefully |
-| **Remote programmatic access** | [TianGong LCA MCP (Remote)](/en/docs/integration/mcp-lca-remote/) and OpenAPI | Controlled lookup, structured search, and workflow integration | Built for online querying and automation—does not replace offline package schema validation |
+## Comparison with public and government databases (ILCD/EF, USLCI, BAFU)
 
-## 5. Four-Step Post-Import Verification Workflow
+- **EU EF 3.1 / ILCD Node databases**: Closest to TianGong in data structure and the 25 built-in LCIA categories. Key differences are that official EU EF nodes (and commercial EF nodes) maintain dedicated compliance toolchains for regionalized characterization factors and four-dimensional numeric DQR, whereas TianGong runs a non-regionalized default profile and stores seven qualitative DQIs.
+- **US Federal LCA Commons (USLCI)**: Publicly accessible and free, covering North American energy and industrial datasets distributed widely in openLCA JSON-LD and ILCD formats, often with unit processes whose background closure must be completed by the user. When migrating USLCI datasets into TianGong, verify elementary flow UUIDs and US sub-regional location mappings carefully.
+- **Swiss BAFU (Federal Office for the Environment) background database**: Widely used in European building and policy studies, with several flow-property and unit-group definitions that differ subtly from standard ILCD conventions. Always reconcile unit groups and flow properties before cross-importing so amounts are never mixed without verified unit conversion.
 
-When converting an external dataset package with the local `tidas` CLI, **never treat a finished import command as complete validation**. Run this four-step check every time:
+## Format migration and cross-database conversion-loss checklist
 
-```bash
-# Step 1: Import the external package and write the field-level mapping log (mapping.csv.gz)
-tidas import --input ./source-export.zip --output ./tidas-out --write-mapping
+Converting datasets across formats (`TIDAS JSON ↔ eILCD XML ↔ openLCA JSON-LD ↔ ecoSpold2`) **almost never preserves 100% of original semantics**. Audit the seven high-risk loss points below before and after every migration:
 
-# Step 2: Run schema and reference validation (exit code 0 = pass; exit code 2 = data issues)
-tidas validate --input ./tidas-out
-```
-
-1. **Inspect `import-report.json` and `issues.jsonl`**: Confirm document counts match the source export and inspect every schema warning, broken reference, CAS check-digit error, or non-convertible exchange unit.
-2. **Audit `mapping.csv.gz` and import `trace`**: Verify which source attributes landed in formal TIDAS fields versus raw `trace` notes so critical boundary notes do not go unnoticed later.
-3. **Require exit code `0` from `tidas validate`**: Exit code `2` signals unresolved schema, vocabulary, or reference errors that must be fixed before uploading or computing.
-4. **Check LCIA characterization coverage immediately after upload**: Imported elementary flows only score when their exact `(Flow UUID, version, direction)` matches the target LCIA method. Never interpret uncovered flows as zero emissions or zero impact.
-
-For a deeper governance framework on format limits, flow mapping risks, and three-tier conversion disclosure, see [Exchange Formats and Interoperability Governance](https://prism.tiangong.earth/en/docs/book/exchange-formats-and-interoperability-governance/) in the TianGong LCA Knowledge Base.
-
-## 6. Why Two Databases Produce Different Numbers: Six-Dimension Comparability Audit
-
-Before placing a TianGong LCA result side by side with ecoinvent, GaBi, USLCI, or AGRIBALYSE, audit all six dimensions below (see also [About the Data](https://www.tiangong.earth/en/methodology) and [Versions, Licensing & Citation](/en/docs/database/versions-citation/)):
-
-| Audit dimension | Why results commonly diverge across databases | Required check or disclosure before comparing |
+| Potential conversion loss | Why it happens | Verification and remediation steps |
 | --- | --- | --- |
-| **1. Functional unit & reference flow** | Differences in moisture content, purity, heating value (LHV vs. HHV), packaging, or dry vs. wet basis | Convert both datasets to the exact same physical specification and reference basis first |
-| **2. System boundary & capital goods** | Cradle-to-gate vs. cradle-to-grave, inclusion or exclusion of plant/equipment capital goods, and cutoff thresholds | Document included and excluded stages explicitly; never subtract footprints built on mismatched boundaries |
-| **3. Multifunctionality & allocation** | Mass, economic, energy, or causal allocation vs. system expansion (substitution) | Confirm co-products and waste burdens follow compatible allocation logic, or disclose the difference side by side |
-| **4. Market & supply assumptions** | ecoinvent `market` with freight and losses, consequential marginal supply, vs. TianGong implicit regional supply mix or explicit supplier links | Verify whether transport and grid losses are included on one side and absent on the other; align before comparing |
-| **5. Temporal, geographic & technical representativeness** | Grid mix years (e.g., 2018 vs. 2024), spatial granularity (provincial vs. national vs. global), or process routes (coal vs. natural gas) | Check reference years, location codes, and technology descriptions; rank products only when representativeness aligns |
-| **6. LCIA method & factor coverage** | IPCC AR5 vs. AR6, EF 3.0 vs. EF 3.1, regionalized vs. non-regional default factors, and uncovered elementary flows | Align exact method versions and disclose any characterization coverage gaps before comparing single-score metrics |
+| **Elementary flows fail to map to the 25 built-in LCIA methods** | ecoSpold2 or openLCA elementary flow UUIDs, compartment paths, or version numbers diverge from EF 3.1 / TIDAS | Inspect the uncharacterized-flow list in calculation evidence immediately after import and re-map onto standard **Open Data**{/*ui:menu.tgdata*/} elementary flows (see [Elementary flow and factor mapping](/en/docs/database/flow-mapping/)) |
+| **Biogenic, fossil, and LULUC carbon collapsed together** | Source formats or converters merge all carbon dioxide flows into one generic elementary flow | Audit combustion and biomass emissions and split them back into fossil, biogenic, and land-use-change flows so climate sub-indicators remain accurate |
+| **Market transport and loss semantics shift** | Importing an ecoinvent market into TianGong turns it into an ordinary process; exporting a TianGong unit process drops background implicit supply mixing | When exporting for external solvers, either connect all upstream processes explicitly or export the solved result process; when importing ecoinvent markets, keep their transport exchanges intact |
+| **Multifunctional allocation degrades or drops** | Tools encode per-exchange target allocation, uniform output shares, and system expansion differently | Run **Data Check**{/*ui:pages.button.check*/} after migration and confirm every co-product's allocation shares still sum to `100%` |
+| **Uncertainty and pedigree metadata lost** | Converters mismatch geometric standard deviation (`GSD²`) against 95% relative standard deviation or drop pedigree scores with no target field | Check post-migration distribution types and 95% relative standard deviation values; never assume dispersion parameters share identical definitions across tools |
+| **Numeric DQR vs. qualitative DQI is non-reversible** | EU EF numeric DQR (`1.0`–`5.0`) and TIDAS seven-criterion qualitative DQI are distinct representations | Preserve original numeric DQR scores and justifications verbatim in review notes instead of mechanically converting scales |
+| **Waste flow signs and directions invert** | Some openLCA/ecoinvent libraries encode waste using opposite-direction flow logic, whereas TianGong enforces signed quantitative reference balance | Verify waste generator (output) and treatment provider (quantitative reference input) directions and signs, then run a small sanity solve after import |
 
-Whenever any of these six prerequisites differ, **disclose the divergence transparently** instead of subtracting single-score carbon footprints or declaring one product superior. For a full fitness-for-purpose framework, consult [Data Applicability](https://prism.tiangong.earth/en/docs/book/data-applicability/) in the TianGong LCA Knowledge Base.
+## External interoperability entry points, export scopes, and legacy alias support
+
+When exchanging complete dataset packages with desktop tools such as openLCA, the backend asynchronous package service supports four explicit export scopes so personal drafts and unrelated records stay separated:
+
+| Async package export scope | Datasets included in the package | Typical use |
+| --- | --- | --- |
+| **Current user only** | Private datasets created or revised in the signed-in user's workspace | Internal team backup or private migration |
+| **Open Data only** | Reviewed public catalog datasets | Clean mirror of public background data |
+| **Current user + Open Data** | Combines private foreground processes with required Open Data dependencies | Self-contained research package ready for openLCA Monte Carlo or external review |
+| **Selected root datasets** | Closure collected strictly from explicitly selected root processes or models | Minimal reproducible package for journal supplements or supply-chain disclosure |
+
+When reading historical ILCD/eILCD files, TIDAS conformance schemas also accept five explicit legacy input aliases (covering a historical spelling variant for LCIA intervention sub-locations, namespace-prefixed review scope/method fields, direct or double-nested LCIA factor source references, plural scaling-factor keys on life cycle instances, and legacy model-parameter key shapes). Keep two boundaries in mind:
+
+1. **Compatibility input is not preferred export**: Aliases exist solely to read legacy packages cleanly; canonical exports always write standard keys, and supplying both canonical and legacy keys at the same location is rejected to prevent competing values.
+2. **Async package processing stays separate from solve snapshots**: Bulk TIDAS ZIP import/export executes on a dedicated package worker queue (separate from snapshot-bound numerical jobs) and produces standalone import/export diagnostic reports detailing any unmapped references or field conflicts.
+
+Daily interoperability entry points:
+
+- **Local validation and TIDAS ↔ eILCD conversion**: Use the official native CLI documented in the [TIDAS Toolkit Guide](/en/docs/integration/tidas/).
+- **Web UI and API bulk package exchange**: Use [TIDAS ZIP Workflows](/en/docs/user-guide/tidas-zip-workflows/) or [OpenAPI Package Import](/en/docs/openapi/tidas-package-import/).
+- **Connecting openLCA via an ILCD node**: Access the [TianGong Life Cycle Data Network (LCDN)](https://lcdn.tiangong.earth/).
+
+## Technical reference
+
+| Identifier | Plain meaning | Where a user can encounter it |
+| --- | --- | --- |
+| `split_by_process_volume` | TianGong's default backend implicit regional supply-mix strategy (contrasted with static ecoinvent `market activity` records) | Worker snapshot configuration and decision-diagnostic exports |
+| `lcia.static_cache_bundle.v1` | Identifier of TianGong's 25-method static LCIA bundle (`1.2.4`, non-regionalized default profile) | Calculation evidence files and platform manifest |
+| `Partly terminated system` / `LCI result` | Process-type values on exported eILCD/TIDAS datasets indicating whether system boundaries are fully closed | Cross-tool exported process metadata |
+| `tidas-toolkit` | Official native repository for TIDAS JSON and eILCD/ILCD XML validation and conversion tools | [TIDAS Toolkit Guide](/en/docs/integration/tidas/) and release packages |
+| `current_user` / `open_data` / `current_user_and_open_data` / `selected_roots` | Four supported scope values for async TIDAS package export jobs | Worker package contract and OpenAPI docs |
+| `intervensionSubLocation` / `scalingFactors` | Examples of legacy ILCD field aliases accepted on input but rejected alongside canonical keys | `tidas-spec` compatibility reference table |

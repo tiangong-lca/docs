@@ -1,108 +1,92 @@
 ---
 title: "跨库比较与格式互通"
-description: "全面对比 TianGong LCA 与主流 LCA 软件（openLCA、SimaPro、GaBi、Brightway）、ecoinvent v3 四大系统模型及七大背景数据库，并给出格式转换损失、tidas 导入核查步骤与六维可比性审计清单。"
+description: "区分软件工具、背景数据库与格式网络三层概念，系统对比 TianGong LCA 与 ecoinvent v3、openLCA、SimaPro、GaBi/LCA for Experts、USLCI、BAFU 的机制差异，并列出跨库迁移的格式转换损失清单。"
 ---
 
-在生命周期评价实践中，把不同软件或不同背景数据库算出来的碳足迹、能耗或环境影响指标直接并排比较，是最容易“差之毫厘、谬以千里”的环节之一。
+将 TianGong LCA 与其他国际主流工具或数据库放在一起评估时，最常见的误区是把“桌面建模软件”“背景清单数据库”与“数据交换格式/分发网络”混为一谈。本页先厘清这三层架构，再重点对照 ecoinvent v3、主流 LCA 软件及其他公开/政府数据库，最后给出实际导出、导入与跨库迁移时的**语义映射与转换损失清单**（一般性国际数据库历史与方法学全景另见[天工 LCA 知识库：数据库图景](https://prism.tiangong.earth/zh/docs/book/lca-database-landscape-and-history/)）。
 
-本页从**软件与数据库分工、ecoinvent v3 深度对照、七大数据库生态图景、格式转换与损失披露、导入后实操核查步骤，以及跨库可比性六维审计**六个方面，帮您建立清晰的跨生态判断框架。
+## 先分清三层：软件工具、背景数据库与格式网络
 
-> **核心要点一览**
->
-> - **先分三层再比较**：**软件工具**（openLCA、SimaPro、Brightway）管怎么建模与计算，**背景数据库**（ecoinvent、BAFU、AGRIBALYSE、USLCI 等）管数据怎么生产、怎么选系统模型，**格式与网络规范**（ILCD/LCDN、TIDAS、FEDEFL）管数据怎么交换。TianGong LCA 同时承担云端软件与开放/商业数据托管，因此必须把两层文档结合起来看。
-> - **“能导入/导出”绝不等于“无损等价”**：不同格式的流命名、子室（compartment）、分配规则与市场表达差异很大；导入后必须核查转换报告、映射表与 LCIA 覆盖率。
-> - **跨库数值不同往往不是“算错了”**：同一产品在两个数据库里差 20% 以上非常常见，根源通常在于系统边界、分配策略、市场组合假设、年份工艺代表性或表征因子口径不一致。
-
-## 一、先分清三层：软件工具、背景数据库与格式网络
-
-很多用户对比“TianGong 文档”与“openLCA 文档”时容易产生错觉，以为桌面软件手册本身就包含完整的数据库方法论。实际上，行业内三类文档各有明确分工：
-
-| 平台 / 软件 | 定位 | 官方文档主要讲什么 | 数据库方法与系统模型由谁承担 |
+| 架构层 | 回答的核心问题 | 代表体系 | TianGong 生态中的对应角色 |
 | --- | --- | --- | --- |
-| **openLCA** | 开源桌面 LCA 软件 | 软件操作与工具内建模机制（分配选项、参数、嵌套产品系统、废物建模、数据聚合、蒙特卡洛与 ISO 验证映射） | 交由外部数据库厂商（如 ecoinvent、AGRIBALYSE）及 Nexus 数据包说明承担；手册本身不定义 `market` 章节或命名系统模型 |
-| **SimaPro** | 商业桌面 LCA 软件 | 桌面操作帮助、教程、LCIA 方法说明以及如何正确使用 unit vs system、market vs transformation 库 | 数据生产与系统模型文档由对应背景库厂商提供 |
-| **Sphera / GaBi** | 商业软件 + 自研商业数据库 | 软件操作配合《GaBi Databases & Modeling Principles》长篇建模原则报告（部分版本受登录或表单门禁限制） | 由 Sphera 自家数据库团队统一维护方法学、DQI 与年度评审报告 |
-| **Brightway** | 开源 Python LCA 框架 | 编程库 API、矩阵代数与代码教程 | 不内置方法学或数据库内容文档，完全依赖用户导入的背景库 |
-| **TianGong LCA** | 开源云端平台 + 开放/商业数据体系 | 既需要操作手册（见[系统建模 FAQ](/zh/docs/faq/system-models/)），也需要本栏目专门说明平台数据库组成、隐式供应路由、版本许可与互通边界（见[数据库总览](/zh/docs/database/overview/)） | 平台数据库事实在本栏目维护；一般 LCA 理论在知识库，字段规范在 [TIDAS](https://tidas.tiangong.earth/)，品类规则在 PCR |
+| **软件与计算工具层** | 用什么界面或引擎建图、解矩阵、算 LCIA、导出报告 | openLCA、SimaPro、LCA for Experts（原 GaBi）、Umberto、Brightway2 | TianGong LCA 平台（网页建模、CLI、OpenAPI、Worker 求解引擎） |
+| **背景清单数据库层** | 工艺清单从哪里来、按什么市场/系统模型链接、谁审核维护 | ecoinvent v3、Sphera MLC、Agribalyse、USLCI、BAFU、EF 3.1 数据集 | TianGong **开放数据**{/*ui:menu.tgdata*/} 与正式发布归档（按隐式区域供应组合与 25 项静态方法求解） |
+| **数据格式与分发网络层** | 数据按什么 Schema 序列化、跨平台如何交换 | ecoSpold2、ILCD / eILCD、openLCA JSON-LD、LCDN、GLAD | [TIDAS 数据规范](https://tidas.tiangong.earth/)（与 ILCD/eILCD 兼容）与 [天工 LCDN 节点](https://lcdn.tiangong.earth/) |
 
-## 二、重点对照：TianGong LCA 与 ecoinvent v3 的核心差异
+理解这三层分工后，许多常见疑问会立刻清晰：例如 openLCA 手册不写市场系统模型，因为系统模型由 ecoinvent 等数据库提供方定义；而 TianGong 同时提供开源软件平台、基于 TIDAS 的开放数据库与 LCDN 分发节点，因此在文档中需要同时说明工具行为和数据库约定。
 
-ecoinvent v3 是目前全球文档化最完整的商业综合背景数据库，也是从业者最常拿来与 TianGong 对照的参照系。两者在“系统模型”和“市场机制”上的设计哲学有本质区别：
+## 重点对照：TianGong LCA 与 ecoinvent v3 的核心差异
 
-### 1. ecoinvent v3 的四套命名系统模型
+ecoinvent v3 是文档体系较为完善的国际商业背景数据库之一，也是多数研究者最熟悉的参照基准。下表逐项对比两者的设计差异：
 
-在 ecoinvent v3 中，同一套原始单元过程会被链接算法编译为四个不同的系统模型版本，选择哪个版本由研究者根据研究目的自行负责：
-
-- **Cut-off by Classification（截断模型）**：可回收废料的负担归属于初级生产者，回收料进入下一生命周期时仅承担回收处理负担、不背负原生生产负担（最常作为教学与企业核算起点）。
-- **Cut-off, EN15804**：面向欧洲建筑 EPD（EN 15804+A2）扩展的截断变体，补充特定指标与流分类要求。
-- **APOS（Allocation at the Point of Substitution，替代点分配）**：把废物处理与副产品按扩展分配逻辑在替代点共同分摊负担，强调责任共担。
-- **Consequential（后果模型）**：采用系统扩展与边际供应商假设，其中的 `market activity` 不再代表历史平均消费组合，而代表需求变动时响应的**边际消费组合**。
-
-此外，ecoinvent v3 每年随大版本配套发布 **Report of Changes**（变更报告）、**Correspondence File**（版本对应表）、**Database Overview**（数据库概览）与 **LCIA Implementation Report**（LCIA 实施报告），并把贸易进口、运输距离/方式、损耗和 `market groups` 编织进独立的 `market activity` 数据集中。
-
-### 2. TianGong LCA 的对照定位
-
-- **无命名系统模型与独立 `market` 数据集**：TianGong 不提供上述四套命名系统模型，也不宣称采用归因或后果范式；对未手动连线的上游投入，求解快照默认采用**隐式区域供应组合**（`split_by_process_volume`）及显式的 `closed` / `open` / `cutoff` 边界策略（完整机制与算例见[供应连接与市场机制](/zh/docs/database/supply-markets/)）。
-- **运输与损耗不自动附加**：隐式组合只按地理层级与年产量分摊上游过程份额，**不会像 ecoinvent `market` 那样自动加入物流运输或电网损耗**；若研究需要这些环节，须在过程或模型中显式建入。
-- **版本与覆盖实时透明**：实时公开数据集覆盖以[公开数据目录](https://www.tiangong.earth/zh-CN/lca-database)为准，每条记录精确锁定 `(UUID, version)` 与许可字段（见[版本、许可与引用](/zh/docs/database/versions-citation/)）。
-
-## 三、七大主流 LCA 数据库生态图景对照
-
-下表将 TianGong LCA 放进全球主要 LCA 数据库生态中横向比较；更深入的历史沿革与学派差异请参阅天工 LCA 知识库[背景数据库的演变与方法差异](https://prism.tiangong.earth/zh/docs/book/lca-database-landscape-and-history/)：
-
-| 数据库 / 体系 | 主要数据格式 | 市场与系统模型特点 | 典型覆盖、文档与治理特征 |
+| 对比维度 | ecoinvent v3 | TianGong LCA | 跨库理解与使用建议 |
 | --- | --- | --- | --- |
-| **TianGong LCA** | [TIDAS](https://tidas.tiangong.earth/) JSON（兼容 ILCD/eILCD，支持 LCDN） | 无独立 `market` 数据集；求解期隐式区域供应组合（`split_by_process_volume`）与 `closed`/`open`/`cutoff` 边界 | 开放数据经多角色审核发布，商业数据仅展元信息；实时目录与可见性见[公开数据目录](https://www.tiangong.earth/zh-CN/lca-database) |
-| **ecoinvent v3** | ecoSpold2 | 显式 `market activity` 与 `market groups`（含进口、运输、损耗）；Cut-off、Cut-off EN15804、APOS、Consequential 四套命名系统模型 | 商业综合背景库；年度发布配 Report of Changes、Correspondence File、Overview 与 LCIA 实施报告 |
-| **ILCD / EU EF & LCDN** | ILCD / eILCD XML | 由 ILCD Handbook、欧盟 EF 合规导则及各具体节点库分别规定，本身侧重格式与节点治理 | 国际与欧盟互操作骨架；TianGong 通过 [LCDN](https://lcdn.tiangong.earth/) 与 ILCD 节点网络衔接 |
-| **USLCI / FLCAC** | JSON-LD / ILCD（依托 FEDEFL 统一基本流清单） | 美国公共 LCI 仓库，强调提交规范、元数据指南与 FEDEFL 基本流映射，不强制单一系统模型 | 面向北美公开研究，按季度发布更新说明 |
-| **BAFU（瑞士联邦环境局）** | ecoSpold / ILCD 兼容分发 | 面向瑞士公共政策评估的公开背景清单 | 配有 DQRv2.1 质量体系、方法报告、外部 ISO 14040 评审、年度变更日志与开发者手册 |
-| **AGRIBALYSE** | openLCA / SimaPro 适配分发 | 聚焦法国农食全链条的统一边界、分配与质量规则 | 公开文档站完整披露方法、使用条款、DQR、版本日历及 Dataverse DOI |
-| **worldsteel** | 行业 LCI 包（Excel / 主流软件适配） | 行业加权平均摇篮到大门（cradle-to-gate）钢铁清单，附闭环回收核算方法 | 全球钢铁协会行业代表性数据库，专注钢铁产品生产与回收 |
+| **市场机制** | 预编译覆盖全库的显式 `market activity`（含本地生产 + 进口 + 典型运输 + 储运损耗）与 `market group` | **不设独立市场数据集类型**；未手动连线的技术圈输入在求解快照构建期通过**隐式区域供应组合**按五级地理阶梯与年产量加权自动链接 | TianGong 的隐式供应混合不自动叠加默认运输距离与储运损耗；如需表达干线运输与损耗，应在过程或模型中显式建模 |
+| **系统模型** | 提供四套命名系统模型：`Cut-off by classification`、`Cut-off EN15804`、`APOS`、`Consequential`（按边际供应方链接） | 无四套预设切换开关；默认采用基于平均过程清单、逐交换显式目标分配与隐式区域供应混合的归因型矩阵求解 | 需要后果型边际供应分析或特定 EN 15804 边界时，须在模型中显式选择相应边际/情景过程并按适用 PCR 核对 |
+| **多功能性处理** | 在未链接单元过程进入各系统模型时按模型规则自动执行截断、分配或替代 | 分配比例存储在过程交换元数据中（标准逐交换目标分配合计 `100%`）；自动供应仅接纳定量参考交换 | 联产品若需在全库自动供应，须独立发布以该联产品为定量参考的分配后过程 |
+| **不确定性传播** | 多数交换预填基础不确定性与谱系矩阵方差，配合外部软件开展蒙特卡洛抽样 | 支持存储分布类型、95% 相对标准偏差与上下限；**当前托管计算为确定性点值求解**，不自动执行全库蒙特卡洛传播 | 需概率置信区间时可先导出 eILCD 包至 openLCA 等工具执行抽样，或通过多版本情景敏感性分析报告稳健性 |
+| **版本发布与变更** | 年度大版本，随附 Report of Changes、Correspondence File、Database Overview 与 LCIA Implementation Report | 单记录三段式版本 `XX.XX.XXX` 不可原地覆盖；正式发布经不可变 `.7z` + HDF5 候选包与双哈希域回读生效；每版静态覆盖快照留待正式数据库发布后固化 | 升级上游版本时需在模型中显式替换并重算，不静默跨版本跳转 |
+| **许可与获取** | 商业付费订阅许可，严格限制原始清单再分发 | 遵循开放平台模式，按单条记录声明的五类标准许可管理；商业数据库仅在 **商业数据**{/*ui:menu.codata*/} 提供元信息与联络方式 | 逐条核查记录级许可类型与访问限制，不把“开放检索”等同于无条件商业再分发 |
 
-## 四、格式互通与转换损失披露
+## 主流 LCA 软件与工具平台能力对照
 
-在 TianGong LCA 与 openLCA、SimaPro、GaBi 或 ecoinvent 之间交换数据包时，务必先看清工具入口和已知转换边界——**格式能够导入成功，不代表所有方法学语义都被无损保留**：
+| 维度 | TianGong LCA | openLCA 2 | SimaPro | LCA for Experts（GaBi） | Brightway2 / 2.5 |
+| --- | --- | --- | --- | --- | --- |
+| **部署与形态** | 开源云端网页平台 + CLI + MCP + OpenAPI | 开源桌面软件（内置 Derby/协作服务） | 商业桌面 / 云端（Flow） | 商业桌面与企业方案 | 开源 Python 编程框架 |
+| **原生数据格式** | TIDAS JSON（与 ILCD/eILCD 兼容） | openLCA JSON-LD、ILCD、ecoSpold | SimaPro CSV / 专有格式 | 专有格式 + ILCD 导出 | Python / 稀疏矩阵 / 兼容多导入器 |
+| **供应连接模式** | 模型显式连线 + 求解期隐式区域供应组合 | 显式 provider 链接 + 产品系统自动链接规则 | 显式链接数据库活动（含 market） | 显式计划（Plan）与参数化连线 | 显式数据库边（依赖导入库结构） |
+| **内置 LCIA 方法** | 25 项 SHA-256 锁定静态方法（EF 3.1 体系，非区域化默认） | 用户从 Nexus 自由导入各类方法包 | 预置多套方法库（ReCiPe、EF、IPCC 等） | 预置多套方法库（含商业扩展） | 自由导入并支持编程自定义区域化矩阵 |
+| **协同与 AI 集成** | 内置团队空间、多角色审核、CLI、MCP 与 Data Foundry | 通过 openLCA Collaboration Server 协同 | 云端协同版 | 企业数据库协同 | 基于 Git / Python 生态自定义 |
 
-| 外部格式 / 通道 | 当前支持入口 | 已保留的核心内容 | 必须重点核查的转换差异与损失边界 |
-| --- | --- | --- | --- |
-| **TIDAS JSON / ZIP** | 网页端 [TIDAS ZIP 工作流](/zh/docs/user-guide/tidas-zip-workflows/)、CLI、API | 完整保留 6 类对象结构、精确版本引用与校验规则 | 原生无损格式，跨环境协作的首选格式 |
-| **ILCD / eILCD XML** | 本地 [`tidas` 工具](/zh/docs/integration/tidas/)（`tidas convert` / `tidas import`）、网页 ZIP 校验与 [LCDN](https://lcdn.tiangong.earth/) | 与 TIDAS 高度同源；`tidas convert` 会写出确定性的 `.tidas-envelope.json` 与 `.tidas-recovery.json` 伴随文件，支持可验证的双向无损往返转换 | 第三方非标准 ILCD 节点仍可能存在扩展字段差异、分类映射偏移或 CAS 校验位报错 |
-| **EcoSpold 1 / EcoSpold 2** | 本地 [`tidas` 工具](/zh/docs/integration/tidas/)（`tidas import`） | 保留来源过程、流、交换编号、地理代码、CAS 与原始数值文本；无法直接写入正式字段的信息保存在导入 `trace` 中 | **不会**将 ecoinvent 的 `market` 机制还原为 TianGong 内置市场类型；原库的系统模型假设（如 Cut-off / APOS / Consequential）须人工记录与复核 |
-| **openLCA JSON-LD / process XLSX** | 本地 [`tidas` 工具](/zh/docs/integration/tidas/)（`tidas import`） | 可解析的 `defaultProvider` 自动转为候选生命周期模型；交换量统一换算为参考流属性基准单位；`Occupation, ...` 与 `Transformation, from/to ...` 土地利用流自动映射为 `Land use` 基本流 | **不支持直接导入 `.zolca` 二进制归档**，必须先在 openLCA 中导出为 JSON-LD 或 process XLSX；无法换算的单位或未映射扩展字段会保留在 `trace` 中，必须人工复核 |
-| **SimaPro CSV** | 本地 [`tidas` 工具](/zh/docs/integration/tidas/)（`tidas import`） | 解析常见过程、流与基本清单表结构 | SimaPro 的流命名、子室（compartment）划分、自定义单位以及废物流/分配写法与 ILCD/TIDAS 差异较大，导入后务必逐项核查流方向、分类与 LCIA 因子命中率 |
-| **远程程序接口** | [天工 LCA MCP（远程）](/zh/docs/integration/mcp-lca-remote/) 与 OpenAPI | 受控查询、结构化检索与自动化工作流集成 | 面向在线检索与系统调用，不替代完整离线数据包的 Schema 校验 |
+## 与其他公开及政府数据库的对照（ILCD/EF、USLCI、BAFU）
 
-## 五、外部数据包导入后的四步实操核查流程
+- **欧盟 EF 3.1 / ILCD 节点数据库**：与 TianGong 的数据结构和 25 项内置 LCIA 指标最为接近。差异在于欧盟官方节点（及商业 EF 节点）对区域化表征因子和 4 维度数值型 DQR 有特定合规工具链，而 TianGong 平台默认运行非区域化默认口径并存储 7 项定性 DQI。
+- **美国 USLCI（联邦 LCA 公共资源库）**：公开免费、覆盖北美能源与工业基础数据，广泛采用 openLCA JSON-LD / ILCD 分发，存在较多需要用户自行补齐背景闭合的单元过程；迁入 TianGong 时需重点核对基本流 UUID 与美国区域编码的映射。
+- **瑞士 BAFU（联邦环境局）背景库**：常见于欧洲建筑与政策研究，包含部分与标准 ILCD 略有不同的流属性与单位组定义；如跨系统导入，须先在基础单位组与流属性层面完成核对与对齐，切忌未经换算直接混算。
 
-使用本地 `tidas` 命令行工具把外部数据转换为 TIDAS 包时，**不要只看到命令运行结束就直接上传计算**。建议固定执行以下四步验收流程：
+## 跨库导入导出与格式迁移的转换损失清单
 
-```bash
-# 第 1 步：导入外部格式并强制输出字段映射清单（mapping.csv.gz）
-tidas import --input ./source-export.zip --output ./tidas-out --write-mapping
+在不同数据库和格式之间转换数据包（例如 `TIDAS JSON ↔ eILCD XML ↔ openLCA JSON-LD ↔ ecoSpold2`）时，**格式转换几乎不可能做到零语义损失**。迁移前后请逐项核查以下七类高发损失点：
 
-# 第 2 步：执行结构与引用校验（退出码 0 才算通过；退出码 2 表示存在数据问题）
-tidas validate --input ./tidas-out
-```
-
-1. **先读 `import-report.json` 与 `issues.jsonl`**：核对导入后的过程、流、来源数量是否与源库一致，逐条查看 Schema 校验报错、断裂引用、CAS 校验位异常以及无法自动换算的交换量。
-2. **抽查 `mapping.csv.gz` 与导入 `trace`**：确认关键技术参数、注释和扩展字段是写入了正式 TIDAS 字段，还是仅以源文本保留在 `trace` 里，避免重要边界说明在后续建模中“隐身”。
-3. **确认 `tidas validate` 返回退出码 `0`**：若返回退出码 `2`，说明仍存在字段缺失、枚举不合规或引用断裂，应先修复再导入平台或用于正式计算。
-4. **上平台后立刻核查 LCIA 表征因子覆盖率**：外部库导入的基本流若未对齐到 TianGong 内置方法包对应的精确 `(Flow UUID, version, direction)`，会在 LCIA 面板被标为“覆盖不完整”。切勿把未命中因子的基本流误当成零排放或零影响。
-
-关于交换格式局限、流映射风险与三级互操作披露框架的完整论述，请延伸阅读天工 LCA 知识库[数据格式、映射与转换披露](https://prism.tiangong.earth/zh/docs/book/exchange-formats-and-interoperability-governance/)。
-
-## 六、为什么同一产品在两个数据库里算出的结果不一样：六维可比性审计表
-
-当您想把 TianGong LCA 的结果与 ecoinvent、GaBi、USLCI 或 AGRIBALYSE 的同类结果并列对比时，请先按以下六个维度逐项核对（另见门户[数据说明](https://www.tiangong.earth/zh-CN/methodology)与[版本、许可与引用](/zh/docs/database/versions-citation/)）：
-
-| 审计维度 | 跨库常见差异来源 | 比较前必须完成的核对或披露动作 |
+| 潜在转换损失 | 为什么会发生 | 迁移前后核查与补救动作 |
 | --- | --- | --- |
-| **1. 功能单位与参考流** | 含水率、纯度、热值（低位 vs 高位）、包装规格或基准量（干基 vs 湿基）不同 | 先统一换算到同一物理规格与计量基准，再对比数值 |
-| **2. 系统边界与资本品** | 摇篮到大门 vs 摇篮到坟墓、是否含厂房设备等资本品、截断阈值（如 1% 质量截断）不同 | 明确标注各方包含/排除的阶段与资本品范围；截断边界不一致时不可直接相减 |
-| **3. 多功能性与分配规则** | 质量分配、经济分配、能量分配、因果分配或系统扩展（替代法）选型不同 | 对比前确认主要联产品与废物的负担分摊原则一致，或在报告中并列说明差异 |
-| **4. 市场与供应假设** | ecoinvent 含运输与损耗的 `market`、Consequential 边际供应、vs TianGong 隐式区域供应组合或显式供应商链接 | 核查是否一边含长途运输与电网线损、另一边未含；必要时补齐运输与损耗后再比较 |
-| **5. 时空与技术代表性** | 电力结构年份（如 2018 vs 2024）、区域粒度（省级 vs 国家级 vs 全球平均）与工艺代差（煤制 vs 气制）不同 | 检查双方参考年份、地区代码与工艺描述；仅在代表性匹配时做横向排名 |
-| **6. LCIA 方法与覆盖率** | IPCC AR5 vs AR6、EF 3.0 vs EF 3.1、区域化 vs 非区域化表征因子，以及未匹配基本流造成的覆盖缺口 | 统一评价方法与版本，并披露双方是否存在未覆盖基本流，切勿拿缺口不同的结果直接排序 |
+| **基本流未映射到 25 项内置 LCIA 方法** | ecoSpold2 / openLCA 的基本流 UUID、介质层级或版本号与 EF 3.1 / TIDAS 不一致 | 导入后立即核查计算证据中的未表征流列表，优先改用 **开放数据**{/*ui:menu.tgdata*/} 标准基本流（见[基本流与表征因子映射](/zh/docs/database/flow-mapping/)） |
+| **生物源碳、化石碳与 LULUC 碳混为一谈** | 源格式或转换脚本把所有二氧化碳合并成单一通用流 | 核对燃料与生物质过程排放行，手动拆回三类碳基本流，避免气候变化分项指标失真 |
+| **市场活动里的运输与损耗语义变化** | 把 ecoinvent 的 `market` 导入 TianGong 后它只是一条普通过程；反之把 TianGong 单元过程导出后不再有后台隐式区域供应组合 | 导出给外部软件求解时，应显式连接所有上游过程或导出完整求解后的结果过程；从 ecoinvent 迁入时保留市场过程的运输交换 |
+| **多产品分配格式降级或丢弃** | 不同软件对逐交换目标分配、统一输出份额与系统扩展的编码方式不完全等价 | 迁移后在 TianGong 中运行 **数据校验**{/*ui:pages.button.check*/} 并核对每个联产品的分配总和是否为 `100%` |
+| **不确定性与谱系元数据丢失** | 格式映射时几何标准差（GSD²）与 95% 相对标准偏差换算口径不同，或谱系分数无对应字段 | 核对导出/导入后的分布类型与 95% 相对标准偏差数值，勿假设不同工具的方差参数定义完全等价 |
+| **数值型 DQR 与定性 DQI 不可逆映射** | 欧盟 EF 数值 DQR（1.0–5.0）与 TIDAS 七项定性 DQI 属于不同表示 | 将原数值 DQR 与评分依据完整保留在审核详情文本中，不机械折算 |
+| **废物流正负号与方向约定反转** | openLCA/ecoinvent 在部分数据库中对废物流采用“反向流（opposite direction）”约定，而 TianGong 严格采用带符号定量参考平衡 | 核对废物产生端（输出）与处置端（定量参考输入）的方向和正负号，并在导入后做小规模试算验证 |
 
-只要上述六个维度中有任何一项未对齐，都应在报告中**如实披露差异来源**，避免把两个数据库的单一碳足迹或综合分值直接相减下结论。更完整的适用性审查清单请参阅天工 LCA 知识库[数据适用性](https://prism.tiangong.earth/zh/docs/book/data-applicability/)。
+## 外部工具互通入口、导出范围与历史字段别名兼容
+
+在平台与外部桌面软件（如 openLCA）之间交换成套数据时，后台异步打包服务支持四种清晰的导出范围，避免误把个人草稿或无关记录混入交付包：
+
+| 异步打包导出范围 | 打包包含的数据集 | 典型用途 |
+| --- | --- | --- |
+| **仅当前用户数据** | 当前登录用户私有工作区中的自建与修订数据集 | 课题组或企业内部备份与私有迁移 |
+| **仅开放数据** | 平台已审核公开的标准数据集集合 | 获取干净的公开背景库镜像 |
+| **当前用户数据 + 开放数据** | 联合打包个人前景数据与所需开放背景依赖 | 导出可直接导入 openLCA 运行蒙特卡洛或第三方复核的完整研究包 |
+| **指定根数据集集合** | 仅从用户显式选定的若干根过程或模型出发收集其依赖闭包 | 面向论文补充材料、供应链披露或审稿复现的最小化交付包 |
+
+在读取历史 ILCD/eILCD 导出文件时，TIDAS 校验规范对五类常见旧版字段拼写与嵌套形式提供了显式验证的兼容输入支持（例如 LCIA 干预子地点的历史拼写变体、审核范围与方法的命名空间前缀写法、LCIA 因子数据来源的单层或双层嵌套、生命周期过程实例缩放因子的复数写法，以及模型参数的旧版键值写法）。需要留意两项互操作边界：
+
+1. **兼容输入不等于推荐导出形态**：上述别名仅用于安全接纳历史包，规范导出始终采用统一的标准字段名；如果在同一位置同时提供标准字段与旧版别名字段，校验器会直接拒绝以防止相互竞争的取值。
+2. **异步导入与包验证分离**：大体积 TIDAS ZIP 导入导出由后台独立打包任务队列异步执行（区别于绑定求解快照的数值计算任务），并输出独立的导入导出诊断报告，方便逐条核查未能映射的引用或字段冲突。
+
+日常互通入口如下：
+
+- **本地校验与 TIDAS ↔ eILCD 转换**：使用官方原生命令行工具，详见 [TIDAS 工具指南](/zh/docs/integration/tidas/)。
+- **网页端与 API 批量打包交换**：使用 [TIDAS ZIP 工作流](/zh/docs/user-guide/tidas-zip-workflows/) 或 [OpenAPI 数据包导入](/zh/docs/openapi/tidas-package-import/)。
+- **通过 ILCD 节点接入 openLCA**：访问 [天工生命周期数据网络（LCDN）](https://lcdn.tiangong.earth/)。
+
+## 技术参考
+
+| 标识符 | 简明含义 | 用户可能在何处看到 |
+| --- | --- | --- |
+| `split_by_process_volume` | TianGong 后台默认的隐式区域供应混合策略（区别于 ecoinvent 静态 `market activity`） | Worker 快照配置与决策诊断导出 |
+| `lcia.static_cache_bundle.v1` | TianGong 25 项静态 LCIA 方法包标识（`1.2.4`，非区域化默认口径） | 计算证据文件与平台清单 |
+| `Partly terminated system` / `LCI result` | 导出 eILCD/TIDAS 数据集时标识边界是否完全闭合的过程类型取值 | 跨工具导出的过程元数据 |
+| `tidas-toolkit` | 官方原生 TIDAS JSON 与 eILCD/ILCD XML 校验转换工具仓库 | [TIDAS 工具指南](/zh/docs/integration/tidas/) 与发布包 |
+| `current_user` / `open_data` / `current_user_and_open_data` / `selected_roots` | 后台异步 TIDAS 数据包导出的四种范围参数取值 | Worker 打包任务契约与 OpenAPI 文档 |
+| `intervensionSubLocation` / `scalingFactors` | TIDAS 规范显式兼容但禁止与标准字段并存的历史 ILCD 字段别名示例 | `tidas-spec` 规范兼容性对照表 |

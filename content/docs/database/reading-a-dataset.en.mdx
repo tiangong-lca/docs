@@ -1,0 +1,117 @@
+---
+title: "How to read a dataset"
+description: "Walks tab by tab and field by field through reading a TianGong LCA Process, Source, and Contact dataset on the platform and public Portal—covering all ten publication types, administrative timestamps and preceding versions, exchanges, published results, and a fitness checklist."
+---
+
+Opening a Process dataset for the first time in TianGong LCA or the [TianGong LCA Public Data Catalog](https://www.tiangong.earth/en/lca-database) reveals dozens of structured fields where skipping the wrong block can mask decisive system boundaries or licensing limits. Following the actual tab layout of Process, Source, and Contact detail views, this guide walks through identity and boundaries first, inventories and results next, and linked Source/Contact provenance and licensing last.
+
+## Four top-level identity cues to check first
+
+Before reading individual exchanges, confirm four non-interchangeable identity properties from the list row or detail header:
+
+1. **Four-part structured name**: Read **Base name**{/*ui:pages.process.view.processInformation.baseName*/}, **Treatment, standards, routes**{/*ui:pages.process.view.processInformation.treatmentStandardsRoutes*/}, **Mix and location types**{/*ui:pages.process.view.processInformation.mixAndLocationTypes*/}, and **Quantitative product or process properties**{/*ui:pages.process.view.processInformation.functionalUnitFlowProperties*/} to verify whether the record represents a single plant, regional production mix, or consumption mix.
+2. **Exact UUID and version**: Check **Data set version**{/*ui:pages.process.view.administrativeInformation.dataSetVersion*/} (`XX.XX.XXX`) under **Administrative information**{/*ui:pages.process.view.administrativeInformation*/}, and click **All Versions**{/*ui:pages.button.allVersion*/} when needed to see whether newer revisions exist.
+3. **Workspace location**: Confirm whether the record resides in **Open Data**{/*ui:menu.tgdata*/}, **Team Data**{/*ui:menu.tedata*/}, **My Data**{/*ui:menu.mydata*/}, or **Commercial Data**{/*ui:menu.codata*/} (commercial records carry directory summaries only, never computable inventories).
+4. **Process boundary form**: Check whether the dataset is a **unit process** (direct inputs and emissions of one operation), a **partly terminated system** (internal edges cancelled with open boundary product/waste flows), or a **complete LCI result**.
+
+## Process information tab: scope, time, location, and technology
+
+Under **Process information**{/*ui:pages.process.view.processInformation*/}, inspect five sub-sections in order:
+
+| Sub-section or key field | Core question answered | What to verify |
+| --- | --- | --- |
+| **Name and classification** (**Classification**{/*ui:pages.process.view.processInformation.classification*/}) | Which sector and product category applies | Confirm attached ISIC Rev. 5, CPC 3.0, or ILCD paths match your study scope |
+| **Quantitative reference** (**Quantitative reference**{/*ui:pages.process.exchange.quantitativeReference*/}) | What output or treatment volume scales the entire inventory | Verify reference flow name, exact version, direction (product output or waste treatment input), and reference amount (`1 kg`, `1,000 kWh`); **only quantitative reference exchanges serve as automatic supply ports** |
+| **Time representativeness** (**Time representativeness**{/*ui:pages.process.view.processInformation.time*/}) | Which year the inventory represents and when validity ends | Check **Reference year**{/*ui:pages.process.view.processInformation.referenceYear*/} and **Data set valid until:**{/*ui:pages.process.view.processInformation.dataSetValidUntil*/} for technological or grid-mix aging |
+| **Geographical representativeness** (**Location**{/*ui:pages.process.view.processInformation.locationOfOperationSupplyOrProduction*/}) | Which province, country, or region the process represents | Verify location code and sub-location notes against target energy mixes and emission standards |
+| **Technological representativeness** (**Technological representativeness**{/*ui:pages.process.view.processInformation.technology*/}) | Exact route, included units, and engineering scope | Read **Technology description including background system**{/*ui:pages.process.view.processInformation.technologyDescriptionAndIncludedProcesses*/} and **Technical purpose of product or process**{/*ui:pages.process.view.processInformation.technologicalApplicability*/} to confirm start and end boundaries |
+
+If the process is parameterized, expand **Mathematical model**{/*ui:pages.process.view.processInformation.mathematicalRelations*/} to inspect **Variable / parameter**{/*ui:pages.process.view.processInformation.variableParameter*/} baselines, formulas, and uncertainty metadata.
+
+## Modelling and validation tab: methods, sources, quality, and review
+
+Switch to **Modelling and validation**{/*ui:pages.process.view.modellingAndValidation*/} to assess scientific backing and limitations:
+
+1. **Modelling method, cut-offs, and use advice**: Read **Data cut-off and completeness principles**{/*ui:pages.process.view.modellingAndValidation.dataCutOffAndCompletenessPrinciples*/} and **Use advice for data set**{/*ui:pages.process.view.modellingAndValidation.useAdviceForDataSet*/} to verify cut-off choices, capital-goods treatment, recycling rules, and co-product allocation bases.
+2. **Data sources and representativeness**: Under **Data sources, treatment, and representativeness**{/*ui:pages.process.view.modellingAndValidation.dataSourcesTreatmentAndRepresentativeness*/}, inspect linked **Sources**{/*ui:menu.tgdata.sources*/} citations, years, DOIs/URLs, and annual production volume (which weights the process in its geography tier during implicit regional supply mixing).
+3. **Completeness and validation**: Inspect **Completeness**{/*ui:pages.process.view.modellingAndValidation.completeness*/} and **Validation**{/*ui:pages.process.validation*/} for review independence level, reviewer **Contacts**{/*ui:menu.tgdata.contacts*/}, verification methods (such as mass/energy balances), and the seven qualitative **Data quality indicators**{/*ui:pages.process.modellingAndValidation.validation.review.dataQualityIndicators*/} (see [Data quality and review](/en/docs/database/data-quality/)).
+4. **Compliance declarations**: Check **Compliance declarations**{/*ui:pages.process.complianceDeclarations*/} for declared systems (ILCD, EF, TIDAS), remembering that schema compliance does not equal third-party scientific certification.
+
+## Administrative information tab: intended applications, timestamps, versions, and licensing
+
+Switch to **Administrative information**{/*ui:pages.process.view.administrativeInformation*/} to verify governance, lineage, and citation metadata:
+
+- **Intended applications**: Read **Intended applications**{/*ui:pages.process.view.administrativeInformation.intendedApplications*/} to see the author's intended decision context and detail level;
+- **Data entry, timestamp, and format**: Check **Data entry by**{/*ui:pages.process.view.administrativeInformation.dataEntryBy*/}, **Time stamp (last saved)**{/*ui:pages.process.view.administrativeInformation.timeStamp*/}, and **Data set format(s)**{/*ui:pages.process.view.administrativeInformation.referenceToDataSetFormat*/} for revision recency and TIDAS/ILCD format conformance;
+- **Version, publication, and ownership**: Under **Publication and ownership**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/}, verify **Data set version**{/*ui:pages.process.view.administrativeInformation.dataSetVersion*/}, **License type**{/*ui:pages.process.view.administrativeInformation.licenseType*/}, **Access and use restrictions**{/*ui:pages.process.view.administrativeInformation.accessRestrictions*/}, copyright ownership, and **Permanent data set URI**{/*ui:pages.process.view.administrativeInformation.permanentDataSetURI*/} (see [Licensing and citation](/en/docs/database/licensing-citation/)).
+
+## Detailed field guide for linked Source and Contact datasets
+
+Scientific credibility and copyright authority ultimately reside in linked **Sources**{/*ui:menu.tgdata.sources*/} and **Contacts**{/*ui:menu.tgdata.contacts*/} datasets. Inspect these fields whenever opening linked provenance records:
+
+### Source dataset fields and all ten publication types
+
+Under **Source information**{/*ui:pages.source.view.sourceInformation*/} and the Source administrative tab:
+
+| Source field | What to inspect and why it matters |
+| --- | --- |
+| **Short name of source**{/*ui:pages.source.view.sourceInformation.shortName*/} and **Classification**{/*ui:pages.source.view.sourceInformation.classification*/} | Quick identification label and bibliographic category |
+| **Source citation**{/*ui:pages.source.view.sourceInformation.sourceCitation*/} | Complete bibliographic reference (authors, year, journal/report, pages, or DOI) needed for dual attribution |
+| **Publication type**{/*ui:pages.source.view.sourceInformation.publicationType*/} | Controlled material type with ten standard options (listed below) |
+| **Source description or comment**{/*ui:pages.source.view.sourceInformation.sourceDescriptionOrComment*/} | Sample coverage, measurement conditions, or extracted page/table notes |
+| **Link to digital file**{/*ui:pages.source.view.sourceInformation.referenceToDigitalFile*/} and **Belongs to:**{/*ui:pages.source.view.sourceInformation.referenceToContact*/} | Previewable original file attachments and owning contact |
+| **Time stamp (last saved)**{/*ui:pages.source.view.administrativeInformation.TimeStamp*/}, **Data set format(s)**{/*ui:pages.source.view.administrativeInformation.referenceToDataSetFormat*/}, **Preceding data set version**{/*ui:pages.source.view.administrativeInformation.referenceToPrecedingDataSetVersion*/}, and **Owner of data set**{/*ui:pages.source.view.administrativeInformation.referenceToOwnershipOfDataSet*/} | Tracks the Source record's own revision time, format, predecessor chain, and ownership |
+
+The **Publication type**{/*ui:pages.source.view.sourceInformation.publicationType*/} selector provides ten controlled values: **Undefined**{/*ui:pages.source.view.sourceInformation.publicationType.undefined*/}, **Article in periodical**{/*ui:pages.source.view.sourceInformation.publicationType.articleInPeriodical*/}, **Chapter in anthology**{/*ui:pages.source.view.sourceInformation.publicationType.chapterInAnthology*/}, **Monograph**{/*ui:pages.source.view.sourceInformation.publicationType.monograph*/}, **Direct measurement**{/*ui:pages.source.view.sourceInformation.publicationType.directMeasurement*/}, **Oral communication**{/*ui:pages.source.view.sourceInformation.publicationType.oralCommunication*/}, **Personal written communication**{/*ui:pages.source.view.sourceInformation.publicationType.personalWrittenCommunication*/}, **Questionnaire**{/*ui:pages.source.view.sourceInformation.publicationType.questionnaire*/}, **Software or database**{/*ui:pages.source.view.sourceInformation.publicationType.softwareOrDatabase*/}, and **Other unpublished and grey literature**{/*ui:pages.source.view.sourceInformation.publicationType.otherUnpublishedAndGreyLiterature*/}.
+
+### Contact dataset fields
+
+Under **Contact information**{/*ui:pages.contact.contactInformation*/} and the Contact administrative tab, confirm the legal and technical identity of authors, reviewers, and rightsholders:
+
+| Contact field | What to inspect and why it matters |
+| --- | --- |
+| **Name of contact**{/*ui:pages.contact.name*/} and **Classification**{/*ui:pages.contact.classification*/} | Full personal or institutional name and organization category |
+| **E-mail**{/*ui:pages.contact.email*/}, **Telephone**{/*ui:pages.contact.telephone*/}, **Contact address**{/*ui:pages.contact.contactAddress*/}, and **WWW-Address**{/*ui:pages.contact.WWWAddress*/} | Channels for compliance questions, errata reports, and commercial licensing |
+| **Central contact point**{/*ui:pages.contact.centralContactPoint*/} and **Contact description or comment**{/*ui:pages.contact.contactDescriptionOrComment*/} | Official institutional contact desk and organizational context |
+| Administrative fields (timestamp, format, and preceding version) | Confirm last-saved time, format declaration, **Preceding data set version**{/*ui:pages.contact.referenceToPrecedingDataSetVersion*/}, and owner—including whether a reviewer's Contact version matches their active published profile |
+
+## Inputs and Outputs and LCIA Results tabs: reading the numbers
+
+### Inputs and Outputs inventory
+
+Inspect **Inputs and Outputs**{/*ui:pages.process.view.exchanges*/} row by row using five checks:
+
+1. **Separate inputs, outputs, and the four flow types**: Product and waste flows belong to the technosphere (driving supply links), elementary flows belong to the biosphere (driving LCIA scores), and other flows are descriptive.
+2. **Locate the quantitative reference row**: Every other row is normalized to that single reference quantity.
+3. **Check effective amounts and allocation shares**: Confirm units and values; on multi-product processes, verify declared allocation shares sum to `100%` so unallocated by-products are not misused as standalone providers.
+4. **Inspect per-exchange locations and derivation status**: A per-exchange location overrides the process location as the supply-region anchor during implicit supply mixing; review derivation status (measured, calculated, estimated, missing important) and uncertainty metadata.
+5. **Run a quick sanity balance**: Check whether mass of primary product + co-products + wastes + emissions aligns plausibly with feedstock mass and energy demand.
+
+### LCIA Results and published releases
+
+When reading **LCIA Results**{/*ui:pages.process.view.lciaresults*/} (and **Releases**{/*ui:pages.process.view.releases*/} for formally published revisions), separate three concepts:
+
+- **Direct-emission LCIA vs. full life cycle LCIA**: Running single-process LCIA on a unit process scores **only that unit's direct elementary emissions**, excluding upstream materials and power. For cradle-to-gate impacts, build and save a life cycle model or read a formally solved result process.
+- **Zero, negative, and unavailable**: Negative scores (such as biogenic CO₂ uptake) and exact zeros are valid numeric values; "unavailable" means no published LCIA row exists in the active release, not zero impact.
+- **Inspect coverage evidence**: The web result screen omits an inline incomplete-coverage banner; download calculation evidence JSON to confirm key elementary flows matched the 25 built-in methods.
+
+## Five-minute fitness-for-purpose checklist
+
+| Check question | Where to look | Action if a gap appears |
+| --- | --- | --- |
+| Do reference unit and flow version match downstream demand? | **Process information**{/*ui:pages.process.view.processInformation*/} and **Inputs and Outputs**{/*ui:pages.process.view.exchanges*/} | Convert units or select a version-compatible process |
+| Do location code and reference year match the study? | **Location**{/*ui:pages.process.view.processInformation.locationOfOperationSupplyOrProduction*/} and **Reference year**{/*ui:pages.process.view.processInformation.referenceYear*/} | Disclose proxy gaps in your report or author a local replacement |
+| Are primary sources and independent review documented? | **Modelling and validation**{/*ui:pages.process.view.modellingAndValidation*/} and **Validation**{/*ui:pages.process.validation*/} | Avoid using unreferenced or unreviewed records for public assertions |
+| Does the license allow commercial use or redistribution? | **Publication and ownership**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/} | Verify terms or contact the copyright owner |
+| Does the score cover direct emissions only or upstream supply? | Process boundary type and **LCIA Results**{/*ui:pages.process.view.lciaresults*/} | Link unit processes into a model or full-database solve for cradle-to-gate results |
+
+## Technical reference
+
+| Identifier | Plain meaning | Where a user can encounter it |
+| --- | --- | --- |
+| `quantitativeReference` | JSON block identifying the quantitative reference exchange index | Exported TIDAS/ILCD JSON and validation errors |
+| `exchange.location` | Optional per-exchange location overriding the process location as supply-region anchor | Exported JSON and Worker supply-linking diagnostics |
+| `meanAmount` / `resultingAmount` | Mean amount and effective resulting amount fields on exchanges | Exported TIDAS JSON and published-result APIs |
+| `common:permanentDataSetURI` | LCDN-style permanent dataset URI generated by entity type | Exported TIDAS/ILCD JSON and XML |
+| `referenceToPrecedingDataSetVersion` | Lineage link pointing to the dataset's previous UUID and version | Exported Source, Contact, and Process JSON |
+| `dataQualityIndicators` | Array storing the seven qualitative DQI names and ratings | Process validation JSON source |

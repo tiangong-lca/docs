@@ -1,66 +1,92 @@
 ---
-title: "Core Terminology & Glossary"
-description: "A thematic quick-reference glossary of TianGong LCA, TIDAS, and cross-database terms, lifecycle state codes, diagnostic signals, and authoritative external references."
+title: "Core terminology and concept glossary"
+description: "Quick-reference glossary of TianGong LCA, TIDAS, and mainstream LCA database terminology across five themes—U(P)/R(P)/M(P) entities, modelling, matrix readiness and three boundary policies, lifecycle artifacts, and quality/ecosystem—with direct links to deep guides."
 ---
 
-Reading LCA database documentation, calculation diagnostics, or cross-database reports often mixes platform-specific identifiers (such as `state_code = 120` or `split_by_process_volume`) with international LCA terminology (such as quantitative reference, elementary flow, and Cut-off). Use this five-part glossary for instant definitions and direct links to deep guides.
+Reading LCA database documentation, calculation audit evidence, or cross-database comparisons often combines international standard LCA terms (such as quantitative reference, elementary flow, and cut-off) with TianGong-specific concepts (such as implicit regional supply mix, single-primary result policy, materialized `U(P)/R(P)/M(P)` entities, matrix readiness reports, and quarantined archived result processes). This page groups plain-language definitions into five themes with direct links to deeper guides; underlying schema fields, status codes, and Worker diagnostic codes are consolidated in the technical appendix below.
 
-## 1. Core Objects & Identifiers
+## Data objects and unique identity
 
-| Term / symbol | Plain definition | Deep reference |
+| Core term | Plain meaning | Read more |
 | --- | --- | --- |
-| **Unit Process `U(P)`** | Raw process dataset recording only the direct inputs and direct emissions of a single activity | [Database Overview](/en/docs/database/overview/) |
-| **Result Process `R(P)`** | Aggregated process dataset holding solved upstream LCI (and optionally LCIA) totals for a defined boundary | [Generated Data & Release Artifacts](/en/docs/database/generated-data/) |
-| **Lifecycle Model `M(P)`** | Supply-chain blueprint linking processes to deliver a functional unit; never stores LCIA values directly | [Platform Modeling & Calculation Conventions](/en/docs/database/modeling/) |
-| **Flow** | Shared dictionary record for exchanged items, split into Product & Waste (technosphere), Elementary (biosphere), and Other (descriptive) | [Database Overview](/en/docs/database/overview/) |
-| **`UUID@version`** | Exact dataset identity pair in TianGong and [TIDAS](https://tidas.tiangong.earth/en/) (e.g., `<uuid>@01.01.000`); different versions of the same UUID never auto-equate | [Versions, Licensing & Citation](/en/docs/database/versions-citation/) |
-| **`common:permanentDataSetURI`** | LCDN-style permanent identifier URL assigned per object type; TianGong does not automatically mint per-dataset DOIs | [Versions, Licensing & Citation](/en/docs/database/versions-citation/) |
-| **Deterministic `UUIDv5`** | Stable business UUID derived from `(source Process UUID, reference Flow UUID)` during Result Materialization so regenerated results keep one identity | [Generated Data & Release Artifacts](/en/docs/database/generated-data/) |
+| **Unit process `U(P)`** | Primary process dataset recording only the direct inputs and direct emissions of a single operation (analogous to a raw process recipe) | [Database overview](/en/docs/database/overview/), [Generated data and release artifacts](/en/docs/database/generated-data/) |
+| **Result process `R(P)`** | Aggregated inventory (LCI) and optional impact (LCIA) process produced after solving upstream supply chains | [Generated data and release artifacts](/en/docs/database/generated-data/) |
+| **Life cycle model `M(P)`** | Product-system assembly graph connecting foreground `U(P)` to upstream processes or direct background results `R(Q)` to deliver a functional unit; carries no LCI/LCIA tables itself | [Platform modelling and calculation conventions](/en/docs/database/modeling/), [Generated data and release artifacts](/en/docs/database/generated-data/) |
+| **Flow (product / waste / elementary / other)** | Dictionary entity identifying materials, energy, wastes, and environmental exchanges; product and waste belong to the technosphere, elementary to the biosphere, and other is informational | [Naming, classification, and geography](/en/docs/database/naming-classification/) |
+| **Flow property and unit group** | Foundational dictionary entities defining physical, chemical, or economic quantities and their convertible units | [Database overview](/en/docs/database/overview/) |
+| **Exact version identity (UUID + three-segment version)** | Immutable record coordinate pairing a global UUID with an `XX.XX.XXX` version; distinct versions are never treated as interchangeable | [Versions, changes, and status](/en/docs/database/versions-citation/) |
+| **Permanent dataset URI** | LCDN-style permanent URL generated by entity type; TianGong does not automatically mint external DOIs per record | [Licensing and citation](/en/docs/database/licensing-citation/) |
+| **Deterministic UUIDv5 identity** | Business identity derived deterministically from source process UUID and reference flow UUID during formal result materialization (source version drives batch-planned dataset versions rather than the UUID) | [Generated data and release artifacts](/en/docs/database/generated-data/) |
 
-## 2. Modeling, Allocation & Matrix Math
+## Modelling, allocation, and matrix calculation
 
-| Term / symbol | Plain definition | Deep reference |
+| Core term | Plain meaning | Read more |
 | --- | --- | --- |
-| **Quantitative Reference** | Product output or waste-treatment input setting a process's measurement scale; sole port eligible for automatic supplier routing | [Platform Modeling & Calculation Conventions](/en/docs/database/modeling/) |
-| **Functional Unit** | Final product or service and target quantity delivered by a study, defining final-demand vector `y` | [Platform Modeling & Calculation Conventions](/en/docs/database/modeling/) |
-| **Activity Level** | Total scaled execution level of each activity obtained from solving `(I − A)x = y` (including circular loops) | [Platform Modeling & Calculation Conventions](/en/docs/database/modeling/) |
-| **`@multiplicationFactor`** | Scaling multiplier of a `processInstance` inside a standard computation graph, equal to `x / q` | [Platform Modeling & Calculation Conventions](/en/docs/database/modeling/) |
-| **Allocation** | Partitioning inputs and emissions of multi-product processes via target-based per-exchange shares (summing to `100%`) or legacy uniform shares | [Platform Modeling & Calculation Conventions](/en/docs/database/modeling/) |
-| **`primary` / `secondary` / `allocated`** | Model-save process roles: `primary` (main product result), `secondary` (other product results in the model—not physical by-products), `allocated` (internal calculation dependencies) | [Generated Data & Release Artifacts](/en/docs/database/generated-data/) |
-| **`meanAmount` vs. `resultingAmount`** | Ordinary source processes calculate from `meanAmount`; formally published read-only Result Processes present their frozen `resultingAmount` | [Platform Modeling & Calculation Conventions](/en/docs/database/modeling/) |
+| **Quantitative reference** | Product output or waste-treatment input defining a process inventory's scaling basis; the only exchange eligible as an automatic supply port | [Platform modelling and calculation conventions](/en/docs/database/modeling/) |
+| **Functional unit** | Target product or service and scale delivered by a study, forming the final-demand vector of the linear solve | [Platform modelling and calculation conventions](/en/docs/database/modeling/) |
+| **Activity level** | Cumulative operating scale of each activity obtained by solving `(I − A)x = y` to satisfy both internal loops and final demand | [Platform modelling and calculation conventions](/en/docs/database/modeling/) |
+| **Multiplication factor** | Scaling multiplier applied to a single process instance in a standard calculation graph, equal to activity level divided by reference output | [Platform modelling and calculation conventions](/en/docs/database/modeling/) |
+| **Allocation** | Rule partitioning inputs and emissions across co-products, supporting standard per-exchange target allocation (summing to `100%`) plus legacy output-share compatibility | [Platform modelling and calculation conventions](/en/docs/database/modeling/) |
+| **Single-primary result policy** | Policy under which new models and new model versions materialize one primary result process plus internal allocated dependencies, while historical multi-result versions retain secondary results | [Platform modelling and calculation conventions](/en/docs/database/modeling/) |
+| **Effective calculation amount precedence** | Backend and frontend prioritize parameter-evaluated effective resulting amounts, falling back to mean amounts on unparameterized legacy records; archived result processes always display frozen resulting amounts | [Platform modelling and calculation conventions](/en/docs/database/modeling/) |
+| **Partly terminated system vs. complete LCI result** | A process whose internal flows are cancelled while external technosphere exchanges remain open is a partly terminated system; full closure yields a complete LCI result | [Content and coverage](/en/docs/database/content-coverage/) |
 
-## 3. Supply Linking, Boundaries & Diagnostic Codes
+## Supply linking, boundary policies, and matrix readiness
 
-| Term / symbol | Plain definition | Deep reference |
+| Core term | Plain meaning | Read more |
 | --- | --- | --- |
-| **Implicit Regional Supply Mix** | Calculation-time routing strategy matching unlinked technosphere inputs to eligible upstream reference processes; never persisted as a `market` dataset | [Supply Linking & Market Mechanism](/en/docs/database/supply-markets/) |
-| **`split_by_process_volume`** | Default solver multi-provider rule: lineage check → same-`model_id` hard filter → supply-region anchor → 5-tier geography ladder → annual volume weighting | [Supply Linking & Market Mechanism](/en/docs/database/supply-markets/) |
-| **`1.0` Fallback Weight** | Fixed positive fallback assigned inside a matched geography tier when a candidate lacks positive annual volume; never asserts volume = 1 and is explicitly counted | [Supply Linking & Market Mechanism](/en/docs/database/supply-markets/) |
-| **`MULTIPLE_PROVIDERS`** | Model canvas error triggered when one input flow of a process is manually wired to two or more distinct upstream processes | [Supply Linking & Market Mechanism](/en/docs/database/supply-markets/) |
-| **`rejected_non_reference_only`** | Solver diagnostic indicating same-flow outputs exist, but all are non-reference co-products rather than quantitative reference outputs | [Supply Linking & Market Mechanism](/en/docs/database/supply-markets/) |
-| **`lineage_overlap_requires_binding`** | Solver diagnostic halting an edge when a Lifecycle Model's resulting Process and its component process (or older version) overlap without unambiguous selection | [Supply Linking & Market Mechanism](/en/docs/database/supply-markets/) |
-| **Boundary Policies (`closed` / `open` / `cutoff`)** | Explicit handling of unresolved technosphere edges: `closed` (blocks readiness, default), `open` (leaves outside boundary), `cutoff` (omits with edge-level evidence; frozen for Scope Closure) | [Supply Linking & Market Mechanism](/en/docs/database/supply-markets/) |
+| **Explicit linking** | Manual edge drawn on the model canvas from an upstream output to a downstream input; a single input cannot link to multiple upstream suppliers simultaneously | [Supply linking and market mechanisms](/en/docs/database/supply-markets/) |
+| **Implicit regional supply mix** | Dynamic solve-snapshot rule matching unlinked technosphere exchanges to open reference processes without persisting standalone market datasets | [Supply linking and market mechanisms](/en/docs/database/supply-markets/) |
+| **Five-tier geography ladder** | Ordered regional fallback (same sub-national → same country → same multi-country region → global → other) that locks onto the first non-empty tier | [Supply linking and market mechanisms](/en/docs/database/supply-markets/) |
+| **Annual production volume and fallback weight (`1.0`)** | Normalizes candidate shares within the selected geography tier; missing or invalid values receive fixed positive weight `1.0` and increment a diagnostic counter (never implying declared volume equals `1`) | [Supply linking and market mechanisms](/en/docs/database/supply-markets/) |
+| **Closed boundary policy** | Default snapshot policy requiring every non-zero technosphere exchange to link to an opposite-sign provider; any unresolved edge blocks matrix readiness | [Supply linking and market mechanisms](/en/docs/database/supply-markets/) |
+| **Open boundary policy** | Leaves unresolved technosphere exchanges on the system boundary without blocking calculation, recording warnings and per-edge evidence | [Supply linking and market mechanisms](/en/docs/database/supply-markets/) |
+| **Cutoff boundary policy** | Truncates unresolved technosphere exchanges under declared cutoff with per-edge evidence; frozen mandatory policy for Scope Closure completeness checks | [Supply linking and market mechanisms](/en/docs/database/supply-markets/) |
+| **Matrix readiness report** | Pre-calculation snapshot health report evaluating provider closure, graph readiness, sparse factorization, and bounded unit-solve stability (default cap 16 processes), emitting prioritized blockers, warnings, and next actions | [Supply linking and market mechanisms](/en/docs/database/supply-markets/), [Uncertainty](/en/docs/database/uncertainty/) |
+| **Backend supply diagnostic artifacts** | Worker artifacts recording candidate counts, supply-region source, selected tier, fallback counts, non-reference co-product exclusions, and lineage conflicts (not currently rendered as a web UI panel) | [Supply linking and market mechanisms](/en/docs/database/supply-markets/) |
 
-## 4. Lifecycle States, Artifacts & Trust
+## Lifecycle status, production roles, and release artifacts
 
-| Term / symbol | Plain definition | Deep reference |
+| Core term | Plain meaning | Read more |
 | --- | --- | --- |
-| **`state_code`** | Authoritative runtime database state: `0` Draft, `20` Under Review, `100` Open Data (sole public calculation pool), `120` Isolated Release Result Process, `200` Commercial Data metadata, `-1` Curated Examples | [Versions, Licensing & Citation](/en/docs/database/versions-citation/) |
-| **`common:workflowAndPublicationStatus`** | Bibliographic ILCD/TIDAS status inside dataset JSON; separate from runtime access and solver control (`state_code`) | [Versions, Licensing & Citation](/en/docs/database/versions-citation/) |
-| **`data_product_manager`** | Dedicated role operating the **Data Processing** workspace and signing formal result release attestations; independent of team, review, and system roles | [Data Production & Release Pipeline](/en/docs/database/production/) |
-| **Calculation Bundle** | Private Worker-built package (`tiangong.calculation-bundle.v1/v2`) carrying full LCI, 25-method LCIA, and `lca.calculation_evidence.v2` | [Generated Data & Release Artifacts](/en/docs/database/generated-data/) |
-| **`resolved-one-hop-aggregated-background.v1`** | Release materialization policy wiring `U(P)` to direct aggregated background results `R(Q)` without recursively expanding `M(Q)` | [Generated Data & Release Artifacts](/en/docs/database/generated-data/) |
-| **Derived Result** | Independent aggregated Result Process built deterministically from multiple published results, preserving parent lineage without fabricating `M(P)` | [Generated Data & Release Artifacts](/en/docs/database/generated-data/) |
-| **Release Candidate** | Immutable archive set (`.7z` + HDF5 or 4 deterministic ZIPs) passing full TIDAS/eILCD readback; building a Candidate never grants publication authority | [Data Production & Release Pipeline](/en/docs/database/production/) |
-| **Dual Hash Domains (`canonicalContentHash` / `contentSha256`)** | Independent readback verification of canonical JSON content identity versus exact stored UTF-8 bytes | [Generated Data & Release Artifacts](/en/docs/database/generated-data/) |
-| **`managerAttestation`** | Data Product Manager's release-scope attestation (explicitly marked `lineage: not_machine_verified`), distinct from byte checksums and third-party ISO/EPD audits | [Generated Data & Release Artifacts](/en/docs/database/generated-data/) |
+| **Runtime permission status vs. bibliographic publication status** | Database runtime state governs visibility and calculation eligibility (draft, under review, Open Data, quarantined archive, commercial metadata, featured example); in-JSON bibliographic publication status is descriptive only | [Versions, changes, and status](/en/docs/database/versions-citation/) |
+| **Data product manager** | Specialized role authorized to operate the **Data Processing**{/*ui:menu.dataProcessing*/} workspace and sign release scope attestations | [Data production and release pipeline](/en/docs/database/production/) |
+| **Combined pending-review quality diagnostic** | Manual, non-blocking informational check triggered by a Review Admin in **Review Management**{/*ui:menu.review*/} to test data completeness and numerical stability of all pending processes combined with Open Data | [Data quality and review](/en/docs/database/data-quality/) |
+| **Solve snapshot** | Short-lived frozen calculation view built by the Worker before solving matrices; not persisted as a regular catalog process | [Generated data and release artifacts](/en/docs/database/generated-data/) |
+| **Calculation bundle** | Private package-level read model built by a data product manager in Data Processing containing full LCI, 25-method LCIA, and coverage evidence | [Generated data and release artifacts](/en/docs/database/generated-data/) |
+| **One-hop aggregated background model** | Release materialization strategy linking foreground `U(P)` directly to aggregated background results `R(Q)` without recursively expanding deep sub-models | [Generated data and release artifacts](/en/docs/database/generated-data/) |
+| **Derived result** | Independent result generated by deterministic weighted aggregation of published result processes, retaining parent lineage without fabricating a life cycle model | [Generated data and release artifacts](/en/docs/database/generated-data/) |
+| **Release candidate package and quarantined archived results** | Immutable solid `.7z` (LZMA2 256 MiB dictionary) + HDF5 candidate verified by readback before authorization; after release approval, result processes are written into the quarantined archive partition and independently readback-verified across two hash domains | [Generated data and release artifacts](/en/docs/database/generated-data/) |
 
-## 5. Quality, Impact Assessment & Cross-Database Ecosystem
+## Quality, environmental impact, and cross-database ecosystem
 
-| Term / symbol | Plain definition | Deep reference |
+| Core term | Plain meaning | Read more |
 | --- | --- | --- |
-| **25-Method Static LCIA Bundle** | SHA-256-pinned method package (`lcia.static_cache_bundle.v1`) shared by frontend and Worker under the non-regional default profile across 12 domains | [Database Overview](/en/docs/database/overview/), [LCIA Calculation & Results](/en/docs/user-guide/lcia/) |
-| **Incomplete Coverage** | Explicit flag shown whenever an elementary flow's exact `(UUID, version, direction)` has no characterization factor—never recorded silently as zero | [LCIA Calculation & Results](/en/docs/user-guide/lcia/) |
-| **Seven TIDAS Data Quality Indicators (DQIs)** | Technological, Time, and Geographical representativeness, Completeness, Precision, Methodological appropriateness & consistency, and Overall quality (5-level scale) | [Database Overview](/en/docs/database/overview/) |
-| **ecoinvent `market activity` & System Models** | Pre-authored ecoinvent v3 market datasets (with imports, freight, and losses) and four named system models: Cut-off, Cut-off EN15804, APOS, and Consequential | [Cross-Database Comparison & Interoperability](/en/docs/database/comparison/) |
-| **TIDAS / ILCD / LCDN / PCR / Knowledge Base** | [TIDAS](https://tidas.tiangong.earth/en/) owns schemas; [LCDN](https://lcdn.tiangong.earth/) distributes ILCD nodes; [PCR](https://pcr.tiangong.earth/en/) owns sector rules; [TianGong LCA Knowledge Base](https://prism.tiangong.earth/en/docs/book/lca-database-landscape-and-history/) owns general methodology | [Cross-Database Comparison & Interoperability](/en/docs/database/comparison/) |
+| **25-method built-in static LCIA bundle** | SHA-256-locked method bundle (`1.2.4`) shared across frontend and backend, applying a non-regionalized default profile across 12 impact domains | [LCIA method implementation](/en/docs/database/lcia-methods/) |
+| **Incomplete coverage (coverage gap)** | Status recorded when an elementary flow's exact five-tuple key matches no characterization factor; never silently treated as `0` impact, logged in calculation evidence | [Elementary flow and factor mapping](/en/docs/database/flow-mapping/) |
+| **Seven qualitative data quality indicators (DQI)** | Technological, time, and geographical representativeness, completeness, precision, methodological appropriateness and consistency, and overall quality (five-level qualitative ratings, distinct from EU EF numeric DQR) | [Data quality and review](/en/docs/database/data-quality/) |
+| **Uncertainty fields vs. deterministic point solve** | Schema stores five distribution types, 95% relative standard deviation, and six data derivation statuses; hosted platform currently runs deterministic point solves without automatic Monte Carlo propagation | [Uncertainty](/en/docs/database/uncertainty/) |
+| **Five bundled reference catalogs** | Pre-packaged four-locale UNSD CPC 3.0 (4,586), ISIC Rev. 5 (830), ILCD Classification (243), ILCD Elementary Flow Categorization (56), and ILCD Locations (647) | [Naming, classification, and geography](/en/docs/database/naming-classification/) |
+| **TianGong ecosystem division of roles** | [TIDAS](https://tidas.tiangong.earth/) owns data specifications; [LCDN](https://lcdn.tiangong.earth/) owns ILCD distribution; [PCR](https://pcr.tiangong.earth/) owns category rules; [TianGong LCA Knowledge Base](https://prism.tiangong.earth/en/docs/book/lca-database-landscape-and-history/) owns general theory | [Cross-database comparison and interoperability](/en/docs/database/comparison/) |
+
+## Technical reference
+
+| Identifier | Plain meaning | Where a user can encounter it |
+| --- | --- | --- |
+| `state_code` | Authoritative runtime status code (`0` draft, `20` under review, `100` Open Data, `120` quarantined archived results, `200` commercial metadata, `-1` featured example) | CLI output, review diagnostics, and database contracts |
+| `common:workflowAndPublicationStatus` | In-JSON TIDAS/ILCD bibliographic publication status field (not equivalent to runtime permissions) | Exported JSON/XML datasets |
+| `common:permanentDataSetURI` | LCDN-style permanent dataset URI (not an external DOI) | Exported JSON/XML and **Publication and ownership**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/} |
+| `@multiplicationFactor` / `processInstance` | Process instance and its scaling multiplier `x / q` inside a standard calculation graph | Exported life cycle model JSON |
+| `meanAmount` / `resultingAmount` | Mean exchange amount and effective resulting exchange amount fields | Exported JSON and calculation validation logic |
+| `MULTIPLE_PROVIDERS` | Frontend validation error when one input links to multiple upstream suppliers on the model canvas | Model editor save/validation feedback |
+| `split_by_process_volume` | Default backend implicit supply-mix strategy (bound to `volume-lineage-evidence-v2`, without same-model priority or double-count gate) | Worker snapshot configuration and decision diagnostics |
+| `no_provider_candidates` / `no_opposite_sign_reference` / `rejected_non_reference_only` | Backend supply-linking diagnostic codes for zero candidates, no opposite-sign reference, or non-reference co-product only | Worker decision-diagnostic export artifacts |
+| `lineage_overlap_requires_binding` | Lineage-overlap diagnostic triggered under non-default explicit linking strategies (`version-exact-lineage-gate-v1`) | Worker explicit-strategy diagnostic reports |
+| `matrix_readiness_report.v2` | Second-generation snapshot matrix-readiness report schema (provider closure, graph readiness, compute stability) | Worker readiness check JSON output |
+| `closed` / `open` / `cutoff` | Three boundary-policy values for `--technosphere-boundary-policy` | Worker CLI config and calculation-bundle manifests |
+| `data_product_manager` | Role identifier authorized for Data Processing operations and release scope attestations | Role configuration and CLI release guides |
+| `tiangong.calculation-bundle.v1/v2` / `lca.calculation_evidence.v2` | Schema identifiers for private calculation bundles and v2 LCIA coverage evidence | Manifests and audit JSON exported from Data Processing |
+| `lcia.static_cache_bundle.v1` | Manifest schema identifier for the 25-method static LCIA bundle (`bundle_version = 1.2.4`) | Platform static manifest and calculation evidence JSON |
+| `resolved-one-hop-aggregated-background.v1` | One-hop aggregated background strategy identifier for release-materialized life cycle models `M(P)` | `release-workflows` materialization manifest |
+| `canonicalContentHash` / `contentSha256` | Canonical JSON content hash and stored UTF-8 byte hash verified during independent release readback | Release readback reports and candidate manifests |
+| `managerAttestation` / `not_machine_verified` | Data product manager scope attestation and non-machine-verified lineage markers | Formal release approval receipts |

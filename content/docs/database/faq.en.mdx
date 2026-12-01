@@ -1,0 +1,115 @@
+---
+title: "Database and methodology FAQ"
+description: "Answers twelve high-frequency questions about the TianGong LCA database: no standalone market datasets, why co-products cannot auto-supply, partly terminated systems, Monte Carlo status, missing LCIA factors, tracing suppliers, disabled Approve Review button, diagnostic Not evaluable, Open vs. Commercial Data, citations, live counts, and certification."
+---
+
+This page answers the twelve practical questions users ask most often when searching, modelling, reviewing, calculating, and citing TianGong LCA data. Each answer reflects the verified current behavior of the platform and backend solver and links to its deeper topic page.
+
+## Why are there no ecoinvent-style market datasets in Open Data?
+
+By design, TianGong LCA does not pre-compile standalone market process datasets across the database.
+
+- Suppliers connected explicitly on the life cycle model canvas are aggregated directly along those edges.
+- Open product or waste exchanges left at the boundary of a process or model are linked automatically when the backend builds a solve snapshot, using **implicit regional supply mixes** governed by exact flow version and opposite sign → supply-region anchor → five-tier geography ladder → intra-tier annual production volume weighting.
+
+Crucially, implicit regional supply mixes do not automatically inject default freight distances or storage/distribution losses the way ecoinvent market activities do. Whenever long-distance transport, distribution losses, or fixed contractual supply shares matter, add explicit transport processes or build an explicit mix process in your model. See [Supply linking and market mechanisms](/en/docs/database/supply-markets/).
+
+## Why can a co-product or by-product not supply other processes automatically?
+
+During backend solve-snapshot construction, each complete TIDAS process version corresponds to one column in technosphere matrix `A`, exposing only its single **quantitative reference exchange** as an automatic supply (or treatment) port:
+
+- If Process A's quantitative reference is "Refined methanol" while it lists "Industrial steam" only as a non-reference co-product output, the solver **will not accept Process A as an automatic background supplier for industrial steam** (if the entire database has only such non-reference outputs, backend diagnostics explicitly log a non-reference-only rejection).
+- To let a co-product supply other processes automatically across the public database, publish a dedicated allocated process version whose **quantitative reference** is that co-product, or link it explicitly inside your own life cycle model canvas from a multi-product node carrying valid allocation declarations. See [Platform modelling and calculation conventions](/en/docs/database/modeling/) and [Supply linking and market mechanisms](/en/docs/database/supply-markets/).
+
+## Why is my saved life cycle model result typed as a "Partly terminated system"?
+
+When you click **Save**{/*ui:pages.button.save*/} to materialize a model's primary result process, the platform cancels internal deliveries and consumptions drawn explicitly on the canvas. If the aggregated inventory still contains **non-zero unlinked external product or waste flows** alongside its quantitative reference and elementary flows (such as purchased grid electricity or external waste treatment), the saved primary result is typed as a **Partly terminated system**; only when every technosphere exchange at the boundary is closed does it become a complete LCI result.
+
+"Partly terminated system" is a normal boundary classification rather than an error: downstream snapshots and calculation bundles still link its remaining open exchanges under the active closed, open, or cutoff boundary policy. See [Content and coverage](/en/docs/database/content-coverage/) and [Platform modelling and calculation conventions](/en/docs/database/modeling/).
+
+## Does TianGong support Monte Carlo uncertainty analysis?
+
+Distinguish between **data storage** and **hosted calculation**:
+
+- **Data schema supports storage**: Process exchanges, flow properties, and variable parameters allow storing uncertainty distribution types (log-normal, normal, triangular, uniform, undefined), 95% relative standard deviation, minimum/maximum bounds, and data derivation status (measured, calculated, estimated, missing important, and more).
+- **Hosted calculations are currently deterministic point solves**: Web model saves, single-process LCIA, and full-database calculation bundles built in Data Processing all solve using deterministic effective amounts and **do not run database-wide Monte Carlo sampling or pedigree-variance propagation** (an experimental bounded study-uncertainty configuration in Worker code is not operationally admitted as a hosted job).
+
+To report robustness today, run scenario sensitivity across multiple model versions or export eILCD packages to desktop software such as openLCA for Monte Carlo sampling. See [Uncertainty](/en/docs/database/uncertainty/).
+
+## Why is an emission missing from my LCIA score? Are missing factors treated as zero?
+
+An elementary flow without a matching characterization factor is **never silently treated as `0` impact**; it is logged as a coverage gap in calculation evidence. At the same time, it cannot contribute numerically to the impact category sum.
+
+Four common causes explain why an elementary flow misses a factor:
+
+1. Creating a custom elementary flow with the same name in **My Data**{/*ui:menu.mydata*/} instead of reusing the standard EF/TIDAS elementary flow from **Open Data**{/*ui:menu.tgdata*/};
+2. Referencing a flow version number that does not match the exact version indexed in the built-in static method bundle (`1.2.4`);
+3. Recording the wrong exchange direction (for example, marking resource extraction as output or pollutant emission as input);
+4. The substance genuinely lies outside the factor coverage of the 25 EF 3.1 methods.
+
+Note also that the web process result view does not display an inline incomplete-coverage banner; inspect exported calculation evidence JSON to list every uncharacterized flow. See [LCIA method implementation](/en/docs/database/lcia-methods/) and [Elementary flow and factor mapping](/en/docs/database/flow-mapping/).
+
+## How can I tell why automatic supply linking chose a specific upstream supplier?
+
+Implicit regional supply mixes filter deterministically: first, candidates must belong to the active calculation scope (**Open Data**{/*ui:menu.tgdata*/} only for public solves) and carry a **quantitative reference exchange** matching the exact flow version and opposite sign; next, the exchange location (falling back to process location) walks the five-tier geography ladder (sub-national → country → multi-country region → global → other) and locks onto the first non-empty tier; finally, candidates in that tier are weighted by annual production volume (with a fixed `1.0` fallback weight when missing or invalid).
+
+Unlike older descriptions, **the current default strategy no longer prioritizes same-model candidates ahead of the geography ladder**. Per-edge supply shares, selected tiers, and fallback counts are recorded in backend Worker snapshot and decision-diagnostic artifacts, and are not currently rendered as an interactive diagnostic panel in the web UI. To lock an exact upstream supplier, connect it explicitly on the life cycle model canvas. See [Supply linking and market mechanisms](/en/docs/database/supply-markets/).
+
+## Why is the "Approve Review" button disabled for a Review Admin?
+
+Inside **Review Management**{/*ui:menu.review*/}, final **Approve Review**{/*ui:pages.review.ReviewProcessDetail.assigned.save*/} enforces four mandatory preconditions and stays disabled if any one fails:
+
+1. **No reviewers assigned**: At least one reviewer must be assigned before final approval;
+2. **No approval opinion yet**: At least one currently assigned reviewer must have submitted an approval opinion;
+3. **Pending opinions remain**: If any assigned reviewer has not yet submitted an opinion, approval remains disabled;
+4. **All reviewers rejected**: Final approval is blocked when every assigned reviewer rejected the submission (or if opinion state temporarily cannot be verified, refresh and retry).
+
+In addition, reviewers entering Review Management for the first time must complete and publish a valid public Contact record under **Reviewer profile**{/*ui:pages.review.tabs.reviewerProfile*/} before their task tabs unlock. See [Data production and release pipeline](/en/docs/database/production/).
+
+## What does "Not evaluable" mean in the Pending-review quality diagnostic? Does it block review?
+
+In the **Pending-review quality diagnostic**{/*ui:pages.review.qualityDiagnostic.title*/}, top-level outcome **Not evaluable**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/} means **the diagnostic job finished cleanly, but missing/invalid data or broken dependencies prevented building the complete joint technosphere matrix**, so **Numerical stability**{/*ui:pages.review.qualityDiagnostic.section.numericalStability*/} did not execute.
+
+Keep two boundaries clear:
+
+- **Not evaluable**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/} is a data-driven outcome from a completed run, whereas **Failed**{/*ui:pages.review.qualityDiagnostic.status.failed*/} indicates a Worker runtime fault (launch, timeout, signal, or transport failure).
+- **Neither blocks or modifies any review state**: The diagnostic is fixed as **Informational only**{/*ui:pages.review.qualityDiagnostic.informationalOnly*/} and never disables assignment, approval, or rejection. Review Admins inspect findings under **Data completeness**{/*ui:pages.review.qualityDiagnostic.section.completeness*/} to decide whether to return faulty submissions for revision. See [Data quality and review](/en/docs/database/data-quality/).
+
+## How does Commercial Data differ from Open Data, and why can I not drag it into models?
+
+- **Open Data**{/*ui:menu.tgdata*/} holds complete public datasets approved through multi-role platform review; users can search them, inspect full inventories, link them in models, export JSON, and rely on them in public background solving.
+- **Commercial Data**{/*ui:menu.codata*/} exposes only scope summaries, metadata, and provider contact channels for licensed third-party databases (such as HiQLCD). **The platform does not host their complete input/output inventories**, so they cannot be dragged into models or linked automatically by the solver. To license complete commercial datasets, contact the respective provider through the details shown on the record (see [Data sources and providers](/en/docs/database/sources-providers/) and [Commercial Database Access](/en/docs/faq/commercial-database/)).
+
+## How should I cite TianGong data in papers or carbon footprint reports? Do individual datasets have DOIs?
+
+TianGong does **not** currently mint external DOIs automatically for individual processes or flows; each exported record carries an LCDN-style permanent dataset URI.
+
+A reproducible citation should include at least four items: author/organization, dataset name (with location and reference year), exact **`<UUID>@<version>`**, and access URL plus date (and, when reporting calculated impacts, the static LCIA method bundle version `1.2.4` and non-regionalized default profile). If a dataset was compiled from a published paper or report, cite that original literature source as well. Copy-ready academic and BibTeX templates are provided in [Licensing and citation](/en/docs/database/licensing-citation/).
+
+## Why does the documentation not list exact live counts of processes and flows? Where can I check current totals?
+
+Because this documentation site is built statically without querying the production database, hardcoded totals would go stale immediately as newly reviewed datasets are published.
+
+- To check live catalog totals (deduplicated by dataset UUID so historical versions are not double-counted) and per-record inventory/LCIA availability without signing in, visit the [TianGong LCA Public Data Catalog](https://www.tiangong.earth/en/lca-database).
+- Static per-release coverage breakdowns by sector, geography, and reference year will be published as versioned snapshots once the official database release is issued. See [Content and coverage](/en/docs/database/content-coverage/).
+
+## Does passing platform "Data Check" and review equal ISO 14044 or EU EF compliance certification?
+
+**No.** TianGong keeps four statuses strictly distinct:
+
+1. Passing **Data Check**{/*ui:pages.button.check*/} confirms structural and field-level conformance with the TIDAS schema only;
+2. Passing **Review Management**{/*ui:menu.review*/} into **Open Data**{/*ui:menu.tgdata*/} confirms completion of platform multi-role review and baseline traceability checks, but does not guarantee that the dataset's year, geography, or technology fits your specific study goal;
+3. Release-pipeline hash readback and data product manager scope attestations verify archive byte integrity and operational release scope;
+4. Scientific compliance certification for public comparative assertions, EPDs, or EU PEF disclosures must always be conducted independently by a qualified third-party reviewer under the applicable standard or PCR. See [Data quality and review](/en/docs/database/data-quality/) and [Generated data and release artifacts](/en/docs/database/generated-data/).
+
+## Technical reference
+
+| Identifier | Plain meaning | Where a user can encounter it |
+| --- | --- | --- |
+| `split_by_process_volume` | Default backend strategy for implicit regional supply mixing | Worker snapshot configuration and decision-diagnostic exports |
+| `rejected_non_reference_only` | Backend diagnostic code when only non-reference co-product outputs exist without a quantitative reference provider | Worker supply-linking diagnostics and readiness reports |
+| `Partly terminated system` | Primary result process type when unlinked external technosphere exchanges remain after saving a model | Exported TIDAS/ILCD JSON and model metadata |
+| `review.quality_diagnostic` | Manual, non-blocking joint pending-review quality diagnostic Worker job | Backend job logs and Worker contract |
+| `lcia.static_cache_bundle.v1` | Identifier of the 25-method static LCIA bundle (version `1.2.4`) | Calculation evidence JSON and citation disclosures |
+| `state_code` | Authoritative database runtime-partition code (`100` Open Data, `200` Commercial metadata, `120` quarantined archived results) | CLI queries and backend API contracts |
+| `common:permanentDataSetURI` | Permanent dataset URI generated by entity type (not an external DOI) | Exported TIDAS/ILCD JSON and XML |

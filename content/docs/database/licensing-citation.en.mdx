@@ -1,0 +1,122 @@
+---
+title: "Licensing and citation"
+description: "Details TianGong LCA's five standard license types, access and redistribution verification rules, licensing boundaries between Open Data and Commercial Data, and copy-ready academic, technical report, and BibTeX citation templates."
+---
+
+Public visibility does not automatically grant unrestricted rights for commercial redistribution. Before incorporating TianGong LCA datasets into academic papers, product carbon footprint reports, bundled software libraries, or third-party data packages, verify the exact license type, copyright ownership, and access restrictions declared on that dataset version, and cite its exact version identity. This page summarizes the five standard license types, compliance boundaries, and copy-ready citation templates.
+
+## Five standard license types and usage boundaries
+
+Following the ILCD and TIDAS specifications, every process, flow, and life cycle model declares its **License type**{/*ui:pages.process.view.administrativeInformation.licenseType*/} and **Access and use restrictions**{/*ui:pages.process.view.administrativeInformation.accessRestrictions*/} under **Administrative information**{/*ui:pages.process.view.administrativeInformation*/} → **Publication and ownership**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/}. The platform provides five standard license options:
+
+| Platform UI license type | Core meaning | Verification and usage notes |
+| --- | --- | --- |
+| **Free of charge for all users and uses**{/*ui:pages.process.view.administrativeInformation.licenseType.freeOfChargeForAllUsersAndUses*/} | Open and free for all users without restricting commercial or non-commercial use | Still check **Access and use restrictions**{/*ui:pages.process.view.administrativeInformation.accessRestrictions*/} for attribution, share-alike, or endorsement restrictions |
+| **Free of charge for some user types or use types**{/*ui:pages.process.view.administrativeInformation.licenseType.freeOfChargeForSomeUserTypesOrUseTypes*/} | Free only for specific groups or purposes (for example, non-commercial academic research or education) | Verify the restriction terms and obtain written authorization from the dataset owner before corporate consulting, product disclosure, or commercial software bundling |
+| **Free of charge for members only**{/*ui:pages.process.view.administrativeInformation.licenseType.freeOfChargeForMembersOnly*/} | Open free of charge to members of a specified consortium, association, or partner network | Non-members must verify authorization requirements or contact the copyright owner before use |
+| **License fee**{/*ui:pages.process.view.administrativeInformation.licenseType.licenseFee*/} | Access to or use of the full dataset requires a paid commercial license | Typical of third-party commercial data providers; scope, seat count, and redistribution rights are governed by the provider's agreement |
+| **Other**{/*ui:pages.process.view.administrativeInformation.licenseType.other*/} | Governed by a specific agreement outside the four categories above (for example, a specific Creative Commons version, data-sharing agreement, or institutional policy) | Read the full statement and any external license link inside **Access and use restrictions**{/*ui:pages.process.view.administrativeInformation.accessRestrictions*/} word for word |
+
+> **Core rule**: Membership in **Open Data**{/*ui:menu.tgdata*/} means the version passed platform review and is open for public search and calculation, but **the binding license terms are always those declared in that record's own metadata**. Different contributing teams may attach distinct attribution or redistribution clauses.
+
+## Redistribution boundaries for Open Data and Commercial Data
+
+When exporting in bulk, post-processing, or integrating into external tools, distinguish four compliance scenarios:
+
+1. **Academic research and non-commercial papers**: For datasets free for all users or free for academic research, you may cite the exact `<UUID>@<version>` and calculated results in papers and supplementary materials. If you intend to redistribute the raw inventory files as supplementary archives, verify whether secondary redistribution is permitted.
+2. **Corporate product carbon footprints (PCF) and EPD reports**: When using Open Data as background inventory, confirm commercial usability in the record metadata and explicitly disclose the exact background dataset versions, the 25 built-in static LCIA method bundle version (`1.2.4`), and the non-regionalized default profile.
+3. **Secondary redistribution and mirror hosting**: Before repackaging exported TIDAS/ILCD datasets onto another public platform or into a commercial software library, verify redistribution permission record by record with the copyright owner listed under **Publication and ownership**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/}, and preserve original source citations, contacts, and permanent URI metadata.
+4. **Commercial provider datasets** (**Commercial Data**{/*ui:menu.codata*/}): Commercial metadata displayed on the platform never substitutes for a commercial license. Full commercial inventories and redistribution rights must be licensed directly from the respective provider (see [Commercial Database Access](/en/docs/faq/commercial-database/)).
+
+## DOI and persistent identifier policy
+
+- **No automatic per-dataset DOI minting**: The platform generates an LCDN-style **Permanent data set URI**{/*ui:pages.process.view.administrativeInformation.permanentDataSetURI*/} for each record, but does not currently mint external DOIs automatically for individual processes, flows, or models.
+- **Four elements of a reproducible citation**: Regardless of citation style, every TianGong dataset citation should include: (1) dataset name with location and reference year; (2) exact `<UUID>@<version>`; (3) platform or portal URL or permanent dataset URI; and (4) access or export date (plus the LCIA method bundle version whenever calculated impacts are reported).
+
+## Copy-ready citation templates
+
+Use the templates below directly in academic manuscripts, technical reports, and LaTeX/BibTeX bibliographies, replacing placeholders in angle brackets `<...>` with the record's actual metadata.
+
+### Citing an individual Open Data record (Chinese academic format)
+
+```text
+<数据编制者或机构>. <数据集名称>（<地点编码>，参考年份 <年份>）[DS/OL]. 版本 <XX.XX.XXX>（UUID: <数据集 UUID>）. TianGong LCA 开放数据库, <发布或修订年份>. https://www.tiangong.earth/zh-CN/lca-database （访问日期：<YYYY-MM-DD>）.
+```
+
+### Citing an individual Open Data record (English academic format)
+
+```text
+<Author or Organization> (<Year>). <Dataset Name> (<Location Code>, reference year <RefYear>), version <XX.XX.XXX> (UUID: <Dataset-UUID>). TianGong LCA Open Database. Available at: https://www.tiangong.earth/en/lca-database (Accessed: <YYYY-MM-DD>).
+```
+
+### Citing a life cycle model or calculated result (with method bundle version)
+
+```text
+<Author or Organization> (<Year>). <Model or Result Process Name>, version <XX.XX.XXX> (UUID: <Dataset-UUID>). Calculated on TianGong LCA Platform using static LCIA method bundle v1.2.4 (non-regionalized default profile, 25 EF 3.1-aligned methods). Available at: https://lca.tiangong.earth/ (Accessed: <YYYY-MM-DD>).
+```
+
+### Citing the TianGong LCA Platform and Database & Methodology documentation
+
+```text
+TianGong LCA Team (<Year>). TianGong LCA Platform and Open Database Documentation (Database & Methodology). Available at: https://docs.tiangong.earth/en/docs/database/ (Accessed: <YYYY-MM-DD>).
+```
+
+### Citing an official full-database release archive (with verification code)
+
+When citing an authorized `.7z` archive or published numerical release view produced by the release control plane, record the release identifier, exact archive filename, and publication verification hash (every dataset page on the public Portal also provides one-click version citation copy and verification code inspection):
+
+```text
+TianGong LCA Team (<Year>). TianGong LCA Official Database Release <Release-ID> (Archive: <Archive-Filename.7z>, SHA-256: <Verification-Hash>, LCIA static bundle v1.2.4). Available at: https://www.tiangong.earth/en/lca-database (Accessed: <YYYY-MM-DD>).
+```
+
+### BibTeX templates (individual dataset and methodology documentation)
+
+```bibtex
+@misc{tiangong_dataset_<short_id>,
+  author       = {<Author or Organization>},
+  title        = {{<Dataset Name>} ({<Location Code>}, ref. year {<RefYear>}), version {<XX.XX.XXX>}},
+  year         = {<Year>},
+  howpublished = {TianGong LCA Open Database, UUID: <Dataset-UUID>},
+  url          = {https://www.tiangong.earth/en/lca-database},
+  note         = {Accessed: <YYYY-MM-DD>}
+}
+
+@misc{tiangong_docs_database,
+  author       = {{TianGong LCA Team}},
+  title        = {{TianGong LCA Database and Methodology Documentation}},
+  year         = {2026},
+  howpublished = {Online documentation},
+  url          = {https://docs.tiangong.earth/en/docs/database/},
+  note         = {LCIA static cache bundle v1.2.4; Accessed: <YYYY-MM-DD>}
+}
+```
+
+## Dual attribution for literature-compiled datasets
+
+When a community contributor compiles a TianGong process dataset from a published journal article or industry report, good scientific practice requires **dual attribution**:
+
+1. Cite the exact **TianGong dataset version** in your methods section or inventory table so readers can trace the exact numbers you calculated;
+2. Also cite the **original paper or primary measurement report** listed under **Modelling and validation**{/*ui:pages.process.view.modellingAndValidation*/} → **Data sources, treatment, and representativeness**{/*ui:pages.process.view.modellingAndValidation.dataSourcesTreatmentAndRepresentativeness*/} in your reference list to credit the primary data producers properly.
+
+## Six metadata items that must remain intact during secondary redistribution
+
+Whenever an Open Data record's license permits exporting into external packages, software tools, or manuscript supplements, verify that conversion scripts preserve all six items below:
+
+| Required metadata item | Where to locate it | Compliance and reproducibility risk if stripped |
+| --- | --- | --- |
+| **Exact UUID and three-segment version** | **Data set version**{/*ui:pages.process.view.administrativeInformation.dataSetVersion*/} | Breaks version traceability and conflates distinct revisions |
+| **Permanent dataset URI** | **Permanent data set URI**{/*ui:pages.process.view.administrativeInformation.permanentDataSetURI*/} | Loses canonical cross-node addressing across LCDN and external tools |
+| **Data generator and ownership contact** | **Publication and ownership**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/} | Violates attribution clauses or removes legal rightsholder identity |
+| **Verbatim license type and access restrictions** | **License type**{/*ui:pages.process.view.administrativeInformation.licenseType*/} and **Access and use restrictions**{/*ui:pages.process.view.administrativeInformation.accessRestrictions*/} | Downstream recipients cannot verify commercial or redistribution permissions |
+| **Linked Source and Validation records** | **Modelling and validation**{/*ui:pages.process.view.modellingAndValidation*/} and **Validation**{/*ui:pages.process.validation*/} | Strips primary scientific citations and review quality evidence |
+| **LCIA method bundle version and profile** | Reported alongside calculated results (`1.2.4`, non-regionalized default) | Reviewers cannot verify factor bundle provenance or coverage limits |
+
+## Technical reference
+
+| Identifier | Plain meaning | Where a user can encounter it |
+| --- | --- | --- |
+| `licenseType` | Five-option standard license enumeration field on a dataset | Exported TIDAS/ILCD JSON and **License type**{/*ui:pages.process.view.administrativeInformation.licenseType*/} |
+| `accessRestrictions` | Free-text field declaring access, attribution, and redistribution conditions | Exported TIDAS/ILCD JSON and **Access and use restrictions**{/*ui:pages.process.view.administrativeInformation.accessRestrictions*/} |
+| `common:permanentDataSetURI` | LCDN-style permanent dataset URI generated by entity type (not an external DOI) | Exported datasets and **Publication and ownership**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/} |
+| `referenceToOwnershipOfDataSet` | Structured contact reference identifying the dataset's copyright or ownership holder | Exported TIDAS JSON source |
+| `lcia.static_cache_bundle.v1` | Identifier of the 25-method static LCIA bundle (version `1.2.4`) for citing calculation scope | Calculation evidence JSON and platform manifest |

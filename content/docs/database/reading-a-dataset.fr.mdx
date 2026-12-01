@@ -1,0 +1,117 @@
+---
+title: "Lire un jeu de données"
+description: "Guide onglet par onglet et champ par champ pour lire un jeu de données de processus, de source ou de contact dans TianGong LCA et sur le portail public : dix types de publication, horodatages administratifs et versions précédentes, intrants et extrants, résultats publiés et liste de vérification d'adéquation."
+---
+
+L'ouverture d'un jeu de données de processus pour la première fois dans TianGong LCA ou sur le [Catalogue public TianGong LCA](https://www.tiangong.earth/fr/lca-database) expose plusieurs dizaines de champs structurés où négliger le mauvais bloc peut masquer des frontières du système décisives ou des restrictions de licence. En suivant la disposition réelle des onglets des vues détaillées des processus, des sources et des contacts, ce guide présente d'abord l'identité et les frontières, ensuite les inventaires et résultats, puis la provenance des sources et contacts liés ainsi que la licence.
+
+## Quatre signaux d'identité de premier niveau à vérifier en priorité
+
+Avant de lire les échanges un par un, confirmez quatre propriétés d'identité non interchangeables depuis la ligne de liste ou l'en-tête de la fiche détaillée :
+
+1. **Nom structuré en quatre champs** : lisez **Nom de base**{/*ui:pages.process.view.processInformation.baseName*/}, **Traitement, normes, filières**{/*ui:pages.process.view.processInformation.treatmentStandardsRoutes*/}, **Types de mélange et de localisation**{/*ui:pages.process.view.processInformation.mixAndLocationTypes*/} et **Propriétés quantitatives du produit ou du procédé**{/*ui:pages.process.view.processInformation.functionalUnitFlowProperties*/} afin de vérifier si la fiche représente une usine isolée, une moyenne de production régionale ou un mix de consommation.
+2. **UUID et version exacte** : vérifiez **Version du jeu de données**{/*ui:pages.process.view.administrativeInformation.dataSetVersion*/} (`XX.XX.XXX`) sous **Informations administratives**{/*ui:pages.process.view.administrativeInformation*/}, puis cliquez sur **Toutes les versions**{/*ui:pages.button.allVersion*/} si nécessaire pour contrôler l'existence de révisions plus récentes.
+3. **Espace de travail** : confirmez si la fiche se trouve dans **Données ouvertes**{/*ui:menu.tgdata*/}, **Données de l’équipe**{/*ui:menu.tedata*/}, **Mes données**{/*ui:menu.mydata*/} ou **Données commerciales**{/*ui:menu.codata*/} (les fiches commerciales ne comportent que des résumés de répertoire, jamais d'inventaires calculables).
+4. **Forme de frontière du processus** : vérifiez si le jeu de données est un **processus élémentaire** (intrants directs et émissions directes d'une seule opération), un **système partiellement terminé** (liaisons internes annulées avec flux de produits ou de déchets ouverts à la frontière) ou un **résultat d'ICV complet**.
+
+## Onglet Informations sur le processus : périmètre, temps, localisation et technologie
+
+Sous **Informations sur le processus**{/*ui:pages.process.view.processInformation*/}, inspectez cinq sous-sections dans l'ordre :
+
+| Sous-section ou champ clé | Question centrale traitée | Points à vérifier |
+| --- | --- | --- |
+| **Nom et classification** (**Classification**{/*ui:pages.process.view.processInformation.classification*/}) | Quel secteur et quelle catégorie de produit s'appliquent | Confirmez que les chemins ISIC Rev. 5, CPC 3.0 ou ILCD associés correspondent au périmètre de votre étude |
+| **Référence quantitative** (**Référence quantitative**{/*ui:pages.process.exchange.quantitativeReference*/}) | Quel volume de production ou de traitement fixe l'échelle de tout l'inventaire | Vérifiez le nom du flux de référence, sa version exacte, sa direction (extrant de produit ou intrant de traitement de déchets) et sa quantité de référence (`1 kg`, `1 000 kWh`) ; **seuls les échanges de référence quantitative servent de ports d'approvisionnement automatiques** |
+| **Représentativité temporelle** (**Représentativité temporelle**{/*ui:pages.process.view.processInformation.time*/}) | Quelle année l'inventaire représente et quand expire sa validité | Contrôlez **Année de référence**{/*ui:pages.process.view.processInformation.referenceYear*/} et **Jeu de données valide jusqu’au :**{/*ui:pages.process.view.processInformation.dataSetValidUntil*/} afin de repérer un vieillissement technologique ou du mix électrique |
+| **Représentativité géographique** (**Localisation**{/*ui:pages.process.view.processInformation.locationOfOperationSupplyOrProduction*/}) | Quelle province, quel pays ou quelle région le processus représente | Vérifiez le code de localisation et les notes infranationales par rapport aux bouquets énergétiques et normes d'émission visés |
+| **Représentativité technologique** (**Représentativité technologique**{/*ui:pages.process.view.processInformation.technology*/}) | Filière exacte, unités incluses et périmètre d'ingénierie | Lisez **Description de la technologie, système d’arrière-plan inclus**{/*ui:pages.process.view.processInformation.technologyDescriptionAndIncludedProcesses*/} et **Fonction technique du produit ou du procédé**{/*ui:pages.process.view.processInformation.technologicalApplicability*/} pour confirmer les bornes de début et de fin |
+
+Si le processus est paramétré, développez **Modèle mathématique**{/*ui:pages.process.view.processInformation.mathematicalRelations*/} pour inspecter les valeurs de base, formules et métadonnées d'incertitude sous **Variable / paramètre**{/*ui:pages.process.view.processInformation.variableParameter*/}.
+
+## Onglet Modélisation et validation : méthodes, sources, qualité et revue
+
+Passez à **Modélisation et validation**{/*ui:pages.process.view.modellingAndValidation*/} pour évaluer l'étayage scientifique et les limites :
+
+1. **Méthode de modélisation, coupures et conseils d'utilisation** : lisez **Principes de coupure des données et d’exhaustivité**{/*ui:pages.process.view.modellingAndValidation.dataCutOffAndCompletenessPrinciples*/} et **Conseils d’utilisation du jeu de données**{/*ui:pages.process.view.modellingAndValidation.useAdviceForDataSet*/} pour vérifier les choix de coupure, le traitement des biens d'équipement, les règles de recyclage et les bases d'allocation entre coproduits.
+2. **Sources de données et représentativité** : sous **Sources de données, traitement et représentativité**{/*ui:pages.process.view.modellingAndValidation.dataSourcesTreatmentAndRepresentativeness*/}, examinez les citations des fiches **Sources**{/*ui:menu.tgdata.sources*/} liées, les années, les DOI/URL et le volume de production annuel (qui pondère le processus dans son niveau géographique lors du mix d'approvisionnement régional implicite).
+3. **Exhaustivité et validation** : vérifiez **Exhaustivité**{/*ui:pages.process.view.modellingAndValidation.completeness*/} et **Validation**{/*ui:pages.process.validation*/} pour connaître le niveau d'indépendance de la revue, les **Contacts**{/*ui:menu.tgdata.contacts*/} des relecteurs, les méthodes de vérification (telles que les bilans massique et énergétique) ainsi que les sept **Indicateurs de qualité des données**{/*ui:pages.process.modellingAndValidation.validation.review.dataQualityIndicators*/} qualitatifs (voir [Qualité des données et revue](/fr/docs/database/data-quality/)).
+4. **Déclarations de conformité** : consultez **Déclarations de conformité**{/*ui:pages.process.complianceDeclarations*/} pour les référentiels déclarés (ILCD, EF, TIDAS), en gardant à l'esprit que la conformité au schéma n'équivaut pas à une certification scientifique par tierce partie.
+
+## Onglet Informations administratives : applications prévues, horodatages, versions et licence
+
+Passez à **Informations administratives**{/*ui:pages.process.view.administrativeInformation*/} pour vérifier les métadonnées de gouvernance, de lignée et de citation :
+
+- **Applications prévues** : lisez **Applications prévues**{/*ui:pages.process.view.administrativeInformation.intendedApplications*/} pour connaître le contexte décisionnel et le niveau de détail visés par l'auteur ;
+- **Saisie, horodatage et format** : vérifiez **Saisie des données par**{/*ui:pages.process.view.administrativeInformation.dataEntryBy*/}, **Horodatage (dernier enregistrement)**{/*ui:pages.process.view.administrativeInformation.timeStamp*/} et **Format(s) du jeu de données**{/*ui:pages.process.view.administrativeInformation.referenceToDataSetFormat*/} afin de contrôler la date de dernière révision et la conformité au format TIDAS/ILCD ;
+- **Version, publication et propriété** : sous **Publication et propriété**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/}, vérifiez **Version du jeu de données**{/*ui:pages.process.view.administrativeInformation.dataSetVersion*/}, **Type de licence**{/*ui:pages.process.view.administrativeInformation.licenseType*/}, **Restrictions d’accès et d’utilisation**{/*ui:pages.process.view.administrativeInformation.accessRestrictions*/}, le titulaire des droits d'auteur et **URI permanent du jeu de données**{/*ui:pages.process.view.administrativeInformation.permanentDataSetURI*/} (voir [Licences et citation](/fr/docs/database/licensing-citation/)).
+
+## Guide détaillé des champs des jeux de données Sources et Contacts associés
+
+La crédibilité scientifique et la titularité des droits d'auteur reposent en dernier ressort sur les jeux de données **Sources**{/*ui:menu.tgdata.sources*/} et **Contacts**{/*ui:menu.tgdata.contacts*/} associés. Examinez les champs suivants chaque fois que vous ouvrez ces fiches de provenance liées :
+
+### Champs des jeux de données Sources et les dix types de publication
+
+Sous **Informations sur la source**{/*ui:pages.source.view.sourceInformation*/} et dans l'onglet administratif de la source :
+
+| Champ de la source | Ce qu'il faut examiner et son importance |
+| --- | --- |
+| **Nom abrégé de la source**{/*ui:pages.source.view.sourceInformation.shortName*/} et **Classification**{/*ui:pages.source.view.sourceInformation.classification*/} | Libellé d'identification rapide et catégorie bibliographique |
+| **Référence bibliographique de la source**{/*ui:pages.source.view.sourceInformation.sourceCitation*/} | Référence bibliographique complète (auteurs, année, revue ou rapport, pages ou DOI) nécessaire à la double attribution |
+| **Type de publication**{/*ui:pages.source.view.sourceInformation.publicationType*/} | Type de document contrôlé proposant dix options standard (listées ci-dessous) |
+| **Description ou commentaire de la source**{/*ui:pages.source.view.sourceInformation.sourceDescriptionOrComment*/} | Couverture d'échantillon, conditions de mesure ou notes sur les pages et tableaux extraits |
+| **Lien vers le fichier numérique**{/*ui:pages.source.view.sourceInformation.referenceToDigitalFile*/} et **Rattachée à :**{/*ui:pages.source.view.sourceInformation.referenceToContact*/} | Fichiers originaux joints prévisualisables et contact propriétaire |
+| **Horodatage (dernier enregistrement)**{/*ui:pages.source.view.administrativeInformation.TimeStamp*/}, **Format(s) du jeu de données**{/*ui:pages.source.view.administrativeInformation.referenceToDataSetFormat*/}, **Version précédente du jeu de données**{/*ui:pages.source.view.administrativeInformation.referenceToPrecedingDataSetVersion*/} et **Propriétaire du jeu de données**{/*ui:pages.source.view.administrativeInformation.referenceToOwnershipOfDataSet*/} | Assure la traçabilité de l'heure de révision propre à la fiche Source, de son format, de sa chaîne de prédécesseurs et de sa propriété |
+
+Le sélecteur **Type de publication**{/*ui:pages.source.view.sourceInformation.publicationType*/} offre dix valeurs contrôlées : **Non défini**{/*ui:pages.source.view.sourceInformation.publicationType.undefined*/}, **Article de périodique**{/*ui:pages.source.view.sourceInformation.publicationType.articleInPeriodical*/}, **Chapitre d'anthologie**{/*ui:pages.source.view.sourceInformation.publicationType.chapterInAnthology*/}, **Monographie**{/*ui:pages.source.view.sourceInformation.publicationType.monograph*/}, **Mesure directe**{/*ui:pages.source.view.sourceInformation.publicationType.directMeasurement*/}, **Communication orale**{/*ui:pages.source.view.sourceInformation.publicationType.oralCommunication*/}, **Communication écrite personnelle**{/*ui:pages.source.view.sourceInformation.publicationType.personalWrittenCommunication*/}, **Questionnaire**{/*ui:pages.source.view.sourceInformation.publicationType.questionnaire*/}, **Logiciel ou base de données**{/*ui:pages.source.view.sourceInformation.publicationType.softwareOrDatabase*/}, et **Autre document non publié ou littérature grise**{/*ui:pages.source.view.sourceInformation.publicationType.otherUnpublishedAndGreyLiterature*/}.
+
+### Champs des jeux de données Contacts
+
+Sous **Informations de contact**{/*ui:pages.contact.contactInformation*/} et dans l'onglet administratif du contact, confirmez l'identité juridique et technique des auteurs, relecteurs et titulaires de droits :
+
+| Champ du contact | Ce qu'il faut examiner et son importance |
+| --- | --- |
+| **Nom du contact**{/*ui:pages.contact.name*/} et **Classification**{/*ui:pages.contact.classification*/} | Nom complet de la personne ou de l'institution et catégorie d'organisation |
+| **E-mail**{/*ui:pages.contact.email*/}, **Téléphone**{/*ui:pages.contact.telephone*/}, **Adresse du contact**{/*ui:pages.contact.contactAddress*/} et **Adresse Web**{/*ui:pages.contact.WWWAddress*/} | Canaux pour les questions de conformité, les signalements d'errata et les licences commerciales |
+| **Point de contact central**{/*ui:pages.contact.centralContactPoint*/} et **Description ou commentaire du contact**{/*ui:pages.contact.contactDescriptionOrComment*/} | Guichet de contact institutionnel officiel et contexte organisationnel |
+| Champs administratifs (horodatage, format et version précédente) | Confirmez l'heure du dernier enregistrement, la déclaration de format, **Version précédente du jeu de données**{/*ui:pages.contact.referenceToPrecedingDataSetVersion*/} et le propriétaire — y compris si la version du Contact d'un relecteur correspond à son profil publié actif |
+
+## Onglets Intrants et extrants et Résultats d'ÉICV : lire les chiffres
+
+### Inventaire des intrants et extrants
+
+Examinez **Intrants et extrants**{/*ui:pages.process.view.exchanges*/} ligne par ligne selon cinq contrôles :
+
+1. **Distinguer intrants, extrants et quatre types de flux** : les flux de produit et flux de déchets relèvent de la technosphère (pilotant les liaisons d'approvisionnement), les flux élémentaires relèvent de la biosphère (pilotant les scores ÉICV) et les autres flux sont purement descriptifs.
+2. **Repérer la ligne de référence quantitative** : chaque autre ligne est normalisée sur cette unique quantité de référence.
+3. **Vérifier les quantités effectives et les parts d'allocation** : confirmez les unités et les valeurs ; sur les processus multi-produits, vérifiez que les parts d'allocation déclarées totalisent `100 %` afin que des sous-produits non alloués ne soient pas utilisés à tort comme fournisseurs autonomes.
+4. **Examiner les localisations par échange et l'état d'obtention** : une localisation propre à un échange prévaut sur la localisation du processus comme ancre de région d'approvisionnement lors du mix d'approvisionnement implicite ; vérifiez le statut d'obtention des données (mesuré, calculé, estimé, élément important manquant) et les métadonnées d'incertitude.
+5. **Effectuer un contrôle rapide de bilan** : vérifiez si la masse du produit principal, des coproduits, des déchets et des émissions concorde de façon plausible avec la masse de matières premières et la demande énergétique.
+
+### Résultats d'ÉICV et versions publiées
+
+Lorsque vous consultez **Résultats d’ÉICV**{/*ui:pages.process.view.lciaresults*/} (ainsi que **Releases**{/*ui:pages.process.view.releases*/} pour les révisions officiellement publiées), séparez trois notions :
+
+- **ÉICV des émissions directes et ÉICV complète du cycle de vie** : lancer une ÉICV sur un processus élémentaire isolé n'évalue **que les émissions élémentaires directes de cette unité**, hors matières premières et électricité amont. Pour des impacts du berceau à la porte, construisez et enregistrez un modèle de cycle de vie ou consultez un processus de résultat officiellement résolu.
+- **Zéro, valeur négative et indisponibilité** : les scores négatifs (tels que le captage de CO₂ biogénique) et les zéros exacts sont des valeurs numériques valides ; la mention « indisponible » signifie qu'aucune ligne ÉICV publiée n'existe dans la publication active, et non que l'impact est nul.
+- **Examiner les preuves de couverture** : l'écran web des résultats omet tout bandeau de couverture incomplète en ligne ; téléchargez le fichier JSON des preuves de calcul pour confirmer que les principaux flux élémentaires ont trouvé une correspondance dans les 25 méthodes intégrées.
+
+## Liste de vérification d'adéquation en cinq minutes
+
+| Question de vérification | Où regarder | Action en cas d'écart |
+| --- | --- | --- |
+| L'unité de référence et la version du flux correspondent-elles à la demande aval ? | **Informations sur le processus**{/*ui:pages.process.view.processInformation*/} et **Intrants et extrants**{/*ui:pages.process.view.exchanges*/} | Convertir les unités ou sélectionner un processus compatible sur la version |
+| Le code de localisation et l'année de référence correspondent-ils à l'étude ? | **Localisation**{/*ui:pages.process.view.processInformation.locationOfOperationSupplyOrProduction*/} et **Année de référence**{/*ui:pages.process.view.processInformation.referenceYear*/} | Déclarer les écarts de proxy dans votre rapport ou rédiger un substitut local |
+| Les sources primaires et une revue indépendante sont-elles documentées ? | **Modélisation et validation**{/*ui:pages.process.view.modellingAndValidation*/} et **Validation**{/*ui:pages.process.validation*/} | Éviter d'utiliser des fiches sans source ni revue pour des affirmations publiques |
+| La licence autorise-t-elle l'usage commercial ou la redistribution ? | **Publication et propriété**{/*ui:pages.process.view.administrativeInformation.publicationAndOwnership*/} | Vérifier les conditions ou contacter le titulaire des droits d'auteur |
+| Le score couvre-t-il les seules émissions directes ou l'approvisionnement amont ? | Type de frontière du processus et **Résultats d’ÉICV**{/*ui:pages.process.view.lciaresults*/} | Relier les processus élémentaires dans un modèle ou une résolution complète de la base pour des résultats du berceau à la porte |
+
+## Référence technique
+
+| Identifiant | Signification simple | Où l’utilisateur peut le rencontrer |
+| --- | --- | --- |
+| `quantitativeReference` | Bloc JSON identifiant l'index de l'échange de référence quantitative | JSON TIDAS/ILCD exporté et erreurs de validation |
+| `exchange.location` | Localisation facultative par échange primant sur la localisation du processus comme ancre de région d'approvisionnement | JSON exporté et diagnostics de liaison d'approvisionnement du Worker |
+| `meanAmount` / `resultingAmount` | Champs de quantité moyenne et de quantité résultante effective sur les échanges | JSON TIDAS exporté et API de résultats publiés |
+| `common:permanentDataSetURI` | URI permanent du jeu de données de style LCDN généré par type d'entité | JSON et XML TIDAS/ILCD exportés |
+| `referenceToPrecedingDataSetVersion` | Lien de lignée pointant vers l'UUID et la version précédents du jeu de données | JSON exporté des Sources, Contacts et Processus |
+| `dataQualityIndicators` | Tableau stockant les noms et notes des sept indicateurs qualitatifs de qualité des données | Source JSON de validation d'un processus |
