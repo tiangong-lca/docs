@@ -92,7 +92,7 @@ The required-check job then runs the generated shared SEO checker snapshot in `s
 
 Provider ownership verification is environment-driven: `BAIDU_SITE_VERIFICATION` publishes the exact Baidu marker on both the entry and locale homes, an unset or blank value publishes no marker, and `verify:out` fails a build that emits one it was not configured with.
 
-Docs-impact visual manifests are validated with `pnpm check:screenshots -- --manifest <visual-result.json> --diff-file <name-status> --base-ref <ref> --json`. The validator requires one content-addressed public PNG, explicit zh/en/de/fr MDX bindings, valid references and explanatory prose, verified image/privacy metadata, and safe add/replace/reuse diff semantics.
+Docs-impact visual manifests are validated with `pnpm check:screenshots -- --manifest <visual-result.json> --diff-file <name-status> --base-ref <ref> --json`. The validator supports both `fumadocs-localized-v1` (per-locale `public/assets/docs/<sha8>/<semantic>-<locale>.png` for `ui-localized` captures and shared single PNGs for `neutral` captures) and retained `fumadocs-shared-v1`, enforcing explicit zh/en/de/fr MDX bindings, valid references and explanatory prose, verified image/privacy metadata, and safe add/replace/reuse diff semantics. `manifests/screenshots/classification.json` records the `ui-localized` vs `neutral` classification of all public screenshot assets.
 
 `pnpm test:screenshots` is a dedicated validator test suite used only by the docs-impact mapped/replay worker when visual evidence is present. It is intentionally not included in `pnpm test`, the `pnpm build` wrapper, pull-request CI, or release CI.
 

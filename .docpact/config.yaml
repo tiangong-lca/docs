@@ -59,6 +59,7 @@ ownership:
           - manifests/p0b/categories.json
           - manifests/p0b/site-routes.json
           - manifests/p0b/greenfield-deny.json
+          - manifests/screenshots/**
           - manifests/ui-labels/**
           - scripts/build.mjs
           - scripts/check-env.mjs
@@ -131,6 +132,7 @@ coverage:
     - manifests/p0b/categories.json
     - manifests/p0b/site-routes.json
     - manifests/p0b/greenfield-deny.json
+    - manifests/screenshots/**
     - manifests/ui-labels/**
   exclude:
     - .git/**
@@ -193,6 +195,7 @@ routing:
         - manifests/p0b/categories.json
         - manifests/p0b/site-routes.json
         - manifests/p0b/greenfield-deny.json
+        - manifests/screenshots/**
         - manifests/ui-labels/**
         - .github/workflows/publish-docs.yml
         - .github/workflows/reconcile-docs.yml
@@ -355,6 +358,8 @@ rules:
       - path: manifests/p0b/site-routes.json
         kind: site-contract
       - path: manifests/p0b/greenfield-deny.json
+        kind: site-contract
+      - path: manifests/screenshots/**
         kind: site-contract
       - path: manifests/ui-labels/**
         kind: site-contract
