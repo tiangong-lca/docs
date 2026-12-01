@@ -1,173 +1,166 @@
 ---
-title: "Platform Modeling & Calculation Conventions"
-description: "A complete reference to how TianGong LCA models calculate inventories and impacts: the eight core objects, linear scaling and demand summation, multi-product allocation with a worked example, matrix solving (I − A)x = y with feedback loops, Primary vs. Other Product Results, and the three model representations."
+title: "Platform modelling and calculation conventions"
+description: "Details TianGong LCA's eight core model concepts, linear scaling and multi-downstream demand examples, four co-product allocation shapes and rejection rules, matrix solving with loops, single-primary saving, and the edit graph, calculation graph, and result inventory representations."
 ---
 
-When you place processes on the TianGong LCA canvas, wire their exchanges, and click **Save**, the platform returns a solved life cycle inventory and 25 environmental impact indicators within seconds. **How exactly does that math work? How are multi-product processes allocated? How do circular recycling loops converge? And how do Primary Product Results differ from Other Product Results?**
+A life cycle model connects processes to represent a product supply chain, binds a study's scope and scale through a functional unit, and solves linear equations to yield activity levels, aggregated life cycle inventories, and environmental impacts. Grounded in the platform and backend solver's actual modelling contracts, this page documents the eight core concepts, linear scaling and connection demand, multi-product allocation, matrix solving, the single-primary result policy, and edit, save, recalculate, and submission rules.
 
-This reference externalizes TianGong LCA's core modeling semantics and calculation rules in plain language with concrete worked examples.
+## Eight core concepts inside a model
 
-> **At a Glance**
->
-> - **Product-demand linear scaling**: Every process inventory is anchored to its quantitative reference quantity. Models turn your functional unit into final demand `y`, solve `(I − A)x = y` across all activities (including feedback loops), then compute elementary flows `g = Bx` and impacts `h = Cg`.
-> - **Allocation happens before demand solving**: Multi-product processes must declare explicit allocation rules before participating in demand equations; the engine never guesses shares for unallocated non-reference co-products.
-> - **Exact calculation semantics**: Source unit processes calculate from `meanAmount`; LCIA uses the SHA-256-pinned 25-method static bundle under the non-regional default profile, matching exact `(flow UUID, version, direction)`—missing factors flag incomplete coverage while explicit finite zero factors remain valid zero.
-
-## 1. Eight Core Objects in a Model
-
-| Core object | Plain meaning | Everyday modeling example |
+| Concept | Meaning | Example |
 | --- | --- | --- |
-| **Flow** | An exchanged item with a unique UUID, version, and flow property | Ammonia, industrial electricity, CO₂ emitted to air |
-| **Process** | An input/output inventory recorded at one reference scale | Inputs, energy, and emissions to produce `100 kg` of a chemical |
-| **Process Instance** | One specific occurrence of a versioned Process inside a Model | Two plant units on the canvas each referencing the same electricity process |
-| **Exchange** | A single input or output row inside a Process | Input `50 kg` feedstock; Output `100 kg` product |
-| **Connection** | Declares which upstream Process supplies a downstream input | Ammonia output of synthesis unit linked to ammonia input of fertilizer unit |
-| **Quantitative Reference** | The product output or treatment input that defines process scale | Output `100 kg` product, or waste-treatment Input `1 kg` waste |
-| **Functional Unit** | The final product or service and target quantity the study delivers | Deliver `1 tonne` of specification-grade methanol |
-| **Activity Level** | Total scaled activity required from a process to meet the functional unit | Scaling a `100 kg` process by `100×` to supply `10,000 kg` |
+| **Flow** | An exchange object with a unique identity, exact version, and flow properties | Ammonia, electricity, carbon dioxide |
+| **Process** | An activity unit recording inputs and outputs at a reference scale | Raw materials, energy, and emissions per `100 kg` of product |
+| **Process instance** | One distinct usage of a process dataset inside a specific model | Two plant units referencing the same grid electricity process |
+| **Exchange** | A single input or output row inside a process | Input `50 kg` feedstock; output `100 kg` product |
+| **Connection** | Edge specifying which upstream process supplies a downstream input | Ammonia output from synthesis linked to a downstream ammonia input |
+| **Quantitative reference** | Product output or waste-treatment input defining a process's scaling basis | Product output `100 kg`, or waste treatment input `1 kg` |
+| **Functional unit** | Target product or service and scale delivered by the study | Delivering `1 t` of specification-grade product |
+| **Activity level** | Cumulative operating scale required to meet both final demand and supply loops | Activity corresponding to `10,000 kg` of product |
 
-> Every process, flow, and reference carries an exact version; multiple instances of the same process on one canvas participate independently in calculation.
+Processes, flows, and references all bind exact versions. When multiple nodes reference the same process, each instance participates separately; flow identity, version, and flow properties together define quantity semantics at both ends of a connection.
 
-## 2. Linear Scaling, Demand Summation, and System Boundaries
+## Linear scaling, connection demand, and system boundaries
 
-### 1. How Process Scaling Works
+### Process multiplication factor and reference scaling
 
-Suppose a process inventory is defined per **`100 kg` product output** (`50 kg` raw material input, `20 kg` CO₂ emission). When a model needs `10,000 kg` of that product:
+Each process inventory describes inputs and emissions proportional to its reference quantity. That reference product quantity is the inventory's scaling basis (inventories, plant capacities, and schedules belong to operational planning rather than scaling). Given a process recording:
 
-```text
-Scaling factor = Required product quantity / Reference product quantity
-               = 10,000 / 100 = 100
-```
+| Exchange | Reference inventory amount |
+| --- | ---: |
+| Product output (quantitative reference) | `100 kg` |
+| Raw material input | `50 kg` |
+| Direct emission output | `20 kg` |
 
-Every exchange scales proportionally by `100×`: raw material becomes `5,000 kg` and CO₂ becomes `2,000 kg`.
-
-### 2. Multiple Consumers and Canvas Linking Rules
-
-- **Canvas wiring rule**: Each input flow of a process takes **one** explicit upstream provider on the canvas (wiring multiple providers directly raises `MULTIPLE_PROVIDERS`; see [Supply Linking & Market Mechanism](/en/docs/database/supply-markets/) and [System Modelling FAQ](/en/docs/faq/system-models/)). Conversely, **one product output can feed multiple downstream consumers**.
-- **Additive demand**: When a product supplies multiple downstream units and/or final demand directly:
+When a study requires `10,000 kg` of product, the process scaling multiplier is:
 
 ```text
-Total supplied quantity = Demand from Consumer A + Demand from Consumer B + Direct final demand
+Process multiplication factor = Required product / Inventory reference product
+                              = 10,000 / 100
+                              = 100
 ```
 
-### 3. Final Demand, Intermediate Demand, Boundaries, and Waste Treatment
+Scaled accordingly, raw material input is `5,000 kg` and emissions are `2,000 kg`. More generally, for reference output `q` and solved activity level `x`, the calculation-graph multiplication factor is `x / q`. A `1 kg` reference process supplying `100 kg` has factor `100`, while a `100 kg` reference process supplying `100 kg` has factor `1`—both yield identical physical exchanges.
 
-- **Final vs. intermediate demand**: If your functional unit is `500 kg` of finished product, `500 kg` is **final demand**, while the ammonia, electricity, and freight required to manufacture it are **intermediate demands**.
-- **System boundary**: Connected internal deliveries cancel out in pairs. **Unconnected technosphere exchanges** remain as boundary inputs/outputs, while **elementary flows** remain as resource extractions and environmental emissions.
-- **Input-reference treatment processes**: Waste treatment or recycling processes typically define their quantitative reference as an **Input** (e.g., receiving `1 kg` of waste for treatment). Their energy use, emissions, and recovered materials scale with the treated quantity.
+### Connection demand aggregation and single-supplier-per-input rule
 
-## 3. Multi-Product Processes and Allocation (Worked Example)
+A connection answers "which upstream process supplies this input", while exchanges answer "how much input one unit of downstream activity requires". For example, if a downstream process needs `2 kg` of ammonia per `1 kg` of finished product and the functional unit demands `500 kg` of finished product, ammonia demand is `1,000 kg`. With a `100 kg` reference output on the ammonia plant, its multiplication factor is `10`.
 
-When one process delivers multiple products (such as P and Q), allocation specifies how much of each input and emission belongs to each product. With product reference output `q_p`, exchange amount `b_e`, and decimal share `α_(e,p)` (e.g., `80% = 0.8`):
+On the model canvas, one upstream output can supply multiple downstream consumers, summing intermediate and direct final demands:
 
 ```text
-Unit exchange for product p = b_e × α_(e,p) / q_p
+Total required supply = Consumer A demand + Consumer B demand + Direct final demand
 ```
 
-### Two Supported Allocation Conventions
+Conversely, **one input exchange on a given node can explicitly connect to only one upstream supplier on the model canvas**; linking two suppliers to the same input triggers a multi-provider validation error. To blend multiple suppliers in fixed shares, author an explicit mix process or leave the exchange unlinked for solve-time implicit regional supply mixing (see [Supply linking and market mechanisms](/en/docs/database/supply-markets/)).
 
-1. **Standard target-based per-exchange allocation (recommended)**:
-   - Every exchange carrying an allocation declaration must have shares summing to **`100%`** (`1.0`); unlisted products receive `0%`.
-   - Any exchange with **no** allocation declaration belongs `100%` to the process's **quantitative reference product**, with `0%` to other products.
-   - If the entire process has no allocation declarations at all, calculation supports only its quantitative reference; linking a non-reference co-product requires adding allocation in the source process first.
-2. **Legacy uniform allocation (shares recorded on product outputs)**:
-   - When declared output shares sum to `100%`, unlisted non-reference products receive `0%` (their unit inventory keeps only their own output with zero allocated inputs/emissions).
-   - If non-reference outputs declare shares while the reference output omits one, declare the reference product's share explicitly (even if `0%`) so all product shares sum to `100%`.
+Internal edges cancel in pairs during aggregation; unlinked product and waste flows stay on the system boundary, elementary flows enter the biosphere inventory, and waste-treatment processes referenced by waste inputs enter according to treated quantity.
 
-### Complete Worked Example: Co-Products P and Q (80% / 20% Split)
+## Multi-product processes and allocation calculation rules
 
-Suppose a process produces `100 kg` of Product P and `20 kg` of Product Q while consuming `50 kg` of raw material and emitting `100 kg` of CO₂, allocated **80% to P and 20% to Q**:
+A process can output multiple products simultaneously. Allocation partitions inputs and emissions across individual product inventories (based on mass, economic value, or physical causality, either uniformly across exchanges or per exchange). With product `p` reference output `q_p`, exchange amount `b_e`, and decimal allocation share `α_{e,p}` (e.g., `80% = 0.8`), the allocated amount per unit of product `p` is:
 
-| Allocated single-product inventory | Reference output | Raw material (`b × α / q`) | CO₂ emission (`b × α / q`) |
-| --- | --- | --- | --- |
-| **Product P unit inventory** | `1 kg P` | `50 × 0.8 / 100 = 0.4 kg` | `100 × 0.8 / 100 = 0.8 kg` |
-| **Product Q unit inventory** | `1 kg Q` | `50 × 0.2 / 20 = 0.5 kg` | `100 × 0.2 / 20 = 1.0 kg` |
+```text
+Exchange per unit of product p = b_e × α_{e,p} / q_p
+```
 
-Under three different downstream demand combinations, the allocated inventories scale independently:
+### Four supported allocation shapes and strict rejection boundaries
 
-| Demand for P | Demand for Q | Total raw material | Total CO₂ emission |
-| --- | --- | --- | --- |
+The quantitative reference exchange itself is never multiplied by an allocation share. For non-reference exchanges, the platform and solver interpret four shapes deterministically and reject malformed shapes fail closed:
+
+| Allocation shape | Solver interpretation | Compatibility and rejection rules |
+| --- | --- | --- |
+| **Standard target-based allocation (per exchange)** | Each exchange explicitly targets one or more product/waste exchanges whose declared fractions sum to `100%`. Omitted co-products receive sparse `0%` (for example, declaring `P = 100%` assigns `0%` to `Q` on that exchange while `Q` may still hold a non-zero share on another exchange); exchanges with no allocation declaration default `100%` to the quantitative reference | Targets must uniquely reference a product or waste flow in the same process by exact UUID and version; missing versions, changed versions, unknown types, elementary targets, duplicate targets, out-of-range shares, or unclosed sums are rejected |
+| **Undeclared allocation (including legacy empty scalar)** | All non-reference exchanges belong `100%` to the quantitative reference; legacy empty object scalar is treated identically and counted | Linking a non-reference co-product inside a model requires declaring allocation in the source process or using an allocated process; empty arrays, arrays of empty objects, and incomplete shapes are rejected |
+| **Legacy uniform output shares** | Compatibility for legacy records declaring targetless shares on each output: when declared shares sum to `100%`, undeclared non-reference outputs receive `0%` (for example, `P = 50%` and `Q = 50%` leaves a connected third non-reference product `R` with `0%` of inputs and emissions, identical to declaring `R = 0%`) | Legacy percent suffixes are tolerated; inputs cannot carry shares; if the quantitative reference output lacks a share, its attribution must be declared explicitly (may be `0%`) so totals close to `100%` |
+| **Legacy single-reference full allocation** | Without output vectors or explicit targets, a single full allocation on an input or treatment exchange (`100` or exact `"100%"`) is inferred onto a uniquely identifiable quantitative reference | Direction does not participate in inference; mixing explicit targets with targetless entries or multiple ambiguous targetless entries on one exchange is rejected |
+
+### Complete worked co-product allocation example
+
+Suppose a chemical unit outputs both Product P and Product Q while allocating feedstock and carbon dioxide emissions `80%` to P and `20%` to Q:
+
+| Exchange | Raw process amount |
+| --- | ---: |
+| Product P output | `100 kg` |
+| Product Q output | `20 kg` |
+| Feedstock input | `50 kg` |
+| Carbon dioxide emission | `100 kg` |
+
+The resulting per-unit allocated inventories are:
+
+| Allocated product inventory | Reference output | Feedstock per kg product | CO₂ per kg product |
+| --- | ---: | ---: | ---: |
+| Product P | `1 kg` | `50 × 0.8 / 100 = 0.4 kg` | `100 × 0.8 / 100 = 0.8 kg` |
+| Product Q | `1 kg` | `50 × 0.2 / 20 = 0.5 kg` | `100 × 0.2 / 20 = 1.0 kg` |
+
+Separate studies demanding different combinations of P and Q aggregate linearly:
+
+| Demand for P | Demand for Q | Total attributed feedstock | Total attributed CO₂ |
+| ---: | ---: | ---: | ---: |
 | `100 kg` | `10 kg` | `100×0.4 + 10×0.5 = 45 kg` | `100×0.8 + 10×1.0 = 90 kg` |
 | `100 kg` | `20 kg` | `100×0.4 + 20×0.5 = 50 kg` | `100×0.8 + 20×1.0 = 100 kg` |
 | `100 kg` | `30 kg` | `100×0.4 + 30×0.5 = 55 kg` | `100×0.8 + 30×1.0 = 110 kg` |
 
-> Multifunctionality can also be resolved via subdivision or system expansion; the platform's demand equations assume input inventories already carry clear product attribution. For broader allocation theory, see the [TianGong LCA Knowledge Base](https://prism.tiangong.earth/en/docs/book/lca-database-landscape-and-history/).
+These totals represent the attributed inventory of demanded products, while physical joint production stays documented in the original unit process.
 
-## 4. Matrix Solving, Circular Loops, and LCIA Calculation
+## Matrix solving, circular loops, and impact calculation
 
-### 1. Core Matrix Equations
-
-With single-product activities normalized to 1 unit of reference output—activity vector `x`, technology matrix `A`, final-demand vector `y`, elementary-flow matrix `B`, and characterization-factor matrix `C`—calculation runs in three linear steps:
+Normalizing each attributed activity by its reference output defines technosphere matrix `A` (`a_{ij}` = units of activity `i` required per unit of activity `j`), final demand vector `y`, and solved activity levels `x`:
 
 ```text
-1. Solve activity levels:         (I − A) x = y
-2. Aggregate elementary flows:    g = B x
-3. Compute impact indicators:     h = C g
+x_i = Σ_j (a_{ij} × x_j) + y_i
+x = A x + y
+(I − A) x = y
 ```
 
-### 2. Circular Feedback Loop Example
-
-Models containing internal reuse or mutual supply loops are solved simultaneously—no manual iteration needed. If producing `1` unit requires `0.2` units of the same product internally and final demand is `y = 1`:
+- **Simultaneous loop solving**: Self-loops and mutual supply loops (such as coal mining requiring electricity while coal plants require coal) solve simultaneously without manual truncation. For example, if producing `1` unit recycles `0.2` units internally and final demand is `y = 1`:
 
 ```text
 x = 0.2 x + 1
-0.8 x = 1
 x = 1.25
 ```
 
-Total activity is **`1.25`** units: **`0.25`** units circulate internally and **`1.0`** unit satisfies final demand. Disconnected activities not required by the functional unit receive activity `0`.
+Gross output is `1.25` (`0.25` internal recycle + `1.0` net delivery). Activities not demanded by the functional unit have activity level `0`.
 
-### 3. Numeric Basis and LCIA Matching Rules
+- **Elementary inventory and LCIA scoring**: Multiplying activity levels by biosphere matrix `B` yields `g = B x`; multiplying by the 25-method static characterization matrix `C` yields `h = C g` (for example, `20 kg` of an emission with factor `3` per kg contributes `60` impact units).
+- **Effective exchange amount precedence**: On ordinary source processes, both frontend and backend prioritize parameter-evaluated effective resulting amounts, falling back to mean amounts on unparameterized legacy records (the frontend fails closed and flags the exchange if unparameterized amounts conflict; the backend also accepts legacy mean-value fields). Quarantined archived result processes always display their frozen resulting amounts rather than live source values.
 
-- **Exchange amount used**: Ordinary source processes calculate from **`meanAmount`** (`resultingAmount` stays as evidence; formally published Result Processes display their frozen `resultingAmount`).
-- **25-method static bundle & exact matching**: Frontend and Worker share one SHA-256-verified 25-method static bundle (`lcia.static_cache_bundle.v1`, non-regional default profile; see [Database Overview](/en/docs/database/overview/)). Factors match strictly on **`(method_id, method_version, flow_uuid, flow_version, direction)`**—never fuzzy names, and never summing regional alternatives.
-- **Missing factor vs. explicit zero**: An uncharacterized flow is flagged as **incomplete coverage** (never silent zero); an explicit finite `0` factor remains a valid numeric `0`. Non-finite numbers or manifest hash mismatches refuse trusted numeric output (see [LCIA Calculation & Results](/en/docs/user-guide/lcia/)).
+## Single-primary result policy and legacy multi-result compatibility
 
-## 5. Primary Product Result vs. Other Product Results
+Creating a new model or using **Create Version**{/*ui:pages.button.createVersion*/} activates the **single-primary result policy**:
 
-After saving a Lifecycle Model, the **Model Results** view displays two sections—**Primary Product** and **Other Products** (see [Generated Data & Release Artifacts](/en/docs/database/generated-data/) and [Save and Reuse Model Results](/en/docs/overview/data-relationships/)):
+- **One primary result process per new model version**: Corresponds strictly to the chosen functional unit. If external product or waste exchanges remain open after internal cancellation, the result is typed as a partly terminated system; full closure yields a complete LCI result.
+- **New version required to change primary product or switch direction**: Changing the model's primary product or switching the reference exchange between supply and waste treatment requires **Create Version**{/*ui:pages.button.createVersion*/} rather than mutating the existing version in place.
+- **Historical multi-result versions remain compatible**: Legacy versions saved before the single-primary policy retain their primary and secondary result references; editing a legacy version does not silently delete secondary results already referenced downstream, and the UI renders secondary sections only when present.
+- **Internal allocated dependencies preserved**: Allocated unit processes split from multi-product nodes remain stored as model dependencies separating single-product supply modelling from aggregated result reporting.
 
-- **Primary Product Result (`primary`)**: Matches the model's chosen reference process, reference exchange, and functional unit target; governs main model activity levels and instance scaling factors.
-- **Other Product Results (`secondary`)**: Covers every other eligible product in the model—intermediate products, boundary products, and standalone nodes—regardless of whether they link downstream. Each solves its own demand vector at its **source reference quantity** (including loops) without altering main-model scaling and **without silently normalizing to `1`**.
-- **Allocated Unit Processes (`allocated`)**: Internal calculation dependencies split from multi-product nodes; kept out of summary result lists.
-- **Explicit unexpanded boundaries**: Unexpanded external inputs remain on the boundary (results never imply full cradle-to-grave coverage). Moving a product from boundary to intermediate position preserves its result identity rather than deleting it.
+## Three representations: edit graph, calculation graph, and result inventory
 
-## 6. Three Representations of a Model and Save/Review Discipline
+Every TianGong life cycle model maintains three linked representations:
 
-In [TIDAS](https://tidas.tiangong.earth/en/) and on the platform, every Lifecycle Model maintains three linked views:
+| Representation | Contents | Primary role |
+| --- | --- | --- |
+| **Edit graph** | Canvas plant nodes, exact source process version links, edges, layout, and reference target | Visual web modelling and interactive editing |
+| **Calculation graph** | Attributed process instances, supply connections, and multiplication factors | Deterministic matrix solving and TIDAS/eILCD package exchange |
+| **Result inventory (result process)** | Aggregated inputs, outputs, and 25-method LCIA scores for the functional unit | Inspection, comparison, and reuse as a background process |
 
-| Representation | Storage carrier | What it holds | Purpose |
-| --- | --- | --- | --- |
-| **Edit Graph** | `json_tg.xflow` | Canvas node layout, raw process version links, manual connections, reference target | Visual authoring and editing |
-| **Computation Graph** | Standard `LifecycleModel` dataset | Single-product `processInstance` references, supply links, `@multiplicationFactor = x / q` | Matrix calculation and standardized exchange |
-| **Result Inventory** | Result `Process` (`R(P)`) | Aggregated inputs, emissions, and impacts for the functional unit | Inspection, comparison, and upstream reuse |
+Multi-product nodes in the edit graph map onto allocated product instances in the calculation graph for full traceability. Editing, checking, recalculation, and submission follow five operational rules:
 
-> **`@multiplicationFactor` example**: To supply `100 kg`, a referenced process with `q = 1 kg` carries `@multiplicationFactor = 100 / 1 = 100`; a referenced process with `q = 100 kg` carries `@multiplicationFactor = 100 / 100 = 1`. Both yield identical physical exchange amounts.
+1. **Check does not save; submission requires explicit save**: Clicking **Data Check**{/*ui:pages.button.check*/} validates only the current draft edits without saving or overwriting results. Submitting for review requires clicking **Save**{/*ui:pages.button.save*/} explicitly first—submission never triggers implicit saves or recalculation.
+2. **Failed recalculation preserves prior saved results**: If missing allocation, missing reference shares in legacy uniform allocation, or missing references cause recalculation to fail, diagnostics pinpoint the affected process, product, and canvas node while leaving the last saved model and result intact until fixed and saved successfully.
+3. **Result processes retain independent IDs and versions**: Re-saving or recalculating reuses the existing result's own ID and version; result identities do not need to match the model's ID or version.
+4. **Explicit role resolution**: The results panel reads primary and secondary entries by explicit role and exact reference. A single standard result reference without supplemental role metadata can be displayed as primary, whereas multiple references lacking explicit roles are never guessed.
+5. **Self-contained package recovery**: Exported packages bundle the processes and dependencies referenced by calculation instances so recipients can reconstruct supply links and scaled amounts cleanly.
 
-### Ten-Step Calculation & Save Flow
+## Technical reference
 
-```text
-1. Edit process nodes & links on canvas
-   → 2. Set reference product & functional unit
-   → 3. Load exact-version processes & flows
-   → 4. Apply allocation to form single-product inventories
-   → 5. Build technology matrix A & final-demand vector y
-   → 6. Solve activity levels x (including feedback loops)
-   → 7. Aggregate boundary & elementary flows g = B x
-   → 8. Compute impacts h = C g across 25 static methods & check coverage
-   → 9. Generate processInstance entries & @multiplicationFactor
-   → 10. Persist model plus Primary & Other Product Result Processes
-```
-
-### Four Practical Authoring Rules
-
-1. **Check validates current edits only**: Submitting for review requires an explicit successful **Save** first—submission never saves or recalculates implicitly.
-2. **Repair missing co-product allocations at the source**: If diagnostics report an unallocated non-reference product, update allocation in the source process, point the model to the updated version, and re-save.
-3. **Failed recalculations preserve prior saved results**: Existing saved results remain intact until a new calculation succeeds and saves.
-4. **Practice with the worked case study**: Follow [Partially Terminated System Modeling](/en/docs/data-collection/case-introduction/model-building/) to see canvas linking and saving end to end.
-
-## Where to Go Next
-
-- See how unlinked technosphere inputs route automatically in solver snapshots: [Supply Linking & Market Mechanism](/en/docs/database/supply-markets/)
-- Distinguish model save outputs, Calculation Bundles, and formal Release artifacts: [Generated Data & Release Artifacts](/en/docs/database/generated-data/)
-- Look up TianGong, TIDAS, and cross-database terminology in one place: [Core Terminology & Glossary](/en/docs/database/glossary/)
+| Identifier | Plain meaning | Where a user can encounter it |
+| --- | --- | --- |
+| `@multiplicationFactor` | Scaling multiplier `x / q` on each process instance in a standard calculation graph | Exported TIDAS/eILCD life cycle model JSON |
+| `processInstance` | Individual process-instance node inside a standard calculation graph | Exported life cycle model JSON source |
+| `json_tg.xflow` | Platform extension storing the visual canvas edit graph (nodes, edges, layout) | Platform model JSON |
+| `MULTIPLE_PROVIDERS` | Canvas validation error code when one input connects to multiple upstream suppliers | Model editor save or validation notices |
+| `single-primary-v1` | Single-primary result saving policy for new models and new versions (`json_tg.resultPolicy`) | Model extension metadata and modelling contract |
+| `primary` / `secondary` / `allocated` | Storage roles for model-linked processes (primary result, legacy secondary result, internal allocated dependency) | Model result readers and package structures |
+| `meanAmount` / `resultingAmount` / `meanValue` | Mean amount, effective resulting amount, and legacy mean-value fields on exchanges | Exported TIDAS/ILCD JSON and Worker contracts |
+| `tidas-reference-allocation-v5` | Worker allocation-semantics version constraint (including `legacy_empty_allocation_as_undeclared_count`) | Snapshot build config and release validation contracts |

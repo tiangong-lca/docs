@@ -1,0 +1,98 @@
+---
+title: "Elementary flow and factor mapping"
+description: "Explains TianGong LCA's five-tuple elementary flow matching, off-axis factor isolation, 56 environmental compartments, regionalized duplicate convergence, frontend vs. backend uncharacterized-flow evidence boundaries, private dictionary release handoff, and cross-database mapping losses."
+---
+
+In LCA practice, the most deceptive errors rarely come from matrix algebra—they come from **elementary flows failing to map onto LCIA characterization factors** because of a wrong compartment, a drifted flow version, or collapsed fossil/biogenic carbon during format conversion. This page documents TianGong LCA's exact mapping rules, off-axis factor isolation, compartment hierarchy, gap-evidence security boundaries, private dictionary release requirements, and cross-database troubleshooting checks.
+
+## Why elementary flow mapping drives LCIA accuracy
+
+After matrix solving produces the elementary inventory `g = B x`, impact scoring computes `h = C g`. Only elementary flows matching an exact characterization factor contribute numerically to the 25 impact categories. Unmatched flows are never silently scored as zero (they are logged in coverage evidence), yet they contribute nothing to category totals—so mis-mapping a major fossil carbon dioxide or methane flow can severely understate a carbon footprint.
+
+## Five-tuple exact matching and off-axis factor isolation
+
+Frontend and backend apply the same **exact five-tuple key** across all 25 built-in LCIA methods:
+
+1. **Canonical method UUID**: Identifies one of the 25 built-in methods (with verified alias normalization).
+2. **Method version**: For example `01.00.000` for Climate change or `03.00.014` for Water use.
+3. **Elementary flow UUID**: Uniquely identifies substance, source origin (fossil, biogenic, LULUC), and chemical speciation.
+4. **Exact elementary flow version**: Must match the indexed version in the factor bundle; other versions of the same UUID never fall back automatically.
+5. **Exchange direction (Input / Output)**: Natural resource extractions (coal, freshwater withdrawal, land occupation) match **Input**; environmental emissions (greenhouse gases, nutrients, heavy metals) match **Output**.
+
+The backend solver also enforces two architectural isolation rules:
+
+- **Off-axis factors never enter matrix `C` or readiness counts**: The snapshot builder constructs its biosphere axis exclusively from elementary flow versions actually referenced by the final process dependency set. Any factor outside that biosphere axis or direction ("off-axis factor") never enters characterization matrix `C`, never triggers source blockers, and never enters provider metrics; valid factor targets must resolve to elementary flows.
+- **Characterization factors never influence supplier selection**: LCIA factors act solely during impact assessment and never affect technosphere matrix `A` provider linking or routing weights.
+
+> **Why is fuzzy name matching prohibited?** "Carbon dioxide" carries sharply different characterization factors across compartments and carbon origins (fossil, biogenic, LULUC), and heavy-metal oxidation states (such as Cr(III) vs. Cr(VI)) differ by orders of magnitude in toxicity. Fuzzy name matching inflates apparent match rates while silently introducing scientific errors.
+
+## 56 environmental compartments and flow selection rules
+
+TianGong bundles **56 ILCD Format 1.1 / EF 3.1 elementary flow compartments** (with project extensions) across four major paths:
+
+| Compartment group | Representative sub-compartments | Selection cautions |
+| --- | --- | --- |
+| **Emissions to air** | Unspecified air, urban air close to ground, non-urban/low-population air, high stack, stratosphere | Particulate matter, photochemical ozone, and human toxicity factors are highly sensitive to release height and population density; avoid confusing urban ground-level emissions with stratosphere |
+| **Emissions to water** | Freshwater, seawater, groundwater, unspecified water | Eutrophication depends on limiting nutrients by receiving water (`kg P eq` for freshwater, `kg N eq` for marine); wrong compartments miss factors |
+| **Emissions to soil** | Agricultural soil, industrial soil, unspecified soil | Distinguish agricultural vs. industrial soil for fertilizers and heavy-metal deposition |
+| **Natural resources (inputs)** | Ground/air/mineral/fossil resources, land occupation and transformation, surface/ground/sea water withdrawal, biotic energy | Must use **Input** direction; verify volumetric (`m³`) and area-time (`m²·a`) units and unit groups |
+
+## Deterministic convergence of regionalized duplicate factors
+
+The upstream EF 3.1 reference package ships both global defaults and hundreds of country/watershed regionalized factors for several categories (notably `36,252` land-use duplicates, `2,299` water-use duplicates, `900` each for acidification and particulate matter, `720` for photochemical ozone, and `540` each for marine and terrestrial eutrophication).
+
+Under TianGong's **non-regionalized default profile**:
+
+- Build-time indexing uses an XML-verified, byte-locked default mapping file to pick **one non-regional default factor** per `(method, flow version, direction)` key;
+- Regional variants are never summed together, and process/exchange location codes do not trigger regionalized characterization factors;
+- Any unexplained duplicate family fails source integrity validation at build time.
+
+For studies focused on water-scarce basins (regionalized AWARE) or local land-use impacts, disclose that platform scores use non-regional defaults and export the inventory if regionalized post-processing is required.
+
+## Frontend vs. backend gap-evidence formats and URL security
+
+Unmatched elementary flows are recorded in separate frontend and backend formats with strict browser link security:
+
+| Origin | Gap-evidence format | Web UI visibility and download policy |
+| --- | --- | --- |
+| **Frontend browser single-process LCIA** | Inline v1 uncharacterized JSONL evidence | Embedded inside browser-generated process LCIA coverage evidence and exportable directly |
+| **Backend Worker calculation service** | External v2 uncharacterized JSONL artifact | Raw Worker/S3 artifact URLs are **never treated as trusted browser download links**. Until an authenticated or signed Edge projection is issued, production UI hides the raw URL, displays immutable artifact hash and gap count, and permits downloading the full evidence JSON (explicit local loopback URLs remain clickable only in development) |
+
+## Release handoff boundary for private third-party flow properties and unit groups
+
+Teams conducting cross-database work may retain private third-party flow properties or unit groups (such as Swiss BAFU dictionaries) inside private workspaces. That isolation is fully compatible with platform contracts; however, **promoting private third-party dictionaries to public release** requires an explicit publication review documenting all five items below—merely having characterization factors hit is never proof of public-release suitability:
+
+1. Exact flow-property and unit-group UUIDs and versions;
+2. Reviewed static LCIA bundle manifest hash;
+3. Method-source provenance evidence;
+4. Unit-conversion decisions and verification rationale;
+5. Measured impact on coverage across all 25 built-in LCIA methods.
+
+## Common cross-database mapping losses and remedies
+
+Migrating packages between TianGong (TIDAS/EF 3.1) and ecoinvent, openLCA, USLCI, or SimaPro commonly triggers five mapping failures:
+
+| Mapping failure | Root cause | Impact and remedy |
+| --- | --- | --- |
+| **Flow UUID absent from built-in factor bundle** | Creating a custom elementary flow with the same name in **My Data**{/*ui:menu.mydata*/} instead of reusing the standard EF/TIDAS flow from **Open Data**{/*ui:menu.tgdata*/} | Zero factor hits; always search and reuse existing Open Data elementary flows first |
+| **Same UUID, drifted flow version** | Importing older ILCD packages whose flow version differs from the indexed bundle version | Exact matching never falls back; audit flow reference versions locally with the [TIDAS Toolkit Guide](/en/docs/integration/tidas/) before upload |
+| **Collapsed fossil/biogenic/LULUC carbon** | External inventory merges all releases into generic `Carbon dioxide` | Distorts climate-change sub-indicators; split flows explicitly by fuel and process origin during conversion |
+| **Reversed exchange direction** | Recording resource extractions as outputs or mixing negative inputs with positive outputs | Misses factors or flips signs; verify resources as inputs and emissions as outputs |
+| **Incompatible units or flow properties** | Using custom unit groups or wiring a mass flow to an energy flow property | Prevents accurate conversion to factor reference units; reuse standard **Flow Properties**{/*ui:menu.tgdata.flowproperties*/} and **Unit Groups**{/*ui:menu.tgdata.unitgroups*/} |
+
+## Four-step flow-mapping verification checklist
+
+1. **Reuse standard elementary flows first**: When adding emissions or resource inputs under **Inputs and Outputs**{/*ui:pages.process.view.exchanges*/}, search **Open Data**{/*ui:menu.tgdata*/} → **Flows**{/*ui:menu.tgdata.flows*/} by standard English chemical name or CAS number before creating anything new.
+2. **Verify compartment, direction, and unit**: Confirm every elementary flow matches its intended compartment (air/water/soil/resource), direction (resource input, emission output), and standard unit.
+3. **Inspect uncharacterized-flow evidence**: Run LCIA or export calculation evidence JSON in **Data Processing**{/*ui:menu.dataProcessing*/} and verify that major greenhouse gases, acidifying gases, and key process pollutants are not listed as uncharacterized.
+4. **Separate true method gaps from mis-selected flows**: Specialty substances genuinely outside EF 3.1 coverage should be disclosed transparently; common pollutants appearing as unmatched indicate wrong UUID, version, or direction and should be corrected immediately.
+
+## Technical reference
+
+| Identifier | Plain meaning | Where a user can encounter it |
+| --- | --- | --- |
+| `flow_factors.json.gz` | SHA-256-locked compressed characterization-factor index (319,575 raw entries) | Platform static manifest `cache_manifest.json` |
+| `nonregional_defaults.json` | Byte-locked default factor table resolving 42,871 regionalized duplicates | Platform and Worker validation contracts |
+| `lcia.factor_index_summary.v1` | Factor index summary object in the manifest (89,070 unique flow-dir keys, 276,704 method-flow-dir keys) | `platform/public/lciamethods/cache_manifest.json` |
+| `lcia-uncharacterized-jsonl:v1` / `v2` | Inline frontend and external backend formats logging uncharacterized elementary flow pairs | Calculation evidence downloads and audit archives |
+| `elementaryFlowCategorization` | 56-compartment environmental hierarchy container on elementary flow objects | Exported TIDAS/ILCD flow JSON and XML |

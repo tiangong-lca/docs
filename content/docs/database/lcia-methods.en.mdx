@@ -1,0 +1,97 @@
+---
+title: "LCIA method implementation"
+description: "Lists all 25 built-in static LCIA methods with versions, units, factor counts, and the verified alias, and documents browser SHA-256 cache trust, v2 calculation-evidence completeness invariants, non-regionalized defaults, and frozen metadata on published results."
+---
+
+Reproducible environmental impact scores depend on exact characterization-factor versions, deterministic matching, cache integrity verification, and transparent handling of missing factors. Grounded in the shared static LCIA manifest (bundle version `1.2.4`), this page lists all 25 built-in methods with versions, units, and factor counts, and explains browser cache verification, alias routing, v2 calculation-evidence completeness rules, and frozen metadata on published results.
+
+## Shared immutable static bundle and core counts
+
+The web frontend and backend Worker consume the exact same immutable static LCIA bundle at a fixed relative manifest path—clients cannot substitute another path or external base URL:
+
+- **Bundle version**: `1.2.4` (locked across raw manifest, method list, method identity, factor index, and source snapshot SHA-256 hashes; verified automatically under a 512 MiB heap cap in local pre-push, CI, and release gates).
+- **Method count**: Exactly **25 method identities** aligned with EU Environmental Footprint (EF 3.1) plus IPCC, USEtox, AWARE, and LOTOS-EUROS across **12 impact domains** (13 groupings when human toxicity cancer and non-cancer are listed separately).
+- **Factor index scale**: Indexes **89,070** unique `(elementary flow, direction)` keys and **319,575** raw factor entries (**276,704** unique `(method, flow, direction)` keys). The **42,871** duplicate entries arise from regionalized variants in water, land use, acidification, eutrophication, particulate matter, photochemical ozone, and toxicity methods, deterministically resolved at build time to one non-regional default per key.
+
+## Complete inventory of all 25 built-in LCIA methods
+
+| Impact domain | Chinese label | Standard English name | Reference unit | Version | Raw entries | Unique flow-dir keys | Regionalized duplicates |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| Climate change | 气候变化（总计） | Climate change | `kg CO2 Equivalents` | `01.00.000` | 1,099 | 1,099 | 0 |
+| Climate change | 气候变化-生物源 | Climate change-Biogenic | `kg CO2-Equivalents` | `01.00.000` | 13 | 13 | 0 |
+| Climate change | 气候变化-化石源 | Climate change-Fossil | `kg CO2 Equivalents` | `01.00.000` | 1,074 | 1,074 | 0 |
+| Climate change | 气候变化-土地利用和土地利用改变 | Climate change-Land use and land use change | `kg CO2-Equivalents` | `01.00.000` | 12 | 12 | 0 |
+| Human toxicity | 人类毒性，致癌 | Human toxicity, cancer | `CTUh` | `01.01.000` | 13,717 | 13,717 | 0 |
+| Human toxicity | 人类毒性，致癌-无机物 | Human toxicity, cancer_inorganics | `CTUh` | `01.00.000` | 398 | 398 | 0 |
+| Human toxicity | 人类毒性，致癌-有机物（含验证别名） | Human toxicity, cancer_organics | `CTUh` | `01.01.000` | 13,319 | 13,319 | 0 |
+| Human toxicity | 人类毒性，非致癌 | Human toxicity, non-cancer | `CTUh` | `01.00.000` | 43,816 | 43,636 | 180 |
+| Human toxicity | 人类毒性，非致癌-无机物 | Human toxicity, non-cancer_inorganics | `CTUh` | `01.00.000` | 4,317 | 4,137 | 180 |
+| Human toxicity | 人类毒性，非致癌-有机物 | Human toxicity, non-cancer_organics | `CTUh` | `01.00.000` | 39,499 | 39,499 | 0 |
+| Ecotoxicity, freshwater | 生态毒性，淡水 | Ecotoxicity, freshwater | `CTUe` | `01.00.000` | 79,349 | 79,169 | 180 |
+| Ecotoxicity, freshwater | 生态毒性，淡水-无机物 | Ecotoxicity, freshwater-inorganics | `CTUe` | `01.00.000` | 6,198 | 6,018 | 180 |
+| Ecotoxicity, freshwater | 生态毒性，淡水-有机物 | Ecotoxicity, freshwater-organics | `CTUe` | `01.00.000` | 73,151 | 73,151 | 0 |
+| Eutrophication | 富营养化，海水 | Eutrophication marine | `kg N equivalents` | `02.00.010` | 590 | 50 | 540 |
+| Eutrophication | 富营养化，淡水 | Eutrophication, freshwater | `kg P equivalents` | `01.00.010` | 29 | 29 | 0 |
+| Eutrophication | 富营养化，陆地 | Eutrophication, terrestrial | `mol N equivalents` | `01.02.009` | 575 | 35 | 540 |
+| Resource use | 资源消耗，化石能源 | Resource use, fossils | `MJ` | `01.00.010` | 6 | 6 | 0 |
+| Resource use | 资源消耗，矿物和金属 | Resource use, minerals and metals | `kg Sb equivalents` | `01.00.010` | 48 | 48 | 0 |
+| Water use | 水资源消耗 | Water use | `m3-world equivalents` | `03.00.014` | 2,310 | 11 | 2,299 |
+| Land use | 土地利用 | Land use | `dimensionless (pt)` | `01.00.010` | 36,423 | 171 | 36,252 |
+| Acidification | 酸雨（酸化） | Acidification | `mol H+ equivalents` | `01.04.000` | 935 | 35 | 900 |
+| Ozone depletion | 臭氧消耗 | Ozone depletion | `kg CFC11 equivalents` | `02.00.012` | 124 | 124 | 0 |
+| Ionising radiation | 电离辐射，人类健康 | Ionising radiation, human health | `kBq U235 equivalents` | `01.00.011` | 189 | 189 | 0 |
+| Photochemical ozone | 光化学烟雾，人类健康 | Photochemical ozone formation - human health | `kg NMVOC equivalents` | `02.01.000` | 1,401 | 681 | 720 |
+| Particulate matter | 颗粒物 | EF-particulate Matter | `disease incidence` | `02.00.011` | 983 | 83 | 900 |
+
+### Verified method identity alias and routing rules
+
+Among the 25 methods, `Human toxicity, cancer_organics` (`01.01.000`) carries one upstream XML-verified identity alias:
+
+- **Canonical method UUID**: `503699e0-eca9-4089-8bf8-e0f49c93e578` (used in calculations, coverage evidence, UI selectors, and v2 backend owner-draft analysis requests).
+- **Artifact locator UUID**: `9ec743ea-6b00-400d-a53b-61547a3fc03c` (used in static archive URLs/filenames and translated automatically for legacy scope or published-result query requests).
+
+Metadata readers accept either identity, normalizing rendered result references to the canonical UUID while preserving locator-based filenames and URIs; neither ID is ever rewritten without manifest alias evidence.
+
+## Browser cache verification and fail-closed integrity
+
+Browser-side single-process LCIA establishes an end-to-end raw-byte trust chain rather than trusting IndexedDB blindly:
+
+1. **Raw-byte checks before parsing**: Both the method list and gzipped factor index are read as raw bytes; byte length and SHA-256 must match the reviewed manifest before JSON parsing or writing to IndexedDB (browser-cache metadata has its own schema version separate from LCIA bundle version `1.2.4`).
+2. **Single eviction retry, then fail closed**: Any cached entry with a missing or mismatched digest is evicted and downloaded once; if the replacement still fails verification, or if SHA-256 is unavailable or an unknown method identity appears, calculation fails closed and returns no trusted numeric score.
+3. **Frontend evidence persistence**: Browser-computed coverage evidence is persisted inside the process LCIA extension container and preserved across ordered/unordered data transformations.
+4. **Query/transport state kept separate from evidence state**: Pending or failed backend queries display transport/calculation status only—never substituting stale static process evidence or mislabelling network failures as method-source drift. Conversely, a successful numerical response lacking valid evidence still fails closed as a trust failure.
+
+## Matching semantics, non-regional defaults, and v2 evidence completeness
+
+Frontend and backend enforce five shared calculation and validation rules:
+
+1. **Exact five-tuple matching**: Every elementary exchange matches on `(method ID, method version, flow UUID, exact flow version, input/output direction)`; fuzzy name matching is never used.
+2. **Non-regional default selection**: Where methods contain regionalized variants (such as 2,299 water-use and 36,252 land-use duplicates), one byte-locked non-regional default is selected per key. Regional alternatives are never summed, exchange locations do not switch to regional factors, and unexplained duplicate families fail source integrity. Missing exact-version factors never clear other category totals or block calculation.
+3. **Missing factors never become zero**: Unmatched elementary flows are logged as incomplete coverage rather than silent zero impact; conversely, an explicit finite `0` factor remains a valid numeric score.
+4. **Effective amounts and non-finite rejection**: Uses parameter-evaluated effective resulting amounts (falling back to mean amounts on unparameterized legacy records and failing closed on conflicts); any non-finite exchange amount or factor is invalid evidence.
+5. **Version 2 calculation-evidence completeness invariants**: Only v2 backend calculation evidence can establish service-result completeness, and it must satisfy every check below or fail closed:
+   - Method factor source snapshot must match the pinned bundle path, raw manifest hash, bundle version `1.2.4`, source snapshot hash, method manifest hash, method identity manifest hash, factor manifest hash, and method count `25`;
+   - The single embedded coverage matrix counts `exchange × method` pairs across **exactly 25 unique method rows**, each carrying the same non-empty exchange observation count;
+   - Every count is a non-negative safe integer, global counts equal the sum of method rows, and **global pair total equals per-method observation count × 25**;
+   - Any unmatched, invalid, or unsupported pair requires an accompanying external uncharacterized-flow artifact; parallel coverage matrices or missing identity hashes fail closed;
+   - Legacy v1 evidence remains displayable but can never be labelled complete. Under current UI policy, the process result screen retains failure and source-mismatch notices without rendering an inline incomplete-coverage banner, gap counter, or replacement warning; audit coverage via exported calculation evidence JSON or **Data Processing**{/*ui:menu.dataProcessing*/} audit packages.
+
+## Frozen metadata rules on published numerical results
+
+When viewing formally published numerical results under **LCIA Results**{/*ui:pages.process.view.lciaresults*/}, the view reads the exact release-bound query envelope—method names, versions, units, and reference quantities come from **frozen artifact metadata**, never re-interpreted through the current static method catalog:
+
+- **Zero, negative, and tiny finite values preserved**: LCIA zeros, negative values (such as biogenic carbon uptake), and small finite numbers render numerically as stored; absent LCIA artifacts display as unavailable rather than fabricated zeros.
+- **Sparse LCI omits exact zero only**: Sparse LCI display omits exact-zero rows for storage and pagination efficiency without conflating filtering with scientific absence.
+- **Direct lineage and publication-pinned pagination**: An original process lists only directly related published results (lineage never grants extra permissions). The result view displays its own frozen reference quantity rather than parent-bundle or live-source values, preserves full flow-property/unit-group/unit IDs even when display labels match, and pins pagination to the active publication so changed publications never mix mid-browse.
+
+## Technical reference
+
+| Identifier | Plain meaning | Where a user can encounter it |
+| --- | --- | --- |
+| `lcia.static_cache_bundle.v1` | Manifest schema identifier of the 25-method static LCIA bundle (`bundle_version = 1.2.4`) | `platform/public/lciamethods/cache_manifest.json` and evidence files |
+| `nonregional_defaults.json` | XML-verified, byte-locked non-regional default factor mapping | Shared platform/Worker static assets and validation logs |
+| `lca.calculation_evidence.v2` / `lca.method_factor_source.snapshot.v2` | Authoritative v2 calculation-evidence and method-source snapshot schemas | Audit evidence JSON exported from Data Processing |
+| `lcia.method_factor_coverage.matrix.v1` | Embedded 25-row coverage matrix schema (`count_unit = exchange_method_pair`) | Embedded coverage object in `lca.calculation_evidence.v2` |
+| `lcia-uncharacterized-jsonl:v1` / `v2` | Frontend inline vs. backend external uncharacterized-flow gap formats | Evidence JSON downloads and calculation-bundle audits |
+| `LCIAResults/common:other` | Process extension container storing browser-computed LCIA coverage evidence | Exported process JSON and transformation contracts |
+| `meanAmount` / `resultingAmount` | Mean amount and effective resulting amount fields on process exchanges | Exported TIDAS JSON and LCIA validation logic |
