@@ -31,6 +31,19 @@ function decodeQuotedString(raw, quote) {
         out += '\r';
       } else if (next === 't') {
         out += '\t';
+      } else if (next === 'u' && /^[0-9a-fA-F]{4}$/u.test(raw.slice(i + 2, i + 6))) {
+        out += String.fromCharCode(Number.parseInt(raw.slice(i + 2, i + 6), 16));
+        i += 5;
+        continue;
+      } else if (next === 'u' && raw[i + 2] === '{') {
+        const closeBrace = raw.indexOf('}', i + 3);
+        const hex = closeBrace > i + 3 ? raw.slice(i + 3, closeBrace) : '';
+        if (/^[0-9a-fA-F]{1,6}$/u.test(hex)) {
+          out += String.fromCodePoint(Number.parseInt(hex, 16));
+          i = closeBrace;
+          continue;
+        }
+        out += next;
       } else {
         out += next;
       }

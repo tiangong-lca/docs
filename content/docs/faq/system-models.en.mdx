@@ -5,41 +5,30 @@ description: "Answers about building models in TianGong LCA and how it compares 
 
 ## How do I build a model in TianGong LCA?
 
-1. Create or select the required unit processes in **My Data → Processes**, ensuring inputs and outputs are complete.  
-2. Open **My Data → Models**, click `+`, and add the processes to the canvas.  
-3. Connect inputs and outputs, set the reference process, and define the reference flow quantity.  
+1. Create or select the required unit processes in **My Data**{/*ui:menu.mydata*/} → **Processes**{/*ui:menu.mydata.processes*/}, ensuring inputs and outputs are complete.
+2. Open **My Data**{/*ui:menu.mydata*/} → **Models**{/*ui:menu.mydata.models*/}, click `+`, and add the processes to the canvas.
+3. Connect inputs and outputs, set the reference process, and define the reference flow quantity.
 4. Save the model—see [Create My Data](/en/docs/user-guide/create-my-data/#create-a-model) for the full workflow.
 
 ## If saving a model reports a missing reference process, what should I do?
 
-If saving shows “The model is missing reference process information. Complete or rebind the
-reference process, then try again.”, the current model does not have a usable
-`referenceToReferenceProcess`. Return to the model canvas, confirm that the node used as the
-reference process still exists, then set the reference process and reference flow quantity again
-before saving.
+If saving shows **The model is missing reference process information. Complete or rebind the reference process, then try again.**{/*ui:pages.lifecyclemodel.error.missingReferenceProcess*/}, the current model does not have a usable reference-process binding. Return to the model canvas, confirm that the node used as the reference process still exists, then set the reference process and reference flow quantity again before saving.
 
 ## What does it mean when saving a model reports multiple providers for one input?
 
-The model editor checks explicit connections on the canvas. If the same input flow of one process
-is connected to several distinct upstream processes, the editor's local calculation reports a
-multiple-provider issue and stops.
+The model editor checks explicit connections on the canvas. If the same input flow of one process is connected to several distinct upstream processes, the editor's local calculation reports a multiple-provider issue and stops.
 
-Inspect the upstream connections of the indicated input flow. Correct duplicate or incorrect
-connections according to the actual supply relationships so that the input has one supplying
-process, then try again. If the real scenario needs several suppliers, first establish how to
-represent that supply structure; do not remove real supply relationships merely to pass validation.
+Inspect the upstream connections of the indicated input flow. Correct duplicate or incorrect connections according to the actual supply relationships so that the input has one supplying process, then try again. If the real scenario needs several suppliers, first establish how to represent that supply structure; do not remove real supply relationships merely to pass validation.
 
-This check applies to explicit connections in the editor. The implicit regional supply mix below
-describes provider selection in a solver snapshot; it does not mean the editor supports several
-explicit provider connections for one input flow.
+This check applies to explicit connections in the editor. The implicit regional supply mix below describes provider selection in a solver snapshot; it does not mean the editor supports several explicit provider connections for one input flow.
 
 ## How does the platform choose providers for product inputs?
 
-TianGong LCA **does not maintain standalone ecoinvent-style `market activity` datasets**. When a product or waste input is not explicitly wired to a single upstream process on the canvas, the solver snapshot builds an **implicit regional supply mix** (default rule `split_by_process_volume`) in three clear stages:
+TianGong LCA **does not maintain standalone ecoinvent-style `market activity` datasets**. When a product or waste input is not explicitly wired to a single upstream process on the canvas, the solver snapshot builds an **implicit regional supply mix** using the default annual-production-volume weighting strategy in three stages:
 
-1. **Filter eligible suppliers**: Only published Open Data (`state_code = 100`, plus your own drafts in owner-draft mode) is eligible, and only exact `(Flow UUID, resolved version)`, opposite-sign **quantitative reference** ports qualify. Non-reference co-products never enter automatically (when only non-reference candidates exist, diagnostics report `rejected_non_reference_only`).
-2. **Prevent model double-counting**: A version-exact lineage check stops a Lifecycle Model's resulting Process from being mixed with its own component processes or older revisions (reporting `lineage_overlap_requires_binding` when unresolved).
-3. **Prefer same model, then rank by geography and annual volume**: Eligible suppliers sharing the same `model_id` take strict priority; next, using `exchange.location` (or the consuming process's location), the solver stops at the first non-empty geography tier (`local/subnational` → `same country` → `same region` → `global` → `other`) and weights candidates by annual volume (falling back to fixed `1.0` when volume is missing).
+1. **Filter eligible providers**: Public runs admit only published Open Data (plus your own drafts when running in owner-draft mode). A candidate qualifies only when it matches the exact `(Flow UUID, resolved version)` with a compatible unit and an opposite-sign **quantitative reference** exchange; non-reference co-products never enter automatically, and diagnostics record a rejection when only non-reference candidates exist.
+2. **Lock the geography tier and note strategy boundaries**: Using the exchange location (or the consuming process's location when omitted) as the supply-region anchor, the solver locks onto the first non-empty geography tier (`sub-national` → `national` → `regional` → `global` → `other`). Under the default weighting strategy, qualified result processes, component processes, and other open providers compete under the same geography-tier and annual production volume rules without same-model priority, and each exact process version is counted once. Version-exact model lineage gating applies only to non-default explicit strategies, which stop automatic linking when unresolved result-and-component overlap occurs without an explicit binding.
+3. **Weight by annual production volume**: Within the matched geography tier, eligible providers are weighted by positive annual production volume, falling back to a fixed weight of `1.0` when annual production volume is missing or non-positive.
 
 This implicit mix exists only at calculation time—it is never persisted as a market dataset, does not add transport or losses automatically, and does not guarantee temporal, technological, or geographic representativeness. See [Supply Linking & Market Mechanism](/en/docs/database/supply-markets/) for worked examples, diagnostics, and explicit-modeling criteria.
 
@@ -47,7 +36,7 @@ This implicit mix exists only at calculation time—it is never persisted as a m
 
 | Aspect | TianGong LCA | Traditional desktop tools (SimaPro, GaBi, Umberto, openLCA, etc.) |
 | --- | --- | --- |
-| Data management | Cloud-native with team collaboration and review workflows | Primarily local projects; collaboration often manual |
+| Data management | Hosted web platform with team collaboration and review workflows | Primarily local projects; collaboration often manual |
 | Model construction | Assemble processes from shared repositories; publish to teams | Typically import or maintain private databases |
 | Data format | Uses the open TIDAS JSON schema for transparency and integration | Proprietary database formats |
 | Version control | Built-in drafts, history, and status tracking | Depends on external file management |
@@ -56,8 +45,20 @@ For structured comparisons with ecoinvent, ILCD/EF, USLCI, BAFU, AGRIBALYSE, and
 
 ## Can I interoperate with other software?
 
-- **JSON export**: Download datasets as TIDAS JSON, then map fields for import into other tools.  
-- **MCP integration**: Use the [TianGong MCP services](/en/docs/integration/mcp-lca-remote/) to call datasets from external applications.  
+- **JSON export**: Download datasets as TIDAS JSON, then map fields for import into other tools.
+- **MCP integration**: Use the [TianGong MCP services](/en/docs/integration/mcp-lca-remote/) to call datasets from external applications.
 - **Caveats**: Unit names and property definitions may differ between systems; plan for a mapping or conversion step.
 
-For bespoke integration or enterprise requirements, contact the TianGong team for partnership options.
+For custom integrations or enterprise requirements, contact the TianGong team to discuss integration options.
+
+## Technical reference
+
+| Identifier | Plain meaning | Where you can encounter it |
+| --- | --- | --- |
+| `referenceToReferenceProcess` | Model field pointing to the node designated as the reference process | Exported model TIDAS JSON and save-validation error diagnostics |
+| `split_by_process_volume` | Default solver-snapshot provider-linking strategy that weights eligible providers by annual production volume within the matched geography tier (configured as `volume-lineage-evidence-v2`) | Solver snapshot configuration, linking diagnostics, and the `resolution_strategy` field |
+| `state_code` | Dataset publication and archival state code (`100` for published Open Data, `0` for owner drafts, `120` for isolated archived result processes) | Backend solver eligibility logs, database exports, and snapshot coverage records |
+| `rejected_non_reference_only` | Diagnostic rejection reason indicating all matching candidates expose the flow only as a non-reference co-product rather than a quantitative reference | Solver snapshot provider-decision diagnostics and matrix readiness reports |
+| `version-exact-lineage-gate-v1` | Version-exact model lineage guard applied only by non-default explicit strategies to prevent mixing a model's result process with its own component processes | Build configuration and diagnostics for non-default explicit linking strategies |
+| `lineage_overlap_requires_binding` | Diagnostic reason emitted by non-default lineage-gated explicit strategies when overlapping model result and component candidates lack an explicit binding | Provider-decision diagnostics and matrix readiness reports for non-default explicit strategies |
+| `model_id` | Lifecycle model identifier attached to candidate processes for provenance tracing and candidate narrowing in selected non-default explicit strategies (not prioritized ahead of geography tiers under the default strategy) | Solver snapshot provider-decision diagnostics and candidate provenance records |

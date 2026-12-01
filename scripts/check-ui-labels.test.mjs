@@ -21,6 +21,8 @@ export default {
      'ignored.key': 'ignored',
   */
   'pages.button.url': 'https://docs.tiangong.earth',
+  'pages.process.lca.analysis.action.run': 'Lancer l\\u2019analyse',
+  'pages.process.lca.analysis.action.unicode': 'Test \\u{2019}ok',
 };
 `;
   const parsed = parseLocaleFile(sample);
@@ -28,6 +30,8 @@ export default {
   assert.equal(parsed['pages.button.quote'], 'L\'enregistrement "rapide"');
   assert.equal(parsed['pages.button.apostrophe'], "Daten'prüfung");
   assert.equal(parsed['pages.button.url'], 'https://docs.tiangong.earth');
+  assert.equal(parsed['pages.process.lca.analysis.action.run'], 'Lancer l\u2019analyse');
+  assert.equal(parsed['pages.process.lca.analysis.action.unicode'], 'Test \u2019ok');
   assert.equal(parsed['fake.key'], undefined);
   assert.equal(parsed['ignored.key'], undefined);
 });

@@ -4,11 +4,149 @@
   "sourceRef": "origin/main",
   "sourceCommit": "d0473dec5d4f4d54157afc9375741908e42ed3aa",
   "labels": {
+    "menu.account.logout": {
+      "zh": "退出登录",
+      "en": "Logout",
+      "de": "Abmelden",
+      "fr": "Déconnexion"
+    },
+    "menu.account.profile": {
+      "zh": "账号信息",
+      "en": "Account Profile",
+      "de": "Kontoprofil",
+      "fr": "Profil du compte"
+    },
+    "menu.codata": {
+      "zh": "商业数据",
+      "en": "Commercial Data",
+      "de": "Kommerzielle Daten",
+      "fr": "Données commerciales"
+    },
+    "menu.mydata": {
+      "zh": "我的数据",
+      "en": "My Data",
+      "de": "Meine Daten",
+      "fr": "Mes données"
+    },
+    "menu.mydata.models": {
+      "zh": "模型",
+      "en": "Models",
+      "de": "Lebenszyklusmodelle",
+      "fr": "Modèles"
+    },
+    "menu.mydata.processAnalysis": {
+      "zh": "过程分析",
+      "en": "Process Analysis",
+      "de": "Prozessanalyse",
+      "fr": "Analyse des processus"
+    },
+    "menu.mydata.processes": {
+      "zh": "过程",
+      "en": "Processes",
+      "de": "Prozesse",
+      "fr": "Processus"
+    },
+    "menu.tedata": {
+      "zh": "团队数据",
+      "en": "Team Data",
+      "de": "Teamdaten",
+      "fr": "Données de l’équipe"
+    },
+    "menu.tgdata": {
+      "zh": "开放数据",
+      "en": "Open Data",
+      "de": "Open-Data-Katalog",
+      "fr": "Données ouvertes"
+    },
+    "pages.button.check": {
+      "zh": "数据校验",
+      "en": "Data Check",
+      "de": "Daten prüfen",
+      "fr": "Vérifier les données"
+    },
+    "pages.button.model.result": {
+      "zh": "模型结果",
+      "en": "Model Results",
+      "de": "Modellergebnisse",
+      "fr": "Résultats du modèle"
+    },
+    "pages.button.model.save": {
+      "zh": "提交保存",
+      "en": "Save data",
+      "de": "Daten speichern",
+      "fr": "Enregistrer les données"
+    },
     "pages.button.save": {
       "zh": "保存",
       "en": "Save",
       "de": "Speichern",
       "fr": "Enregistrer"
+    },
+    "pages.lifecyclemodel.error.missingReferenceProcess": {
+      "zh": "模型缺少引用过程信息，请补全或重新绑定引用过程后重试。",
+      "en": "The model is missing reference process information. Complete or rebind the reference process, then try again.",
+      "de": "Im Lebenszyklusmodell fehlen Informationen zum Referenzprozess. Vervollständigen oder verknüpfen Sie den Referenzprozess erneut und versuchen Sie es dann noch einmal.",
+      "fr": "Il manque au modèle les informations sur le processus de référence. Complétez ou réassociez le processus de référence, puis réessayez."
+    },
+    "pages.login.email.verify": {
+      "zh": "发送验证邮件",
+      "en": "Send Verify Email",
+      "de": "Bestätigungs-E-Mail senden",
+      "fr": "Envoyer l’e-mail de vérification"
+    },
+    "pages.login.forgotPassword": {
+      "zh": "忘记密码？",
+      "en": "Forgot password?",
+      "de": "Passwort vergessen?",
+      "fr": "Mot de passe oublié ?"
+    },
+    "pages.login.register.submit": {
+      "zh": "注册",
+      "en": "Sign Up",
+      "de": "Registrieren",
+      "fr": "S’inscrire"
+    },
+    "pages.source.create.administrativeInformation": {
+      "zh": "管理信息",
+      "en": "Administrative information",
+      "de": "Administrative Informationen",
+      "fr": "Informations administratives"
+    },
+    "pages.source.view.sourceInformation.referenceToDigitalFile": {
+      "zh": "电子文档链接",
+      "en": "Link to digital file",
+      "de": "Link zur digitalen Datei",
+      "fr": "Lien vers le fichier numérique"
+    },
+    "pages.welcome.carbonFootprintGuide.entryLabel": {
+      "zh": "LCA 数据快速入门",
+      "en": "LCA Data Quick Start",
+      "de": "LCA-Daten: Schnelleinstieg",
+      "fr": "Démarrage rapide des données d’ACV"
+    },
+    "pages.welcome.carbonFootprintGuide.title": {
+      "zh": "生命周期数据研制",
+      "en": "Life Cycle Data Development",
+      "de": "Entwicklung von Lebenszyklusdaten",
+      "fr": "Développement des données de cycle de vie"
+    },
+    "pages.welcome.carbonFootprintGuide.videoLoadErrorTitle": {
+      "zh": "视频加载失败",
+      "en": "Video failed to load",
+      "de": "Video konnte nicht geladen werden",
+      "fr": "Échec du chargement de la vidéo"
+    },
+    "pages.welcome.carbonFootprintGuide.videoReload": {
+      "zh": "重新加载",
+      "en": "Reload",
+      "de": "Neu laden",
+      "fr": "Recharger"
+    },
+    "pages.welcome.carbonFootprintGuide.videoTitle": {
+      "zh": "平台操作演示",
+      "en": "Platform Walkthrough",
+      "de": "Plattform-Demo",
+      "fr": "Démonstration de la plateforme"
     }
   }
 }

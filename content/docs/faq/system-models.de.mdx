@@ -5,50 +5,38 @@ description: "Antworten zum Modellbau in TianGong LCA und zum Vergleich mit ande
 
 ## Wie baue ich ein Modell in TianGong LCA?
 
-1. Erstellen oder wählen Sie die benötigten Unit-Prozesse unter **Meine Daten → Prozesse** und stellen Sie vollständige Ein- und Ausgaben sicher.
-2. Öffnen Sie **Meine Daten → Modelle**, klicken Sie auf `+` und fügen Sie die Prozesse zur Arbeitsfläche hinzu.
+1. Erstellen oder wählen Sie die benötigten Einheitsprozesse unter **Meine Daten**{/*ui:menu.mydata*/} → **Prozesse**{/*ui:menu.mydata.processes*/} und stellen Sie vollständige Ein- und Ausgaben sicher.
+2. Öffnen Sie **Meine Daten**{/*ui:menu.mydata*/} → **Lebenszyklusmodelle**{/*ui:menu.mydata.models*/}, klicken Sie auf `+` und fügen Sie die Prozesse zur Arbeitsfläche hinzu.
 3. Verbinden Sie Ein- und Ausgaben, legen Sie den Referenzprozess fest und definieren Sie die Referenzflussmenge.
-4. Speichern Sie das Modell — den vollständigen Workflow finden Sie unter [Meine Daten erstellen](/de/docs/user-guide/create-my-data/#modell-erstellen).
+4. Speichern Sie das Modell — den vollständigen Ablauf finden Sie unter [Meine Daten erstellen](/de/docs/user-guide/create-my-data/#modell-erstellen).
 
 ## Was tun, wenn das Speichern eines Modells einen fehlenden Referenzprozess meldet?
 
-Zeigt das Speichern „The model is missing reference process information. Complete or rebind the
-reference process, then try again.", verfügt das aktuelle Modell über kein nutzbares
-`referenceToReferenceProcess`. Kehren Sie zur Modellarbeitsfläche zurück, vergewissern Sie sich,
-dass der als Referenzprozess genutzte Knoten noch existiert, und setzen Sie Referenzprozess und
-Referenzflussmenge erneut, bevor Sie speichern.
+Zeigt das Speichern **Im Lebenszyklusmodell fehlen Informationen zum Referenzprozess. Vervollständigen oder verknüpfen Sie den Referenzprozess erneut und versuchen Sie es dann noch einmal.**{/*ui:pages.lifecyclemodel.error.missingReferenceProcess*/}, verfügt das aktuelle Modell über keine nutzbare Referenzprozess-Verknüpfung. Kehren Sie zur Modellarbeitsfläche zurück, vergewissern Sie sich, dass der als Referenzprozess genutzte Knoten noch existiert, und setzen Sie Referenzprozess und Referenzflussmenge erneut, bevor Sie speichern.
 
 ## Was bedeutet die Meldung über mehrere Anbieter für eine Eingabe beim Speichern eines Modells?
 
-Der Modelleditor prüft die expliziten Verbindungen auf der Arbeitsfläche. Ist derselbe Eingabefluss
-eines Prozesses mit mehreren unterschiedlichen vorgelagerten Prozessen verbunden, meldet die lokale
-Berechnung des Editors mehrere Anbieter und bricht ab.
+Der Modelleditor prüft die expliziten Verbindungen auf der Arbeitsfläche. Ist derselbe Eingabefluss eines Prozesses mit mehreren unterschiedlichen vorgelagerten Prozessen verbunden, meldet die lokale Berechnung des Editors mehrere Anbieter und bricht ab.
 
-Prüfen Sie die vorgelagerten Verbindungen des angegebenen Eingabeflusses. Korrigieren Sie doppelte
-oder fehlerhafte Verbindungen entsprechend den tatsächlichen Versorgungsbeziehungen, sodass die
-Eingabe einen liefernden Prozess hat, und versuchen Sie es erneut. Benötigt das reale Szenario mehrere
-Anbieter, klären Sie zunächst die Modellierung dieser Versorgungsstruktur. Entfernen Sie keine realen
-Versorgungsbeziehungen nur, um die Prüfung zu bestehen.
+Prüfen Sie die vorgelagerten Verbindungen des angegebenen Eingabeflusses. Korrigieren Sie doppelte oder fehlerhafte Verbindungen entsprechend den tatsächlichen Versorgungsbeziehungen, sodass die Eingabe einen liefernden Prozess hat, und versuchen Sie es erneut. Benötigt das reale Szenario mehrere Anbieter, klären Sie zunächst die Modellierung dieser Versorgungsstruktur. Entfernen Sie keine realen Versorgungsbeziehungen nur, um die Prüfung zu bestehen.
 
-Diese Prüfung gilt für explizite Verbindungen im Editor. Der nachfolgend beschriebene implizite
-regionale Versorgungsmix betrifft die Anbieterwahl im Solver-Snapshot. Daraus folgt nicht, dass der
-Editor mehrere explizite Anbieter-Verbindungen für einen Eingabefluss unterstützt.
+Diese Prüfung gilt für explizite Verbindungen im Editor. Der nachfolgend beschriebene implizite regionale Versorgungsmix betrifft die Anbieterwahl im Solver-Snapshot. Daraus folgt nicht, dass der Editor mehrere explizite Anbieter-Verbindungen für einen Eingabefluss unterstützt.
 
 ## Wie wählt die Plattform Anbieter für Produkteingaben?
 
-TianGong LCA **führt keine eigenständigen ecoinvent-artigen `market activity`-Datensätze**. Ist eine Produkt- oder Abfalleingabe auf der Arbeitsfläche nicht explizit mit einem einzelnen vorgelagerten Prozess verbunden, ermittelt der Solver-Snapshot in drei klaren Schritten einen **impliziten regionalen Versorgungsmix** (Standardregel `split_by_process_volume`):
+TianGong LCA **verwendet keine eigenständigen, ecoinvent-artigen Marktdatensätze (`market activity`)**. Ist eine Produkt- oder Abfalleingabe auf der Arbeitsfläche nicht explizit mit einem einzelnen vorgelagerten Prozess verbunden, ermittelt der Solver-Snapshot mit der standardmäßigen volumenbasierten Gewichtungsstrategie in drei Schritten einen **impliziten regionalen Versorgungsmix**:
 
-1. **Zulässige Anbieter filtern**: Berücksichtigt werden ausschließlich veröffentlichte Offene Daten (`state_code = 100`, im persönlichen Entwurfsmodus ergänzt um eigene Entwürfe) und nur **quantitative Referenzflüsse** mit exakter Fluss-UUID, passender Version und entgegengesetztem Vorzeichen. Nicht-referenzielle Koppelprodukte werden nie automatisch gewählt (sind nur solche vorhanden, meldet die Diagnose `rejected_non_reference_only`).
-2. **Doppelzählung verhindern**: Eine versionsgenaue Herkunftsprüfung verhindert, dass Ergebnisprozess und Teilprozesse (oder ältere Versionen) desselben Lebenszyklusmodells vermischt werden (bei Konflikt erscheint `lineage_overlap_requires_binding`).
-3. **Gleiches Modell vor Geografie und Jahresvolumen**: Zulässige Anbieter desselben `model_id` haben absoluten Vorrang. Danach sucht der Solver ausgehend von `exchange.location` (sonst Prozessstandort) die erste nicht-leere Geografie-Ebene (`lokal/subnational` → `gleiches Land` → `gleiche Region` → `global` → `sonstig`) und gewichtet innerhalb dieser Ebene nach Jahresvolumen (mit festem Fallback `1.0` bei fehlender Angabe).
+1. **Zulässige Anbieterprozesse filtern**: Öffentliche Berechnungen berücksichtigen ausschließlich veröffentlichte Offene Daten; im persönlichen Entwurfsmodus kommen eigene Entwürfe hinzu. Ein Kandidat qualifiziert sich nur mit exakter Fluss-UUID, passender aufgelöster Version, kompatibler Einheit und einem **quantitativen Bezug** mit entgegengesetztem Vorzeichen. Nicht-referenzielle Kopplungsprodukte werden nicht automatisch aufgenommen; sind nur solche Kandidaten vorhanden, protokolliert die Diagnose die Ablehnung.
+2. **Geografieebene festlegen und Strategiegrenzen beachten**: Ausgehend vom Standort des Austauschs (sonst dem Standort des verbrauchenden Prozesses) als regionalem Anker wählt der Solver die erste nicht-leere Geografieebene (`subnational` → `national` → `regional` → `global` → `sonstig`). In der aktuellen Standardstrategie konkurrieren zulässige Ergebnisprozesse, Teilprozesse und andere offene Anbieterprozesse nach denselben Geografieebenen- und Volumenregeln ohne Vorrang desselben Modells, wobei jede exakte Prozessversion nur einmal gezählt wird. Eine versionsgenaue Abstammungsprüfung auf Modellebene gilt ausschließlich für andere, nicht standardmäßige explizite Strategien; bei unaufgelöster Überschneidung zwischen Ergebnisprozess und Teilprozessen ohne explizite Bindung brechen diese Strategien die automatische Verknüpfung ab.
+3. **Nach jährlichem Produktionsvolumen gewichten**: Innerhalb der ermittelten Geografieebene werden zulässige Anbieterprozesse nach ihrem positiven jährlichen Produktionsvolumen gewichtet. Fehlt ein gültiger positiver Wert, greift das feste Ausweichgewicht 1,0.
 
-Dieser implizite Mix wirkt ausschließlich zur Rechenzeit — er wird niemals als eigener Marktdatensatz gespeichert, ergänzt keine Transporte oder Verluste und garantiert keine zeitliche, technologische oder geografische Repräsentativität. Rechenbeispiele, Diagnosen und Praxiskriterien für explizite Modellierung finden Sie unter [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/).
+Dieser implizite Mix wirkt ausschließlich zur Rechenzeit — er wird nicht als eigener Marktdatensatz gespeichert, ergänzt keine Transporte oder Verluste und garantiert keine zeitliche, technologische oder geografische Repräsentativität. Rechenbeispiele, Diagnosen und Praxiskriterien für explizite Modellierung finden Sie unter [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/).
 
 ## Wie unterscheidet sich TianGong LCA von anderen LCA-Plattformen?
 
 | Aspekt | TianGong LCA | Klassische Desktop-Tools (SimaPro, GaBi, Umberto, openLCA usw.) |
 | --- | --- | --- |
-| Datenverwaltung | Cloud-nativ mit Teamzusammenarbeit und Prüf-Workflows | Vorwiegend lokale Projekte; Zusammenarbeit oft manuell |
+| Datenverwaltung | Webbasierte Plattform mit Teamzusammenarbeit und Prüfabläufen | Vorwiegend lokale Projekte; Zusammenarbeit oft manuell |
 | Modellaufbau | Prozesse aus geteilten Repositories zusammensetzen; an Teams veröffentlichen | Üblicherweise Import oder Pflege privater Datenbanken |
 | Datenformat | Nutzt das offene TIDAS-JSON-Schema für Transparenz und Integration | Proprietäre Datenbankformate |
 | Versionsverwaltung | Eingebaute Entwürfe, Historie und Statusverfolgung | Abhängig von externer Dateiverwaltung |
@@ -61,5 +49,16 @@ Für strukturierte Vergleiche mit ecoinvent, ILCD/EF, USLCI, BAFU, AGRIBALYSE so
 - **MCP-Integration**: Über die [TianGong-MCP-Dienste](/de/docs/integration/mcp-lca-remote/) Datensätze aus externen Anwendungen aufrufen.
 - **Hinweise**: Einheiten und Eigenschaftsdefinitionen können zwischen Systemen abweichen; planen Sie einen Abbildungs- oder Konvertierungsschritt ein.
 
-Für maßgeschneiderte Integrationen oder Unternehmensanforderungen kontaktieren Sie das
-TianGong-Team zu Partnerschaftsoptionen.
+Für maßgeschneiderte Integrationen oder Unternehmensanforderungen kontaktieren Sie das TianGong-Team, um Integrationsoptionen zu besprechen.
+
+## Technische Referenz
+
+| Bezeichner | Bedeutung | Wo der Bezeichner auftritt |
+| --- | --- | --- |
+| `referenceToReferenceProcess` | Modellfeld, das auf den als Referenzprozess festgelegten Knoten verweist | Exportiertes TIDAS-JSON von Modellen sowie Speicher-Validierungsdiagnosen |
+| `split_by_process_volume` | Standardstrategie des Solver-Snapshots zur impliziten Anbieterverknüpfung nach Geografieebene und jährlichem Produktionsvolumen (in der Konfiguration als `volume-lineage-evidence-v2` geführt) | Solver-Snapshot-Konfiguration, Verknüpfungsdiagnosen und Feld `resolution_strategy` |
+| `state_code` | Veröffentlichungs- und Archivierungsstatuscode eines Datensatzes (`100` für veröffentlichte Offene Daten, `0` für eigene Entwürfe, `120` für isolierte archivierte Ergebnisprozesse) | Zulassungsprotokolle des Backend-Solvers, Datenbankexporte und Snapshot-Abdeckungsberichte |
+| `rejected_non_reference_only` | Ablehnungsgrund der Diagnose: Alle passenden Kandidaten führen den Fluss nur als nicht-referenzielles Kopplungsprodukt und nicht als quantitativen Bezug | Anbieterentscheidungs-Diagnosen im Solver-Snapshot und Matrix-Bereitschaftsberichte |
+| `version-exact-lineage-gate-v1` | Versionsgenaue Modell-Abstammungsprüfung, die ausschließlich bei nicht standardmäßigen expliziten Strategien verhindert, dass Ergebnisprozess und Teilprozesse desselben Modells vermischt werden | Konfiguration und Diagnoseprotokolle nicht standardmäßiger expliziter Strategien |
+| `lineage_overlap_requires_binding` | Diagnosegrund bei nicht standardmäßigen expliziten Strategien mit Abstammungsprüfung, wenn Ergebnisprozess und Teilprozesse desselben Modells ohne explizite Bindung überlappen | Anbieterentscheidungs-Diagnosen und Matrix-Bereitschaftsberichte nicht standardmäßiger expliziter Strategien |
+| `model_id` | Kennung des Lebenszyklusmodells für die Herkunftsnachverfolgung sowie die Kandidateneingrenzung ausgewählter nicht standardmäßiger expliziter Strategien (in der Standardstrategie nicht vor Geografieebenen priorisiert) | Anbieterentscheidungs-Diagnosen im Solver-Snapshot und Herkunftsfelder der Kandidaten |

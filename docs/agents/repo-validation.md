@@ -32,8 +32,8 @@ checkPaths:
   - .github/workflows/**
   - .githooks/**
 lastReviewedAt: 2026-12-01
-lastReviewedCommit: 8d49a072d0944ca8f81f1ecee14fcaaae16c4d57
-lastReviewedNote: "Docs #265: added fumadocs-localized-v1 screenshot validator support alongside retained fumadocs-shared-v1 in scripts/check-screenshots.{mjs,test.mjs} (19/19 pass), added manifests/screenshots/classification.json classifying all 86 public PNGs (74 ui-localized, 12 neutral), and registered manifests/screenshots/** in .docpact/config.yaml. Existing locale, routing, build, and publication contracts remain unchanged."
+lastReviewedCommit: 72533dda2cd9047e1f3386075dcddd0e3018e976
+lastReviewedNote: "Docs #267 (Phase 5 D4a): applied Round-1 adjudicated revisions across 49 files in root, overview, quick-start, faq, and changelog, fixed Unicode escape decoding in scripts/sync-ui-labels.mjs (24 UI label keys synced), and removed all 8 cleaned overview/intro and faq/system-models entries from scripts/editorial-baseline.json. Existing locale, routing, build, and publication contracts remain unchanged."
 related:
   - AGENTS.md
   - .docpact/config.yaml

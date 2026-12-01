@@ -10,8 +10,8 @@ On the platform, a **Model** organizes processes and their connections, a **Proc
 ## Save a model and inspect its results
 
 1. In the model editor, select specific process versions, configure their connections, and set the reference process, reference exchange and target quantity. See [Create My Data](/en/docs/user-guide/create-my-data/) for the full workflow and [Partially Terminated System Modeling](/en/docs/data-collection/case-introduction/model-building/) for a connection example.
-2. Click **Save**. The platform runs the calculation and saves the model together with its generated result processes.
-3. After saving successfully, open **Model results** to inspect the saved results. A model can generate a primary result and other product results; check the reference product, quantity and system boundary of the result you select.
+2. Click **Save data**{/*ui:pages.button.model.save*/}. The platform runs the calculation and saves the model together with its generated result process.
+3. After saving successfully, open **Model Results**{/*ui:pages.button.model.result*/} to inspect the saved results. Newly created models and new versions generate only the Primary Result matching the functional unit, while legacy versions may still retain historical other product results; check the reference product, quantity, and system boundary of the result you select.
 
 If you modify a model without successfully saving it again, existing results still describe the last saved calculation, not the current unsaved edits. Save again and check the results after changing process references, connections or the reference target.
 
@@ -25,6 +25,6 @@ Choose a saved result process in another model's process selector and use the re
 
 ## Checks before using results
 
-An input/output inventory and life cycle impact assessment (LCIA) indicators are different results. A saved inventory does not guarantee complete characterization-factor coverage for every impact category. Check the coverage notices and [LCIA guidance](/en/docs/user-guide/lcia/) before using the results. A single carbon-footprint value cannot replace a reusable input/output inventory either.
+An input/output inventory and life cycle impact assessment (LCIA) indicators are different results. Saving an inventory does not guarantee complete characterization-factor coverage across all impact categories. Because the web UI does not render an incomplete-coverage banner on the result view, verify factor coverage through calculation evidence and the [LCIA guidance](/en/docs/user-guide/lcia/) before using the results. A single carbon-footprint value cannot replace a reusable input/output inventory either.
 
 **Saving is not publication.** Review, publication and access conditions follow [Data Review](/en/docs/user-guide/data-review/) and [Permissions and Data Scopes](/en/docs/user-guide/permissions-and-data-scopes/). See [Data Platform Overview](/en/docs/user-guide/data/) to distinguish object types from open, commercial, personal and team data scopes, [Platform Modeling & Calculation Conventions](/en/docs/database/modeling/) for allocation and matrix calculation rules, and [Generated Data & Release Artifacts](/en/docs/database/generated-data/) to distinguish saved model outputs from formal Release artifacts.

@@ -10,8 +10,8 @@ Auf der Plattform organisiert ein **Modell (Model)** Prozesse und ihre Verbindun
 ## Modell speichern und Ergebnisse prüfen
 
 1. Wählen Sie im Modelleditor bestimmte Prozessversionen, konfigurieren Sie die Verbindungen und legen Sie Referenzprozess, Referenzaustausch und Zielmenge fest. Den vollständigen Ablauf beschreibt [Meine Daten erstellen](/de/docs/user-guide/create-my-data/); ein Verbindungsbeispiel zeigt [Modellierung des teilweise terminierten Systems](/de/docs/data-collection/case-introduction/model-building/).
-2. Klicken Sie auf **Speichern**. Die Plattform führt die Berechnung aus und speichert das Modell zusammen mit den erzeugten Ergebnisprozessen.
-3. Öffnen Sie nach erfolgreichem Speichern **Modellergebnisse**, um die gespeicherten Ergebnisse zu prüfen. Ein Modell kann ein Hauptergebnis und weitere Produktergebnisse erzeugen; prüfen Sie Referenzprodukt, Menge und Systemgrenze des gewählten Ergebnisses.
+2. Klicken Sie auf **Daten speichern**{/*ui:pages.button.model.save*/}. Die Plattform führt die Berechnung aus und speichert das Modell zusammen mit dem erzeugten Ergebnisprozess.
+3. Öffnen Sie nach erfolgreichem Speichern **Modellergebnisse**{/*ui:pages.button.model.result*/}, um die gespeicherten Ergebnisse zu prüfen. Neu erstellte Modelle und neue Versionen erzeugen ausschließlich das Hauptergebnis (Primary Result) zur funktionellen Einheit, während ältere Versionen noch weitere Produktergebnisse enthalten können; prüfen Sie Referenzprodukt, Menge und Systemgrenze des gewählten Ergebnisses.
 
 Wenn Sie ein Modell ändern, ohne es erneut erfolgreich zu speichern, beschreiben vorhandene Ergebnisse weiterhin die zuletzt gespeicherte Berechnung. Sie entsprechen nicht den aktuellen ungespeicherten Änderungen. Speichern Sie nach Änderungen an Prozessreferenzen, Verbindungen oder dem Referenzziel erneut und prüfen Sie die Ergebnisse.
 
@@ -25,6 +25,6 @@ Wählen Sie einen gespeicherten Ergebnisprozess in der Prozessauswahl eines weit
 
 ## Ergebnisse vor der Verwendung prüfen
 
-Eine Input-/Output-Bilanz und Indikatoren der Lebenszyklus-Wirkungsabschätzung (LCIA) sind unterschiedliche Ergebnisse. Eine gespeicherte Bilanz garantiert keine vollständige Abdeckung mit Charakterisierungsfaktoren für jede Wirkungskategorie. Prüfen Sie die Abdeckungshinweise und den [LCIA-Leitfaden](/de/docs/user-guide/lcia/), bevor Sie die Ergebnisse verwenden. Auch ein einzelner CO₂-Fußabdruckwert ersetzt keine wiederverwendbare Input-/Output-Bilanz.
+Eine Input-/Output-Bilanz und Indikatoren der Wirkungsabschätzung (LCIA) sind unterschiedliche Ergebnisse. Das Speichern einer Bilanz garantiert keine vollständige Abdeckung mit Charakterisierungsfaktoren über alle Wirkungskategorien hinweg. Da die Weboberfläche in der Ergebnisansicht kein Banner für unvollständige Abdeckung anzeigt, prüfen Sie die Faktorabdeckung anhand der Berechnungsnachweise und des [LCIA-Leitfadens](/de/docs/user-guide/lcia/), bevor Sie die Ergebnisse verwenden. Auch ein einzelner CO₂-Fußabdruckwert ersetzt keine wiederverwendbare Input-/Output-Bilanz.
 
 **Speichern ist keine Veröffentlichung.** Prüfung, Veröffentlichung und Zugangsbedingungen richten sich nach [Datenprüfung](/de/docs/user-guide/data-review/) und [Berechtigungen und Datenbereiche](/de/docs/user-guide/permissions-and-data-scopes/). Der [Überblick Datenplattform](/de/docs/user-guide/data/) unterscheidet Objekttypen von offenen, kommerziellen, persönlichen und Teamdatenbereichen; Allokations- und Matrixregeln erläutert [Modellierungs- und Berechnungskonventionen](/de/docs/database/modeling/), und [Generierte Daten & Release-Artefakte](/de/docs/database/generated-data/) grenzt gespeicherte Modellergebnisse von formellen Release-Artefakten ab.

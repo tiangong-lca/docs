@@ -5,50 +5,38 @@ description: "Réponses sur la construction de modèles dans TianGong LCA et la 
 
 ## Comment construire un modèle dans TianGong LCA ?
 
-1. Créez ou sélectionnez les processus unitaires requis dans **Mes données → Processus**, en veillant à des entrées et sorties complètes.
-2. Ouvrez **Mes données → Modèles**, cliquez sur `+` et ajoutez les processus au canevas.
+1. Créez ou sélectionnez les processus élémentaires requis dans **Mes données**{/*ui:menu.mydata*/} → **Processus**{/*ui:menu.mydata.processes*/}, en veillant à des entrées et sorties complètes.
+2. Ouvrez **Mes données**{/*ui:menu.mydata*/} → **Modèles**{/*ui:menu.mydata.models*/}, cliquez sur `+` et ajoutez les processus au canevas.
 3. Connectez les entrées et sorties, définissez le processus de référence et la quantité du flux de référence.
-4. Enregistrez le modèle — voir [Créer mes données](/fr/docs/user-guide/create-my-data/#créer-un-modèle) pour le workflow complet.
+4. Enregistrez le modèle — voir [Créer mes données](/fr/docs/user-guide/create-my-data/#créer-un-modèle) pour la procédure complète.
 
 ## Que faire si l'enregistrement d'un modèle signale un processus de référence manquant ?
 
-Si l'enregistrement affiche « The model is missing reference process information. Complete or
-rebind the reference process, then try again. », le modèle courant ne dispose pas d'un
-`referenceToReferenceProcess` utilisable. Retournez sur le canevas du modèle, confirmez que le
-nœud utilisé comme processus de référence existe toujours, puis redéfinissez le processus de
-référence et la quantité du flux de référence avant d'enregistrer.
+Si l'enregistrement affiche **Il manque au modèle les informations sur le processus de référence. Complétez ou réassociez le processus de référence, puis réessayez.**{/*ui:pages.lifecyclemodel.error.missingReferenceProcess*/}, le modèle courant ne dispose pas d'une liaison valide vers un processus de référence. Retournez sur le canevas du modèle, confirmez que le nœud utilisé comme processus de référence existe toujours, puis redéfinissez le processus de référence et la quantité du flux de référence avant d'enregistrer.
 
 ## Que signifie le signalement de plusieurs fournisseurs pour une entrée lors de l'enregistrement d'un modèle ?
 
-L'éditeur de modèles vérifie les connexions explicites du canevas. Si le même flux d'entrée d'un
-processus est relié à plusieurs processus amont distincts, le calcul local de l'éditeur signale
-plusieurs fournisseurs et s'arrête.
+L'éditeur de modèles vérifie les connexions explicites du canevas. Si le même flux d'entrée d'un processus est relié à plusieurs processus amont distincts, le calcul local de l'éditeur signale plusieurs fournisseurs et s'arrête.
 
-Vérifiez les connexions amont du flux d'entrée indiqué. Corrigez les connexions en double ou erronées
-selon les relations d'approvisionnement réelles afin que l'entrée ait un seul processus fournisseur,
-puis réessayez. Si le scénario réel nécessite plusieurs fournisseurs, déterminez d'abord comment
-modéliser cette structure d'approvisionnement. Ne supprimez pas de relations réelles uniquement pour
-réussir la validation.
+Vérifiez les connexions amont du flux d'entrée indiqué. Corrigez les connexions en double ou erronées selon les relations d'approvisionnement réelles afin que l'entrée ait un seul processus fournisseur, puis réessayez. Si le scénario réel nécessite plusieurs fournisseurs, déterminez d'abord comment modéliser cette structure d'approvisionnement. Ne supprimez pas de relations réelles uniquement pour réussir la validation.
 
-Cette vérification concerne les connexions explicites dans l'éditeur. Le mix régional implicite
-décrit ci-dessous concerne le choix des fournisseurs dans l'instantané du solveur ; il ne signifie
-pas que l'éditeur prend en charge plusieurs connexions explicites de fournisseurs pour un flux d'entrée.
+Cette vérification concerne les connexions explicites dans l'éditeur. Le mix d’approvisionnement régional implicite décrit ci-dessous concerne le choix des fournisseurs dans l'instantané du solveur ; il ne signifie pas que l'éditeur prend en charge plusieurs connexions explicites de fournisseurs pour un flux d'entrée.
 
 ## Comment la plateforme choisit-elle les fournisseurs pour les entrées de produits ?
 
-TianGong LCA **ne comporte pas de jeux de données autonomes `market activity` à la manière d'ecoinvent**. Lorsqu'une entrée de produit ou de déchet n'est pas reliée explicitement à un fournisseur sur le canevas, l'instantané du solveur construit un **mix régional d'approvisionnement implicite** (règle par défaut `split_by_process_volume`) en trois étapes :
+TianGong LCA **ne comporte pas de jeux de données autonomes d’activité de marché (de type « market activity » d’ecoinvent)**. Lorsqu’une entrée de produit ou de déchet n’est pas reliée explicitement à un fournisseur unique sur le canevas, l’instantané du solveur construit un **mix d’approvisionnement régional implicite** selon la stratégie par défaut de pondération par le volume de production annuel, en trois étapes :
 
-1. **Filtrer les fournisseurs admissibles** : seules les Données ouvertes publiées (`state_code = 100`, plus vos propres brouillons en mode brouillon auteur) sont éligibles, et uniquement sur des **ports de référence quantitatifs** de même UUID de flux, même version et signe opposé. Les coproduits non-référence n'entrent jamais automatiquement (en leur seule présence, le diagnostic signale `rejected_non_reference_only`).
-2. **Éviter le double comptage des modèles** : un contrôle exact par version empêche de mélanger le processus de résultat d'un modèle de cycle de vie avec ses propres composants ou une version antérieure (`lineage_overlap_requires_binding` en cas d'ambiguïté).
-3. **Prioriser le même modèle, puis la géographie et le volume annuel** : les fournisseurs admissibles partageant le même `model_id` priment systématiquement ; ensuite, à partir de `exchange.location` (ou de la localisation du processus), le solveur s'arrête au premier niveau géographique non vide (`local/subnational` → `même pays` → `même région` → `mondial` → `autre`) et pondère selon le volume annuel (repli fixe à `1.0` si absent).
+1. **Filtrer les fournisseurs admissibles** : les calculs publics n’admettent que les Données ouvertes publiées, auxquelles s’ajoutent vos propres brouillons en mode brouillon auteur. Un candidat n’est retenu que s’il correspond exactement à l’UUID de flux et à la version résolue, avec une unité compatible et un échange de **référence quantitative** de signe opposé. Les coproduits non-référence ne sont jamais retenus automatiquement ; lorsqu’aucun candidat de référence n’existe, le diagnostic consigne ce rejet.
+2. **Verrouiller le niveau géographique et distinguer les stratégies** : à partir de la localisation de l’échange (ou, à défaut, celle du processus consommateur) comme ancre régionale, le solveur s’arrête au premier niveau géographique non vide (`local/infranational` → `même pays` → `même région` → `mondial` → `autre`). Avec la stratégie par défaut, les processus de résultat, processus composants et autres fournisseurs ouverts admissibles concourent selon les mêmes règles de niveau géographique et de volume de production annuel, sans priorité au même modèle, chaque version exacte de processus n’étant comptée qu’une seule fois. Le contrôle de lignée exact par version s’applique uniquement aux autres stratégies explicites non par défaut, qui interrompent la liaison automatique en cas de chevauchement non résolu entre un processus de résultat et ses composants sans liaison explicite.
+3. **Pondérer selon le volume de production annuel** : au sein du niveau géographique retenu, les fournisseurs admissibles sont pondérés par leur volume de production annuel positif, avec un poids de repli fixe de 1,0 lorsque cette valeur est absente ou non positive.
 
-Ce mix implicite n'existe qu'au moment du calcul : il n'est jamais enregistré comme jeu de marché, n'ajoute ni transport ni pertes et ne garantit pas la représentativité temporelle, technologique ou géographique. Consultez [Liaison d'approvisionnement et mécanisme de marché](/fr/docs/database/supply-markets/) pour les exemples chiffrés, diagnostics et cas nécessitant une modélisation explicite.
+Ce mix implicite n’existe qu’au moment du calcul : il n’est jamais enregistré comme jeu de marché, n’ajoute ni transport ni pertes et ne garantit pas la représentativité temporelle, technologique ou géographique. Consultez [Liaison d’approvisionnement et mécanisme de marché](/fr/docs/database/supply-markets/) pour les exemples chiffrés, diagnostics et cas nécessitant une modélisation explicite.
 
 ## En quoi TianGong LCA diffère-t-il des autres plateformes d'ACV ?
 
 | Aspect | TianGong LCA | Outils desktop traditionnels (SimaPro, GaBi, Umberto, openLCA, etc.) |
 | --- | --- | --- |
-| Gestion des données | Natif cloud avec collaboration d'équipe et workflows de revue | Principalement projets locaux ; collaboration souvent manuelle |
+| Gestion des données | Plateforme web hébergée avec collaboration d’équipe et procédures de revue | Principalement projets locaux ; collaboration souvent manuelle |
 | Construction de modèles | Assembler des processus depuis des dépôts partagés ; publier vers les équipes | Généralement import ou maintenance de bases privées |
 | Format des données | Utilise le schéma JSON ouvert TIDAS pour la transparence et l'intégration | Formats de bases propriétaires |
 | Contrôle de versions | Brouillons, historique et suivi d'état intégrés | Dépend d'une gestion de fichiers externe |
@@ -61,5 +49,16 @@ Pour une comparaison structurée avec ecoinvent, ILCD/EF, USLCI, BAFU, AGRIBALYS
 - **Intégration MCP** : utilisez les [services MCP TianGong](/fr/docs/integration/mcp-lca-remote/) pour appeler des jeux de données depuis des applications externes.
 - **Précautions** : les noms d'unités et définitions de propriétés peuvent différer entre systèmes ; prévoyez une étape de mapping ou de conversion.
 
-Pour des intégrations sur mesure ou des besoins d'entreprise, contactez l'équipe TianGong pour
-étudier les options de partenariat.
+Pour des intégrations sur mesure ou des besoins d’entreprise, contactez l’équipe TianGong pour étudier les options d’intégration.
+
+## Référence technique
+
+| Identifiant | Signification | Où l’utilisateur peut le rencontrer |
+| --- | --- | --- |
+| `referenceToReferenceProcess` | Champ du modèle désignant le nœud utilisé comme processus de référence | Exports JSON TIDAS des modèles et diagnostics de validation à l’enregistrement |
+| `split_by_process_volume` | Stratégie par défaut de liaison des fournisseurs dans l’instantané du solveur, pondérant les fournisseurs admissibles par volume de production annuel au sein du niveau géographique retenu (configurée comme `volume-lineage-evidence-v2`) | Configuration de l’instantané du solveur, diagnostics de liaison et champ `resolution_strategy` |
+| `state_code` | Code d’état de publication et d’archivage d’un jeu de données (`100` pour les Données ouvertes publiées, `0` pour les brouillons auteur, `120` pour les processus de résultat archivés isolés) | Journaux d’admissibilité du solveur backend, exports de base de données et relevés de couverture d’instantané |
+| `rejected_non_reference_only` | Motif de rejet diagnostique indiquant que tous les candidats correspondants exposent le flux uniquement comme coproduit non-référence et non comme référence quantitative | Diagnostics de décision des fournisseurs dans l’instantané du solveur et rapports de préparation matricielle |
+| `version-exact-lineage-gate-v1` | Contrôle de lignée exact par version appliqué uniquement par les stratégies explicites non par défaut pour éviter de mélanger le processus de résultat d’un modèle avec ses propres processus composants | Configuration et diagnostics des stratégies explicites non par défaut |
+| `lineage_overlap_requires_binding` | Motif diagnostique émis par les stratégies explicites non par défaut à contrôle de lignée lorsque le processus de résultat et les composants d’un même modèle se chevauchent sans liaison explicite | Diagnostics de décision des fournisseurs et rapports de préparation matricielle des stratégies explicites non par défaut |
+| `model_id` | Identifiant du modèle de cycle de vie associé aux processus candidats pour la traçabilité de lignée et le filtrage dans certaines stratégies explicites non par défaut (non prioritaire devant les niveaux géographiques avec la stratégie par défaut) | Diagnostics de décision des fournisseurs dans l’instantané du solveur et champs de traçabilité des candidats |
