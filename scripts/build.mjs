@@ -63,7 +63,8 @@ for (const [label, command] of steps) {
     shell: process.platform === 'win32',
   });
   if (result.status !== 0) {
-    console.error(`[build] step ${label} failed with exit ${result.status}`);
+    const detail = result.signal ? `signal ${result.signal}` : `exit ${result.status}`;
+    console.error(`[build] step ${label} failed with ${detail}`);
     process.exit(result.status ?? 1);
   }
 }
