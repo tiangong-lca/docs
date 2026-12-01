@@ -1,9 +1,9 @@
 version: 1
 layout: repo
 lastReviewedAt: "2026-12-01"
-lastReviewedCommit: "f7381c747285bf454d2fb1e30fdbf653d78a35cc"
+lastReviewedCommit: "2ef6c9a0b4cef0dfbf5efb09c0682d4de34e3407"
 reviewNote: "Docs #228: reviewed the nine-package cohort, scoped fixed RE2JS/KaTeX graph and real consumer contracts; existing Node/pnpm/TypeScript pins, strict policy, four-locale static/search/SEO and publication boundaries remain. Frozen install, parser comparison, consumer/toolchain, audit, lint and typecheck evidence is local; full build and hosted/deployment qualification remain separate."
-lastReviewedNote: "Docs #264 (Phase 4): expanded Database & Methodology to 21 logical pages across 4 locales (84 MDX + 4 Fumadocs separators), adjudicated and applied all 259 Round-2 DeepSeek review findings, synced 261 platform UI label keys (3,052 verified bindings), emptied scripts/editorial-baseline.json to {} across all 348 MDX files, achieved 348/348 authored page descriptions, updated editorial-style.md/terminology.json/verify-out.mjs/TODO.docs-system-gaps.md. Existing locale, routing, build, and publication contracts remain unchanged."
+lastReviewedNote: "Docs #276 (Phase 7 / D6): captured 43 live-reachable TianGong LCA Platform UI flows across all 4 locales (172 localized PNGs under fumadocs-localized-v1, 144 DPI, SHA-256 content-addressed, zero PII / email redaction), updated 52 MDX files and localized alt texts, removed 43 superseded legacy PNGs, reclassified icon-only top-bar-controls-current.png as neutral in manifests/screenshots/classification.json (215 assets: 202 ui-localized + 13 neutral), and tracked the 30 role/team/methanol-case-study blocked captures in Backlog docs#277. Existing routing, validation, build, and publication contracts remain unchanged."
 
 catalog:
   repos:
