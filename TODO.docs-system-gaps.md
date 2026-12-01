@@ -18,8 +18,8 @@ checkPaths:
   - components/**
   - lib/**
 lastReviewedAt: 2026-12-01
-lastReviewedCommit: 8d49a072d0944ca8f81f1ecee14fcaaae16c4d57
-lastReviewedNote: "Docs #239 / original PR #233: reviewed pnpm/setup v3.1.2 executable fa36a5e and the exact action expectation correction. Node/pnpm/TypeScript pins, complete action enumeration, cache inputs, frozen graph, locale/static/search/SEO checks and publication boundaries remain unchanged. Newer upstream v3.2.0 is outside this original-proposal repair; hosted and deployment qualification remain separate."
+lastReviewedCommit: f7381c747285bf454d2fb1e30fdbf653d78a35cc
+lastReviewedNote: "Docs #264 (Phase 4): expanded Database & Methodology to 21 logical pages across 4 locales (84 MDX + 4 Fumadocs separators), adjudicated and applied all 259 Round-2 DeepSeek review findings, synced 261 platform UI label keys (3,052 verified bindings), emptied scripts/editorial-baseline.json to {} across all 348 MDX files, achieved 348/348 authored page descriptions, updated editorial-style.md/terminology.json/verify-out.mjs/TODO.docs-system-gaps.md. Existing locale, routing, build, and publication contracts remain unchanged."
 related:
   - AGENTS.md
   - README.md

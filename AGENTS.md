@@ -37,8 +37,8 @@ checkPaths:
   - .github/workflows/**
   - .githooks/**
 lastReviewedAt: 2026-12-01
-lastReviewedCommit: b144029f1da72ced2ce2756c3644a4ef66dd2b89
-lastReviewedNote: "Docs #271 (Phase 5 D4c): applied Round-1 adjudicated revisions across 120 files in data-collection, integration, openapi, and deploy-and-dev, synced 123 platform UI label keys (1,394 verified bindings), achieved 300/300 authored page descriptions, and removed all 44 remaining non-database entries from scripts/editorial-baseline.json. Existing locale, routing, build, and publication contracts remain unchanged."
+lastReviewedCommit: f7381c747285bf454d2fb1e30fdbf653d78a35cc
+lastReviewedNote: "Docs #264 (Phase 4): expanded Database & Methodology to 21 logical pages across 4 locales (84 MDX + 4 Fumadocs separators), adjudicated and applied all 259 Round-2 DeepSeek review findings, synced 261 platform UI label keys (3,052 verified bindings), emptied scripts/editorial-baseline.json to {} across all 348 MDX files, achieved 348/348 authored page descriptions, updated editorial-style.md/terminology.json/verify-out.mjs/TODO.docs-system-gaps.md. Existing locale, routing, build, and publication contracts remain unchanged."
 related:
   - .docpact/config.yaml
   - docs/agents/repo-architecture.md
