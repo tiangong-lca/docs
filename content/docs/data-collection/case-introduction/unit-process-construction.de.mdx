@@ -1,47 +1,50 @@
 ---
-title: "Unit-Prozess-Konstruktion"
+title: "Aufbau von Einheitsprozessen"
+description: "Praxisbeispiel zum Aufbau von Einheitsprozessen für Biomasse zu Methanol in TianGong LCA: Prozessbenennung, Modellierungs- und Verwaltungsinformationen, Eingabe-/Ausgabeflüsse, neue Produktflüsse und Zusammenführung doppelter Flüsse."
 ---
 
-Referenz für Plattformoperationen: [Neue Daten erstellen – Prozess erstellen](/de/docs/user-guide/create-my-data/#prozess-erstellen)
+Referenz für Plattformoperationen: [Neue Daten erstellen – Prozess erstellen](/de/docs/user-guide/create-my-data/#prozess-erstellen).
 
 ## Prozessinformationen
 
-### Grundname/Verarbeitung, Normen, Route/Mix und Standorttyp/Quantitative Produkt- oder Prozessattribute
+### Prozessbenennung und quantitative Attribute
 
-**[Biomasseaufbereitung]** Biomass processing; Pretreatment, granulation, drying; Production mixing, at plant
+Englische Namensfeld-Beispiele für die drei Einheitsprozesse:
 
-Siehe Literatur: „First, biomass is subjected to necessary pretreatment, which includes granulation and drying."
+**[Biomasseaufbereitung]** `Biomass processing; Pretreatment, granulation, drying; Production mixing, at plant`
 
-**[Biomassevergasung]** Biomass gasification; Feedstock gas condensation; Production mixing, at plant
+Siehe Literatur: „First, biomass is subjected to necessary pretreatment, which includes granulation and drying.“
 
-Siehe Literatur: „Subsequently, biomass gasification produces feedstock gas consisting mainly of CO, H₂, CO₂, and CH₄. Condensation is then employed to extract the fuel gas from the reactor."
+**[Biomassevergasung]** `Biomass gasification; Feedstock gas condensation; Production mixing, at plant`
 
-**[Methanolproduktion]** Methanol production; Biomass-to-methanol; Production mixing, at plant; Methanol mass fraction > 99%
+Siehe Literatur: „Subsequently, biomass gasification produces feedstock gas consisting mainly of CO, H₂, CO₂, and CH₄. Condensation is then employed to extract the fuel gas from the reactor.“
 
-Siehe Literatur: „The purified syngas is compressed and added to the methanol synthesizer in the last step, where a catalyst helps to produce crude methanol."
+**[Methanolproduktion]** `Methanol production; Biomass-to-methanol; Production mixing, at plant; Methanol mass fraction > 99%`
 
-Obwohl die Literatur die Produktkonzentration in der aktuellen Unit-Prozess-Beschreibung nicht
+Siehe Literatur: „The purified syngas is compressed and added to the methanol synthesizer in the last step, where a catalyst helps to produce crude methanol.“
+
+Obwohl die Literatur die Produktkonzentration in der aktuellen Einheitsprozess-Beschreibung nicht
 direkt angibt, stellt sie an anderer Stelle klar, dass das endgültige Methanolprodukt die Norm
-„Methanol-Massenanteil > 99 %" erfüllen muss. Daher kann dies als ergänzende Produktnorminformation
+„Methanol-Massenanteil > 99 %“ erfüllen muss. Daher kann dies als ergänzende Produktnorminformation
 in die Benennung des Methanolproduktionsprozesses einfließen.
 
-**Die Benennung soll Prozessbeschreibungen oder technische Flussdiagramme aus der Literatur
+Die Benennung soll Prozessbeschreibungen oder technische Flussdiagramme aus der Literatur
 kombinieren, um Verarbeitungsmethoden, Produktnormen und technische Pfade zu extrahieren — für eine
-genaue und repräsentative Benennung.**
+genaue und repräsentative Benennung.
 
-**Liefert die Literatur keine Konzentrationsinformationen zum Methanolprodukt dieses Prozesses,
+Liefert die Literatur keine Konzentrationsinformationen zum Methanolprodukt dieses Prozesses,
 erwägen Sie eine Ergänzung aus anderer öffentlicher Literatur oder Branchenberichten. Für
 Endprodukte sollten Sie wichtige quantitative Attribute wie Konzentration und Temperatur ergänzen;
-für Zwischenprodukte ist dies bei fehlender Literaturangabe nicht zwingend.**
+für Zwischenprodukte ist dies bei fehlender Literaturangabe nicht zwingend.
 
-Beispiele klar angegebener quantitativer Attribute:
+Englische Namensfeld-Beispiele mit klar angegebenen quantitativen Attributen:
 
-**[Kokerei zu Methanol]**: Coal production; Hard coal pyrolysis in coke oven; Production mixing, at plant; ~1100°C
+**[Kokerei zu Methanol]**: `Coal production; Hard coal pyrolysis in coke oven; Production mixing, at plant; ~1100 °C`
 
-**[CO₂-Abscheidung zu Methanol]**: CO₂ capture; Direct air capture (DAC) technology; Production mixing, at plant; CO₂ concentration 99.5%~99.7%
+**[CO₂-Abscheidung zu Methanol]**: `CO₂ capture; Direct air capture (DAC) technology; Production mixing, at plant; CO₂ concentration 99.5%–99.7%`
 
 > Hinweis:
-Alle Felder erfordern chinesische und englische Namen, um die Mehrsprachigkeit des Modells zu gewährleisten.
+> Füllen Sie Namens- und Beschreibungsfelder sowohl auf Chinesisch als auch auf Englisch aus, um die mehrsprachige Anzeige des Modells sicherzustellen.
 
 ### Allgemeine Datensatzbeschreibung
 
@@ -49,9 +52,9 @@ Am Beispiel [Biomasseaufbereitung]:
 
 Die allgemeine Beschreibung soll Prozessmerkmale, konkrete Literaturbeschreibungen und
 Dateneigenschaften kombinieren, um Positionierung, funktionale Rolle, technische Details,
-Datenquellen, Emissionserläuterungen und Anwendbarkeit des Unit-Prozesses vollständig abzubilden.
+Datenquellen, Emissionserläuterungen und Anwendbarkeit des Einheitsprozesses vollständig abzubilden.
 
-![Alt text](/assets/docs/199ca293/dataset-description.png)
+![Prozessansicht mit dem zweisprachigen allgemeinen Kommentar und der Klassifikation für den Einheitsprozess Biomasseaufbereitung](/assets/docs/199ca293/dataset-description.png)
 
 **Zeitliche Repräsentativität**
 Referenzjahr: 2020–2023
@@ -73,32 +76,32 @@ aktuelle Modellierung auf Einzelprozesse: Extrahieren Sie daher die relevanten T
 Originaldiagramm oder erstellen Sie anhand der Literaturbeschreibungen vereinfachte Flussdiagramme,
 die Grenzen sowie Eingabe-Ausgabe-Beziehungen korrekt darstellen.
 
-![Alt text](/assets/docs/27e0503e/process-chart.png)
+![Systemgrenzendiagramm der Methanolproduktion aus Biomasse mit rot hervorgehobenem Ausschnitt für die Rohstoffaufbereitung und den Transport](/assets/docs/27e0503e/process-chart.png)
 
 ### Modellierungsinformationen
 
 ### LCI-Methode und Zuteilung
 
-Datensatztyp: Unit process, single operation
+Datensatztyp: **Prozessmodul, Einzeloperation**{/*ui:pages.process.view.modellingAndValidation.typeOfDataSet.unitProcessSingleOperation*/}
 
-Da dieser Prozess in der Datenerhebungsphase nicht in feinere Operationsschritte zerlegt werden kann.
+Wählen Sie **Prozessmodul, Einzeloperation**{/*ui:pages.process.view.modellingAndValidation.typeOfDataSet.unitProcessSingleOperation*/}, da dieser Prozess in der Datenerhebungsphase nicht in feinere Operationsschritte zerlegt werden kann.
 
-Verwendete Datenquellen: Wählen Sie die Literaturdatei unter [Quellen].
+**Für diesen Datensatz verwendete Datenquellen**{/*ui:pages.process.view.modellingAndValidation.referenceToDataSource*/}: Wählen Sie den Literaturdatensatz unter Quelldatensätze aus.
 
-![Alt text](/assets/docs/030e7011/reference-citation.png)
+![Abschnitt „Für diesen Datensatz verwendete Datenquellen“ mit Verweis auf die zitierte Methanol-Ökobilanzstudie](/assets/docs/030e7011/reference-citation.png)
 
 ### Verwaltungsinformationen
 
-Wählen Sie entsprechend dem Interface-Modul bestehende Datenquellen; passt keine, darf das Feld
-leer bleiben.
+Wählen Sie entsprechend dem Interface-Modul bestehende Quellen- oder Kontaktdatensätze aus; passt
+keiner, darf das Feld leer bleiben.
 
-Daran schließen sich die Felder für Datensatz-Erfasser/Protokollant/Versionsnummer an.
+Daran schließen sich die Felder für Datensatz-Erfasser, Daten-Eingeber und Versionsnummer an:
 
-![Alt text](/assets/docs/0ea57770/data-set-generator.png)
+![Verwaltungsinformationen mit hervorgehobenem Kontaktverweis für Datensatzersteller bzw. Modellierer](/assets/docs/0ea57770/data-set-generator.png)
 
-![Alt text](/assets/docs/21dd8e32/data-entry-personnel.png)
+![Verwaltungsinformationen mit hervorgehobenem Kontaktverweis für die datenerfassende Person oder Organisation](/assets/docs/21dd8e32/data-entry-personnel.png)
 
-![Alt text](/assets/docs/7ae801bd/data-set-version.png)
+![Abschnitt zu Veröffentlichung und Eigentümerschaft mit rot hervorgehobenem Feld Datensatzversion 01.01.000](/assets/docs/7ae801bd/data-set-version.png)
 
 ### Eingabe/Ausgabe
 
@@ -107,9 +110,9 @@ Referenzflüsse und -mengen und gewährleisten Sie Datenabgleich und Einheitenko
 
 **[Biomasseaufbereitung]**
 
-Hinweis: Der Referenzfluss erfordert die Auswahl der Mengenreferenz.
+Hinweis: Der Referenzfluss erfordert die Auswahl des quantitativen Bezugs.
 
-![Alt text](/assets/docs/bd904a1f/input-output-1.png)
+![Registerkarte Eingaben und Ausgaben für Biomasseaufbereitung mit hervorgehobenem quantitativem Bezug beim Biomasse-Ausgabefluss](/assets/docs/bd904a1f/input-output-1.png)
 
 **[Biomassevergasung]**
 
@@ -117,13 +120,13 @@ Der aktuelle Prozess zeigt ein Eingabe-Ausgabe-Ungleichgewicht, hauptsächlich w
 intern recycelt und nicht als endgültige Emission im Ausgabefluss gezählt wird. Erläutern Sie dies in
 den Anmerkungen, um die Stoffbilanzlogik klarzustellen.
 
-![Alt text](/assets/docs/a1f405d4/input-2.png)
+![Eingabeflusstabelle für Biomassevergasung mit rot hervorgehobener Zeile für Leitungswasser als Kesselspeisewasser](/assets/docs/a1f405d4/input-2.png)
 
-![Alt text](/assets/docs/22ef0873/output-2.png)
+![Ausgabeflusstabelle für Biomassevergasung mit hervorgehobenem quantitativem Bezug beim Kohlenmonoxid-Ausgabefluss](/assets/docs/22ef0873/output-2.png)
 
-Beispiel: <u>Kesselspeisewasser wird im geschlossenen Kreislauf wiederverwendet (z. B. Vergasung, Synthese, Kondensat-Wiederverwendung). Der Großteil des Eingabewassers nimmt an internen chemischen Reaktionen und Energieübertragung teil, wird letztlich aufbereitet und in den Prozess zurückgeführt; daher wird der Wasser„verbrauch" in den Ausgaben nicht separat aufgeführt.</u>
+Beispielanmerkung: „Kesselspeisewasser wird im geschlossenen Kreislauf wiederverwendet (z. B. Vergasung, Synthese, Kondensat-Wiederverwendung). Der Großteil des Eingabewassers nimmt an internen chemischen Reaktionen und Energieübertragung teil, wird letztlich aufbereitet und in den Prozess zurückgeführt; daher wird der ‚Wasserverbrauch‘ in den Ausgaben nicht separat aufgeführt.“
 
-![Alt text](/assets/docs/11a83b19/water-usage-note.png)
+![Austauschansicht mit zweisprachigem Kommentar zur geschlossenen Kreislaufführung des Kesselspeisewassers](/assets/docs/11a83b19/water-usage-note.png)
 
 ---
 
@@ -133,51 +136,51 @@ Der aktuelle Prozess zeigt ein Eingabe-Ausgabe-Ungleichgewicht. Zur Erfüllung d
 anhand des Eingabewasservolumens ein Abwasser-Posten als entsprechender Ausgabefluss ergänzt, um den
 Gesamtmassefluss auszugleichen. Erläutern Sie dies in den Anmerkungen.
 
-![Alt text](/assets/docs/7cba249a/input-3.png)
+![Eingabeflusstabelle für Methanolproduktion mit Wasserstoff, Wasser, Dampf, Kohlenmonoxid, Kohlendioxid und Strom](/assets/docs/7cba249a/input-3.png)
 
-![Alt text](/assets/docs/1781bb8c/output-3.png)
+![Ausgabeflusstabelle für Methanolproduktion mit hervorgehobenem geschätztem Abwasserausgang und Methanol-Referenzprodukt](/assets/docs/1781bb8c/output-3.png)
 
-Beispiel: <u>Unter Berücksichtigung der Stoffbilanz wird die Abwassermenge anhand des Eingabewasservolumens ergänzt, um die Datentabelle auszugleichen.</u>
+Beispielanmerkung: „Unter Berücksichtigung der Stoffbilanz wird die Abwassermenge anhand des Eingabewasservolumens ergänzt, um die Datentabelle auszugleichen.“
 
-![Alt text](/assets/docs/eeb55e62/wastewater-note.png)
+![Austauschansicht mit zweisprachigem Kommentar zur Schätzung der Abwassermenge auf Basis der Stoffbilanz](/assets/docs/eeb55e62/wastewater-note.png)
 
 ### Neue Flüsse anlegen
 
 Für den Prozess [Methanolproduktion] wird ein neuer Fluss benötigt: **Methanol; Biomass-to-methanol; Production mixing, at plant; Methanol mass fraction > 99%**
 
-Der neue Methanolfussname wurde anhand der Beschreibungen der zitierten Literatur festgelegt.
+Der neue Methanolflussname wurde anhand der Beschreibungen der zitierten Literatur festgelegt.
 
-Referenz zum Anlegen neuer Flüsse: [Neue Daten erstellen – Fluss erstellen](/de/docs/user-guide/create-my-data/#fluss-erstellen)
+Referenz zum Anlegen neuer Flüsse: [Neue Daten erstellen – Fluss erstellen](/de/docs/user-guide/create-my-data/#fluss-erstellen).
 
-![Alt text](/assets/docs/b26cecf7/flow-name.png)
+![Registerkarte Flussinformationen mit zweisprachigem Grundnamen, Verarbeitungspfad, Mix- und Standorttyp sowie quantitativen Flusseigenschaften für Methanol](/assets/docs/b26cecf7/flow-name.png)
 
-![Alt text](/assets/docs/7eeaec53/flow-information.png)
+![Registerkarte Flussinformationen mit Synonymen, Produktfluss-Klassifikation und zweisprachigem allgemeinem Kommentar für Methanol](/assets/docs/7eeaec53/flow-information.png)
 
-![Alt text](/assets/docs/96d03427/flow-modelling.png)
+![Registerkarte Modellierung und Validierung des Flusses mit Verweis auf das ILCD-Data-Network-Konformitätssystem](/assets/docs/96d03427/flow-modelling.png)
 
-![Alt text](/assets/docs/70fe3d52/flow-administration.png)
+![Registerkarte Verwaltungsinformationen des Flusses mit ILCD-Datensatzformat und Kontaktverweis zur Datenerfassung](/assets/docs/70fe3d52/flow-administration.png)
 
-Um Anwendbarkeit und Vollständigkeit der Flussdaten zu erhöhen, wird empfohlen, beim Ausfüllen der
-Flusseigenschaften mehrere Einheitenformen zu ergänzen. Für Standardchemikalien wie Methanol sollten
-aus maßgeblichen Quellen oder der Literatur Schlüsselparameter wie Dichte und Heizwert ergänzt
-werden, um unterschiedliche Modellierungsbedarfe (Masse, Volumen, Energie) zu unterstützen. **Wählen
-Sie eine Einheit als Referenzmenge.**
+Um Anwendbarkeit und Vollständigkeit der Flussdaten zu erhöhen, empfiehlt es sich, beim Ausfüllen der
+Flusseigenschaften mehrere Einheitenformen und Umrechnungsfaktoren zu ergänzen. Für Standardchemikalien
+wie Methanol sollten aus maßgeblichen Quellen oder der Literatur Schlüsselparameter wie Dichte und Heizwert
+ergänzt werden, um unterschiedliche Modellierungsbedarfe (Masse, Volumen, Energie) zu unterstützen. Wählen
+Sie eine Eigenschaft als quantitativen Bezug aus.
 
-![Alt text](/assets/docs/d1b09081/flow-property.png)
+![Registerkarte Flusseigenschaften mit Masse, Volumen, Brennwert und Heizwert sowie markierter Masse als quantitativem Bezug](/assets/docs/d1b09081/flow-property.png)
 
 ---
 
-## Weitere Überlegungen zu Unit-Prozessen
+## Weitere Überlegungen zu Einheitsprozessen
 
-**Eingabe- oder Ausgabeflüsse dürfen keine doppelten Flüsse enthalten (Beurteilung nach UUID). Treten
-Doppelungen auf, zusammenführen und erläuternde Anmerkungen hinzufügen.**
+Eingabe- oder Ausgabeflüsse dürfen keine doppelten Flüsse enthalten (Unterscheidung nach UUID). Treten
+Doppelungen auf, führen Sie sie zu einem Fluss zusammen und fügen Sie erläuternde Anmerkungen hinzu.
 
 **[CO₂-Abscheidung]**
 
 Erdgas für die Gasturbine und Erdgas für den Kalzinator müssen zusammengeführt werden.
 
-Beispiel: <u>33,33 % für die Gasturbine, 66,67 % für den Kalzinator.</u>
+Beispielanmerkung: „33,33 % für die Gasturbine, 66,67 % für den Kalzinator.“
 
-![Alt text](/assets/docs/26082934/co2-natural-gas.png)
+![Eingabeflusstabelle für CO₂-Abscheidung mit rot hervorgehobenem zusammengeführtem Erdgas-Eingabefluss von 0,15 m³](/assets/docs/26082934/co2-natural-gas.png)
 
-![Alt text](/assets/docs/ef5f8641/natural-gas-note.png)
+![Austauschansicht mit zweisprachigem Kommentar zur Aufteilung des Erdgases von 33,33 % auf die Gasturbine und 66,67 % auf den Kalzinator](/assets/docs/ef5f8641/natural-gas-note.png)

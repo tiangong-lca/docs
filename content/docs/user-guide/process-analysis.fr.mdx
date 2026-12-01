@@ -1,61 +1,51 @@
 ---
 title: "Espace d'analyse de processus"
-description: "Explique l'espace d'analyse LCA dans Mes données → Processus : profil, comparaison, résultats groupés et analyse des chemins de contribution."
+description: "Explique l'espace Analyse d'ACV dans Mes données → Processus : périmètres de données, profil du processus, comparaison d'impacts, résultats groupés et chemin de contribution."
 ---
 
-TianGong LCA inclut désormais un **Espace d'analyse de processus** dédié aux analyses avancées de
-type LCIA sur plusieurs processus.
+TianGong LCA propose un **espace d'analyse de processus** dédié (accessible via **Analyse d’ACV**{/*ui:pages.process.lca.page.title*/}) pour les analyses avancées d'évaluation de l'impact du cycle de vie (ÉICV, en anglais LCIA) portant sur plusieurs processus.
 
 Il se distingue de la page habituelle [Calcul LCIA et résultats](/fr/docs/user-guide/lcia/) :
 
-- La page `LCIA` sert à lire les résultats d'un processus ou d'un modèle
-- Cet espace sert à la comparaison, au groupement et à l'exploration des chemins de contribution entre processus
+- La page `LCIA` sert à lire les résultats d'un seul processus ou d'un seul modèle
+- Cet espace sert à la comparaison, au regroupement et à l'exploration des chemins de contribution entre plusieurs processus
 
 ## Comment y accéder
 
 Le point d'entrée actuel est :
 
-1. Ouvrez **Mes données → Processus**
-2. Cliquez sur **Analyse LCA** dans la barre d'outils de la liste des processus
+1. Ouvrez **Mes données**{/*ui:menu.mydata*/} → **Processus**{/*ui:menu.mydata.processes*/}
+2. Cliquez sur **Analyse d’ACV**{/*ui:pages.process.lca.page.title*/} dans la barre d'outils de la liste des processus
 
-C'est une entrée d'espace avancé qui peut ne pas apparaître directement dans le menu de navigation gauche.
+Il s'agit d'un espace avancé qui peut ne pas apparaître directement dans le menu de navigation gauche.
 
 ## Entrées partagées
 
 En haut de la page, tous les onglets partagent les mêmes entrées d'analyse :
 
-- **Périmètre de données**
+- **Périmètre des données**{/*ui:pages.process.lca.page.dataScope.label*/}
 - **Recherche de processus**
 
-### Périmètre de données
+### Périmètre des données
 
-Les options actuelles sont :
+L'interface propose quatre options de périmètre :
 
-- **Données de l'utilisateur courant**
-- **Données ouvertes**
-- **Toutes les données**
+- **Données publiques + mes brouillons**{/*ui:pages.process.lca.page.dataScope.option.publicPlusOwnerDraft*/}
+- **Données de l’utilisateur actuel**{/*ui:pages.process.lca.page.dataScope.option.currentUser*/}
+- **Données ouvertes**{/*ui:pages.process.lca.page.dataScope.option.openData*/}
+- **Toutes les données**{/*ui:pages.process.lca.page.dataScope.option.allData*/}
 
-Choisissez selon votre objectif :
+Choisissez l'option adaptée à votre objectif :
 
-- Utilisez **Données de l'utilisateur courant** pour vérifier vos propres brouillons. Ce périmètre
-  combine les brouillons visibles du compte courant avec les données de référence publiées dans un
-  périmètre protégé de brouillon privé ; le backend fige le périmètre des processus / flux, le paquet
-  de méthodes LCIA et les preuves d'instantané du solveur. Si les preuves ne correspondent pas ou si
-  la couverture des facteurs est incomplète, la zone de résultat affiche un état non fiable, un écart
-  de source ou une couverture incomplète au lieu de traiter la lacune comme un impact nul.
-- Utilisez **Données ouvertes** pour comparer des jeux de données publiés. Les profils de processus
-  et les lignes de détail LCIA des Données ouvertes privilégient les ensembles de résultats LCIA
-  publiés. Ces ensembles sont générés et publiés depuis l'espace **Traitement des données** par des
-  comptes disposant de l'accès `data_product_manager`, et n'incluent que les entrées satisfaisant les
-  règles d'éligibilité à l'état publié. En l'absence d'ensemble de résultats publié, la page affiche
-  un état vide ou indisponible au lieu de recalculer et publier temporairement des résultats. La
-  prévisualisation de Traitement des données affiche aussi le contrat Calculation Bundle, la
-  couverture, les hachages snapshot / méthode / facteur et les artefacts téléchargeables ; les
-  téléchargements actualisent les liens sécurisés et vérifient la taille en octets ainsi que le
-  SHA-256 avant l'enregistrement. Si les liens expirent, si les métadonnées d'artefact changent ou si
-  ces preuves sont incomplètes ou bloquées, l'analyse Données ouvertes ne les traite pas comme un
-  résultat publiable.
-- Utilisez **Toutes les données** lorsque vous avez besoin du plus large ensemble de candidats disponible
+- **Données publiques + mes brouillons**{/*ui:pages.process.lca.page.dataScope.option.publicPlusOwnerDraft*/} : combine les Données ouvertes publiées avec les brouillons privés du compte connecté dans un périmètre protégé de brouillon privé. Le service de calcul fige le périmètre des processus et des flux, le paquet de méthodes ÉICV et les preuves de l'instantané du solveur.
+  - Les facteurs de caractérisation manquants ne sont jamais comptés comme un impact nul ; ils sont consignés dans les artefacts de preuve de calcul côté serveur.
+  - L'interface web affiche des notifications localisées d'échec ou d'écart de source de méthode lorsque la validation des preuves échoue, mais elle n'affiche pas de bannière de couverture incomplète, de compteur d'écarts ni d'avertissement de remplacement sur le panneau de résultats.
+- **Données de l’utilisateur actuel**{/*ui:pages.process.lca.page.dataScope.option.currentUser*/} : restreint l'ensemble de candidats aux jeux de données personnels du compte connecté.
+- **Données ouvertes**{/*ui:pages.process.lca.page.dataScope.option.openData*/} : permet de comparer des jeux de données publiés.
+  - Les profils de processus et les lignes détaillées d'ÉICV des Données ouvertes privilégient les ensembles de résultats ÉICV publiés, générés et publiés depuis l'espace **Traitement des données**{/*ui:menu.dataProcessing*/} par des gestionnaires de produits de données autorisés, et n'incluent que les entrées répondant aux règles d'éligibilité à l'état publié.
+  - En l'absence d'ensemble de résultats publié, la page affiche un état vide ou indisponible au lieu de recalculer et publier temporairement des résultats.
+  - Dans l'aperçu de **Traitement des données**{/*ui:menu.dataProcessing*/}, les opérateurs autorisés peuvent vérifier le contrat du paquet de calcul, la couverture, les empreintes d'instantané, de méthode et de facteur ainsi que les artefacts téléchargeables. Les téléchargements actualisent des liens sécurisés à courte durée de vie et vérifient la taille en octets ainsi que le SHA-256 avant l'enregistrement. Si les liens expirent, si les métadonnées d'artefact changent ou si les preuves sont incomplètes ou bloquées, l'analyse des Données ouvertes ne les traite pas comme un résultat publiable.
+- **Toutes les données**{/*ui:pages.process.lca.page.dataScope.option.allData*/} : élargit l'ensemble de candidats à tous les jeux de données visibles par le compte connecté.
 
 ### Recherche de processus
 
@@ -63,42 +53,40 @@ La recherche de processus restreint la liste des candidats disponibles pour tous
 
 ![Espace d'analyse de processus](/assets/docs/6d05761e/process-analysis-workspace.png)
 
-Sur la capture, `1` marque la zone d'entrée partagée par chaque onglet d'analyse et `2` les quatre
-onglets. Réglez d'abord le périmètre et les processus candidats, puis passez au mode d'analyse
-souhaité.
+Sur la capture, `1` marque la zone d'entrée partagée par chaque onglet d'analyse et `2` les quatre onglets. Réglez d'abord le périmètre et les processus candidats, puis passez au mode d'analyse souhaité.
 
-## Onglet 1 : Profil de processus
+## Profil du processus
 
-Le **Profil de processus** sert à inspecter le profil LCIA d'un processus.
+L'onglet **Profil du processus**{/*ui:pages.process.lca.page.tab.profile*/} sert à inspecter le profil d'ÉICV d'un seul processus.
 
 ### Étapes du profil
 
 1. Sélectionnez un processus
-2. Cliquez sur **Charger le profil**
+2. Cliquez sur **Charger le profil d’ÉICV**{/*ui:pages.process.lca.page.profile.action.run*/}
 
 ### Contenu du résultat du profil
 
 La zone de résultat comprend typiquement :
 
-- Des métadonnées de requête telles que `snapshot_id`, `result_id`, source et heure de calcul
+- Les métadonnées de requête telles que l'identifiant d'instantané, l'identifiant de résultat, la source et l'heure de calcul
 - Un résumé du processus sélectionné
-- Un compteur de **Catégories non nulles**
-- Un **Graphique de profil normalisé**
+- Le compteur **Catégories non nulles**{/*ui:pages.process.view.lciaresults.profile.nonZeroCount*/}
+- Un **Graphique du profil normalisé**{/*ui:pages.process.lca.page.profile.chart.title*/}
 - Un tableau détaillé des catégories d'impact
 
-À utiliser pour une vue rapide du profil d'impact relatif d'un processus isolé.
+Utilisez cet onglet pour obtenir une vue rapide du profil d'impact relatif d'un processus isolé.
 
-## Onglet 2 : Comparaison d'impacts
+## Comparaison d’impacts
 
-La **Comparaison d'impacts** compare plusieurs processus pour une catégorie d'impact.
+L'onglet **Comparaison d’impacts**{/*ui:pages.process.lca.page.tab.compare*/} compare plusieurs processus pour une même catégorie d'impact.
 
 ### Étapes de la comparaison
 
-1. Sélectionnez une **Catégorie d'impact**
+1. Sélectionnez une **Catégorie d’impact**{/*ui:pages.process.lca.analysis.field.impact*/}
 2. Choisissez plusieurs processus dans le tableau de sélection
-3. Cliquez sur **Lancer l'analyse**
+3. Cliquez sur **Lancer l’analyse**{/*ui:pages.process.lca.analysis.action.run*/}
 
-Utilisez **Effacer la sélection** pour réinitialiser l'ensemble de comparaison.
+Utilisez **Effacer la sélection**{/*ui:pages.process.lca.analysis.action.clearSelection*/} pour réinitialiser l'ensemble de comparaison.
 
 ### Contenu du résultat de la comparaison
 
@@ -110,29 +98,29 @@ L'onglet renvoie généralement :
 - Un graphique de comparaison
 - Un tableau comparatif détaillé
 
-À utiliser pour savoir quel processus candidat contribue le plus pour une même catégorie d'impact.
+Utilisez cet onglet pour déterminer quel processus candidat contribue le plus pour une même catégorie d'impact.
 
-## Onglet 3 : Résultats groupés
+## Résultats groupés
 
-Les **Résultats groupés** agrègent plusieurs processus selon une dimension choisie avant comparaison.
+L'onglet **Résultats groupés**{/*ui:pages.process.lca.page.tab.grouped*/} agrège plusieurs processus selon une dimension choisie avant comparaison.
 
-### Dimensions de groupement disponibles
+### Dimensions de regroupement disponibles
 
 L'interface actuelle prend en charge :
 
-- **Localisation**
-- **Classification**
-- **Type de jeu de données**
-- **Équipe**
+- **Localisation**{/*ui:pages.process.lca.page.grouped.groupBy.option.location*/}
+- **Classification**{/*ui:pages.process.lca.page.grouped.groupBy.option.classification*/}
+- **Type de jeu de données**{/*ui:pages.process.lca.page.grouped.groupBy.option.typeOfDataSet*/}
+- **Équipe**{/*ui:pages.process.lca.page.grouped.groupBy.option.team*/}
 
-### Étapes de l'analyse groupée
+### Étapes de l’analyse groupée
 
-1. Sélectionnez une **Catégorie d'impact**
-2. Sélectionnez une règle **Grouper par**
+1. Sélectionnez une **Catégorie d’impact**{/*ui:pages.process.lca.analysis.field.impact*/}
+2. Sélectionnez un critère dans **Regrouper par**{/*ui:pages.process.lca.page.grouped.groupBy.label*/}
 3. Choisissez plusieurs processus
-4. Cliquez sur **Lancer l'analyse groupée**
+4. Cliquez sur **Lancer l’analyse groupée**{/*ui:pages.process.lca.page.grouped.action.run*/}
 
-### Contenu du résultat de l'analyse groupée
+### Contenu du résultat de l’analyse groupée
 
 La zone de résultat inclut habituellement :
 
@@ -140,33 +128,31 @@ La zone de résultat inclut habituellement :
 - Le nombre de processus sélectionnés
 - Le groupe de tête
 - Le total absolu
-- Un **Graphique de classement groupé**
+- Un **Graphique de classement groupé**{/*ui:pages.process.lca.page.grouped.chart.title*/}
 - Un tableau de détail groupé
 
-À utiliser lorsque la vraie question est « quelle catégorie ou quel ensemble contribue le plus au
-global ? ».
+Utilisez cet onglet pour répondre à la question « quelle catégorie ou quel ensemble contribue le plus au total ? ».
 
-## Onglet 4 : Chemin de contribution
+## Chemin de contribution
 
-Le **Chemin de contribution** part d'un processus racine et explore comment l'impact se propage à
-travers le réseau de processus.
+L'onglet **Chemin de contribution**{/*ui:pages.process.lca.page.tab.path*/} part d'un processus racine et retrace comment l'impact se propage à travers le réseau amont de processus.
 
 ### Entrées
 
 Outre la catégorie d'impact et le processus racine, la page permet de régler :
 
-- **Quantité**
-- **Profondeur maximale**
-- **Enfants Top-k**
-- **Part de seuil**
-- **Nœuds maximaux**
+- **Quantité demandée**{/*ui:pages.process.lca.page.path.field.amount*/}
+- **Profondeur maximale**{/*ui:pages.process.lca.page.path.field.maxDepth*/}
+- **K principaux enfants**{/*ui:pages.process.lca.page.path.field.topKChildren*/}
+- **Seuil de coupure**{/*ui:pages.process.lca.page.path.field.cutoffShare*/}
+- **Nombre maximal de nœuds**{/*ui:pages.process.lca.page.path.field.maxNodes*/}
 
 ### Étapes du chemin de contribution
 
-1. Sélectionnez une **Catégorie d'impact**
-2. Choisissez un **processus racine**
+1. Sélectionnez une **Catégorie d’impact**{/*ui:pages.process.lca.analysis.field.impact*/}
+2. Choisissez un **Processus racine**{/*ui:pages.process.lca.page.path.field.process*/}
 3. Ajustez les paramètres numériques si besoin
-4. Cliquez sur **Lancer le chemin de contribution**
+4. Cliquez sur **Lancer l’analyse du chemin de contribution**{/*ui:pages.process.lca.page.path.action.run*/}
 
 ### Contenu du résultat du chemin de contribution
 
@@ -178,49 +164,47 @@ La zone de résultat comprend typiquement :
 - Les nœuds tronqués
 - Le rappel du processus racine et des paramètres
 - Un graphique des contributeurs directs
-- Un **Sankey du chemin de contribution**
+- Un **Diagramme de Sankey du chemin de contribution**{/*ui:pages.process.lca.page.path.sankey.title*/}
 - Des tableaux de branches, nœuds ou liens supplémentaires
 
-À utiliser pour comprendre quels chemins amont dominent l'impact.
+Utilisez cet onglet pour comprendre quels chemins amont dominent l'impact.
 
-Les chemins de contribution développent les résultats de liaison des fournisseurs dans l'instantané
-courant du solveur. Pour les échanges d'entrée de produits, `exchange.location` peut définir la
-région d'approvisionnement. En l'absence de localisation explicite, la localisation du processus
-consommateur sert d'ancre par défaut. Lorsque plusieurs fournisseurs sont disponibles, le système
-restreint d'abord les candidats aux fournisseurs de sortie de référence de même `model_id` si le
-processus consommateur en dispose pour le même flux de produit. Sans fournisseur de même modèle, le
-système revient au mix régional d'approvisionnement plus large. Le système choisit ensuite le
-niveau géographique et pondère les fournisseurs de ce niveau par le volume annuel d'approvisionnement
-ou de production. Un volume annuel manquant ou invalide reçoit une pondération positive par défaut.
-Seule une sortie de référence quantitative est traitée comme fournisseur éligible pour ce flux de
-produit ; les sorties non-référence de même `flow_id` ne sont enregistrées qu'à titre de candidats
-de diagnostic. Cette répartition modifie le mix de fournisseurs amont ; elle ne modifie pas la
-demande totale de l'échange d'entrée.
+Les chemins de contribution développent les résultats de liaison des fournisseurs dans l'instantané courant du solveur. Pour les échanges d'entrée de produits, une localisation explicite sur l'échange définit la région d'approvisionnement ; en l'absence de localisation explicite, la localisation du processus consommateur sert d'ancre par défaut. Lorsque plusieurs fournisseurs admissibles existent pour le même flux de produit (et la même version exacte), la stratégie de liaison par défaut retient le niveau géographique non vide le plus fin (infranational, national, régional, mondial ou autre), puis pondère les fournisseurs de ce niveau selon leur volume de production annuel. Un volume annuel manquant ou invalide reçoit un poids de repli de 1,0. Tous les fournisseurs admissibles concourent selon les mêmes règles, sans restriction préalable aux candidats d'un même modèle. Seule une sortie de référence quantitative est traitée comme fournisseur admissible pour ce flux de produit ; les sorties de coproduits non-référence pour ce même flux sont exclues de la sélection et enregistrées uniquement dans les diagnostics de décision des fournisseurs du solveur côté serveur (non affichés dans l'interface web). Cette répartition modifie le mix de fournisseurs amont ; elle ne modifie pas la demande totale de l'échange d'entrée.
 
-## Lien avec le centre de tâches
+## Lien avec le centre des tâches
 
-Certaines analyses peuvent déclencher du travail de résolution en arrière-plan. Si le traitement
-prend du temps, surveillez le **Centre de tâches** dans la barre supérieure :
+Certaines analyses déclenchent des calculs en arrière-plan. Si le traitement prend du temps, consultez le **Centre des tâches**{/*ui:pages.process.lca.taskCenter.title*/} dans la barre supérieure :
 
-- Le centre de tâches réunit **Calcul LCA**, import/export TIDAS et tâches d'envoi en revue dans un panneau unique.
-- Vous pouvez basculer par type de tâche ; le panneau affiche la progression au moyen de barres, d'étiquettes d'état et de libellés d'étape. Les tâches d'envoi en revue peuvent traverser les phases « en file », « contrôle en cours », « en attente de contrôle », « soumission en cours », « soumis », « bloqué », « périmé », « annulé » ou « erreur ».
-- Utilisez **Voir** ou **Détails** pour inspecter les identifiants de résultat, d'instantané, de tâche, les causes d'échec et les diagnostics. En cas d'échec d'envoi en revue, ouvrez le motif du contrôle, le `review_submit_job_id` et les diagnostics de la tâche worker avant de décider d'une nouvelle tentative.
-- Si un contrôle d'envoi en revue est déjà en cours pour la même version de processus, la page invite à réessayer plus tard plutôt que de créer une tâche en double.
-- Les tâches terminées peuvent être effacées ; les tâches échouées ou annulées devraient d'abord être ouvertes pour décider de relancer l'analyse ou la soumission concernée.
+- Le **Centre des tâches**{/*ui:pages.process.lca.taskCenter.title*/} regroupe quatre types de tâches en arrière-plan dans un même panneau : **Calcul d’ACV**{/*ui:pages.process.lca.taskCenter.type.lca*/}, **Exportation TIDAS**{/*ui:component.tidasPackage.taskCenter.kind.packageExport*/}, **Importation TIDAS**{/*ui:component.tidasPackage.taskCenter.kind.packageImport*/} et **Produit de données**{/*ui:pages.dataProcessing.taskCenter.kind*/}.
+- Vous pouvez filtrer par type de tâche ; des barres de progression, étiquettes d'état et libellés d'étape indiquent l'avancement.
+- Utilisez **Afficher**{/*ui:pages.process.lca.taskCenter.view*/} ou **Détails**{/*ui:pages.process.lca.taskCenter.details*/} pour consulter les identifiants de résultat, d'instantané et de tâche, les motifs d'échec et les diagnostics.
+- Utilisez **Effacer les tâches terminées**{/*ui:pages.process.lca.taskCenter.clearFinished*/} pour nettoyer les entrées achevées ; examinez d'abord les tâches échouées avant de décider de relancer une analyse.
 
-Si vous travaillez avec des packages TIDAS, consultez aussi les indications du centre de tâches
-dans [Import/export TIDAS ZIP et centre de tâches](/fr/docs/user-guide/tidas-zip-workflows/).
+Si vous travaillez avec des paquets TIDAS, consultez aussi [Import/export TIDAS ZIP et centre de tâches](/fr/docs/user-guide/tidas-zip-workflows/).
 
 ## Quand ne pas utiliser cet espace
 
 Vous n'avez généralement pas besoin de cet espace lorsque :
 
-- Vous voulez seulement les résultats LCIA d'un processus ou d'un modèle
+- Vous voulez seulement les résultats d'ÉICV d'un seul processus ou d'un seul modèle
 - Vous voulez seulement l'export JSON standard
-- Vous voulez seulement la gestion de revue ou des autorisations
+- Vous voulez seulement la gestion des revues ou des autorisations
 
 Ces cas conviennent mieux à :
 
 - [Calcul LCIA et résultats](/fr/docs/user-guide/lcia/)
 - [Revue de données](/fr/docs/user-guide/data-review/)
 - [Autorisations et espaces de données](/fr/docs/user-guide/permissions-and-data-scopes/)
+
+## Référence technique
+
+| Identifiant | Signification | Où l’utilisateur peut le rencontrer |
+| --- | --- | --- |
+| `public_plus_owner_draft` | Périmètre d'analyse de brouillons privés combinant tous les processus publiés des Données ouvertes avec les brouillons du propriétaire connecté | Paramètres de requête de l'API d'analyse de processus et preuves de calcul côté serveur |
+| `current_user` / `open_data` / `all_data` | Les trois autres valeurs d'énumération du périmètre de données de l'analyse de processus | Paramètres de requête de l'API d'analyse de processus et contexte du solveur |
+| `data_product_manager` | Rôle opérationnel autorisé à construire et publier des paquets de calcul et des ensembles de résultats dans Traitement des données | Configuration des rôles, journaux de Traitement des données et enregistrements d'autorisation serveur |
+| `snapshot_id` / `result_id` | Identifiants uniques d'un instantané du solveur et d'un résultat de calcul | Zone de métadonnées des résultats d'analyse et panneau de détails du centre des tâches |
+| `exchange.location` | Champ de région d'approvisionnement explicite sur un échange d'entrée de processus | Export JSON TIDAS des processus et diagnostics serveur de liaison des fournisseurs |
+| `flow_id` | Identifiant de flux utilisé avec la version exacte du flux pour associer les fournisseurs admissibles | Journaux de construction d'instantané du solveur et diagnostics serveur de décision des fournisseurs |
+| `model_id` | Identifiant du modèle de cycle de vie conservé pour la traçabilité côté serveur (non prioritaire devant les niveaux géographiques dans la stratégie par défaut pondérée par le volume) | Diagnostics serveur de décision des fournisseurs du worker et champs de traçabilité des candidats |
+| `rejected_non_reference_only` | Code de diagnostic serveur indiquant que les candidats correspondants exposent le flux uniquement comme coproduit non-référence et non comme référence quantitative | Diagnostics serveur de décision des fournisseurs du worker et rapports de préparation matricielle (non affichés dans l'interface web) |

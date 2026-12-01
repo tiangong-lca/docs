@@ -1,47 +1,48 @@
 ---
-title: "Construction du processus unitaire"
+title: "Construction du processus élémentaire"
+description: "Étude de cas sur la construction des processus élémentaires biomasse vers méthanol dans TianGong LCA : désignation, informations de modélisation et de gestion, échanges, création de flux de produit et fusion de flux dupliqués."
 ---
 
-Référence des opérations sur la plateforme : [Créer de nouvelles données – Créer un processus](/fr/docs/user-guide/create-my-data/#créer-un-processus)
+Référence des opérations sur la plateforme : [Créer de nouvelles données – Créer un processus](/fr/docs/user-guide/create-my-data/#créer-un-processus).
 
 ## Informations de processus
 
-### Nom de base/traitement, normes, voie/mix et type de localisation/attributs quantitatifs du produit ou du processus
+### Désignation du processus et attributs quantitatifs
 
-**[Prétraitement de la biomasse]** Biomass processing; Pretreatment, granulation, drying; Production mixing, at plant
+**[Prétraitement de la biomasse]** `Biomass processing; Pretreatment, granulation, drying; Production mixing, at plant`
 
 Voir la littérature : « First, biomass is subjected to necessary pretreatment, which includes granulation and drying. »
 
-**[Gazéification de la biomasse]** Biomass gasification; Feedstock gas condensation; Production mixing, at plant
+**[Gazéification de la biomasse]** `Biomass gasification; Feedstock gas condensation; Production mixing, at plant`
 
 Voir la littérature : « Subsequently, biomass gasification produces feedstock gas consisting mainly of CO, H₂, CO₂, and CH₄. Condensation is then employed to extract the fuel gas from the reactor. »
 
-**[Production de méthanol]** Methanol production; Biomass-to-methanol; Production mixing, at plant; Methanol mass fraction > 99%
+**[Production de méthanol]** `Methanol production; Biomass-to-methanol; Production mixing, at plant; Methanol mass fraction > 99%`
 
 Voir la littérature : « The purified syngas is compressed and added to the methanol synthesizer in the last step, where a catalyst helps to produce crude methanol. »
 
 Bien que la littérature ne précise pas directement la concentration du produit dans la description
-actuelle du processus unitaire, elle indique clairement ailleurs que le produit final doit respecter
+actuelle du processus élémentaire, elle indique clairement ailleurs que le produit final doit respecter
 la norme « fraction massique de méthanol > 99 % ». Cette information peut donc figurer comme norme
 produit complémentaire dans la désignation du processus de production de méthanol.
 
-**La désignation doit combiner les descriptions de processus ou les schémas techniques de la
+La désignation doit combiner les descriptions de processus ou les schémas techniques de la
 littérature pour en extraire méthodes de traitement, normes produit et voies techniques, afin
-d'assurer une dénomination exacte et représentative.**
+d'assurer une dénomination exacte et représentative.
 
-**Si la littérature ne fournit pas la concentration du méthanol produit par ce processus, envisagez
+Si la littérature ne fournit pas la concentration du méthanol produit par ce processus, envisagez
 de la compléter à partir d'autres publications ou rapports sectoriels. Pour les produits finis,
 complétez autant que possible les attributs quantitatifs clés comme la concentration et la
-température ; pour les intermédiaires, ce n'est pas obligatoire en l'absence de mention.**
+température ; pour les intermédiaires, ce n'est pas obligatoire en l'absence de mention.
 
-Exemples d'attributs quantitatifs clairement donnés :
+Exemples d'attributs quantitatifs clairement donnés (champs de nom anglais) :
 
-**[Cokerie vers méthanol]** : Coal production; Hard coal pyrolysis in coke oven; Production mixing, at plant; ~1100°C
+**[Cokerie vers méthanol]** : `Coal production; Hard coal pyrolysis in coke oven; Production mixing, at plant; ~1100 °C`
 
-**[Capture de CO₂ vers méthanol]** : CO₂ capture; Direct air capture (DAC) technology; Production mixing, at plant; CO₂ concentration 99.5%~99.7%
+**[Capture de CO₂ vers méthanol]** : `CO₂ capture; Direct air capture (DAC) technology; Production mixing, at plant; CO₂ concentration 99.5%–99.7%`
 
 > Remarque :
-Tous les champs exigent un nom chinois et un nom anglais afin d'assurer la compatibilité multilingue du modèle.
+> Renseignez les champs de dénomination et de description en chinois et en anglais afin d'assurer la compatibilité multilingue du modèle.
 
 ### Description générale du jeu de données
 
@@ -49,15 +50,15 @@ Avec [Prétraitement de la biomasse] comme exemple :
 
 La description générale doit combiner les caractéristiques du processus, les descriptions précises
 de la littérature et les propriétés des données, afin de refléter pleinement le positionnement du
-processus unitaire, son rôle fonctionnel, les détails techniques, les sources de données,
+processus élémentaire, son rôle fonctionnel, les détails techniques, les sources de données,
 l'explication des émissions et l'applicabilité.
 
-![Alt text](/assets/docs/199ca293/dataset-description.png)
+![Vue du processus présentant le commentaire général bilingue et la classification du processus élémentaire Prétraitement de la biomasse](/assets/docs/199ca293/dataset-description.png)
 
 **Représentativité temporelle**
 Année de référence : 2020–2023
 
-Remarque : la littérature ne précise pas les dates/périodes exactes de collecte ou de simulation.
+Remarque : la littérature ne précise pas les dates ou périodes exactes de collecte ou de simulation.
 Compte tenu de l'année de publication (2024) et de l'absence de scénarios prospectifs, les données
 sont présumées représenter les moyennes sectorielles 2020–2023, adaptées à l'ACV des processus
 actuels.
@@ -70,37 +71,37 @@ Explicitement indiqué dans la littérature.
 
 ### Diagramme de flux ou schéma de procédé
 
-Bien que la littérature fournisse un diagramme complet de limite de système, la modélisation
+Bien que la littérature fournisse un diagramme complet de frontière du système, la modélisation
 actuelle se concentre sur des processus isolés : extrayez donc les parties pertinentes du diagramme
 d'origine ou créez des schémas simplifiés à partir des descriptions de la littérature pour
-représenter fidèlement les limites et les relations entrées-sorties.
+représenter fidèlement les frontières du système et les relations entrées-sorties.
 
-![Alt text](/assets/docs/27e0503e/process-chart.png)
+![Schéma des frontières du système de production de méthanol à partir de biomasse avec l'étape de traitement et transport des matières premières encadrée en rouge](/assets/docs/27e0503e/process-chart.png)
 
 ### Informations de modélisation
 
 ### Méthode ICV et allocation
 
-Type de jeu de données : Unit process, single operation
+Type de jeu de données : **Processus élémentaire, opération unique**{/*ui:pages.process.view.modellingAndValidation.typeOfDataSet.unitProcessSingleOperation*/}
 
-Car ce processus ne peut pas être subdivisé en opérations plus fines au stade de la collecte.
+Sélectionnez **Processus élémentaire, opération unique**{/*ui:pages.process.view.modellingAndValidation.typeOfDataSet.unitProcessSingleOperation*/}, car ce processus ne peut pas être subdivisé en opérations plus fines au stade de la collecte.
 
-Sources de données utilisées : sélectionnez le fichier de littérature dans [Sources].
+**Source(s) de données utilisée(s) pour ce jeu de données**{/*ui:pages.process.view.modellingAndValidation.referenceToDataSource*/} : sélectionnez l'enregistrement correspondant dans Sources.
 
-![Alt text](/assets/docs/030e7011/reference-citation.png)
+![Section Source(s) de données utilisée(s) pour ce jeu de données référençant l'étude ACV citée sur la production de méthanol](/assets/docs/030e7011/reference-citation.png)
 
 ### Informations de gestion
 
-Selon le contenu du module d'interface, sélectionnez des sources de données existantes ; si aucune
-ne correspond, le champ peut rester vide.
+Selon le contenu du module d'interface, sélectionnez des enregistrements de source ou de contact
+existants ; si aucun ne correspond, le champ peut rester vide.
 
-Suitent les champs de collecteur/enregistreur du jeu de données et de numéro de version.
+Les champs de collecteur/enregistreur du jeu de données et de numéro de version sont illustrés ci-dessous :
 
-![Alt text](/assets/docs/0ea57770/data-set-generator.png)
+![Onglet Informations administratives mettant en évidence le champ de référence de contact du générateur/modélisateur du jeu de données](/assets/docs/0ea57770/data-set-generator.png)
 
-![Alt text](/assets/docs/21dd8e32/data-entry-personnel.png)
+![Onglet Informations administratives mettant en évidence le champ de référence de contact de la personne ou entité saisissant les données](/assets/docs/21dd8e32/data-entry-personnel.png)
 
-![Alt text](/assets/docs/7ae801bd/data-set-version.png)
+![Section Publication et propriété mettant en évidence le champ Version du jeu de données défini sur 01.01.000](/assets/docs/7ae801bd/data-set-version.png)
 
 ### Entrées/Sorties
 
@@ -109,9 +110,9 @@ référence déterminés, en garantissant la correspondance des données et la c
 
 **[Prétraitement de la biomasse]**
 
-Remarque : le flux de référence exige la sélection de la quantité de référence.
+Remarque : le flux de référence exige la sélection de la référence quantitative.
 
-![Alt text](/assets/docs/bd904a1f/input-output-1.png)
+![Onglet Entrées et sorties du prétraitement de la biomasse avec la case Référence quantitative mise en évidence sur le flux de sortie de biomasse](/assets/docs/bd904a1f/input-output-1.png)
 
 **[Gazéification de la biomasse]**
 
@@ -119,13 +120,13 @@ Le processus présente un déséquilibre entrées-sorties principalement parce q
 est recyclée en interne et non comptée comme émission finale dans le flux de sortie. Expliquez-le
 dans les remarques pour clarifier la logique du bilan matière.
 
-![Alt text](/assets/docs/a1f405d4/input-2.png)
+![Tableau des flux d'entrée de la gazéification de la biomasse mettant en évidence la ligne d'eau du robinet utilisée comme eau de chaudière](/assets/docs/a1f405d4/input-2.png)
 
-![Alt text](/assets/docs/22ef0873/output-2.png)
+![Tableau des flux de sortie de la gazéification de la biomasse avec la case Référence quantitative mise en évidence sur le flux de monoxyde de carbone](/assets/docs/22ef0873/output-2.png)
 
-Exemple : <u>L'eau de chaudière est réutilisée en circuit fermé (p. ex. gazéification, synthèse, réutilisation du condensat). L'essentiel de l'eau d'entrée participe aux réactions chimiques internes et aux transferts d'énergie, puis est purifié et réintroduit dans le procédé ; la « consommation » d'eau n'est donc pas listée séparément dans les sorties.</u>
+Exemple de remarque : « L'eau de chaudière est réutilisée en circuit fermé (p. ex. gazéification, synthèse, réutilisation du condensat). L'essentiel de l'eau d'entrée participe aux réactions chimiques internes et aux transferts d'énergie, puis est purifié et réintroduit dans le procédé ; la “consommation” d'eau n'est donc pas listée séparément dans les sorties. »
 
-![Alt text](/assets/docs/11a83b19/water-usage-note.png)
+![Panneau d'affichage de l'échange montrant le commentaire bilingue sur le recyclage en circuit fermé de l'eau de chaudière](/assets/docs/11a83b19/water-usage-note.png)
 
 ---
 
@@ -135,13 +136,13 @@ Le processus présente un déséquilibre entrées-sorties. Pour satisfaire le bi
 d'eaux usées est ajouté à partir du volume d'eau d'entrée comme flux de sortie correspondant afin
 d'équilibrer le flux massique global. Expliquez-le dans les remarques.
 
-![Alt text](/assets/docs/7cba249a/input-3.png)
+![Tableau des flux d'entrée de la production de méthanol listant hydrogène, eau, vapeur, monoxyde de carbone, dioxyde de carbone et électricité](/assets/docs/7cba249a/input-3.png)
 
-![Alt text](/assets/docs/1781bb8c/output-3.png)
+![Tableau des flux de sortie de la production de méthanol mettant en évidence le flux estimé d'eaux usées et le flux de référence méthanol](/assets/docs/1781bb8c/output-3.png)
 
-Exemple : <u>Compte tenu du bilan matière, le volume d'eaux usées est ajouté sur la base du volume d'eau d'entrée afin de corriger le tableau de données.</u>
+Exemple de remarque : « Compte tenu du bilan matière, le volume d'eaux usées est ajouté sur la base du volume d'eau d'entrée afin de corriger le tableau de données. »
 
-![Alt text](/assets/docs/eeb55e62/wastewater-note.png)
+![Panneau d'affichage de l'échange montrant le commentaire bilingue sur l'estimation du volume d'eaux usées par bilan matière](/assets/docs/eeb55e62/wastewater-note.png)
 
 ### Créer de nouveaux flux
 
@@ -149,38 +150,39 @@ Pour le processus [Production de méthanol], un nouveau flux est requis : **Meth
 
 Le nom du nouveau flux de méthanol est déterminé d'après les descriptions de la littérature citée.
 
-Référence pour créer des flux : [Créer de nouvelles données – Créer un flux](/fr/docs/user-guide/create-my-data/#créer-un-flux)
+Référence pour créer des flux : [Créer de nouvelles données – Créer un flux](/fr/docs/user-guide/create-my-data/#créer-un-flux).
 
-![Alt text](/assets/docs/b26cecf7/flow-name.png)
+![Onglet Informations du flux présentant le nom de base, la voie de traitement, le type de mix et localisation ainsi que les propriétés quantitatives bilingues du méthanol](/assets/docs/b26cecf7/flow-name.png)
 
-![Alt text](/assets/docs/7eeaec53/flow-information.png)
+![Onglet Informations du flux présentant les synonymes, la classification de flux de produit et le commentaire général bilingue du méthanol](/assets/docs/7eeaec53/flow-information.png)
 
-![Alt text](/assets/docs/96d03427/flow-modelling.png)
+![Onglet Modélisation et validation du flux présentant la référence au système de conformité ILCD Data Network](/assets/docs/96d03427/flow-modelling.png)
 
-![Alt text](/assets/docs/70fe3d52/flow-administration.png)
+![Onglet Informations administratives du flux présentant le format de jeu de données ILCD et les références de contact de saisie](/assets/docs/70fe3d52/flow-administration.png)
 
 Pour renforcer l'applicabilité et l'exhaustivité des données de flux, il est recommandé de
-compléter plusieurs formes d'unités dans les propriétés de flux. Pour les produits chimiques
-standard comme le méthanol, ajoutez à partir de sources faisant autorité ou de la littérature des
-paramètres clés tels que densité et pouvoir calorifique, afin de couvrir différents besoins de
-modélisation (masse, volume, énergie). **Sélectionnez une unité comme quantité de référence.**
+compléter plusieurs groupes d'unités et facteurs de conversion dans les propriétés de flux. Pour
+les produits chimiques standard comme le méthanol, ajoutez à partir de sources faisant autorité ou
+de la littérature des paramètres clés tels que densité et pouvoir calorifique, afin de couvrir
+différents besoins de modélisation (masse, volume, énergie). Sélectionnez une propriété comme
+référence quantitative.
 
-![Alt text](/assets/docs/d1b09081/flow-property.png)
+![Onglet Propriété de flux listant masse, volume, pouvoir calorifique supérieur et inférieur avec la masse sélectionnée comme référence quantitative](/assets/docs/d1b09081/flow-property.png)
 
 ---
 
-## Considérations complémentaires sur les processus unitaires
+## Considérations complémentaires sur les processus élémentaires
 
-**Les flux d'entrée ou de sortie ne peuvent pas contenir de flux dupliqués (jugé par UUID). Le cas
-échéant, fusionnez et ajoutez des notes explicatives.**
+Les flux d'entrée ou de sortie ne peuvent pas contenir de flux dupliqués (identifiés par UUID). Le cas
+échéant, fusionnez-les en un seul flux et ajoutez des notes explicatives.
 
 **[Capture de CO₂]**
 
 Les données du gaz naturel pour la turbine à gaz et du gaz naturel pour le calcinateur doivent être
 fusionnées.
 
-Exemple : <u>33,33 % pour la turbine à gaz, 66,67 % pour le calcinateur.</u>
+Exemple de remarque : « 33,33 % pour la turbine à gaz, 66,67 % pour le calcinateur. »
 
-![Alt text](/assets/docs/26082934/co2-natural-gas.png)
+![Tableau des flux d'entrée de la capture de CO₂ mettant en évidence la ligne fusionnée de gaz naturel de 0,15 m³](/assets/docs/26082934/co2-natural-gas.png)
 
-![Alt text](/assets/docs/ef5f8641/natural-gas-note.png)
+![Panneau d'affichage de l'échange montrant le commentaire bilingue précisant la répartition du gaz naturel entre 33,33 % pour la turbine à gaz et 66,67 % pour le calcinateur](/assets/docs/ef5f8641/natural-gas-note.png)

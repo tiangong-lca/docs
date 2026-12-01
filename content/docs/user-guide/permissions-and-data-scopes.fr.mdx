@@ -1,109 +1,112 @@
 ---
 title: "Autorisations et espaces de données"
-description: "Consolide les principales limites d'accès pour Données ouvertes, Données commerciales, Mes données, Données d'équipe, rôles de revue et rôles système."
+description: "Regroupe les limites d'accès pour Données ouvertes, Données commerciales, Mes données, Données de l’équipe, les rôles d'équipe, de revue et système ainsi que les périmètres d'analyse de processus."
 ---
 
-TianGong LCA répartit les limites d'autorisation sur plusieurs pages. Plutôt que de les reconstituer
-à partir des documents Données, Équipe, Revue et Administration système, utilisez cette page comme
-référence rapide.
+TianGong LCA répartit les limites d'autorisation sur plusieurs pages. Plutôt que de les reconstituer à partir des guides Données, Équipe, Revue et Gestion du système, utilisez cette page comme référence rapide.
 
 ## D'abord : ce sont des systèmes d'autorisation distincts
 
-Au moins trois couches d'autorisation peuvent se superposer sur la plateforme :
+Trois couches d'autorisation indépendantes peuvent se superposer sur la plateforme :
 
-- **Autorisations d'espace de données** : Données ouvertes, Données commerciales, Mes données, Données d'équipe
-- **Rôles de collaboration d'équipe** : propriétaire / admin / membre
-- **Rôles d'espaces spécialisés** : `review-admin` / `review-member`, `data_product_manager`, plus
-  les rôles système `owner` / `admin` / `member`
+- **Autorisations d'espace de données** : **Données ouvertes**{/*ui:menu.tgdata*/}, **Données commerciales**{/*ui:menu.codata*/}, **Mes données**{/*ui:menu.mydata*/}, **Données de l’équipe**{/*ui:menu.tedata*/}
+- **Rôles de collaboration d'équipe** : propriétaire, administrateur, membre d'équipe
+- **Rôles d'espaces spécialisés** : administrateur de revue, évaluateur, gestionnaire de produits de données, ainsi que propriétaire, administrateur et membre système
 
-Ne les traitez pas comme une hiérarchie linéaire unique. Une personne peut détenir des rôles
-différents dans des domaines différents.
-Le rôle `data_product_manager` ouvre l'espace **Traitement des données** pour générer, prévisualiser
-et publier des ensembles de résultats LCIA pour les Données ouvertes. Il n'est pas équivalent à
-l'`admin` système et n'accorde pas automatiquement de rôles de revue.
+Ne les traitez pas comme une hiérarchie linéaire unique. Une même personne peut détenir des rôles différents selon le domaine. Le rôle gestionnaire de produits de données ouvre l'espace **Traitement des données**{/*ui:menu.dataProcessing*/} pour générer, prévisualiser et publier les paquets de calcul et ensembles de résultats d'ÉICV destinés aux **Données ouvertes**{/*ui:menu.tgdata*/}. Il n'équivaut pas à un administrateur système et n'accorde pas automatiquement de rôles de revue.
 
 ## Matrice des espaces de données
 
-| Espace de données | Voir toutes les données | Voir les métadonnées | Copier vers Mes données | Modifier directement | Importer | Exporter JSON | Soumettre pour revue | Contribuer à l'équipe |
+| Espace de données | Voir toutes les données | Voir les métadonnées | Copier vers Mes données | Modifier directement | Importer | Exporter JSON | Soumettre pour revue | Ajouter à l'équipe |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Données ouvertes | Oui | Oui | Oui | Non | Non | Oui | Non | Non |
-| Données commerciales | Surtout métadonnées | Oui | Selon la disponibilité de l'UI | Non | Non | Généralement pas un chemin d'export complet | Non | Non |
-| Mes données | Oui | Oui | Oui | Oui | Oui | Oui | Oui | Oui |
-| Données d'équipe | Oui | Oui | Oui | Non | Non | Généralement pas le principal chemin d'export | Non | Non |
+| **Données ouvertes**{/*ui:menu.tgdata*/} | Oui | Oui | Oui | Non | Non | Oui | Non | Non |
+| **Données commerciales**{/*ui:menu.codata*/} | Non | Oui | Oui\* | Non | Non | Oui\* | Non | Non |
+| **Mes données**{/*ui:menu.mydata*/} | Oui | Oui | Oui | Oui | Oui | Oui | Oui | Oui |
+| **Données de l’équipe**{/*ui:menu.tedata*/} | Oui | Oui | Oui | Non | Non | Oui | Non | Non |
+
+\* Dans **Données commerciales**{/*ui:menu.codata*/}, la copie et l'export JSON portent uniquement sur les métadonnées descriptives et non sur les inventaires complets de modélisation (à obtenir auprès du fournisseur commercial).
 
 ### Comment lire cette matrice
 
-- Les **Données ouvertes** servent à découvrir, référencer, copier et analyser, pas à l'édition directe
-- Les **Données commerciales** concernent surtout les métadonnées et les contacts fournisseurs, à la différence de données de modélisation complètes librement téléchargeables
-- **Mes données** est l'espace principal de création, d'import, d'export et de soumission en revue
-- Les **Données d'équipe** servent au partage et à la réutilisation, pas à l'édition simultanée par plusieurs utilisateurs
+- **Données ouvertes**{/*ui:menu.tgdata*/} sert à rechercher, référencer, copier et analyser, pas à modifier directement.
+- **Données commerciales**{/*ui:menu.codata*/} présente les métadonnées de catalogue et les coordonnées des fournisseurs tiers, sans téléchargement public des inventaires complets.
+- **Mes données**{/*ui:menu.mydata*/} est l'espace principal de création, de modification, d'import, d'export, de soumission en revue et d'ajout à l'équipe.
+- **Données de l’équipe**{/*ui:menu.tedata*/} sert au partage, à la réutilisation et à l'export, et non à la modification directe simultanée par plusieurs utilisateurs.
 
 ## Matrice des rôles d'équipe
 
-| Action d'équipe | Propriétaire | Admin | Membre |
+| Action d'équipe | Propriétaire | Administrateur | Membre |
 | --- | --- | --- | --- |
 | Modifier le profil d'équipe | Oui | Non | Non |
 | Inviter / renvoyer des invitations | Oui | Oui | Non |
 | Changer les rôles d'équipe | Oui | Non | Non |
 | Retirer des membres | Oui | Oui | Non |
 | Voir les données d'équipe | Oui | Oui | Oui |
-| Contribuer des données personnelles à l'équipe | Oui | Oui | Oui |
+| Ajouter des données personnelles à l'équipe | Oui | Oui | Oui |
 
-Pour les détails du workflow de collaboration, lisez aussi [Fonctions d'équipe](/fr/docs/user-guide/team-function/).
+Pour les détails du processus de collaboration, lisez aussi [Fonctions d'équipe](/fr/docs/user-guide/team-function/).
 
 ## Matrice des rôles de revue
 
-| Action de revue | Auteur | review-member | review-admin |
+| Action de revue | Auteur | Évaluateur | Administrateur de revue |
 | --- | --- | --- | --- |
-| Soumettre des données pour revue depuis Mes données | Oui | Peut aussi détenir cette capacité | Peut aussi détenir cette capacité |
-| Ouvrir la Gestion des revues | Non, en général | Oui | Oui |
-| Voir les tâches de revue en attente | Non | Oui, seulement les tâches assignées | Oui, pour le vivier de revue élargi |
-| Attribuer des relecteurs | Non | Non | Oui |
-| Soumettre des commentaires de revue | Non | Oui | Peut surveiller l'avancement global |
-| Gérer les membres relecteurs | Non | Non | Oui |
+| Soumettre des données pour revue depuis **Mes données**{/*ui:menu.mydata*/} | Oui | Oui\* | Oui\* |
+| Ouvrir **Gestion des revues**{/*ui:pages.review.title*/} | Non | Oui | Oui |
+| Voir les tâches de revue en attente | Non | Oui (tâches attribuées uniquement) | Oui (toutes les files de revue) |
+| Attribuer des évaluateurs | Non | Non | Oui |
+| Soumettre des commentaires de revue | Non | Oui | Non |
+| Consulter l'avancement de la revue | Non | Non | Oui |
+| Gérer les évaluateurs | Non | Non | Oui |
 | Approuver / rejeter toute la revue | Non | Non | Oui |
 
-Si votre tâche est l'exécution des revues, poursuivez avec [Revue de données](/fr/docs/user-guide/data-review/).
+\* Les évaluateurs et administrateurs de revue peuvent également soumettre leurs propres jeux de données depuis **Mes données**{/*ui:menu.mydata*/} en tant qu'auteurs.
+
+Si votre tâche concerne l'exécution des revues, poursuivez avec [Revue de données](/fr/docs/user-guide/data-review/).
 
 ## Matrice des rôles système
 
-| Action système | Membre | Admin | Propriétaire |
+| Action système | Membre | Administrateur | Propriétaire |
 | --- | --- | --- | --- |
-| Ouvrir l'administration système | Oui | Oui | Oui |
-| Voir la gestion des affichages | Oui | Oui | Oui |
-| Modifier les équipes affichées sur la page d'accueil | Non ou limité | Oui | Oui |
+| Ouvrir **Gestion du système**{/*ui:menu.manageSystem*/} | Oui | Oui | Oui |
+| Voir **Gestion de l’affichage sur la page d’accueil**{/*ui:pages.manageSystem.tabs.teams*/} | Oui | Oui | Oui |
+| Modifier les équipes affichées sur la page d'accueil | Non | Oui | Oui |
 | Ajouter des membres système | Non | Oui | Oui |
 | Retirer des membres non-propriétaires | Non | Oui | Oui |
-| Changer les rôles admin / membre | Non | Non | Oui |
+| Changer les rôles administrateur / membre | Non | Non | Oui |
 
-Pour la maintenance au niveau plateforme, poursuivez avec [Espace d'administration système](/fr/docs/user-guide/system-management/).
+Pour la maintenance au niveau de la plateforme, poursuivez avec [Espace d'administration système](/fr/docs/user-guide/system-management/).
 
 ## Périmètres de données dans l'analyse de processus
 
-L'[Espace d'analyse de processus](/fr/docs/user-guide/process-analysis/) introduit une autre couche de périmètre,
-liée aux espaces de données mais différente des autorisations de rôle :
+L'[Espace d'analyse de processus](/fr/docs/user-guide/process-analysis/) propose quatre périmètres d'analyse liés aux espaces de données, mais distincts des autorisations de rôle :
 
 | Périmètre d'analyse | Signification |
 | --- | --- |
-| Données de l'utilisateur courant | Principalement les données que le compte courant peut analyser depuis Mes données |
-| Données ouvertes | Principalement les jeux de données ouverts publiés |
-| Toutes les données | La plage complète de candidats disponible dans le contexte d'analyse courant de ce déploiement |
+| **Données publiques + mes brouillons**{/*ui:pages.process.lca.page.dataScope.option.publicPlusOwnerDraft*/} | Ensemble des processus ouverts publiés plus les brouillons personnels de l'utilisateur connecté (périmètre protégé brouillons personnels + références publiées) |
+| **Données de l’utilisateur actuel**{/*ui:pages.process.lca.page.dataScope.option.currentUser*/} | Processus détenus par le compte connecté dans **Mes données**{/*ui:menu.mydata*/} |
+| **Données ouvertes**{/*ui:pages.process.lca.page.dataScope.option.openData*/} | Processus ouverts publiés |
+| **Toutes les données**{/*ui:pages.process.lca.page.dataScope.option.allData*/} | Plage complète de processus candidats disponible dans le contexte d'analyse de ce déploiement |
 
-Ces périmètres servent à la sélection analytique et non à la définition des rôles d'équipe ou système.
+Ces périmètres filtrent les candidats d'analyse et ne définissent ni les rôles d'équipe ni les rôles système.
 
 ## Malentendus courants
 
-### Admin d'équipe signifie-t-il automatiquement relecteur ?
+### Administrateur d'équipe signifie-t-il automatiquement évaluateur ?
 
 Non. Les rôles d'équipe et les rôles de revue sont des systèmes d'autorisation distincts.
 
-### Admin système signifie-t-il automatiquement accès à toutes les pages métier ?
+### Administrateur système signifie-t-il automatiquement accès à toutes les pages métier ?
 
-Non. Les rôles système régissent principalement l'espace d'administration système et les opérations
-associées.
+Non. Les rôles système régissent principalement **Gestion du système**{/*ui:menu.manageSystem*/} et l'administration de plateforme ; ils ne remplacent pas les rôles métier comme administrateur de revue ou gestionnaire de produits de données.
 
-### Pourquoi ne puis-je pas modifier directement dans les Données d'équipe ?
+### Pourquoi ne puis-je pas modifier directement dans Données de l’équipe ?
 
-Parce que les Données d'équipe sont conçues pour le partage et la réutilisation. Pour changer
-quelque chose, le schéma habituel est de le copier vers Mes données, de l'y modifier, puis de
-contribuer la version mise à jour à l'équipe.
+**Données de l’équipe**{/*ui:menu.tedata*/} est conçu pour le partage et la réutilisation sans écrasement par modifications simultanées. Copiez le jeu de données vers **Mes données**{/*ui:menu.mydata*/}, modifiez-le dans cet espace, puis ajoutez la version mise à jour à l'équipe.
+
+## Référence technique
+
+| Identifiant | Signification | Où l’utilisateur peut le rencontrer |
+| --- | --- | --- |
+| `data_product_manager` | Identifiant de rôle des gestionnaires de produits de données contrôlant l’accès à **Traitement des données** et la génération/publication des paquets de calcul | Réponses API de rôle, configuration des autorisations et journaux d’audit du traitement des données |
+| `review-admin` | Identifiant de rôle des administrateurs de revue autorisés à attribuer les tâches, suivre l’avancement, lancer le diagnostic qualité, gérer les évaluateurs et approuver ou rejeter les revues | Réponses API de rôle, configuration des autorisations et journaux d’audit de revue |
+| `review-member` | Identifiant de rôle des évaluateurs autorisés à gérer leur profil de contact, ouvrir les tâches attribuées et soumettre leurs avis | Réponses API de rôle, configuration des autorisations et journaux d’audit de revue |

@@ -7,12 +7,12 @@ This reference is for authorized data-release operators. It is not a guide to pu
 
 This page uses the globally installed `tiangong-lca` short command; see [getting started](/en/docs/integration/cli/getting-started/) for installation.
 
-The commands below show stage order, not a copy-and-run exercise. `prepare`, `upload`, `finalize`, `approve`, and `publish` advance a real remote release; each requires its own authorization and success evidence.
+The commands below show stage order, not a copy-and-run exercise. `release prepare`, `release upload`, `release finalize`, `release approve`, and `release publish` advance a real remote release; each requires its own authorization and success evidence.
 
 `tiangong-lca release ...` is the remote command family for the LCI/LCIA data-release control
 plane. It is not the npm package release workflow, and it is not an alias for the local `tidas`
 package builder. It uses the CLI OAuth user session; the server still checks
-`data_product_manager` access for private reads and mutating operations, and service-role keys are
+Data Product Manager access for private reads and mutating operations, and service-role keys are
 not accepted.
 
 The usual sequence is:
@@ -27,7 +27,7 @@ tiangong-lca release readback-verify --input ./release-readback.json --json
 tiangong-lca release status --release-run-id <release-run-id> --json
 ```
 
-Release artifacts stay file-first: the upload request must declare each ZIP's profile, format, path,
+Release artifacts are always handled as files: the upload request must declare each ZIP's profile, format, path,
 byte size, and SHA-256. The CLI verifies local bytes before requesting signed upload URLs. Receipts,
 downloads, and Calculation Bundle projections are written to private files instead of streaming large
 payloads to stdout.
@@ -39,7 +39,7 @@ tiangong-lca release current --json
 tiangong-lca release artifact-download --artifact-id <artifact-id> --output ./release.zip
 ```
 
-`calculation-bundle` returns only a verified manifest projection plus short-lived download URLs.
+`calculation-bundle` returns a verified manifest projection and short-lived download URLs; it does not return the package contents themselves.
 Before downloading an artifact, confirm that the exact path is present in that manifest; after the
 download, the CLI verifies size and SHA-256 again. Add `--dry-run` when you need to inspect a
 credential-masked request shape, and do not pass credentials or signed URLs to an AI or chat window.
@@ -56,3 +56,9 @@ tiangong-lca release --help
 ## When is publishing complete?
 
 A successful submission or a ZIP file is not enough. Retain receipts and SHA-256 values for each stage, confirm the server’s terminal state, and run independent `readback-verify`. Check the actually accessible package identity, version, and artifact hashes. Failed or partial reports must not be reported as a completed release.
+
+## Technical reference
+
+| Identifier | Plain meaning | Where you can encounter it |
+| --- | --- | --- |
+| `data_product_manager` | Data Product Manager role slug checked by the server for private reads and release control-plane writes | Server authorization responses, role configuration, and CLI permission logs |

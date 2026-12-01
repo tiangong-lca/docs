@@ -3,11 +3,11 @@ title: "Gestion du compte et applications connectées"
 description: "Gérer le profil, les identifiants de connexion et les autorisations OAuth des clients CLI et MCP."
 ---
 
-Ouvrez le menu du profil en haut à droite et sélectionnez **Profil du compte**. Cette page gère les informations de base, le mot de passe, l'e-mail et les applications connectées.
+Ouvrez le menu du profil en haut à droite et sélectionnez **Profil du compte**{/*ui:menu.account.profile*/}. Cette page gère les informations de base, le mot de passe, l'e-mail et les applications connectées.
 
 ## Informations de base
 
-Consultez l'e-mail, le rôle et le pseudonyme. L'e-mail et le rôle sont en lecture seule ; un pseudonyme enregistré apparaît dans l'en-tête.
+Dans **Informations de base**{/*ui:pages.account.baseInfo*/}, consultez l'e-mail, le rôle et le nom d'affichage. L'e-mail et le rôle sont en lecture seule ; un nom d'affichage enregistré apparaît dans l'en-tête.
 
 ![Informations de base](/assets/docs/603f6b1d/basic-information.png)
 
@@ -27,11 +27,11 @@ Après saisie et confirmation de la nouvelle adresse, la plateforme lui envoie u
 
 ## Applications connectées
 
-Après la première autorisation dans le navigateur, la CLI ou le MCP distant apparaît sous **Applications connectées**. Chaque élément affiche l'application, l'heure d'autorisation et l'action disponible.
+Après la première autorisation dans le navigateur, la CLI ou le MCP distant apparaît sous **Applications connectées**{/*ui:pages.account.oauth.connected.title*/}. Chaque élément affiche l'application, l'heure d'autorisation et l'action disponible.
 
 - Vérifiez le compte et le nom de l'application sur la page de consentement.
-- La révocation supprime immédiatement le grant Supabase et empêche les prochains rafraîchissements.
-- Un jeton d'accès court déjà émis peut rester valide jusqu'à son expiration ; les endpoints sensibles suivent leur contrat de vérification en ligne.
+- La révocation supprime immédiatement l'autorisation OAuth enregistrée dans Supabase et empêche les prochains rafraîchissements.
+- Un jeton d'accès de courte durée déjà émis peut rester valide jusqu'à son expiration ; les points de terminaison sensibles appliquent leurs propres règles de vérification en ligne.
 - Après révocation, le client doit recommencer OAuth dans le navigateur : `pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca auth login` pour la CLI ou reconnexion de l'hôte MCP.
 - `auth logout` de la CLI ou une déconnexion MCP locale supprime seulement l'état local et ne vaut pas révocation côté compte.
 
@@ -39,6 +39,6 @@ Après la première autorisation dans le navigateur, la CLI ou le MCP distant ap
 
 - [TianGong CLI](/fr/docs/integration/cli/) utilise un client OAuth public, PKCE S256 et un callback `127.0.0.1` exact.
 - [TianGong LCA MCP – distant](/fr/docs/integration/mcp-lca-remote/) utilise la découverte MCP et le consentement navigateur ; l'utilisateur ne copie ni code ni jeton.
-- Supabase OAuth ne prend en charge ni grant password ni client-credentials. Un travail headless nécessite une session de rafraîchissement autorisée par un humain, un jeton acteur court injecté par l'orchestrateur, ou une service capability auditée séparément.
+- Supabase OAuth ne prend pas en charge l'attribution par mot de passe (grant password) ni par identifiants client (client-credentials). Un traitement sans interface (headless) nécessite une session de rafraîchissement autorisée par un utilisateur, un jeton d'acteur de courte durée injecté par l'orchestrateur, ou une capacité de service auditée séparément.
 
-Ne donnez jamais à une IA ou un outil externe un mot de passe, code d'autorisation ou jeton d'accès/rafraîchissement. Les intégrations externes utilisent des clients OAuth enregistrés et les autorisations se gèrent dans « Applications connectées ».
+Ne donnez jamais à une IA ou un outil externe un mot de passe, code d'autorisation ou jeton d'accès/rafraîchissement. Les intégrations externes utilisent des clients OAuth enregistrés et les autorisations se gèrent dans **Applications connectées**{/*ui:pages.account.oauth.connected.title*/}.

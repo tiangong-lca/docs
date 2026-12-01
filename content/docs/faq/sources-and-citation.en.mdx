@@ -5,21 +5,21 @@ description: "Ensure TianGong LCA datasets remain traceable and properly referen
 
 ## How do I guarantee data traceability?
 
-1. **Record the source**: In the Source object, fill in author(s), title, publication, year, and DOI/URL.  
-2. **Upload evidence**: Attach reports, questionnaires, lab results, or other supporting files under “Electronic document link”.  
-3. **Document versions**: Use the “Management information” section to note version numbers and change summaries.  
+1. **Record the source**: In the Source object, fill in author(s), title, publication, year, and DOI/URL.
+2. **Upload evidence**: Attach reports, questionnaires, lab results, or other supporting files under **Link to digital file**{/*ui:pages.source.view.sourceInformation.referenceToDigitalFile*/}.
+3. **Document versions**: Use the **Administrative information**{/*ui:pages.source.create.administrativeInformation*/} section to note version numbers and change summaries.
 
 See [Create My Data](/en/docs/user-guide/create-my-data/#create-a-source) for the detailed workflow.
 
 ## How does the platform help with consistent citation?
 
-- **Structured fields** ensure everyone captures references in the same format.  
-- **Team contributions** let members reuse the same source instead of duplicating entries.  
+- **Structured fields** ensure everyone captures references in the same format.
+- **Team contributions** let members reuse the same source instead of duplicating entries.
 - **Review checks** in [Data Review](/en/docs/user-guide/data-review/) flag missing or incomplete references before publication.
 
 ## Recommended citation format for TianGong datasets
 
-When citing a single dataset in a paper or report, always include the provider (if applicable), dataset name, exact version, `UUID@version` identifier, access date, and canonical URL (TianGong does not automatically mint per-dataset DOIs; stable native identifiers are `UUID@version` and the permanent dataset URI):
+When citing a single dataset in a paper or report, include at least the provider (if applicable), dataset name, exact version, `UUID@version` identifier, access date, and canonical URL. TianGong does not automatically mint per-dataset DOIs; the stable native identifiers are `UUID@version` and the permanent dataset URI:
 
 > Data provider: *Provider Name* (when applicable). TianGong LCA Platform, dataset: *Dataset Name*, version *01.01.000*, identifier *`<uuid>@01.01.000`*, accessed *YYYY-MM-DD*, available at [https://www.tiangong.earth/en/lca-database](https://www.tiangong.earth/en/lca-database) (replace with the exact version's canonical detail URL or permanent URI).
 
@@ -27,4 +27,4 @@ For complete versioning rules, permanent URI templates, lifecycle states, the fi
 
 ## How often are datasets updated?
 
-The platform regularly syncs new data and methods. Refer to the [Feature Updates](/en/docs/changelog/function-update/) page for release notes. Major changes are also announced via the message centre.
+Open datasets and built-in LCIA methods are updated with platform releases. See [Feature Updates](/en/docs/changelog/function-update/) for per-release notes.

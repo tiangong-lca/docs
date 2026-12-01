@@ -1,42 +1,37 @@
 ---
 title: "Berechtigungen und Datenräume"
-description: "Bündelt die wichtigsten Zugriffsgrenzen für Offene Daten, Kommerzielle Daten, Meine Daten, Teamdaten, Prüfrollen und Systemrollen."
+description: "Bündelt die Zugriffsgrenzen für Open-Data-Katalog, Kommerzielle Daten, Meine Daten, Teamdaten, Team-, Prüf- und Systemrollen sowie Datenbereiche in der Prozessanalyse."
 ---
 
-TianGong LCA verteilt Berechtigungsgrenzen über mehrere Seiten. Nutzen Sie diese Seite als
-Nachschlagewerk, statt sie aus den Dokumenten zu Daten, Team, Prüfung und Systemverwaltung
-zusammenzusuchen.
+TianGong LCA verteilt Berechtigungsgrenzen über mehrere Seiten. Nutzen Sie diese Seite als Nachschlagewerk, statt die Regeln aus den Leitfäden zu Daten, Team, Prüfung und Systemverwaltung zusammenzusuchen.
 
 ## Zuerst: Das sind unterschiedliche Berechtigungssysteme
 
-Mindestens drei Berechtigungsebenen können sich auf der Plattform überlagern:
+Drei unabhängige Berechtigungsebenen können sich auf der Plattform überlagern:
 
-- **Datenraum-Berechtigungen**: Offene Daten, Kommerzielle Daten, Meine Daten, Teamdaten
-- **Team-Rollen für Zusammenarbeit**: Team-Eigentümer / Administrator / Mitglied
-- **Spezielle Arbeitsbereichsrollen**: `review-admin` / `review-member`, `data_product_manager`,
-  dazu System-`owner` / `admin` / `member`
+- **Datenraum-Berechtigungen**: **Open-Data-Katalog**{/*ui:menu.tgdata*/}, **Kommerzielle Daten**{/*ui:menu.codata*/}, **Meine Daten**{/*ui:menu.mydata*/}, **Teamdaten**{/*ui:menu.tedata*/}
+- **Teamrollen für Zusammenarbeit**: Team-Eigentümer, Team-Administrator, Team-Mitglied
+- **Spezielle Arbeitsbereichsrollen**: Prüfadministrator, Prüfer, Datenproduktmanager sowie System-Eigentümer, System-Administrator und System-Mitglied
 
-Betrachten Sie sie nicht als eine lineare Hierarchie. Eine Person kann in verschiedenen Bereichen
-unterschiedliche Rollen innehaben.
-Die Rolle `data_product_manager` öffnet den Arbeitsbereich **Datenverarbeitung** zum Erzeugen,
-Vorschauen und Veröffentlichen von LCIA-Ergebnismengen für Offene Daten. Sie ist nicht
-gleichbedeutend mit System-`admin` und vergibt automatisch keine Prüfrollen.
+Betrachten Sie diese Ebenen nicht als eine lineare Hierarchie. Eine Person kann in verschiedenen Bereichen unterschiedliche Rollen innehaben. Die Rolle Datenproduktmanager öffnet den Arbeitsbereich **Datenverarbeitung**{/*ui:menu.dataProcessing*/} zum Erzeugen, Prüfen in der Vorschau und Veröffentlichen von Calculation Bundles und LCIA-Ergebnismengen für den **Open-Data-Katalog**{/*ui:menu.tgdata*/}. Sie ist nicht gleichbedeutend mit einem System-Administrator und vergibt nicht automatisch Prüfrollen.
 
 ## Datenraum-Matrix
 
-| Datenraum | Vollständige Daten ansehen | Metadaten ansehen | Nach Meine Daten kopieren | Direkt bearbeiten | Importieren | JSON exportieren | Zur Prüfung einreichen | Zum Team beitragen |
+| Datenraum | Vollständige Daten ansehen | Metadaten ansehen | Nach Meine Daten kopieren | Direkt bearbeiten | Importieren | JSON exportieren | Zur Prüfung einreichen | Dem Team zur Verfügung stellen |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Offene Daten | Ja | Ja | Ja | Nein | Nein | Ja | Nein | Nein |
-| Kommerzielle Daten | Meist Metadaten | Ja | Je nach UI-Verfügbarkeit | Nein | Nein | Üblicherweise kein vollständiger Daten-Exportpfad | Nein | Nein |
-| Meine Daten | Ja | Ja | Ja | Ja | Ja | Ja | Ja | Ja |
-| Teamdaten | Ja | Ja | Ja | Nein | Nein | Üblicherweise nicht der Haupt-Exportpfad | Nein | Nein |
+| **Open-Data-Katalog**{/*ui:menu.tgdata*/} | Ja | Ja | Ja | Nein | Nein | Ja | Nein | Nein |
+| **Kommerzielle Daten**{/*ui:menu.codata*/} | Nein | Ja | Ja\* | Nein | Nein | Ja\* | Nein | Nein |
+| **Meine Daten**{/*ui:menu.mydata*/} | Ja | Ja | Ja | Ja | Ja | Ja | Ja | Ja |
+| **Teamdaten**{/*ui:menu.tedata*/} | Ja | Ja | Ja | Nein | Nein | Ja | Nein | Nein |
+
+\* Unter **Kommerzielle Daten**{/*ui:menu.codata*/} beziehen sich Kopieren und JSON-Export ausschließlich auf den beschreibenden Metadatensatz, nicht auf vollständige Modellierungsinventare (diese sind beim jeweiligen kommerziellen Anbieter erhältlich).
 
 ### So lesen Sie diese Matrix
 
-- **Offene Daten** dienen dem Entdecken, Referenzieren, Kopieren und Analysieren, nicht der direkten Bearbeitung
-- **Kommerzielle Daten** betreffen vor allem Metadaten und Anbieterkontakte, nicht offen herunterladbare vollständige Modelldaten
-- **Meine Daten** sind der zentrale Arbeitsbereich für Erstellung, Import, Export und Prüfeinreichung
-- **Teamdaten** dienen Teilen und Wiederverwendung, nicht der gleichzeitigen direkten Bearbeitung durch mehrere Nutzer
+- **Open-Data-Katalog**{/*ui:menu.tgdata*/} dient dem Suchen, Referenzieren, Kopieren und Analysieren, nicht der direkten Bearbeitung.
+- **Kommerzielle Daten**{/*ui:menu.codata*/} enthalten Katalog-Metadaten und Anbieterkontakte, keine frei herunterladbaren vollständigen Modellierungsdaten.
+- **Meine Daten**{/*ui:menu.mydata*/} sind der zentrale Arbeitsbereich zum Erstellen, Bearbeiten, Importieren, Exportieren, Einreichen zur Prüfung und Bereitstellen für Teams.
+- **Teamdaten**{/*ui:menu.tedata*/} dienen dem Teilen, Wiederverwenden und Exportieren, nicht der gleichzeitigen direkten Bearbeitung durch mehrere Nutzer.
 
 ## Teamrollen-Matrix
 
@@ -47,49 +42,52 @@ gleichbedeutend mit System-`admin` und vergibt automatisch keine Prüfrollen.
 | Teamrollen ändern | Ja | Nein | Nein |
 | Mitglieder entfernen | Ja | Ja | Nein |
 | Teamdaten ansehen | Ja | Ja | Ja |
-| Persönliche Daten ins Team beitragen | Ja | Ja | Ja |
+| Persönliche Daten dem Team zur Verfügung stellen | Ja | Ja | Ja |
 
-Details zum Zusammenarbeits-Workflow finden Sie auch unter [Teamfunktionen](/de/docs/user-guide/team-function/).
+Details zum Ablauf der Zusammenarbeit finden Sie unter [Teamfunktionen](/de/docs/user-guide/team-function/).
 
 ## Prüfrollen-Matrix
 
-| Prüfaktion | Autor | review-member | review-admin |
+| Prüfaktion | Autor | Prüfer | Prüfadministrator |
 | --- | --- | --- | --- |
-| Daten aus Meine Daten zur Prüfung einreichen | Ja | Kann diese Fähigkeit ebenfalls besitzen | Kann diese Fähigkeit ebenfalls besitzen |
-| Prüfverwaltung öffnen | Nein, üblicherweise | Ja | Ja |
-| Ausstehende Prüfaufgaben ansehen | Nein | Ja, nur zugewiesene Aufgaben | Ja, für den breiteren Prüfpool |
+| Daten aus **Meine Daten**{/*ui:menu.mydata*/} zur Prüfung einreichen | Ja | Ja\* | Ja\* |
+| **Prüfverwaltung**{/*ui:pages.review.title*/} öffnen | Nein | Ja | Ja |
+| Ausstehende Prüfaufgaben ansehen | Nein | Ja (nur zugewiesene Aufgaben) | Ja (gesamte Prüfwarteschlangen) |
 | Prüfer zuweisen | Nein | Nein | Ja |
-| Prüfkommmentare einreichen | Nein | Ja | Kann den Gesamtfortschritt überwachen |
+| Prüfkommentare einreichen | Nein | Ja | Nein |
+| Prüfungsfortschritt ansehen | Nein | Nein | Ja |
 | Prüfmitglieder verwalten | Nein | Nein | Ja |
 | Gesamte Prüfung genehmigen / ablehnen | Nein | Nein | Ja |
 
-Steht die Prüfausführung im Mittelpunkt, fahren Sie fort mit [Datenprüfung](/de/docs/user-guide/data-review/).
+\* Prüfer und Prüfadministratoren können in ihrer Rolle als Autoren ebenfalls eigene Datensätze aus **Meine Daten**{/*ui:menu.mydata*/} zur Prüfung einreichen.
+
+Steht die Durchführung von Prüfungen im Mittelpunkt, fahren Sie fort mit [Datenprüfung](/de/docs/user-guide/data-review/).
 
 ## Systemrollen-Matrix
 
 | Systemaktion | Mitglied | Administrator | Eigentümer |
 | --- | --- | --- | --- |
-| Systemverwaltung öffnen | Ja | Ja | Ja |
-| Show-Verwaltung ansehen | Ja | Ja | Ja |
-| Startseiten-Teams bearbeiten | Nein oder eingeschränkt | Ja | Ja |
+| **Systemverwaltung**{/*ui:menu.manageSystem*/} öffnen | Ja | Ja | Ja |
+| **Verwaltung der Startseitendarstellung**{/*ui:pages.manageSystem.tabs.teams*/} ansehen | Ja | Ja | Ja |
+| Startseiten-Teams bearbeiten | Nein | Ja | Ja |
 | Systemmitglieder hinzufügen | Nein | Ja | Ja |
 | Nicht-Eigentümer entfernen | Nein | Ja | Ja |
-| Admin-/Mitgliedsrollen ändern | Nein | Nein | Ja |
+| Administrator-/Mitgliedsrollen ändern | Nein | Nein | Ja |
 
 Zur Wartung auf Plattformebene fahren Sie fort mit [Systemverwaltung](/de/docs/user-guide/system-management/).
 
 ## Datenbereiche in der Prozessanalyse
 
-Der [Prozessanalyse-Arbeitsbereich](/de/docs/user-guide/process-analysis/) führt eine weitere Bereichsebene ein, die
-mit Datenräumen verwandt, aber nicht identisch mit Rollenberechtigungen ist:
+Der [Arbeitsbereich Prozessanalyse](/de/docs/user-guide/process-analysis/) bietet vier Analysebereiche, die mit den Datenräumen verwandt, aber nicht mit Rollenberechtigungen identisch sind:
 
 | Analysebereich | Bedeutung |
 | --- | --- |
-| Daten des aktuellen Nutzers | Vor allem die Daten, die das aktuelle Konto aus Meine Daten analysieren kann |
-| Offene Daten | Vor allem veröffentlichte offene Datensätze |
-| Alle Daten | Der volle Kandidatenbereich, der im aktuellen Analysekontext dieser Bereitstellung verfügbar ist |
+| **Öffentliche Daten + meine Entwürfe**{/*ui:pages.process.lca.page.dataScope.option.publicPlusOwnerDraft*/} | Alle veröffentlichten offenen Prozesse plus eigene Entwurfsprozesse des angemeldeten Kontos (geschützter Bereich für eigene Entwürfe + öffentliche Referenzdaten) |
+| **Daten des aktuellen Benutzers**{/*ui:pages.process.lca.page.dataScope.option.currentUser*/} | Prozesse des angemeldeten Kontos in **Meine Daten**{/*ui:menu.mydata*/} |
+| **Open Data**{/*ui:pages.process.lca.page.dataScope.option.openData*/} | Veröffentlichte offene Prozesse |
+| **Alle Daten**{/*ui:pages.process.lca.page.dataScope.option.allData*/} | Vollständiger Kandidatenbereich, der im aktuellen Analysekontext dieser Umgebung zulässig ist |
 
-Diese Bereiche dienen der Analyseauswahl, nicht der Definition von Team- oder Systemrollen.
+Diese Bereiche filtern die Analysekandidaten und definieren keine Team- oder Systemrollen.
 
 ## Häufige Missverständnisse
 
@@ -99,10 +97,16 @@ Nein. Teamrollen und Prüfrollen sind getrennte Berechtigungssysteme.
 
 ### Bedeutet System-Administrator automatisch Zugang zu jeder Fachseite?
 
-Nein. Systemrollen regeln vor allem den Arbeitsbereich Systemverwaltung und zugehörige Vorgänge.
+Nein. Systemrollen steuern vor allem die **Systemverwaltung**{/*ui:menu.manageSystem*/} und plattformweite Verwaltungsaufgaben; sie ersetzen keine Fachrollen wie Prüfadministrator oder Datenproduktmanager.
 
-### Warum kann ich in Teamdaten nicht direkt bearbeiten?
+### Warum kann ich Daten in Teamdaten nicht direkt bearbeiten?
 
-Weil Teamdaten für Teilen und Wiederverwendung konzipiert sind. Wenn Sie etwas ändern möchten, ist
-das übliche Muster: nach Meine Daten kopieren, dort bearbeiten und die aktualisierte Version zurück
-ins Team beitragen.
+**Teamdaten**{/*ui:menu.tedata*/} sind auf Teilen und Wiederverwendung ausgelegt, damit gleichzeitige Änderungen keinen Datensatz überschreiben. Kopieren Sie den Datensatz nach **Meine Daten**{/*ui:menu.mydata*/}, bearbeiten Sie ihn dort und stellen Sie die aktualisierte Fassung dem Team erneut zur Verfügung.
+
+## Technische Referenz
+
+| Bezeichner | Bedeutung | Wo der Bezeichner auftritt |
+| --- | --- | --- |
+| `data_product_manager` | Rollenkennung für Datenproduktmanager zur Steuerung von **Datenverarbeitung** sowie Bau- und Veröffentlichungsrechten für Calculation Bundles | Rollen-API-Antworten, Zugriffssteuerung und Auditprotokolle der Datenverarbeitung |
+| `review-admin` | Rollenkennung für Prüfadministratoren mit Rechten zum Zuweisen, Überwachen, Ausführen der Qualitätsdiagnose, Verwalten von Prüfern und Genehmigen/Ablehnen | Rollen-API-Antworten, Zugriffssteuerung und Prüfverwaltungs-Auditprotokolle |
+| `review-member` | Rollenkennung für Prüfer mit Rechten zur Pflege des Prüfprofils, Bearbeitung zugewiesener Aufgaben und Einreichung von Prüfkommentaren | Rollen-API-Antworten, Zugriffssteuerung und Prüfverwaltungs-Auditprotokolle |

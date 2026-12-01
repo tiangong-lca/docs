@@ -27,13 +27,13 @@ pnpm dlx --package=@tiangong-lca/cli@0.1.13 tiangong-lca auth doctor-auth --json
 
 ## 更新时保留可追溯记录
 
-安装器版本和 Skill 内容版本是两回事：`skills@1.5.23` 固定的是安装器，`tiangong-lca/agent-skills` 内容可能随上游更新。保留 `skills-lock.json`、当前技能文件和已验证的结果；更新前确认有无本地修改，并把需要保留的修改保存到版本控制或备份中。
+安装器版本和 Skill 内容版本是两个独立概念：`skills@1.5.23` 固定的是安装器，`tiangong-lca/agent-skills` 内容可能随上游更新。保留 `skills-lock.json`、当前技能文件和已验证的结果；更新前确认有无本地修改，并把需要保留的修改保存到版本控制或备份中。
 
 ```bash
 pnpm dlx skills@1.5.23 update flow-hybrid-search --project --yes
 ```
 
-只更新当前项目的这个技能，不批量更新其他技能。更新后重新核对运行条件，跑一次预检和只读任务，再交给生产工作流使用。
+只更新当前项目的这个技能，不批量更新其他技能。更新后重新核对运行条件，执行一次预检和只读任务，再交给生产工作流使用。
 
 ## 移除不再使用的技能
 

@@ -35,25 +35,23 @@ Sie `run-protected` nur zum Ausführen oder Prüfen einer einzelnen versiegelten
 `verify` bewertet das Ergebnis über einen frischen Readback-Nachweis, nicht nur über den Apply-/Run-
 Bericht. Das Preflight-Timing bleibt an die serverseitige Ablaufzeit gebunden; das CLI toleriert nur
 eine kleine Server-voraus-Uhrabweichung und verlängert keine Freigabe- oder Ausführungsgültigkeit.
-Die Derivatprüfung verbindet Action Evidence aus der Datenbankdomäne mit dem frischen Snapshot;
-vergleichen Sie CLI-kanonisches JSON nicht direkt mit PostgreSQL `jsonb::text`, als wären sie dieselbe
-Hash-Domäne.
+Die Derivatprüfung verbindet Action Evidence aus der Datenbankdomäne mit dem frischen Snapshot; vergleichen Sie CLI-kanonisches JSON nicht direkt mit PostgreSQL `jsonb::text`. Beide Formate serialisieren anders und ergeben daher unterschiedliche Hashes.
 
 ## Flussidentität warten und Ausführung wiederaufnehmen
 
-Die Flussidentitätswartung nutzt den eigenen Unterworkflow `dataset maintenance flow-identity`, keinen anderen Wartungs-Runner. Üblich ist: `capture` für produktive Nur-Lese-Zählung und
-eine Datenbankattestierung, `plan` aus Kompatibilitätsrichtlinie, Review-Ledger und Live-Capture,
-`freeze` plus `seal-approval` zur Bindung der exakten Ausführungsbytes, `run` zur seriellen Übergabe
-des nächsten durable ordinal und Finalisierung erst nach fertigen Derivaten, danach `verify` zum
-unabhängigen erneuten Lesen des terminalen Scope, der Quellzeilen, öffentlichen/Support-Zeilen,
-betroffenen Prozesse und owner-draft-Referenzschließung. Bei mehrdeutiger Antwort, verlorenem
-In-Memory-Permit nach Wrapper-Ende oder später fertigen Derivaten fahren Sie nur mit
-`freeze-recovery`, `seal-recovery-approval` und `run-recovery` fort; Prozessschreibvorgänge werden
-nicht automatisch in derselben Ausführung wiederholt.
+Die Flussidentitätswartung nutzt den eigenen Unterworkflow `dataset maintenance flow-identity`, keinen anderen Wartungs-Runner. Die übliche Reihenfolge ist:
+
+1. `capture`: produktive Nur-Lese-Zählung und eine Datenbankattestierung erfassen.
+2. `plan`: unveränderlichen Plan aus Kompatibilitätsrichtlinie, Review-Ledger und Live-Capture erstellen.
+3. `freeze` und `seal-approval`: exakte Ausführungsbytes und menschliche Freigabe binden.
+4. `run`: das nächste durable ordinal seriell übergeben und erst nach fertigen Derivaten finalisieren.
+5. `verify`: den terminalen Scope, Quellzeilen, öffentliche/Support-Zeilen, betroffene Prozesse und die owner-draft-Referenzschließung unabhängig erneut lesen.
+
+Wenn eine Antwort mehrdeutig bleibt, der Wrapper sich ohne sein im Arbeitsspeicher gehaltenes Permit beendet oder die Derivate erst später fertig werden, brechen Sie den direkten Lauf ab. Setzen Sie die Ausführung in diesen Fällen ausschließlich über `freeze-recovery`, `seal-recovery-approval` und `run-recovery` fort; Prozessschreibvorgänge werden nicht automatisch in derselben Ausführung wiederholt.
 
 ## Vollständige Seitenabrufe und Parallelität
 
-`--page-size` ist das angeforderte Maximum von `1-5000`; PostgREST kann wegen einer serverseitigen
+`--page-size` ist das angeforderte Maximum im Bereich von `1–5000` Zeilen pro Seite; PostgREST kann wegen einer serverseitigen
 Grenze trotzdem kleinere Seiten liefern. Das CLI fordert `Prefer: count=exact` an, validiert die
 exakte Gesamtsumme und den zurückgegebenen Bereich aus jedem `Content-Range` und erhöht den nächsten
 Offset um die tatsächlich zurückgegebenen Zeilen. Ein akzeptierter Scan muss eine strikte
@@ -74,7 +72,7 @@ vertrauen.
 
 `rebuild-derivatives` darf nur einen exakt versionierten aktuellen Nutzerentwurf eines Prozesses
 adressieren. Der Scope muss `action: "rebuild_derivatives"`, `target_mode: "owner_draft"`, den
-erwarteten aktuellen Owner, den erwarteten `state_code: 0` sowie den vollständigen Komponentensatz
+erwarteten aktuellen Owner, den erwarteten Entwurfszustand sowie den vollständigen Komponentensatz
 `extracted_md` plus `embedding_ft` deklarieren. Der Vorgang baut nur abgeleitetes Markdown und
 Embeddings neu auf; er ändert weder primäre Prozessnutzlast noch Owner, Status oder `modified_at`
 und kann keine öffentlichen/geteilten Zeilen, fremden Owner, Nicht-Entwürfe, andere Tabellen,
@@ -90,3 +88,9 @@ nur, wenn beide angeforderten Derivate aktuell sind und die eingefrorenen Primä
 weiterhin passen; behandeln Sie `pending` und `failed` als Nicht-Erfolg.
 
 Jeder Ablauf endet erst erfolgreich, wenn frische Rückleseergebnisse Plan und Endzustand bestätigen. Bei Umfangsänderung, abgelaufener Freigabe, unklarer Antwort oder eingereihten Ableitungen Belege behalten und unterstützte Wiederaufnahme nutzen. Schreibvorgänge nicht automatisch wiederholen.
+
+## Technische Referenz
+
+| Bezeichner | Bedeutung | Wo der Bezeichner auftritt |
+| --- | --- | --- |
+| `state_code` | Lebenszyklus-Statuscode eines Datensatzes (`0` für Entwurf, `100` für öffentlich) | Wartungs-Scope-JSON-Dateien und Prozess-/Fluss-Datenbankzeilen |

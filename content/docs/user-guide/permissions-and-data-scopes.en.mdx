@@ -1,46 +1,41 @@
 ---
 title: "Permissions & Data Spaces"
-description: "Consolidate the main access boundaries for Open Data, Commercial Data, My Data, Team Data, review roles, and system roles."
+description: "Consolidates access boundaries for Open Data, Commercial Data, My Data, Team Data, team roles, review roles, system roles, and Process Analysis data scopes."
 ---
 
-TianGong LCA spreads permission boundaries across several pages. Instead of piecing them together
-from Data, Team, Review, and System Management docs, use this page as the quick reference.
+TianGong LCA spreads permission boundaries across several pages. Instead of piecing them together from Data, Team, Review, and System Management guides, use this page as a quick reference.
 
 ## First: these are different permission systems
 
-At least three permission layers can overlap in the platform:
+Three independent permission layers can overlap in the platform:
 
-- **Data-space permissions**: Open Data, Commercial Data, My Data, Team Data
-- **Team collaboration roles**: team owner / admin / member
-- **Special workspace roles**: `review-admin` / `review-member`, `data_product_manager`, plus
-  system `owner` / `admin` / `member`
+- **Data-space permissions**: **Open Data**{/*ui:menu.tgdata*/}, **Commercial Data**{/*ui:menu.codata*/}, **My Data**{/*ui:menu.mydata*/}, **Team Data**{/*ui:menu.tedata*/}
+- **Team collaboration roles**: team owner, team admin, team member
+- **Specialized workspace roles**: Review Admin, Review Member, Data Product Manager, plus system owner, admin, and member
 
-Do not treat them as one linear hierarchy. A person may hold different roles across different
-domains.
-The `data_product_manager` role opens the **Data Processing** workspace for generating, previewing,
-and publishing LCIA result sets for Open Data. It is not the same as system `admin`, and it does not
-automatically grant review roles.
+Do not treat them as one linear hierarchy. A single user may hold different roles across different domains. The Data Product Manager role opens the **Data Processing**{/*ui:menu.dataProcessing*/} workspace for generating, previewing, and publishing Calculation Bundles and LCIA result sets for **Open Data**{/*ui:menu.tgdata*/}. It is not equivalent to system admin and does not automatically grant review roles.
 
 ## Data-space matrix
 
 | Data space | View full data | View metadata | Copy into My Data | Edit directly | Import | Export JSON | Submit for review | Contribute to team |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Open Data | Yes | Yes | Yes | No | No | Yes | No | No |
-| Commercial Data | Mostly metadata | Yes | Depends on UI availability | No | No | Usually not a full-data export path | No | No |
-| My Data | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| Team Data | Yes | Yes | Yes | No | No | Usually not the main export path | No | No |
+| **Open Data**{/*ui:menu.tgdata*/} | Yes | Yes | Yes | No | No | Yes | No | No |
+| **Commercial Data**{/*ui:menu.codata*/} | No | Yes | Yes\* | No | No | Yes\* | No | No |
+| **My Data**{/*ui:menu.mydata*/} | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| **Team Data**{/*ui:menu.tedata*/} | Yes | Yes | Yes | No | No | Yes | No | No |
+
+\* In **Commercial Data**{/*ui:menu.codata*/}, Copy and Export JSON operate on the descriptive metadata record only, not full modeling inventories (which must be obtained from the commercial provider).
 
 ### How to read this matrix
 
-- **Open Data** is for discovery, reference, copy, and analysis rather than direct editing
-- **Commercial Data** is mainly about metadata and provider contact information, not the same as
-  openly downloadable full modelling data
-- **My Data** is the main authoring, import, export, and review-submission workspace
-- **Team Data** is for sharing and reuse, not simultaneous direct editing by multiple users
+- **Open Data**{/*ui:menu.tgdata*/} is for discovery, reference, copying, and analysis rather than direct editing.
+- **Commercial Data**{/*ui:menu.codata*/} provides third-party catalog metadata and provider contact details rather than openly downloadable full modeling inventories.
+- **My Data**{/*ui:menu.mydata*/} is the main workspace for authoring, importing, exporting, submitting for review, and contributing to teams.
+- **Team Data**{/*ui:menu.tedata*/} is for sharing, reuse, and export, not simultaneous direct editing by multiple users.
 
 ## Team-role matrix
 
-| Team action | owner | admin | member |
+| Team action | Owner | Admin | Member |
 | --- | --- | --- | --- |
 | Edit team profile | Yes | No | No |
 | Invite / resend invites | Yes | Yes | No |
@@ -53,25 +48,28 @@ For collaboration workflow details, also read [Team Functions](/en/docs/user-gui
 
 ## Review-role matrix
 
-| Review action | Author | review-member | review-admin |
+| Review action | Author | Review Member | Review Admin |
 | --- | --- | --- | --- |
-| Submit data for review from My Data | Yes | May also hold this ability | May also hold this ability |
-| Open Review Management | No, usually | Yes | Yes |
-| View pending review tasks | No | Yes, only assigned tasks | Yes, for the broader review pool |
+| Submit data for review from **My Data**{/*ui:menu.mydata*/} | Yes | Yes\* | Yes\* |
+| Open **Review Management**{/*ui:pages.review.title*/} | No | Yes | Yes |
+| View pending review tasks | No | Yes (assigned tasks only) | Yes (all review queues) |
 | Assign reviewers | No | No | Yes |
-| Submit review comments | No | Yes | Can monitor overall progress |
+| Submit review comments | No | Yes | No |
+| View review progress | No | No | Yes |
 | Manage review members | No | No | Yes |
 | Approve / reject the whole review | No | No | Yes |
+
+\* Review Members and Review Admins can also submit their own datasets from **My Data**{/*ui:menu.mydata*/} when acting as dataset authors.
 
 If your task is review execution, continue with [Data Review](/en/docs/user-guide/data-review/).
 
 ## System-role matrix
 
-| System action | member | admin | owner |
+| System action | Member | Admin | Owner |
 | --- | --- | --- | --- |
-| Open System Management | Yes | Yes | Yes |
-| View Show Management | Yes | Yes | Yes |
-| Edit homepage display teams | No or limited | Yes | Yes |
+| Open **System Management**{/*ui:menu.manageSystem*/} | Yes | Yes | Yes |
+| View **Homepage Display Management**{/*ui:pages.manageSystem.tabs.teams*/} | Yes | Yes | Yes |
+| Edit homepage display teams | No | Yes | Yes |
 | Add system members | No | Yes | Yes |
 | Remove non-owner members | No | Yes | Yes |
 | Change admin / member roles | No | No | Yes |
@@ -80,16 +78,16 @@ For platform-level maintenance work, continue with [System Management Workspace]
 
 ## Data scopes inside Process Analysis
 
-The [Process Analysis Workspace](/en/docs/user-guide/process-analysis/) introduces another scope layer that is related
-to data spaces, but not identical to role permissions:
+The [Process Analysis Workspace](/en/docs/user-guide/process-analysis/) provides four analysis scope options that relate to data spaces but are distinct from role permissions:
 
 | Analysis scope | Meaning |
 | --- | --- |
-| Current user data | Primarily the data the current account can analyse from My Data |
-| Open data | Primarily published open datasets |
-| All data | The full candidate range available to the current analysis context in that deployment |
+| **Public data + my drafts**{/*ui:pages.process.lca.page.dataScope.option.publicPlusOwnerDraft*/} | All published open processes plus the signed-in user's own draft processes (protected private-draft plus published-reference scope) |
+| **Current user data**{/*ui:pages.process.lca.page.dataScope.option.currentUser*/} | Processes owned by the signed-in account in **My Data**{/*ui:menu.mydata*/} |
+| **Open data**{/*ui:pages.process.lca.page.dataScope.option.openData*/} | Published open processes |
+| **All data**{/*ui:pages.process.lca.page.dataScope.option.allData*/} | Full candidate process range available to the current analysis context in that deployment |
 
-These scopes are for analysis selection rather than team-role or system-role definition.
+These scopes filter analysis candidates rather than defining team or system roles.
 
 ## Common misunderstandings
 
@@ -99,9 +97,16 @@ No. Team roles and review roles are separate permission systems.
 
 ### Does system admin automatically mean access to every business page?
 
-No. System roles mainly govern the system-management workspace and related operations.
+No. System roles govern the **System Management**{/*ui:menu.manageSystem*/} workspace and platform-level administration rather than replacing business roles such as Review Admin or Data Product Manager.
 
 ### Why can’t I edit directly in Team Data?
 
-Because Team Data is designed for sharing and reuse. When you need to change something, the usual
-pattern is to copy it into My Data, edit it there, and contribute the updated version back.
+**Team Data**{/*ui:menu.tedata*/} is designed for sharing and reuse without concurrent direct edits overwriting one record. Copy the dataset into **My Data**{/*ui:menu.mydata*/}, edit it there, and contribute the updated version back to the team.
+
+## Technical reference
+
+| Identifier | Plain meaning | Where you can encounter it |
+| --- | --- | --- |
+| `data_product_manager` | Role identifier for Data Product Manager accounts controlling **Data Processing** visibility and Calculation Bundle build/publication permissions | Role API payloads, access-control configuration, and Data Processing audit logs |
+| `review-admin` | Role identifier for Review Admin accounts with permissions to assign tasks, inspect progress, run quality diagnostics, manage review members, and approve or reject reviews | Role API payloads, access-control configuration, and review audit logs |
+| `review-member` | Role identifier for Review Member accounts with permissions to maintain a reviewer profile, open assigned tasks, and submit review opinions | Role API payloads, access-control configuration, and review audit logs |

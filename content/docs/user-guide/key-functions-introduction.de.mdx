@@ -1,38 +1,27 @@
 ---
 title: "Übersicht der Kernfunktionen"
+description: "Ordnet zentrale Bedienelemente in TianGong LCA nach Szenario, darunter Kopfleisten-Steuerelemente, das nationale Kohlenstoff-Dashboard, Profilmenü, Tabellenaktionen und Teamverwaltung."
 ---
 
-Dieser Leitfaden gruppiert die wichtigsten Oberflächensteuerungen nach Szenario. Wenn Sie speziell den
-ZIP-Paket-Workflow suchen, fahren Sie mit
-[TIDAS-ZIP-Import, -Export und Aufgabenzentrum](/de/docs/user-guide/tidas-zip-workflows/) fort.
+Dieser Leitfaden gruppiert die wichtigsten Oberflächensteuerungen nach Szenario. Wenn Sie speziell den ZIP-Paket-Ablauf suchen, fahren Sie mit [TIDAS-ZIP-Import, -Export und Aufgabenzentrum](/de/docs/user-guide/tidas-zip-workflows/) fort.
 
 ## Öffentliche Ansicht des nationalen Kohlenstoff-Dashboards
 
-Wenn Sie einen Link `/dashboard/national-carbon` erhalten oder präsentieren müssen, können Sie das
-nationale Kohlenstoff-Dashboard direkt öffnen. Es erscheint nicht im normalen Menü, und die aktuelle
-Route ist nur für Systemadministratorkonten sichtbar; Konten ohne Zugriff sehen den 403-Zugriffsbeschränkungszustand.
+Wenn Sie einen Link `/dashboard/national-carbon` erhalten oder präsentieren müssen, können Sie das nationale Kohlenstoff-Dashboard direkt öffnen. Es erscheint nicht im normalen Menü, und die Route ist derzeit nur für Systemadministrator- und Systembesitzerkonten zugänglich; Konten ohne Zugriff sehen die Meldung 403 (Zugriff beschränkt).
 
-Das Dashboard präsentiert den Fortschritt der nationalen Kohlenstoffdatenplattform in fünf Ansichten: **Überblick**,
-**Status**, **Ergebnisse**, **Berechenbar** und **Prozessfluss-Topologie**. Die Topologieansicht zeigt
-Prozess- und Flussverbindungen, ermöglicht das Umschalten zwischen Kugel-3D-, erweiterter 2D- und
-geografischer Karten-Darstellung und nutzt Knotensuche, Schnellauswahl und Cache-Auftragsstatus, um
-anzuzeigen, ob der Graph bereit ist. Während die Graph-Cache-Daten geladen werden, bleibt die Seite im
-Wartezustand und zeigt nur Meldungen wie „Keine Daten verfügbar", wenn der Cache nicht erreichbar ist.
-Nutzen Sie das Dashboard für Präsentations-, öffentliche Dashboard- oder Offline-Demo-Szenarien,
-nicht zur Datenbearbeitung.
+Das Dashboard präsentiert den Fortschritt der nationalen Kohlenstoffdatenplattform in fünf Ansichten: **Überblick**, **Status**, **Ergebnisse**, **Berechenbar** und **Prozessfluss-Topologie**. Die Topologieansicht zeigt Prozess- und Flussverbindungen, ermöglicht das Umschalten zwischen Kugel-3D-, erweiterter 2D- und geografischer Karten-Darstellung und nutzt Knotensuche, Schnellauswahl und Cache-Auftragsstatus, um anzuzeigen, ob der Graph bereit ist. Während die Graph-Cache-Daten geladen werden, bleibt die Seite im Wartezustand; Meldungen wie „Keine Daten verfügbar“ erscheinen erst, wenn der Cache nicht erreichbar ist. Nutzen Sie das Dashboard für Präsentationen, öffentliche Dashboards oder Offline-Demos, nicht zur Datenbearbeitung.
 
 ## Globale Kopfleisten-Steuerelemente
 
-Nach der Anmeldung zeigt der obere rechte Bereich des Hauptlayouts eine Reihe globaler Steuerelemente.
-Es handelt sich um Aktionen auf Arbeitsbereichsebene, nicht um seiten spezifische Schaltflächen.
+Nach der Anmeldung zeigt der obere rechte Bereich des Hauptlayouts eine Reihe globaler Steuerelemente. Es handelt sich um Aktionen auf Arbeitsbereichsebene, nicht um seitenspezifische Schaltflächen.
 
 ### Typische Reihenfolge
 
-Von links nach rechts umfasst die Kopfleiste üblicherweise:
+Von links nach rechts umfasst die Kopfleiste:
 
-1. **TIDAS-ZIP-Paket importieren**
-2. **TIDAS-ZIP-Paket exportieren**
-3. **Datenverarbeitung** (nur sichtbar für `data_product_manager`-Nutzer)
+1. **TIDAS-ZIP-Paket importieren**{/*ui:component.tidasPackage.import.tooltip*/}
+2. **TIDAS-ZIP-Paket exportieren**{/*ui:component.tidasPackage.export.tooltip*/}
+3. **Datenverarbeitung**{/*ui:menu.dataProcessing*/} (nur sichtbar für Datenproduktmanager)
 4. **Aufgabenzentrum**
 5. **Benachrichtigungen**
 6. **Hell-/Dunkelmodus**
@@ -43,44 +32,38 @@ Von links nach rechts umfasst die Kopfleiste üblicherweise:
 
 | Steuerelement | Zweck | Hinweise |
 | --- | --- | --- |
-| TIDAS-ZIP-Paket importieren | ZIP-Archiv gemäß TIDAS-Paketstruktur importieren | Akzeptiert nur `.zip` |
-| TIDAS-ZIP-Paket exportieren | Zugreifbare Daten als ZIP-Paket exportieren | Läuft asynchron und endet im Aufgabenzentrum |
-| Datenverarbeitung | LCIA-Ergebnismengen und Model-/Result-Release-ZIPs generieren, in der Vorschau ansehen und veröffentlichen | Nur sichtbar für Konten mit `data_product_manager`-Zugriff |
-| Aufgabenzentrum | Hintergrundarbeit überwachen | Vereint LCA-Analyse, TIDAS-Import/-export und Hintergrundaufgaben der Prüf-Einreichung |
-| Benachrichtigungen | Zusammenarbeits- und Prüf-Updates verfolgen | Enthält Team-, Daten- und Issue-Reiter; siehe [Benachrichtigungszentrum](/de/docs/user-guide/notifications/) |
+| **TIDAS-ZIP-Paket importieren**{/*ui:component.tidasPackage.import.tooltip*/} | ZIP-Archiv gemäß TIDAS-Paketstruktur importieren | Akzeptiert nur `.zip`; siehe [TIDAS-ZIP-Import, -Export und Aufgabenzentrum](/de/docs/user-guide/tidas-zip-workflows/) |
+| **TIDAS-ZIP-Paket exportieren**{/*ui:component.tidasPackage.export.tooltip*/} | Zugreifbare Daten als ZIP-Paket exportieren | Läuft asynchron und endet im Aufgabenzentrum |
+| **Datenverarbeitung**{/*ui:menu.dataProcessing*/} | LCIA-Ergebnismengen und Modell-/Ergebnis-Release-ZIPs generieren, in der Vorschau prüfen und veröffentlichen | Nur sichtbar für Konten mit Datenproduktmanager-Berechtigung |
+| Aufgabenzentrum | Hintergrundarbeit überwachen | Bündelt Aufgaben der Kategorien **LCA-Berechnung**{/*ui:component.tidasPackage.taskCenter.kind.lca*/}, **TIDAS-Export**{/*ui:component.tidasPackage.taskCenter.kind.packageExport*/}, **TIDAS-Import**{/*ui:component.tidasPackage.taskCenter.kind.packageImport*/} und **Datenprodukt**{/*ui:pages.dataProcessing.taskCenter.kind*/} |
+| Benachrichtigungen | Zusammenarbeits- und Prüf-Updates verfolgen | Enthält Reiter für Team, Daten und Probleme; siehe [Benachrichtigungszentrum](/de/docs/user-guide/notifications/) |
 | Hell-/Dunkelmodus | Design wechseln | Hilfreich für unterschiedliche Arbeitsumgebungen |
-| Sprachumschalter | Chinesische, englische oder deutsche UI-Sprache wechseln | Beeinflusst auch, welche Doku-Sprache sich öffnet |
-| Dokumentationslink | TianGong-Dokumentationsseite öffnen | Chinesische UI öffnet die chinesische Doku; englische und deutsche UI öffnen die englische |
+| Sprachumschalter | Chinesische, englische, deutsche oder französische UI-Sprache wechseln | Bestimmt auch die Standard-Dokumentationssprache des Hilfe-Links |
+| Dokumentationslink | TianGong-Dokumentationsseite öffnen | Chinesische UI öffnet die chinesische Dokumentation; englische, deutsche und französische UI öffnen derzeit standardmäßig die englische Dokumentation |
 
 ![Karte der globalen Kopfleisten-Steuerelemente](/assets/docs/5cda6150/top-bar-controls-current.png)
 
-Die nummerierten Markierungen folgen der aktuellen Reihenfolge von links nach rechts: `1` TIDAS-ZIP-Paket
-importieren, `2` TIDAS-ZIP-Paket exportieren, `3` Aufgabenzentrum, `4` Benachrichtigungen, `5` Hell-/Dunkelmodus,
-`6` Sprachumschalter, `7` Dokumentationslink.
-Konten mit `data_product_manager`-Zugriff sehen zusätzlich **Datenverarbeitung** vor dem Aufgabenzentrum;
-Konten ohne diese Rolle sehen das Steuerelement nicht.
+Die nummerierten Markierungen `1-7` kennzeichnen die sieben für alle angemeldeten Konten sichtbaren Steuerelemente von links nach rechts: `1` **TIDAS-ZIP-Paket importieren**{/*ui:component.tidasPackage.import.tooltip*/}, `2` **TIDAS-ZIP-Paket exportieren**{/*ui:component.tidasPackage.export.tooltip*/}, `3` Aufgabenzentrum, `4` Benachrichtigungen, `5` Hell-/Dunkelmodus, `6` Sprachumschalter, `7` Dokumentationslink. Punkt 3 der obigen Liste, **Datenverarbeitung**{/*ui:menu.dataProcessing*/}, wird nur für autorisierte Datenproduktmanager vor dem Aufgabenzentrum angezeigt und ist in diesem Standard-Screenshot nicht enthalten.
 
 ### Benachrichtigungszentrum
 
-Das Benachrichtigungszentrum enthält derzeit drei Reiter:
+Das Benachrichtigungszentrum enthält drei Reiter:
 
-- **Team-Benachrichtigungen**
-- **Daten-Benachrichtigungen**
-- **Issue-Benachrichtigungen**
+- **Teambenachrichtigungen**{/*ui:notification.tabs.team*/}
+- **Datenbenachrichtigungen**{/*ui:notification.tabs.data*/}
+- **Benachrichtigungen zu Problemen**{/*ui:notification.tabs.issue*/}
 
-Zudem lässt sich der Feed nach den letzten 3 Tagen, 7 Tagen, 30 Tagen oder aller Zeit filtern. Das Öffnen
-eines Reiterns aktualisiert dessen Zeitstempel der Ansicht — ein regelmäßiger Blick lohnt sich. Den
-detaillierten Workflow finden Sie im [Benachrichtigungszentrum](/de/docs/user-guide/notifications/).
+Zudem lässt sich der Feed nach den letzten 3 Tagen, 7 Tagen, 30 Tagen oder aller Zeit filtern. Das Öffnen eines Reiters aktualisiert dessen Zeitstempel der Ansicht — ein regelmäßiger Blick hilft, keine Rückmeldungen zu verpassen. Den detaillierten Ablauf finden Sie im [Benachrichtigungszentrum](/de/docs/user-guide/notifications/).
 
 ## Einträge des Profilmenüs
 
 Die Auswahl des Avatars oder Kontonamens öffnet ein rollenabhängiges Menü. Häufige Einträge sind:
 
-- **Kontoprofil**
-- **Mein Team**
-- **Prüfverwaltung**: nur sichtbar für Prüfrollen
-- **Systemverwaltung**: nur sichtbar für Systemrollen
-- **Abmelden**
+- **Kontoprofil**{/*ui:menu.account.profile*/}
+- **Mein Team**{/*ui:menu.account.team*/}
+- **Prüfverwaltung**{/*ui:menu.account.review*/}: nur sichtbar für Prüfrollen
+- **Systemverwaltung**{/*ui:menu.manageSystem*/}: nur sichtbar für Systemrollen
+- **Abmelden**{/*ui:menu.account.logout*/}
 
 Verwandte Leitfäden:
 
@@ -90,12 +73,12 @@ Verwandte Leitfäden:
 
 ## Steuerelemente der Datentabellen
 
-Die meisten Listenseiten stellen zusätzlich eine Standardgruppe von Tabellensteuerelementen bereit:
+Die meisten Listenseiten stellen zusätzlich eine Standardgruppe von Tabellen-Werkzeugen bereit:
 
-- **Aktualisieren**: den neuesten Stand laden
-- **Anzeigedichte**: umschalten zwischen Komfortabel / Mittel / Kompakt
-- **Spalteneinstellungen**: Spalten anzeigen, ausblenden oder zurücksetzen
-- **Vollbild**: umgebende UI ausblenden und auf die Tabelle fokussieren
+- Aktualisieren: den neuesten Stand laden
+- Anzeigedichte: Zeilenabstand zwischen großzügig, mittel und kompakt umschalten
+- Spalteneinstellungen: Spalten ein- oder ausblenden sowie die Standardansicht zurücksetzen
+- Vollbild: umgebende Navigation ausblenden und auf die Tabelle fokussieren
 
 ![Tabellensteuerelemente](/assets/docs/83e564da/page-button-1.png)
 
@@ -109,25 +92,23 @@ Vollbild lässt sich mit den Spalteneinstellungen kombinieren, um die Ansicht an
 
 Häufige Aktionen in Datensatztabellen sind:
 
-- **Versionen ansehen**: Revisionshistorie und Veröffentlichungsänderungen einsehen
-- **Details ansehen**: den vollständigen Datensatz im Nur-Lese-Modus öffnen
-- **Kopieren**: den Datensatz nach **Meine Daten** duplizieren
-- **JSON exportieren**: eine TIDAS-kompatible `.json`-Datei herunterladen
+- **Alle Versionen**{/*ui:pages.button.allVersion*/}: Revisionshistorie prüfen und Veröffentlichungsverlauf gemeinsam mit [Datenprüfung](/de/docs/user-guide/data-review/) nachvollziehen
+- **Anzeigen**{/*ui:pages.button.view*/}: den vollständigen Datensatz im Nur-Lese-Modus öffnen
+- **Kopieren**{/*ui:pages.button.copy*/}: den Datensatz nach **Meine Daten**{/*ui:menu.mydata*/} duplizieren
+- JSON exportieren: eine TIDAS-kompatible `.json`-Datei herunterladen
 
 > Vergewissern Sie sich vor dem Import exportierter JSON-Dateien, dass das empfangende System das TIDAS-Schema versteht.
 
 ![Zeilenaktionen](/assets/docs/a7e4adc1/page-button-2.png)
 
-### Aktionen in „Meine Daten"
+### Aktionen in „Meine Daten“
 
-Der Arbeitsbereich **Meine Daten** bietet üblicherweise zusätzlich:
+Der Arbeitsbereich **Meine Daten**{/*ui:menu.mydata*/} bietet zusätzlich:
 
-- **Neues Element hinzufügen**
-- **Importieren**
-- **Bearbeiten**
-- **Zum Team beitragen**
-
-Den vollständigen Autoren-Workflow finden Sie unter [Meine Daten erstellen](/de/docs/user-guide/create-my-data/).
+- Neues Element hinzufügen: Prozesse, Modelle, Flüsse und Stammdaten anlegen (siehe [Meine Daten erstellen](/de/docs/user-guide/create-my-data/))
+- Importieren: TIDAS-kompatible `.json`-Dateien importieren
+- **Bearbeiten**{/*ui:pages.button.edit*/}: Datensatz im Editor bearbeiten
+- **Dem Team Daten zur Verfügung stellen**{/*ui:pages.button.contribute*/}: den Datensatz in den Team-Arbeitsbereich übertragen
 
 ![Aktionen in Meine Daten](/assets/docs/67b11bbe/page-button-3.png)
 
@@ -137,14 +118,18 @@ Den vollständigen Autoren-Workflow finden Sie unter [Meine Daten erstellen](/de
 
 ### Teamverwaltungsaktionen
 
-Innerhalb von **Mein Team** können autorisierte Nutzer:
+Innerhalb von **Mein Team**{/*ui:menu.account.team*/} können autorisierte Nutzer:
 
-- **Mitglied einladen / Einladung erneut senden**
-- **Als Administrator festlegen / Als Mitglied festlegen**
-- **Mitglied entfernen**
+- Mitglied einladen / Einladung erneut senden
+- Als Administrator festlegen / Als Mitglied festlegen
+- Mitglied entfernen
 
 ![Aktionen für Teammitglieder](/assets/docs/ea9a9ce7/members-message-actions.png)
 
-Zu Rollengrenzen und den zugehörigen Datenzugriffsregeln siehe
-[Teamfunktionen](/de/docs/user-guide/team-function/#berechtigungsmatrix-und-häufige-aktionen) und
-[Berechtigungen und Datenräume](/de/docs/user-guide/permissions-and-data-scopes/).
+Zu Rollengrenzen und den zugehörigen Datenzugriffsregeln siehe [Teamfunktionen](/de/docs/user-guide/team-function/#berechtigungsmatrix-und-häufige-aktionen) und [Berechtigungen und Datenräume](/de/docs/user-guide/permissions-and-data-scopes/).
+
+## Technische Referenz
+
+| Bezeichner | Bedeutung | Wo der Bezeichner auftritt |
+| --- | --- | --- |
+| `data_product_manager` | Rollenkennung für Datenproduktmanager, die die Sichtbarkeit von **Datenverarbeitung** in der Kopfleiste sowie Bau- und Veröffentlichungsrechte für Calculation Bundles steuert | Rollen-API-Antworten, Zugriffssteuerung und Auditprotokolle der Datenverarbeitung |

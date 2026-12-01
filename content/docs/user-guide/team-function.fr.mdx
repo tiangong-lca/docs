@@ -1,19 +1,17 @@
 ---
 title: "Fonctions d'équipe"
+description: "Explique les espaces d'équipe sur la plateforme TianGong LCA : création ou adhésion, processus d'invitation, matrice des rôles et foire aux questions."
 ---
 
-Les espaces d'équipe centralisent les jeux de données partagés, appliquent les autorisations et
-fluidifient la collaboration. Cette page explique pourquoi les équipes comptent, comment en créer
-ou rejoindre une, et ce que chaque rôle peut faire.
+Les espaces d'équipe centralisent les jeux de données partagés, appliquent les autorisations par rôle et prennent en charge la collaboration d'équipe. Cette page présente le rôle des équipes, la création ou l'adhésion, le processus d'invitation, les actions autorisées par rôle et les questions fréquentes.
 
 ## Pourquoi utiliser des équipes ?
 
-- **Gestion centralisée** : les propriétaires supervisent membres, jeux de données et avancement des revues en un seul endroit.
-- **Contrôle des autorisations** : attribuez des rôles pour que seules les personnes autorisées puissent publier ou retirer des actifs.
-- **Collaboration efficace** : les « Données d'équipe » partagées maintiennent tout le monde aligné sur les dernières versions.
+- **Gestion centralisée** : les propriétaires supervisent les membres, les jeux de données et l'avancement des revues en un seul endroit.
+- **Contrôle des autorisations** : l'attribution des rôles garantit que seules les personnes autorisées peuvent gérer les membres ou retirer des jeux de données.
+- **Collaboration efficace** : les **Données de l’équipe**{/*ui:menu.tedata*/} partagées permettent à chaque membre de référencer les dernières versions sans téléversements en double.
 
-Ouvrez **Mon équipe** dans la barre latérale pour consulter votre espace. Si vous ne faites pas
-encore partie d'une équipe, il vous sera proposé d'en créer une ou d'en rejoindre une.
+Ouvrez **Mon équipe**{/*ui:menu.account.team*/} dans la barre latérale pour consulter votre espace. Si vous ne faites pas encore partie d'une équipe, vous pouvez choisir **Créer une équipe**{/*ui:teams.modal.noTeam.create*/} ou **Rejoindre une équipe**{/*ui:teams.modal.noTeam.join*/}.
 
 ![Entrée Mon équipe](/assets/docs/94247755/my-team.png)
 
@@ -21,33 +19,38 @@ encore partie d'une équipe, il vous sera proposé d'en créer une ou d'en rejoi
 
 ### Créer une équipe
 
-1. Cliquez sur **Créer une équipe**.
-2. Renseignez un nom et une description. **Publier les informations de l'équipe** est désactivé par défaut ; activez-le uniquement si d'autres personnes doivent pouvoir contacter le propriétaire par e-mail.
-3. Pour demander l'affichage sur la page d'accueil, activez **Demander l'affichage sur la page d'accueil** et téléversez les logos clair et sombre de l'équipe. Des fichiers PNG ou SVG transparents sont recommandés afin que le logo reste net selon les thèmes.
+1. Cliquez sur **Créer une équipe**{/*ui:teams.modal.noTeam.create*/}.
+2. Renseignez un nom et une description. **Informations publiques de l’équipe**{/*ui:pages.team.info.public*/} est désactivé par défaut ; activez cette option uniquement si d'autres utilisateurs doivent pouvoir contacter le responsable de l'équipe par e-mail.
+3. Pour demander l'affichage sur la page d'accueil, activez **Demander l’affichage sur la page d’accueil**{/*ui:pages.team.info.showInHome*/} et téléversez les logos clair et sombre de l'équipe. Des fichiers PNG ou SVG transparents sont recommandés afin que le logo reste net dans les deux thèmes.
 4. Confirmez pour devenir propriétaire de l'équipe.
 
-![Flux de création d'équipe](/assets/docs/cbe70691/create-team.png)
+![Création d'une équipe](/assets/docs/cbe70691/create-team.png)
 
 ### Rejoindre une équipe
 
-1. Utilisez **Rejoindre une équipe** pour rechercher des équipes existantes et consulter les coordonnées.
+1. Utilisez **Rejoindre une équipe**{/*ui:teams.modal.noTeam.join*/} pour rechercher des équipes existantes et consulter les coordonnées.
 2. Contactez le propriétaire ou l'administrateur pour demander une invitation.
 3. L'adhésion se fait uniquement sur invitation ; l'auto-inscription n'est pas prise en charge.
 
 ![Recherche d'équipe à rejoindre](/assets/docs/95c64ae3/join-team.png)
 
-## Workflow d'invitation
+## Processus d'invitation
 
-1. **Envoyer l'invitation** : les propriétaires ou admins recherchent un nom d'utilisateur et envoient une invitation.
+1. **Envoyer l'invitation** : les propriétaires ou administrateurs recherchent un nom d'utilisateur et envoient une invitation.
+
    ![Envoyer une invitation](/assets/docs/b0f5ddb5/add-member.png) ![Détail de l'e-mail d'invitation](/assets/docs/1f7d08c6/team-member-email.png)
-2. **Recevoir la notification** : les utilisateurs invités voient un badge dans le centre de notifications ; l'accepter les fait rejoindre l'équipe.
+
+2. **Recevoir la notification** : les utilisateurs invités voient une pastille dans le centre de notifications ; accepter l'invitation les ajoute à l'équipe.
+
    ![Notification d'invitation](/assets/docs/fc1cc877/team-invitation.png)
-3. **Collaborer** : les nouveaux membres accèdent aux jeux de données d'équipe et peuvent contribuer via « Mes données → Contribuer à l'équipe ».
+
+3. **Collaborer** : les nouveaux membres accèdent aux jeux de données d'équipe et peuvent partager leurs mises à jour depuis **Mes données**{/*ui:menu.mydata*/} via **Ajouter les données à l'équipe**{/*ui:pages.button.contribute*/}.
+
    ![Vue des données d'équipe](/assets/docs/cc528959/team-member-data.png)
 
 ## Matrice d'autorisations et actions courantes
 
-| Action | Propriétaire | Admin | Membre |
+| Action | Propriétaire | Administrateur | Membre |
 | --- | --- | --- | --- |
 | Modifier le profil d'équipe | ✅ | | |
 | Inviter / Renvoyer l'invitation | ✅ | ✅ | |
@@ -58,9 +61,22 @@ encore partie d'une équipe, il vous sera proposé d'en créer une ou d'en rejoi
 
 ### Conseils pratiques
 
-- Promouvez les collaborateurs de confiance au rang d'admin pour répartir les tâches d'intégration.
-- Après modification dans « Mes données », utilisez **Contribuer à l'équipe** pour partager les mises à jour avec vos collègues.
-- Vous ne trouvez pas le bon bouton ? Consultez les contrôles listés dans la [Vue d'ensemble des fonctions clés](/fr/docs/user-guide/key-functions-introduction/#actions-de-collaboration).
+- **Gestion des rôles** : par défaut, seul le propriétaire peut gérer les rôles. Pour répartir les tâches d'invitation et d'intégration, vous pouvez promouvoir des collaborateurs de confiance au rang d'administrateur.
+- **Partager des données** : après modification dans **Mes données**{/*ui:menu.mydata*/}, utilisez **Ajouter les données à l'équipe**{/*ui:pages.button.contribute*/} pour partager les mises à jour avec l'équipe.
+- **Repérer les boutons** : consultez les contrôles listés dans la [Vue d'ensemble des fonctions clés](/fr/docs/user-guide/key-functions-introduction/#actions-de-collaboration) pour localiser les actions d'invitation, de retrait et de partage.
 
-Pour comparer les espaces de données, les rôles d'équipe, les rôles de revue et les rôles système,
-consultez [Autorisations et espaces de données](/fr/docs/user-guide/permissions-and-data-scopes/).
+## Foire aux questions
+
+- **Pourquoi certains processus partagés n'affichent-ils pas les unités des flux ?**
+
+  Les informations d'unité proviennent de la propriété de flux et du groupe d'unités du flux référencé. Si seuls les processus sont partagés sans leurs flux et groupes d'unités associés, les unités des entrées et sorties restent manquantes ou impossibles à convertir dans l'espace d'équipe. Vérifiez que les flux sous-jacents et leurs groupes d'unités sont déjà partagés avant d'ajouter les processus ou les modèles.
+
+- **Pourquoi un collègue n'a-t-il pas reçu l'invitation ?**
+
+  Demandez-lui de vérifier le centre de notifications en haut à droite. Si rien n'apparaît, vérifiez que le compte existe bien puis renvoyez l'invitation.
+
+- **Pourquoi ne puis-je pas modifier directement un jeu de données dans les données d'équipe ?**
+
+  Les **Données de l’équipe**{/*ui:menu.tedata*/} sont en lecture seule afin d'éviter les conflits de modification simultanée. Copiez le jeu de données dans **Mes données**{/*ui:menu.mydata*/}, modifiez-le puis utilisez **Ajouter les données à l'équipe**{/*ui:pages.button.contribute*/} pour partager la version mise à jour.
+
+Pour comparer les espaces de données, les rôles d'équipe, les rôles de revue et les rôles système, consultez [Autorisations et espaces de données](/fr/docs/user-guide/permissions-and-data-scopes/).

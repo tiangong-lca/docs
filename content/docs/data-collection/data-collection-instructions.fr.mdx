@@ -16,30 +16,31 @@ publics :
 - **Articles scientifiques** : articles de revues, communications de conférences (plateformes recommandées : Elsevier, Springer, ACS, CNKI, Google Scholar)
 - **Manuels d'ingénierie** : tels que « Chemical Engineering Design Manual », « Chemical Process Manuals »
 - **Rapports d'impact environnemental d'entreprises** : y compris études d'impact, études de faisabilité, rapports d'audit de production propre
-- **Publications gouvernementales et sectorielles** : annuaires statistiques, normes sectorielles, statistiques énergétiques, livres bleus de développement sectoriel
+- **Publications gouvernementales et sectorielles** : annuaires statistiques, normes sectorielles, statistiques énergétiques, rapports annuels de développement sectoriel
 - **Brevets et normes** : normes nationales/sectorielles, bases de brevets (p. ex. CNIPA, WIPO)
 - **Données d'enquête de terrain** : données mesurées d'usines, d'entreprises ou d'instituts de recherche
 
-La collecte doit suivre deux principes fondamentaux :
+La collecte de données repose sur deux principes fondamentaux :
 
-- Chaque point de données doit être **entièrement traçable**, avec une source clairement documentée (littérature/rapport/base de données)
-- Toutes les informations saisies doivent être **complètes et détaillées** afin d'assurer la qualité et la reproductibilité des données
+- **Traçabilité** : documentez la source (littérature, rapport ou base de données) de chaque donnée afin d'assurer sa traçabilité complète
+- **Exhaustivité** : saisissez des informations complètes et détaillées, comprenant au minimum tous les champs nécessaires à la traçabilité et à la reproductibilité
 
 ### Analyse du flux de processus
 
-Avant la collecte, identifiez le diagramme de flux industriel au niveau du processus unitaire.
+Avant la collecte, identifiez le diagramme de flux industriel au niveau du processus élémentaire.
 
 ### Recherche et sélection documentaires
 
-Utilisez des mots-clés pour chercher des données sur des plateformes comme CNKI, WoS, Scopus et
+Utilisez des mots-clés pour chercher des données sur des plateformes comme CNKI, Web of Science (WoS), Scopus et
 Google Scholar. Combinaisons de mots-clés recommandées :
 
+- « 甲醇 生命周期评价 » (pour les bases chinoises telles que CNKI)
 - « Methanol life cycle assessment »
 - « Inventory analysis »
-- « Environmental impact », etc.
+- « Environmental impact »
 
-Priorisez les études originales ou de haute qualité avec des données d'entrées-sorties et des
-limites de système claires.
+Adaptez les mots-clés au produit ou au procédé étudié. Priorisez les études originales ou de haute qualité avec des données d'entrées-sorties et des
+frontières du système claires.
 
 ### Contenus à collecter
 
@@ -48,7 +49,7 @@ Principales catégories de données :
 - Entrées de matières (matières premières, eau, additifs)
 - Consommation d'énergie (électricité, combustibles)
 - Sorties de produits et coproduits (méthanol, gaz coproduits, chaleur fatale)
-- Données d'émissions (CO₂, NOₓ, eaux usées, déchets solides)
+- Émissions (CO₂, NOₓ) et flux de déchets (eaux usées, déchets solides)
 
 ## Traitement des données
 
@@ -61,8 +62,8 @@ réutilisabilité dans la base de données. Exemples :
 - Conversion volume-masse : Nm³ → kg (selon la densité ou les conditions normales)
 
 > Remarque importante :
-Lorsque les unités requises diffèrent des unités de flux existantes, effectuez une **conversion
-d'unités** plutôt que de créer de nouveaux éléments de flux.
+> Lorsque les unités requises diffèrent des unités de flux existantes, effectuez une **conversion
+> d'unités** plutôt que de créer de nouveaux éléments de flux.
 
 ### Traitement des valeurs manquantes
 
@@ -71,20 +72,20 @@ Stratégies disponibles :
 - Valeurs moyennes de processus similaires
 - Valeurs typiques de bases de données ACV
 - Estimations d'ingénierie (p. ex. bilan thermique, bilan matière)
-- Documenter clairement les hypothèses ou plages d'incertitude
+- Documentation explicite des hypothèses ou des plages d'incertitude
 
 ### Notes et remarques particulières
 
 Pour la modélisation du cycle de vie, documentez ce qui suit dans les champs de remarque afin de
-garantir une structure de jeu de données standardisée, des limites de système claires et un
+garantir une structure de jeu de données standardisée, des frontières du système claires et un
 traitement des données transparent :
 
-- **Notes sur les conflits d'UUID** : les entrées/sorties ne doivent pas contenir d'éléments de flux dupliqués (la plateforme distingue par UUID). Si la littérature présente la même substance sous différentes formes/phases, fusionnez-la en un seul élément de flux et documentez la justification.
+- **Flux dupliqués** : les entrées/sorties ne doivent pas contenir d'éléments de flux dupliqués (la plateforme distingue les flux par UUID). Si la littérature présente la même substance sous différentes formes ou phases, fusionnez-la en un seul élément de flux et documentez la justification.
 
-- **Notes sur le recyclage interne** : pour des flux comme la vapeur recyclée en interne sans charge environnementale supplémentaire, notez : « Flux de recyclage interne de la plateforme, non compté dans les émissions de sortie ».
+- **Notes sur le recyclage interne** : pour des flux comme la vapeur qui restent en circulation interne et ne sont pas comptabilisés comme émissions, notez : « Flux recyclé en interne dans le système, non compté comme émission de sortie. »
 
-- **Notes sur les émissions exclues** : pour des postes comme la perte de catalyseur, qui impliquent un flux de matière mais restent contenus dans le système, notez : « Le catalyseur fonctionne en boucle fermée, non inclus dans la sortie du bilan matière ».
+- **Notes sur les émissions exclues** : certains postes, comme la perte de catalyseur, impliquent un flux de matière tout en restant confinés dans les frontières du système. Dans ce cas, notez : « Le catalyseur fonctionne en boucle fermée, non inclus dans la sortie du bilan matière. »
 
-- **Notes d'estimation/complément** : pour des postes complétés à partir du bilan matière ou de l'expérience d'ingénierie (p. ex. eaux usées, effluents gazeux), notez : « Estimé à partir du bilan matière, données originales non fournies dans la littérature ».
+- **Notes d'estimation/complément** : pour des postes complétés à partir du bilan matière ou de l'expérience d'ingénierie (p. ex. eaux usées, effluents gazeux), notez : « Estimé à partir du bilan matière, données originales non fournies dans la littérature. »
 
-Pour suivre la suite du parcours des données collectées — saisie web, CLI ou Data Foundry, Data Check, revue multi-rôles et Release officielle — consultez [Production des données et pipeline de publication](/fr/docs/database/production/).
+Pour suivre la suite du parcours des données collectées — saisie web, CLI ou Data Foundry, **Vérifier les données**{/*ui:pages.button.check*/}, revue multi-rôles et Release officielle — consultez [Production des données et pipeline de publication](/fr/docs/database/production/).

@@ -17,7 +17,7 @@ Starten Sie die Anmeldung selbst in einem vertrauenswürdigen Terminal und best�
 
 | Prüfung | Aussage |
 | --- | --- |
-| `auth status --json` | Lokaler Sitzungszustand: vor Anmeldung `login-required` (Exit `1`), verfügbar `ready` |
+| `auth status --json` | Lokaler Sitzungszustand: vor Anmeldung `login-required` (Exit-Code `1`), nach der Anmeldung `ready` |
 | `auth doctor-auth --json` | Online-Identitätsprüfung, bei Erfolg `passed` |
 | `auth whoami --json` | Maskierte Live-Identität |
 | `doctor --json` | Konfigurationsbereitschaft, keine bestätigte Anmeldung |
@@ -26,7 +26,7 @@ Starten Sie die Anmeldung selbst in einem vertrauenswürdigen Terminal und best�
 
 Der Standard-Callback lautet `http://127.0.0.1:49191/oauth/callback`. CLI und autorisierender Browser müssen auf demselben Computer laufen; das Terminal bleibt geöffnet. `127.0.0.1` bezeichnet diesen Computer, nicht einen entfernten Server.
 
-Ist der Port belegt, ermitteln Sie zuerst das zuständige Programm. Beenden Sie keine beliebigen Prozesse und ändern Sie den Callback nicht auf eine öffentliche Adresse. Remote-Hosts, Container und SSH benötigen geprüfte Client-/Callback-Konfigurationen und gehören nicht zum normalen Einstieg. Kopieren Sie keine Codes oder Tokens aus dem Browser.
+Ist der Port belegt, ermitteln Sie zuerst das zuständige Programm. Beenden Sie keine beliebigen Prozesse und ändern Sie den Callback nicht auf eine öffentliche Adresse. Remote-Hosts, Container und SSH-Sitzungen gehören nicht zum normalen Einstieg; sie erfordern geprüfte und von der Umgebungsadministration registrierte Client- und Callback-Konfigurationen (siehe „Nur für Dev, Self-Hosting oder eigene Clients“ unten). Kopieren Sie keine Codes oder Tokens aus dem Browser.
 
 ## Abmeldung und Widerruf unterscheiden
 
@@ -34,13 +34,13 @@ Ist der Port belegt, ermitteln Sie zuerst das zuständige Programm. Beenden Sie 
 pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca auth logout
 ```
 
-`auth logout` entfernt nur die aktuelle lokale Sitzung dieses Computers. Um weitere Aktualisierungen zu verhindern, widerrufen Sie TianGong CLI unter [Verbundene Anwendungen](/de/docs/user-guide/account-profile/). Bereits ausgestellte kurzlebige Access-Tokens können bis zum Ablauf gültig bleiben; lokale Abmeldung macht nicht sofort alle Tokens ungültig.
+`auth logout` entfernt nur die aktuelle lokale Sitzung dieses Computers. Um weitere Aktualisierungen zu verhindern, widerrufen Sie TianGong CLI in der [Kontoverwaltung](/de/docs/user-guide/account-profile/) unter **Verbundene Apps**{/*ui:pages.account.oauth.tab*/} (**Verbundene Anwendungen**{/*ui:pages.account.oauth.connected.title*/}). Bereits ausgestellte kurzlebige Access-Tokens können bis zum Ablauf gültig bleiben; lokale Abmeldung macht nicht sofort alle Tokens ungültig.
 
 Sitzungsdateien enthalten Zugangsdaten. Niemals in Git aufnehmen, in gemeinsame Ordner synchronisieren oder in Fehlerberichte kopieren. Verwenden Sie je Konto/Projekt/Client eine eigene private `TIANGONG_LCA_SESSION_FILE`; für ein einzelnes Konto ist keine Anpassung nötig. Normale Ausgaben zeigen weder Tokens noch vollständige E-Mail-Adressen oder Sitzungspfade.
 
 ## Nur für Dev, Self-Hosting oder eigene Clients
 
-Die folgende Vorlage ist keine Installationsvoraussetzung für Production. Die Administration stellt eine zusammengehörige Supabase-Projekt-URL, einen Publishable Key und einen registrierten öffentlichen Client bereit. `TIANGONG_LCA_OAUTH_CLIENT_ID` ist eine öffentliche Kennung, kein Client Secret.
+Die folgende Vorlage ist keine Installationsvoraussetzung für die Produktionsumgebung. Die Administration stellt eine zusammengehörige Supabase-Projekt-URL, einen Publishable Key und einen registrierten öffentlichen Client bereit. `TIANGONG_LCA_OAUTH_CLIENT_ID` ist eine öffentliche Kennung, kein Client Secret.
 
 ```bash
 TIANGONG_LCA_API_BASE_URL=https://<your-project>.supabase.co/functions/v1
@@ -53,12 +53,12 @@ TIANGONG_LCA_REGION=us-east-1
 
 - Die URL darf auf Projektwurzel, `/functions/v1` oder `/rest/v1` zeigen.
 - Der Callback muss exakt registriert sein. Eine andere unterstützte feste Loopback-URI muss mit CLI und Registrierung übereinstimmen; Wildcards sind nicht erlaubt.
-- Eigene URL-, Key-, Client- oder Callback-Werte deaktivieren die automatische Production-Ergänzung. Unvollständige Angaben scheitern vor Browser-/Netzwerkzugriff. Production-Keys/Clients nicht mit fremden Projekt-URLs mischen; ebenso bei `--base-url`.
-- Leere Werte und exakte offizielle Production-URL-Aliase können das integrierte Profil nutzen. Es wählt aber für lokale Abläufe nicht automatisch Remote-Publishing: Zielwahl, Identität, `--commit` und Freigaben bleiben erforderlich.
+- Eigene URL-, Key-, Client- oder Callback-Werte deaktivieren die automatische Ergänzung für die Produktionsumgebung. Unvollständige Angaben scheitern vor Browser-/Netzwerkzugriff. Mischen Sie Schlüssel und Clients der Produktionsumgebung nicht mit fremden Projekt-URLs; dies gilt auch für `--base-url`.
+- Bei leeren Werten oder exakten offiziellen Produktions-URL-Aliasen kann das CLI das integrierte Profil nutzen. Es wählt aber für lokale Abläufe nicht automatisch Remote-Publishing: Zielwahl, Identität, `--commit` und Freigaben bleiben erforderlich.
 
 ## Grenzen unbeaufsichtigter Automatisierung
 
-Genehmigte Automatisierung muss `TIANGONG_LCA_API_BASE_URL`, den zugehörigen `TIANGONG_LCA_SUPABASE_PUBLISHABLE_KEY` und `TIANGONG_LCA_AUTH_MODE=access-token` ausdrücklich setzen, bevor ein vertrauenswürdiger Orchestrator ein kurzlebiges `TIANGONG_LCA_ACCESS_TOKEN` bereitstellt. Ein Token allein wählt niemals Production. Es wird online geprüft, nur im Prozessspeicher gehalten, nicht gespeichert und nicht automatisch erneuert.
+Genehmigte Automatisierung muss `TIANGONG_LCA_API_BASE_URL`, den zugehörigen `TIANGONG_LCA_SUPABASE_PUBLISHABLE_KEY` und `TIANGONG_LCA_AUTH_MODE=access-token` ausdrücklich setzen, bevor ein vertrauenswürdiger Orchestrator ein kurzlebiges `TIANGONG_LCA_ACCESS_TOKEN` bereitstellt. Ein Token allein wählt niemals die Produktionsumgebung. Es wird online geprüft, nur im Prozessspeicher gehalten, nicht gespeichert und nicht automatisch erneuert.
 
 Dies ist keine Anleitung zum Kopieren von Tokens an eine KI. Supabase OAuth unterstützt weder Password- noch client-credentials-Grants. Menschliche Passwörter gehören nicht in unbeaufsichtigte Skripte. Ohne geprüfte Bereitstellung von Zugangsdaten interaktiv anmelden oder die Automatisierung anhalten.
 

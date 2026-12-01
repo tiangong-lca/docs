@@ -5,9 +5,9 @@ description: "Installer Flow Hybrid Search dans le projet et vérifier fichiers,
 
 Cette page prend `flow-hybrid-search` comme exemple. Un seul Skill installé au niveau du projet permet de comprendre son comportement. Ni le catalogue complet ni une clé serveur ne sont nécessaires.
 
-## 1. Vérifier les prérequis
+## Vérifier les prérequis
 
-- Un client compatible Skills autorisant les commandes locales. Ce guide couvre Codex et OpenClaw ; une simple page de discussion ne peut pas exécuter ces scripts.
+- Un client compatible Skills autorisant les commandes locales. Ce guide couvre les répertoires de Skills de Codex et d’OpenClaw ; une simple page de discussion ne peut pas exécuter ces scripts.
 - **Exactement Node.js `24.19.0`** et **pnpm `11.24.0`**. Le lanceur actuel vérifie ces versions exactes ; toute version de Node 24 ne convient pas.
 - Git et le réseau pour récupérer le dépôt Skills ; la première exécution télécharge aussi le CLI fixé.
 - Un compte TianGong LCA et un dossier de projet local auquel vous autorisez l’IA à accéder.
@@ -20,7 +20,7 @@ pnpm --version
 git --version
 ```
 
-## 2. Choisir un client et une installation
+## Choisir un client et une installation
 
 Codex :
 
@@ -36,7 +36,7 @@ pnpm dlx skills@1.5.23 add tiangong-lca/agent-skills --skill flow-hybrid-search 
 
 Installez pour les deux seulement si vous utilisez les deux. `--skill` choisit le Skill, `--agent` le client et `--copy` copie ses fichiers d’exécution. L’installation est limitée au projet. `--yes` évite les confirmations : vérifiez donc source et nom avant de lancer.
 
-## 3. Confirmer l’installation dans le projet
+## Confirmer l’installation dans le projet
 
 | Client | Dossier du Skill dans le projet |
 | --- | --- |
@@ -68,11 +68,17 @@ N’exécute encore aucune commande métier. Confirme que tu peux lire le SKILL.
 Pour Codex : .agents/skills/flow-hybrid-search/SKILL.md ; pour OpenClaw : skills/flow-hybrid-search/SKILL.md. Lis seulement le chemin correspondant à ce client.
 ```
 
-Sans trace de lecture ou si la découverte échoue encore, joignez explicitement le bon `SKILL.md` local et demandez au client de le suivre. S’il ne peut pas lire les fichiers du projet ou exécuter des commandes locales, utilisez le tutoriel CLI et ne déclarez pas le parcours Skills validé.
+En cas d’anomalie :
 
-## 4. Se connecter soi-même au CLI
+- Aucune trace de lecture ou Skill toujours introuvable : joignez explicitement le bon `SKILL.md` local et demandez au client de le suivre.
+- Le client ne peut pas lire les fichiers du projet ou exécuter des commandes locales : utilisez directement le tutoriel CLI.
+- Lecture et exécution locale non vérifiées : ne déclarez pas la validation de l’installation Skills terminée.
+
+## Se connecter soi-même au CLI
 
 La recherche distante utilise la session locale privée du CLI. Vérifiez d’abord le statut. Pour `login-required`, connectez-vous dans un terminal de confiance et autorisez dans le navigateur ; ne transmettez pas de mot de passe ou de jeton à l’IA.
+
+> Remarque : le guide CLI autonome fixe `@tiangong-lca/cli@0.1.8`, tandis que les guides Skills et Foundry fixent `@tiangong-lca/cli@0.1.13` afin de correspondre à la référence vérifiée avec les lanceurs de Skills actuels.
 
 ```bash
 pnpm dlx --package=@tiangong-lca/cli@0.1.13 tiangong-lca auth status --json
@@ -80,6 +86,6 @@ pnpm dlx --package=@tiangong-lca/cli@0.1.13 tiangong-lca auth login
 pnpm dlx --package=@tiangong-lca/cli@0.1.13 tiangong-lca auth doctor-auth --json
 ```
 
-L’utilisateur système et l’environnement du script doivent accéder au même contexte de connexion. La Production officielle ne demande ni `.env`, ni identifiant client public, ni source CLI locale. Seuls les environnements personnalisés exigent une [configuration complète et cohérente](/fr/docs/integration/cli/authentication/). Les Skills ne conservent pas une seconde session OAuth.
+Le compte système sous lequel le client IA exécute les scripts doit correspondre à celui utilisé pour vous connecter au CLI dans le terminal et accéder au même fichier de session CLI local. La Production officielle ne demande ni `.env`, ni identifiant client public, ni source CLI locale. Seuls les environnements personnalisés exigent une [configuration complète et cohérente](/fr/docs/integration/cli/authentication/). Les Skills ne conservent pas une seconde session OAuth.
 
 Suite : [Effectuer la première recherche de flux](/fr/docs/integration/skills/first-task/).

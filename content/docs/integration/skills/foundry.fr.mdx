@@ -5,9 +5,11 @@ description: "Exécuter Foundry dans un espace de travail distinct, examiner les
 
 L’entrée habituelle de TianGong Foundry est `foundry-tidas-import`, pour les paquets externes et le développement de données à partir de sources. `foundry-tidas-authoring` intervient à la demande pour un travail sémantique concret. Foundry assure conversion, validation et exécution ; le skill choisit les entrées, interprète les preuves et soumet les décisions sémantiques.
 
-## 1. Préparer un répertoire distinct
+## Préparer un répertoire distinct
 
-La combinaison vérifiée comprend [Foundry 0.1.7](https://github.com/tiangong-lca/data-foundry/releases/tag/foundry-runtime-v0.1.7), CLI 0.1.13, Node 24.19.0 et TIDAS 0.3.0, distribués par l’entrée complète de [Skills 0a33db1](https://github.com/tiangong-lca/skills/commit/0a33db1df81f9bd3ce52d356178fa35adc40b67c). Dans l’installateur Skills du client, choisissez `foundry-tidas-import` depuis `tiangong-lca/agent-skills`. Si Node/pnpm/Git sont déjà disponibles et que vous utilisez l’installateur en ligne de commande :
+La combinaison vérifiée comprend [Foundry 0.1.7](https://github.com/tiangong-lca/foundry/releases/tag/foundry-runtime-v0.1.7), CLI 0.1.13, Node 24.19.0 et TIDAS 0.3.0. L’entrée complète est distribuée par [Skills 0a33db1](https://github.com/tiangong-lca/agent-skills/commit/0a33db1df81f9bd3ce52d356178fa35adc40b67c).
+
+Dans l’installateur Skills du client, choisissez `foundry-tidas-import` depuis `tiangong-lca/agent-skills`. Si Node.js, pnpm et Git sont déjà disponibles et que vous utilisez l’installateur en ligne de commande :
 
 ```bash
 pnpm dlx skills@1.5.23 add tiangong-lca/agent-skills --skill foundry-tidas-import --agent codex --copy --yes
@@ -21,7 +23,7 @@ Après installation, comparez `skills.foundry-tidas-import.computedHash` dans le
 }
 ```
 
-Pour OpenClaw, remplacez `--agent codex` par `--agent openclaw`. Ces outils concernent cette méthode d’installation ; une fois le skill complet installé, l’environnement Foundry géré prépare lui-même ses composants.
+Pour OpenClaw, remplacez `--agent codex` par `--agent openclaw`. Node.js, pnpm et Git ne sont requis que pour cette méthode d’installation en ligne de commande ; une fois le skill complet installé, l’environnement Foundry géré prépare lui-même ses composants.
 
 Il faut un dossier `foundry-tidas-import` installé au complet, avec le bootstrap POSIX/PowerShell original et son fichier adjacent de confiance `bootstrap-lock.json`. Ils doivent provenir de la même distribution qualifiée. Ne composez pas un fichier de remplacement à partir d’artefacts de tâche ou d’adresses de téléchargement provisoires. Réparez d’abord toute installation incomplète ou non vérifiée.
 
@@ -29,7 +31,7 @@ Cet environnement géré ne nécessite pas de Node, pnpm ou Git global. Il prend
 
 Choisissez un espace de travail utilisateur accessible en écriture ; les répertoires du skill et de l’environnement installé peuvent être en lecture seule. Enregistrez votre paquet valide sous `inputs/package.zip`. Il s’agit de votre entrée originale, pas d’un jeu d’essai généré par ce tutoriel. Pour les formats natifs et un exemple de conversion locale, consultez [le premier paquet tidas](/fr/docs/integration/tidas/first-package/).
 
-## 2. Enregistrer la spécification
+## Enregistrer la spécification
 
 À la racine de l’espace de travail, enregistrez `task-start.json` :
 
@@ -58,7 +60,7 @@ Cet exemple prépare uniquement des candidats locaux. `account_intent: null` ne 
 
 Le travail fondé sur des sources utilise la lane `source-evidence-dataset-development` et un seed JSON de candidats étayés. Ce seed doit aussi figurer dans `sources`. Un article ou un document de transmission n’est pas encore un ensemble de lignes TIDAS valides.
 
-## 3. Démarrer et vérifier
+## Démarrer et vérifier
 
 Remplacez les chemins indicatifs par les emplacements réels. Sous POSIX :
 
@@ -66,13 +68,13 @@ Remplacez les chemins indicatifs par les emplacements réels. Sous POSIX :
 sh "<skill-dir>/scripts/tiangong-runtime-bootstrap.sh" workspace init --workspace "<workspace>" --json
 ```
 
-Sous Windows, utilisez PowerShell 7 qualifié sans contourner sa stratégie d’exécution :
+Sous Windows, utilisez PowerShell 7 qualifié sans contourner sa stratégie d’exécution (par exemple sans `-ExecutionPolicy Bypass`) :
 
 ```powershell
 pwsh -NoProfile -File "<skill-dir>/scripts/tiangong-runtime-bootstrap.ps1" workspace init --workspace "<workspace>" --json
 ```
 
-Pour les appels suivants, conservez le même préfixe bootstrap et ajoutez successivement ces arguments publics. Le chemin de la spécification est résolu depuis l’espace de travail explicitement choisi. Foundry renvoie l’identifiant de tâche.
+Pour les appels suivants, conservez le même préfixe bootstrap et ajoutez successivement ces arguments publics. Le fichier de spécification passé à `--spec` (par exemple `task-start.json`) est résolu par rapport à l’espace `--workspace` explicitement choisi. Foundry renvoie l’identifiant de tâche.
 
 ```text
 doctor --workspace <workspace> --json
@@ -81,9 +83,9 @@ task status --workspace <workspace> --task <returned-task-id> --actor local-prep
 task resume --workspace <workspace> --task <returned-task-id> --actor local-preparation --json
 ```
 
-Vérifiez immédiatement chaque code de sortie : `echo $?` sous POSIX ou `$LASTEXITCODE` dans PowerShell. Lisez ensemble `status`, `blockers`, `permissions`, `artifacts` et `next_actions`. Un code de sortie ou une sortie vide ne suffit pas à établir le succès. Conservez exactement executable, argv et cwd d’une action de commande courante.
+Vérifiez immédiatement chaque code de sortie : `echo $?` sous POSIX ou `$LASTEXITCODE` dans PowerShell. Lisez ensemble `status`, `blockers`, `permissions`, `artifacts` et `next_actions`. Un code de sortie ou une sortie vide ne suffit pas à établir le succès. Conservez exactement `executable`, `argv` et `cwd` d’une action de commande courante.
 
-## 4. Continuer selon l’état courant
+## Continuer selon l’état courant
 
 - `ready` / `running` : suivre l’action courante. Un resume fait avancer une étape enregistrée ; répéter le même appel ne résout pas un blocage inchangé.
 - `needs_input` : lire le travail demandé, le contexte complet et le modèle, puis soumettre une décision ou un patch. Foundry valide, applique et réévalue. Conserver la langue source et ajouter un anglais étayé aux champs multilingues obligatoires.
@@ -96,7 +98,7 @@ Une nouvelle sélection d’entrée ou de compte, soumise dans une spécificatio
 
 La préparation locale est démontrée lorsque l’entrée originale, l’identifiant courant, les artefacts réellement produits et une prochaine action ou un blocage précis peuvent être identifiés. L’import complet exige encore travail sémantique, contrôles de compte, autorisation et relecture indépendante. Voir [organiser les tâches en sécurité](/fr/docs/integration/skills/safe-workflows/).
 
-## 5. Mise à jour, migration et retour en lecture seule
+## Mise à jour, migration et retour en lecture seule
 
 Pour `task_runtime_changed`, conservez l’ancien espace et examinez-le d’abord avec `workspace migrate --workspace <workspace> --dry-run --json`. La migration exige source, destination, acteur, requête et entrées explicites, puis l’examen du plan, du stage, de l’aperçu d’adoption, de l’application et de l’audit. Ne réécrivez pas directement l’historique.
 

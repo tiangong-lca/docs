@@ -1,8 +1,9 @@
 ---
 title: "Partially Terminated System Modeling"
+description: "Build a partially terminated lifecycle model in TianGong LCA by connecting three biomass-to-methanol unit processes, with a supplementary multi-process connection example."
 ---
 
-This section should outline the overall system structure composed of three unit processes and briefly explain their integration in the lifecycle model. The corresponding lifecycle model diagram should also show the connection relationships between these three unit processes, reflecting complete material and energy flow paths within the system boundary.
+This partially terminated lifecycle model connects three sequential unit processes—Biomass processing → Biomass gasification → Methanol production—with Methanol production designated as the reference process (functional unit: 1 kg of methanol). The model diagram shows how intermediate product flows connect these three unit processes to represent the material and energy paths within the system boundary.
 
 A model consists of processes and their connections; see the [TIDAS relationship diagram](https://tidas.tiangong.earth/en/docs/core-modules/data-relationships/) for the general relationships. For saving calculated results and using them in subsequent models, see [Save and Reuse Model Results on the Platform](/en/docs/overview/data-relationships/), and for scaling, multi-product allocation, and matrix solving rules, see [Platform Modeling & Calculation Conventions](/en/docs/database/modeling/).
 
@@ -10,18 +11,20 @@ Platform modeling reference:
 
 - [Create New Data - Create Model](/en/docs/user-guide/create-my-data/#create-a-model)
 
-## Modeling Demonstration
+## Modeling demonstration
 
-![Alt text](/assets/docs/a02df392/view-model.png)
+The model canvas below shows the sequential connections among the three biomass-to-methanol unit processes and the designated reference process:
+
+![Biomass-to-methanol lifecycle model diagram in the View Model canvas connecting Biomass processing, Biomass gasification, and Methanol production marked with the reference-process star icon](/assets/docs/a02df392/view-model.png)
 
 Basic information overview reference:
 
-![Alt text](/assets/docs/293b165c/pts-description.png)
+![Model base information panel showing the bilingual English and Simplified Chinese general comment summarizing the BOTM functional unit, system boundary, and three unit processes](/assets/docs/293b165c/pts-description.png)
 
-## Additional Modeling Considerations
+## Additional modeling considerations
 
-### Note Unit Process Connections
+### Unit process connections
 
-For [CO₂ Capture to Methanol] modeling, the unit process connections are as follows:
+As a supplementary example from pathway 5 of the same cited paper, the [CO₂ capture to methanol] model below illustrates how multiple upstream unit processes connect into a single downstream process:
 
-![Alt text](/assets/docs/a8939377/carbon-dioxide-capture-model.png)
+![CO₂-capture-to-methanol lifecycle model diagram showing Carbon dioxide capture (DAC) and Hydrogen production by electrolysis of water both feeding into Methanol production](/assets/docs/a8939377/carbon-dioxide-capture-model.png)

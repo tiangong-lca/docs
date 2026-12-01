@@ -1,19 +1,17 @@
 ---
 title: "Vue d'ensemble de la plateforme de données"
-description: "Présente le module de données de TianGong LCA : rôle, concepts clés (modèle, procédé, flux, groupe d'unités, source), différences de droits et usages courants avant la création ou la révision des données."
+description: "Présente le module de données de TianGong LCA : rôle, concepts clés (modèle, processus, flux, groupe d'unités, source), différences de droits et usages courants avant la création ou la revue des données."
 ---
 
-Utilisez cette page pour comprendre le périmètre, les autorisations et l'usage typique de chaque
-module de données avant de passer à la [création de données](/fr/docs/user-guide/create-my-data/) ou à la [revue des données](/fr/docs/user-guide/data-review/).
+Utilisez cette page pour comprendre le périmètre, les autorisations et l'usage typique de chaque module de données avant de passer à la [création de données](/fr/docs/user-guide/create-my-data/) ou à la [revue des données](/fr/docs/user-guide/data-review/).
 
-> Nouveau sur la plateforme ? Terminez d'abord la [Première connexion](/fr/docs/quick-start/first-login/)
-> et visionnez les [Démonstrations](/fr/docs/quick-start/demonstrations/).
+> Nouveau sur la plateforme ? Terminez d'abord la [Première connexion](/fr/docs/quick-start/first-login/) et visionnez les [Démonstrations](/fr/docs/quick-start/demonstrations/).
 
 ## Terminologie clé
 
-- **Modèle** : des instances de processus, leurs connexions et une cible de référence décrivent un système de produits. L’inventaire calculé peut être enregistré comme processus de résultat et référencé dans un autre modèle.
-- **Processus** : un enregistrement contenant un inventaire d’entrées et de sorties ainsi que des informations de modélisation et de gestion. Il peut décrire un processus unitaire ou contenir un inventaire agrégé calculé à partir d’un modèle.
-- **Flux** : définit la substance, le produit, le vecteur énergétique ou le déchet échangé et ses propriétés de mesure. Les échanges d’un processus référencent le flux et précisent la direction et la quantité.
+- **Modèle** : des instances de processus, leurs connexions et une référence quantitative décrivent un système de produits. L’inventaire calculé peut être enregistré comme processus de résultat et référencé dans un autre modèle.
+- **Processus** : un enregistrement contenant un inventaire d’entrées et de sorties ainsi que des informations de modélisation et de gestion. Il peut décrire un processus élémentaire ou contenir un inventaire agrégé calculé à partir d’un modèle.
+- **Flux** : définit la substance, le produit, le vecteur énergétique ou le déchet échangé et ses propriétés de flux. Les échanges d’un processus référencent le flux et précisent la direction et la quantité.
 - **Groupe d'unités** : un ensemble d'unités liées avec des facteurs de conversion définis.
 - **Sources / Contacts** : documents de référence et personnes responsables associés aux jeux de données.
 
@@ -25,71 +23,55 @@ Ces éléments apparaissent dans chaque module, mais les autorisations diffèren
 
 | Module | Public principal | Objectif principal | Autorisations | Actions typiques |
 | --- | --- | --- | --- | --- |
-| **Données ouvertes** | Tous les utilisateurs | Parcourir et référencer des jeux de données audités | Lecture seule | Rechercher, filtrer, copier, exporter |
-| **Données commerciales** | Utilisateurs nécessitant des jeux de tiers | Découvrir les métadonnées et contacter les fournisseurs | Lire les métadonnées | Parcourir, copier les coordonnées |
-| **Mes données** | Auteurs et mainteneurs | Créer, modifier, importer et versionner des jeux de données | Lecture/écriture ; groupes d'unités et propriétés de flux en configuration de base en lecture seule | Créer, importer, modifier, contribuer, soumettre en revue ; consulter, rechercher et exporter groupes d'unités et propriétés de flux |
-| **Données d'équipe** | Membres d'équipe | Partager et réutiliser des actifs collaboratifs | Lecture seule | Découvrir, référencer, copier vers Mes données |
+| **Données ouvertes**{/*ui:menu.tgdata*/} | Tous les utilisateurs | Parcourir et référencer des jeux de données validés par la plateforme | Lecture seule | Rechercher, filtrer, copier, exporter |
+| **Données commerciales**{/*ui:menu.codata*/} | Utilisateurs nécessitant des jeux de tiers | Découvrir les métadonnées et contacter les fournisseurs | Lire les métadonnées | Parcourir, copier les coordonnées |
+| **Mes données**{/*ui:menu.mydata*/} | Auteurs et mainteneurs | Créer, modifier, importer et versionner des jeux de données | Lecture/écriture pour les jeux de données ; groupes d'unités et propriétés de flux en lecture seule (configuration de base) | Créer, importer, modifier, contribuer, soumettre pour revue ; consulter, rechercher et exporter groupes d'unités et propriétés de flux |
+| **Données de l’équipe**{/*ui:menu.tedata*/} | Membres d'équipe | Partager et réutiliser des actifs collaboratifs | Lecture seule | Découvrir, référencer, copier vers Mes données |
 
-> Les Données ouvertes et commerciales ne peuvent pas être modifiées directement. Copiez-les vers
-> [Mes données](/fr/docs/user-guide/create-my-data/) avant tout changement.
+> **Données ouvertes**{/*ui:menu.tgdata*/} et **Données commerciales**{/*ui:menu.codata*/} ne peuvent pas être modifiées directement. Copiez-les vers [Mes données](/fr/docs/user-guide/create-my-data/) avant tout changement.
 >
-> Les listes et résultats de recherche affichent par défaut la **dernière version visible** pour
-> chaque identifiant de jeu de données. Utilisez **Voir les versions** sur une ligne pour inspecter
-> l'historique.
+> Les listes et résultats de recherche affichent par défaut la **dernière version visible** pour le compte courant selon ses autorisations : dans **Données ouvertes**{/*ui:menu.tgdata*/}, il s'agit de la **dernière version publiée**, tandis que **Mes données**{/*ui:menu.mydata*/} et **Données de l’équipe**{/*ui:menu.tedata*/} peuvent inclure des brouillons ou des versions d'équipe visibles. Ouvrez **Toutes les versions**{/*ui:pages.button.allVersion*/} sur une ligne pour consulter l'historique.
 >
-> Si vous avez copié un identifiant de jeu de données, activez la **Recherche de références** dans
-> les listes Contacts, Sources, Groupes d'unités, Propriétés de flux, Flux, Processus ou Modèles,
-> puis recherchez avec l'UUID complet du jeu de données. Cela affiche les enregistrements de l'espace
-> de données courant référençant cet identifiant — dans les mêmes limites de source, d'équipe et
-> d'autorisation — avec jusqu'aux 50 premiers résultats.
+> Si vous avez copié un identifiant de jeu de données, activez **Recherche de références**{/*ui:pages.search.referenceLookup*/} dans les listes Contacts, Sources, Groupes d'unités, Propriétés de flux, Flux, Processus ou Modèles, puis recherchez avec l'UUID complet du jeu de données. Cela affiche les enregistrements de l'espace de données courant référençant cet identifiant — dans les mêmes limites de source, d'équipe et d'autorisation — jusqu'aux 50 premiers résultats.
 
 ## Détails des modules
 
 ### Données ouvertes
 
-- Jeux de données de cycle de vie audités et standardisés, sélectionnés par l'équipe TianGong.
-- Idéal pour la recherche, le référencement et la comparaison.
-- Prend en charge recherche, filtrage, copie et export ; les listes affichent la dernière version publiée de chaque jeu de données.
+- Jeux de données de cycle de vie standardisés et validés par la revue de la plateforme.
+- Prend en charge la recherche en texte intégral, le filtrage, la citation, la copie et l'exportation ; les listes affichent la **dernière version publiée** de chaque jeu de données, adaptée à la recherche et à l'analyse.
+- Les utilisateurs sont encouragés à soumettre leurs jeux de données à la revue dès qu'ils sont matures afin de les publier dans ce module.
 
 ### Données commerciales
 
-- Présente les métadonnées descriptives de jeux de données commerciaux.
-- Utilisez les contacts indiqués pour obtenir les jeux complets auprès des fournisseurs.
-- Convient aux organisations nécessitant du contenu sous licence ou premium.
+- Présente les métadonnées descriptives de jeux de données commerciaux (description, périmètre, coordonnées).
+- Ne contient pas de données de modélisation de base ; contactez les fournisseurs indiqués pour obtenir les jeux de données complets.
+- Convient aux organisations nécessitant des bases de données commerciales sous licence ou des services de conseil.
 
 ### Mes données
 
-- Votre principal espace de création pour modèles, processus, flux, sources, contacts et enregistrements associés. Groupes d'unités et propriétés de flux sont une configuration de base : les utilisateurs ordinaires peuvent les consulter, rechercher, utiliser la Recherche de références, inspecter toutes les versions et les exporter dans **Mes données**. La création, l'import, la copie, la création de version, la modification, la suppression et la contribution sont normalement gérées par les administrateurs système. Contactez un administrateur lorsque ces enregistrements doivent être ajoutés ou complétés.
-- Prend en charge brouillons, import/export, versionnage et contributions d'équipe ; les listes ordinaires privilégient la dernière version visible. Lorsque vous créez une nouvelle version depuis **Toutes les versions**, la plateforme conserve l'identifiant du jeu de données et génère automatiquement le numéro de version suivant.
-- Workflows détaillés : [Créer mes données](/fr/docs/user-guide/create-my-data/) et [Utilisation des données](/fr/docs/user-guide/data-use/).
-- ⚠️ Privilégiez les groupes d'unités et propriétés de flux standard de la plateforme afin d'éviter les problèmes de compatibilité LCIA.
+- Votre principal espace de création pour modèles, processus, flux, sources, contacts et enregistrements associés. Les groupes d'unités et propriétés de flux relèvent de la configuration de base : les utilisateurs ordinaires peuvent les consulter, les rechercher, utiliser **Recherche de références**{/*ui:pages.search.referenceLookup*/}, ouvrir **Toutes les versions**{/*ui:pages.button.allVersion*/} et les exporter dans **Mes données**{/*ui:menu.mydata*/}. La création, l'import, la copie, la création de version, la modification, la suppression et la contribution sont réservées aux administrateurs système ; contactez un administrateur si des ajouts sont nécessaires.
+- Prend en charge brouillons, import/export, versionnage et contributions d'équipe ; les listes ordinaires affichent la **dernière version visible** et constituent le point de départ de la soumission pour revue. Lorsque vous créez une nouvelle version depuis **Toutes les versions**{/*ui:pages.button.allVersion*/}, la plateforme conserve l'identifiant du jeu de données et génère automatiquement le numéro de version suivant.
+- Procédures détaillées : [Créer mes données](/fr/docs/user-guide/create-my-data/) et [Utilisation des données](/fr/docs/user-guide/data-use/).
+- ⚠️ Privilégiez les groupes d'unités et propriétés de flux standard de la plateforme afin d'éviter les problèmes de compatibilité d'ÉICV (LCIA).
 
 ### Données d'équipe
 
-- Affiche les jeux de données partagés au sein de vos équipes.
-- Copiez les éléments vers « Mes données » pour les modifier, puis partagez les mises à jour avec l'équipe.
-- Fonctionne de pair avec la gestion des rôles décrite dans [Fonctions d'équipe](/fr/docs/user-guide/team-function/).
+- Partage les brouillons de jeux de données et les résultats de revue avec les membres de l'équipe.
+- Permet de copier les éléments vers **Mes données**{/*ui:menu.mydata*/} pour poursuivre l'édition et faciliter la collaboration entre projets.
+- La maintenance des données reste dans **Mes données**{/*ui:menu.mydata*/} ; l'espace d'équipe sert à la consultation et à la référence.
 
 ## Matrice d'autorisations
 
 | Module | Voir toutes les données | Voir les métadonnées | Créer | Modifier | Supprimer | Copier |
 | --- | --- | --- | --- | --- | --- | --- |
-| Données ouvertes | ✅ | | | | | ✅ |
+| Données ouvertes | ✅ | ✅ | | | | ✅ |
 | Données commerciales | | ✅ | | | | ✅ |
 | Mes données | ✅ | ✅ | ✅* | ✅ | ✅ | ✅* |
-| Données d'équipe | ✅ | | | | | ✅ |
+| Données d'équipe | ✅ | ✅ | | | | ✅ |
 
-`*` Dans **Mes données**, les utilisateurs ordinaires peuvent consulter, rechercher, utiliser la
-Recherche de références, inspecter toutes les versions et exporter les groupes d'unités et propriétés
-de flux. La création, l'import, la copie, la création de version, la modification, la suppression, la
-contribution et les points d'entrée de maintenance similaires sont réservés aux administrateurs
-système. Si la page indique « Besoin d'ajouter ou de compléter des groupes d'unités ? Contactez un
-administrateur. » ou « Besoin d'ajouter ou de compléter des propriétés de flux ? Contactez un
-administrateur. », demandez d'abord à un administrateur de maintenir la configuration de base.
+`*` Dans **Mes données**{/*ui:menu.mydata*/}, les utilisateurs ordinaires peuvent consulter, rechercher, utiliser **Recherche de références**{/*ui:pages.search.referenceLookup*/}, ouvrir **Toutes les versions**{/*ui:pages.button.allVersion*/} et exporter les groupes d'unités et propriétés de flux. La création, l'import, la copie, la création de version, la modification, la suppression, la contribution et les actions de maintenance similaires sont réservées aux administrateurs système. Si la page indique « Besoin d'ajouter ou de compléter des groupes d'unités ? Contactez un administrateur. » ou « Besoin d'ajouter ou de compléter des propriétés de flux ? Contactez un administrateur. », demandez d'abord à un administrateur de maintenir la configuration de base.
 
-Prochaines étapes : passez à [Créer mes données](/fr/docs/user-guide/create-my-data/) pour construire
-du contenu, ou rendez-vous à [Fonctions d'équipe](/fr/docs/user-guide/team-function/) pour les
-conseils de collaboration.
+Prochaines étapes : passez à [Créer mes données](/fr/docs/user-guide/create-my-data/) pour construire du contenu, ou rendez-vous à [Fonctions d'équipe](/fr/docs/user-guide/team-function/) pour les conseils de collaboration.
 
-Pour une vue consolidée des espaces de données, rôles d'équipe, rôles de revue et rôles système,
-poursuivez avec [Autorisations et espaces de données](/fr/docs/user-guide/permissions-and-data-scopes/). Pour la composition de la base TianGong, la couverture en direct, les versions et les licences, consultez [Vue d'ensemble de la base de données](/fr/docs/database/overview/) et [Versions, licences et citation](/fr/docs/database/versions-citation/).
+Pour une vue consolidée des espaces de données, rôles d'équipe, rôles de revue et rôles système, poursuivez avec [Autorisations et espaces de données](/fr/docs/user-guide/permissions-and-data-scopes/). Pour la composition de la base TianGong, la couverture en direct, les versions et les licences, consultez [Vue d'ensemble de la base de données](/fr/docs/database/overview/) et [Versions, licences et citation](/fr/docs/database/versions-citation/).

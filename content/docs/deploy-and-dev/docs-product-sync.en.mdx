@@ -1,15 +1,15 @@
 ---
 title: "Docs / Product Sync Guide"
-description: "Keep public documentation in four languages aligned with shipped TianGong LCA behaviour."
+description: "Keep public documentation in four languages aligned with shipped TianGong LCA behavior."
 ---
 
 Public documentation explains what users can do; the product repository determines how the system actually works. Before changing a user flow, permission, route, API, or screenshot explanation, verify the current implementation in `../platform`.
 
 ## Sources of truth
 
-- Product behaviour: `../platform`
-- Chinese documentation source: `content/docs/**/page.mdx`
-- English, German, and French: adjacent `.en.mdx`, `.de.mdx`, and `.fr.mdx` files
+- Product behavior: `../platform`
+- Chinese documentation source: `content/docs/**/<slug>.mdx`
+- English, German, and French: adjacent `<slug>.en.mdx`, `<slug>.de.mdx`, and `<slug>.fr.mdx` files
 - Documentation routing and presentation: `app/**`, `components/**`, and `lib/**`
 - Public media: `public/assets/docs/**`
 
@@ -53,4 +53,4 @@ DEPLOY_ENV=ci CANONICAL_ORIGIN=http://localhost:3000 NEXT_PUBLIC_SEARCH_MODE=sta
 
 For visual work, also inspect 390px, 1440px, ultra-wide, light, and dark states, including keyboard focus, search, locale switching, and the mobile menu.
 
-Record a verified gap that cannot be completed now in root `TODO.docs-system-gaps.md` or an executable issue during the same session. Do not leave durable drift only in chat.
+If a verified gap cannot be resolved in the current change, record it in `TODO.docs-system-gaps.md` at the repository root or in an executable issue during the same session. Do not leave durable drift only in chat.

@@ -1,14 +1,14 @@
 ---
 title: "Datenbewertung"
+description: "Praxisbeispiel zur Bewertung der Datenverfügbarkeit, Systemgrenzenanalyse, Referenzfluss-Festlegung und Vorverarbeitung von Ökobilanzdaten anhand der Biomasse-zu-Methanol-Synthese."
 ---
 
-Für die Hinweise zur Datensammlung siehe [Hinweise zur Datensammlung](/de/docs/data-collection/data-collection-instructions/)
+Grundlagen der Datenerhebung: [Hinweise zur Datensammlung](/de/docs/data-collection/data-collection-instructions/).
 
 Diese Fallstudie basiert auf der Literatur [Comparative environmental assessment of methanol production technologies](https://doi.org/10.1016/j.enconman.2024.118128) und zeigt, wie man Daten aus der Literatur extrahiert, vorverarbeitet und ein Lebenszyklusmodell für die Biomasse-zu-Methanol-Produktion in der TianGong-LCA-Datenplattform aufbaut.
 
 > Hinweise:
-Rote Rahmen kennzeichnen Punkte, die besondere Aufmerksamkeit und Anforderungen erfordern; blaue Rahmen zeigen Referenzbeispiele.
----
+> Rote Rahmen kennzeichnen Punkte, die besondere Aufmerksamkeit und Anforderungen erfordern; blaue Rahmen zeigen Referenzbeispiele.
 
 ## Bewertung der Datenverfügbarkeit
 
@@ -18,7 +18,7 @@ der Literaturbeschreibungen oder Prozesskenntnissen und entscheiden Sie, ob sinn
 (Ergänzung, Normalisierung, Schätzung) die Modellierungsanforderungen erfüllen können. Andernfalls
 verwerfen Sie die Daten.
 
-- **Bewertung der Datenverfügbarkeit der Methanol-Produktionspfade**
+### Bewertung der Datenverfügbarkeit der Methanol-Produktionspfade
 
 | ID | Pfadname | Verfügbarkeit | Grund der Nichtverfügbarkeit |
 | --- | --- | --- | --- |
@@ -37,17 +37,17 @@ direkte Modellierungsvorlage eignet.
 
 Siehe Literatur Abb. 6. Systemgrenze der Methanolproduktion aus Biomasse.
 
-![Alt text](/assets/docs/e76c1998/system-boundary-diagram.png)
+![Systemgrenzendiagramm der Methanolproduktion aus Biomasse aus Abb. 6 der zitierten Literatur mit Rohstoffgewinnung, Transport, Synthesegasvergasung und Methanolproduktion](/assets/docs/e76c1998/system-boundary-diagram.png)
 
 ## Datenverarbeitung
 
 Aus der Literatur extrahierte Stoff-/Energieflüsse:
 
-![Alt text](/assets/docs/802f0f08/data-list.png)
+![Sachbilanztabelle (Tabelle 4) aus der zitierten Literatur mit Eingaben und Ausgaben für Biomasseaufbereitung, Biomassevergasung und Methanolproduktion](/assets/docs/802f0f08/data-list.png)
 
-**In Kombination von Flussdiagramm und Dateninhalt umfasst die Fallmodellierung zwei Ebenen:
-[Unit-Prozess-Konstruktion](/de/docs/data-collection/case-introduction/unit-process-construction/)
-(drei Einzelprozesse) und [Modellaufbau](/de/docs/data-collection/case-introduction/model-building/)**
+In Kombination von Flussdiagramm und Dateninhalt umfasst die Fallmodellierung zwei Ebenen:
+[Aufbau von Einheitsprozessen](/de/docs/data-collection/case-introduction/unit-process-construction/)
+(drei Einzelprozesse) und [Modellaufbau](/de/docs/data-collection/case-introduction/model-building/).
 
 Jeder Teilprozess erfordert die Angabe:
 
@@ -57,13 +57,17 @@ Jeder Teilprozess erfordert die Angabe:
   - Methanolsynthese: 1 kg Methanol
 - Gewährleisten Sie konsistente Referenzmengen über alle Prozesse hinweg für korrekte Systemberechnungen
 
-Das Gesamtmodell ist ein teilweise terminiertes System, mit dem dritten Unit-Prozess
-[Methanolproduktion] als Baseline. Die funktionale Einheit wurde auf 1 kg Methanolprodukt festgelegt
-(oder 1 Tonne — Wahl des Modellierers, aber konsistent über alle Unit-Prozesse hinweg).
+Das Gesamtmodell ist ein teilterminiertes System mit dem dritten Einheitsprozess
+(Methanolproduktion) als Referenzprozess. Die funktionelle Einheit ist auf 1 kg Methanolprodukt
+festgelegt (alternativ kann 1 t gewählt werden, sofern das Modell entsprechend skaliert wird und die
+Referenzeinheiten über alle Einheitsprozesse konsistent bleiben).
 
 **Verarbeitungshinweise:**
 
-- **Fehlende Daten**: Abwassermenge nicht angegeben — auf Basis der Stoffbilanz geschätzt (Details unter [Unit-Prozess-Konstruktion](/de/docs/data-collection/case-introduction/unit-process-construction/)).
+- **Fehlende Daten**: Abwassermenge nicht angegeben — auf Basis der Stoffbilanz geschätzt (Details unter [Aufbau von Einheitsprozessen](/de/docs/data-collection/case-introduction/unit-process-construction/)).
 
-> Wichtiger Hinweis:
-Weichen benötigte Einheiten von Flusseinheiten ab, führen Sie eine **Einheitenumrechnung** durch, statt neue Flusselemente anzulegen.
+> **Wichtiger Hinweis**:
+>
+> - Weichen benötigte Einheiten von bestehenden Flusseinheiten ab, führen Sie eine **Einheitenumrechnung** durch, statt neue Flusselemente anzulegen
+> - Geben Sie alle Datenquellen vollständig unter **Für diesen Datensatz verwendete Datenquellen**{/*ui:pages.process.view.modellingAndValidation.referenceToDataSource*/} an
+> - Prüfen Sie zentrale Datenpunkte auf Übereinstimmung mit der Originalliteratur

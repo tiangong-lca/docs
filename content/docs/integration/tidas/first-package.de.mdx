@@ -5,7 +5,7 @@ description: "Eine Übungsdatei validieren, in eILCD konvertieren, zurückwandel
 
 Sie konvertieren eine vollständige Flow-JSON-Datei in eILCD XML, wandeln sie zurück und prüfen erneut. [Installieren Sie zuerst tidas](/de/docs/integration/tidas/installation/) und bestätigen Sie `tidas 0.2.1` mit `tidas --version`. Führen Sie alles im selben neuen Übungsordner aus.
 
-## 1. Übungsdatei herunterladen
+## Übungsdatei herunterladen
 
 Führen Sie diese beiden Befehle am gewünschten Speicherort aus. Sie gelten für macOS/Linux und PowerShell 7; bei vorhandenem Verzeichnis einen neuen Namen wählen. Alle weiteren relativen Pfade beginnen in diesem Übungsordner.
 
@@ -14,7 +14,7 @@ mkdir tidas-practice
 cd tidas-practice
 ```
 
-Speichern Sie die [Flow-Übungsdatei](/assets/docs/tool-guides-v1/demo-flow.json) unter `sample/flows/demo-flow.json`. `flows` ist das Typverzeichnis; legen Sie die JSON-Datei nicht direkt in die Paketwurzel. Erstellen Sie Ordner und Datei im Dateimanager oder mit diesen Befehlen.
+Speichern Sie die [Flow-Übungsdatei](/assets/docs/tool-guides-v1/demo-flow.json) unter `sample/flows/demo-flow.json`. `flows` ist das Typverzeichnis; JSON-Dateien müssen im passenden Typunterverzeichnis (wie `flows/`) liegen und werden in der Paketwurzel nicht erkannt. Erstellen Sie Ordner und Datei im Dateimanager oder mit diesen Befehlen.
 
 macOS / Linux:
 
@@ -32,9 +32,9 @@ Invoke-WebRequest https://docs.tiangong.earth/assets/docs/tool-guides-v1/demo-fl
 
 Alle UUIDs und Referenzen sind fiktiv. Die Datei zeigt Strukturprüfung und Konvertierung, kein vollständiges produktives Abhängigkeitspaket. Nicht hochladen, veröffentlichen oder für Berechnungen verwenden.
 
-## 2. TIDAS JSON prüfen
+## TIDAS JSON prüfen
 
-Befehle einzeln ausführen. Direkt danach zeigt `echo $?` unter macOS/Linux beziehungsweise `$LASTEXITCODE` in PowerShell 7 den Exit-Code; spätere Befehle können ihn ersetzen. Außer bei ausdrücklich erwarteten Anmelde-/Fehlerbeispielen bei einem Wert ungleich null anhalten und den Fehler zuerst beheben.
+Führen Sie die Befehle einzeln aus. Direkt danach zeigt `echo $?` unter macOS/Linux beziehungsweise `$LASTEXITCODE` in PowerShell 7 den Exit-Code; spätere Befehle können ihn ersetzen. Halten Sie bei einem Exit-Code ungleich null an und prüfen Sie die Fehlersuchtabelle am Ende dieser Seite, bevor Sie fortfahren.
 
 | Terminal | Exit-Code sofort abfragen |
 | --- | --- |
@@ -54,9 +54,9 @@ Erfolg bedeutet Exit-Code `0`, `status: succeeded` und `exit_class: success`. Pr
 | `summary.eilcd_projection_validation.ok` | `true`: eILCD-Projektion besteht die XSD-Prüfung |
 | `summary.semantic_roundtrip.ok` | `true`: Die Quellsemantik lässt sich wiederherstellen |
 
-## 3. In eILCD konvertieren und Ausgabe prüfen
+## In eILCD konvertieren und Ausgabe prüfen
 
-Behalten Sie das Präfix `./` im Ausgabepfad bei und wählen Sie ein noch nicht vorhandenes Verzeichnis. Ein- und Ausgabe dürfen sich nicht überschneiden. Die Daten liegen unter `converted/data/`, nicht direkt unter `converted/`. Zugehörige Schemas werden ebenfalls ausgegeben.
+In `tidas 0.2.1` verlangt `--output` einen relativen Pfad mit ausdrücklichem Verzeichnispräfix (wie `./converted`) oder einen absoluten Pfad; ohne `./` schlägt ein bloßer Ordnername bei der Pfadauflösung mit Exit-Code `74` fehl. Wählen Sie ein noch nicht vorhandenes Verzeichnis; Ein- und Ausgabe dürfen sich nicht überschneiden. Die Daten liegen unter `converted/data/`, nicht direkt unter `converted/`. Zugehörige Schemas werden ebenfalls ausgegeben.
 
 ```bash
 tidas convert sample --output ./converted --to ilcd --format json
@@ -68,7 +68,7 @@ tidas validate converted/data --input-format ilcd-xml --format json
 
 Im Konvertierungsbericht wird `summary.conversion.converted_file_count: 1` erwartet. Die zweite Prüfung muss `summary.validation.document_count: 1` und `error_count: 0` ergeben. Erzeugte Dateien sind nicht automatisch geprüfte Dateien: Kontrollieren Sie beide Befehle.
 
-## 4. Nach TIDAS zurückwandeln und erneut prüfen
+## Nach TIDAS zurückwandeln und erneut prüfen
 
 ```bash
 tidas convert converted/data --output ./roundtrip --to tidas --format json

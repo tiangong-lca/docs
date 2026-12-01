@@ -5,9 +5,9 @@ description: "Flow Hybrid Search im Projekt installieren und Dateien, Laufzeit s
 
 Das Beispiel verwendet `flow-hybrid-search`. Ein einzelner projektbezogener Skill macht den Ablauf nachvollziehbar. Der gesamte Katalog und ein Serverschlüssel sind nicht erforderlich.
 
-## 1. Voraussetzungen prüfen
+## Voraussetzungen prüfen
 
-- Ein Skills-fähiger Client mit lokaler Befehlsausführung. Dieses Handbuch zeigt Codex- und OpenClaw-Pfade; eine reine Chat-Webseite kann diese Skripte nicht ausführen.
+- Ein Skills-fähiger Client mit lokaler Befehlsausführung. Dieses Handbuch zeigt Codex- und OpenClaw-Skill-Verzeichnisse; eine reine Chat-Webseite kann diese Skripte nicht ausführen.
 - **Exakt Node.js `24.19.0`** und **pnpm `11.24.0`**. Der aktuelle Starter prüft beide Versionen exakt; nicht jede Node-24-Version funktioniert.
 - Git und Netzwerkzugriff zum Abruf des Skills-Repositorys; der erste Lauf lädt auch die festgelegte CLI.
 - Ein TianGong-LCA-Konto und ein lokaler Projektordner, auf den die KI zugreifen darf.
@@ -20,7 +20,7 @@ pnpm --version
 git --version
 ```
 
-## 2. Einen Client auswählen und installieren
+## Einen Client auswählen und installieren
 
 Codex:
 
@@ -36,7 +36,7 @@ pnpm dlx skills@1.5.23 add tiangong-lca/agent-skills --skill flow-hybrid-search 
 
 Nur bei Nutzung beider Clients für beide installieren. `--skill` wählt den Skill, `--agent` den Client und `--copy` kopiert die Laufzeitdateien. Die Installation gilt für das Projekt. `--yes` überspringt Rückfragen; Quelle und Skill-Namen daher vorher prüfen.
 
-## 3. Projektinstallation bestätigen
+## Projektinstallation bestätigen
 
 | Client | Skill-Verzeichnis im Projekt |
 | --- | --- |
@@ -68,11 +68,17 @@ Führe noch keinen fachlichen Befehl aus. Bestätige, dass du die SKILL.md von f
 Codex: .agents/skills/flow-hybrid-search/SKILL.md; OpenClaw: skills/flow-hybrid-search/SKILL.md. Lies nur den Pfad des verwendeten Clients.
 ```
 
-Fehlt ein Leseeintrag oder bleibt die Erkennung erfolglos, hängen Sie die passende lokale `SKILL.md` ausdrücklich an und lassen Sie den Client danach arbeiten. Kann er weder Projektdateien lesen noch lokale Befehle ausführen, nutzen Sie das CLI-Tutorial und melden keine erfolgreiche Skills-Abnahme.
+Gehen Sie bei Abweichungen wie folgt vor:
 
-## 4. Selbst an der CLI anmelden
+- Kein Leseeintrag oder Skill nicht gefunden: Hängen Sie die passende lokale `SKILL.md` ausdrücklich an und lassen Sie den Client danach arbeiten.
+- Client kann weder Projektdateien lesen noch lokale Befehle ausführen: Nutzen Sie stattdessen das CLI-Tutorial direkt.
+- Datei- und Ausführungsprüfung noch nicht abgeschlossen: Melden Sie keine erfolgreiche Skills-Abnahme.
+
+## Selbst an der CLI anmelden
 
 Die Remote-Suche verwendet die private lokale CLI-Sitzung. Zuerst Status prüfen; bei `login-required` selbst im vertrauenswürdigen Terminal anmelden und im Browser autorisieren. Passwort oder Token nicht an die KI senden.
+
+> Hinweis: Das eigenständige CLI-Handbuch legt `@tiangong-lca/cli@0.1.8` fest, während die Skills- und Foundry-Handbücher `@tiangong-lca/cli@0.1.13` verwenden, um der mit den aktuellen Skill-Startern geprüften Basislinie zu entsprechen.
 
 ```bash
 pnpm dlx --package=@tiangong-lca/cli@0.1.13 tiangong-lca auth status --json
@@ -80,6 +86,6 @@ pnpm dlx --package=@tiangong-lca/cli@0.1.13 tiangong-lca auth login
 pnpm dlx --package=@tiangong-lca/cli@0.1.13 tiangong-lca auth doctor-auth --json
 ```
 
-Systemnutzer und Umgebung des Skripts müssen denselben Anmeldekontext verwenden können. Production benötigt keine `.env`, öffentliche Client-ID oder lokalen CLI-Quellcode. Nur eigene Umgebungen erfordern [vollständige passende Konfiguration](/de/docs/integration/cli/authentication/). Skills speichern keine zweite OAuth-Sitzung.
+Das Betriebssystemkonto, unter dem der KI-Client Skripte ausführt, sollte mit dem im Terminal an der CLI angemeldeten Benutzer übereinstimmen und dieselbe lokale CLI-Sitzungsdatei lesen können. Die offizielle Produktionsumgebung benötigt keine `.env`, öffentliche Client-ID oder lokalen CLI-Quellcode. Nur eigene Umgebungen erfordern [vollständige passende Konfiguration](/de/docs/integration/cli/authentication/). Skills speichern keine zweite OAuth-Sitzung.
 
 Weiter: [Die erste Flusssuche ausführen](/de/docs/integration/skills/first-task/).

@@ -1,8 +1,9 @@
 ---
 title: "Guide d'auto-hébergement"
+description: "Guide d'auto-hébergement de l'application TianGong LCA et du backend Supabase complet avec Docker Compose."
 ---
 
-Ce document décrit l'auto-hébergement de l'application Tiangong LCA avec Docker. L'installation comprend l'application Tiangong LCA Next et un backend Supabase complet.
+Ce document décrit l'auto-hébergement de l'application TianGong LCA avec Docker. L'installation comprend l'application TianGong LCA Next et un backend Supabase complet.
 
 ## Prérequis
 
@@ -14,15 +15,15 @@ Ce document décrit l'auto-hébergement de l'application Tiangong LCA avec Docke
 
 ## Installation
 
-### 1. Cloner le dépôt
+### Cloner le dépôt
 
 ```bash
-# Replace the repository URL with your own fork
+# Remplacez l'URL du dépôt par celle de votre propre fork
 git clone https://github.com/tiangong-lca/platform.git tiangong-lca-next
 cd tiangong-lca-next
 ```
 
-### 2. Configurer les variables d'environnement
+### Configurer les variables d'environnement
 
 ```bash
 cd docker
@@ -40,45 +41,45 @@ Variables importantes à configurer :
 - `SMTP_*` : la configuration e-mail doit être définie pour activer l'authentification par e-mail (voir [Instructions et recommandations SMTP](#instructions-et-recommandations-smtp))
 - `POOLER_TENANT_ID` : l'identifiant de tenant du service Pooler
 
-### 3. Démarrer les services
+### Lancer les services
 
 ```bash
-# Start all services
+# Démarrer tous les services
 docker compose up -d
 ```
 
 Cela démarre les services suivants :
 
-- L'application Tiangong LCA Next
+- L'application TianGong LCA Next
 - Services Supabase (PostgreSQL, Auth, API REST, Realtime, Storage, etc.)
 - Services annexes (Vector, Imgproxy, etc.)
 
-### 4. Accéder à l'application
+### Accéder à l'application
 
 Une fois tous les services démarrés, vous pouvez accéder à :
 
-- **Application Tiangong LCA** : [http://localhost:8000](http://localhost:8000)
+- **Application TianGong LCA** : [http://localhost:8000](http://localhost:8000)
 
-  - To log in to your local Tiangong LCA deployment, you must configure the SMTP service in your `.env` file (see [SMTP Service Instructions & Recommendations](#instructions-et-recommandations-smtp)), and use the SMTP service to send registration and authentication emails.
+  - Pour vous connecter à votre déploiement local de TianGong LCA, vous devez configurer le service SMTP dans votre fichier `.env` (voir [Instructions et recommandations SMTP](#instructions-et-recommandations-smtp)). L'application utilise ce service pour envoyer les e-mails d'inscription et d'authentification.
 
-- **Supabase Studio**: [http://localhost:54321](http://localhost:54321)
-  - Log in using the `DASHBOARD_USERNAME` and `DASHBOARD_PASSWORD` you set in the `.env` file.
+- **Supabase Studio** : [http://localhost:54321](http://localhost:54321)
+  - Connectez-vous avec les valeurs `DASHBOARD_USERNAME` et `DASHBOARD_PASSWORD` définies dans votre fichier `.env`.
 
-```bash
+    ```bash
     DASHBOARD_USERNAME=supabase
     DASHBOARD_PASSWORD=this_password_is_insecure_and_should_be_updated
     ```
 
-- **Postgres**:
-  - For session-based connections (equivalent to direct Postgres connections):
+- **Postgres** :
+  - Pour les connexions par session (équivalentes à une connexion Postgres directe) :
 
-```bash
+    ```bash
     psql 'postgres://postgres.your-tenant-id:your-super-secret-and-long-postgres-password@localhost:5432/postgres'
     ```
 
-  - For pooled transactional connections:
+  - Pour les connexions transactionnelles en pool :
 
-```bash
+    ```bash
     psql 'postgres://postgres.your-tenant-id:your-super-secret-and-long-postgres-password@localhost:6543/postgres'
     ```
 
@@ -86,48 +87,48 @@ Une fois tous les services démarrés, vous pouvez accéder à :
 
 ## Gestion des services Docker
 
-### Starting Services
+### Démarrer les services
 
 Il existe plusieurs façons de démarrer les services Docker :
 
 ```bash
-# Start all services in detached mode (run in background)
+# Démarrer tous les services en arrière-plan (mode détaché)
 docker compose up -d
 
-# Start all services and see logs in terminal
+# Démarrer tous les services et afficher les journaux dans le terminal
 docker compose up
 ```
 
 ### Arrêter les services
 
 ```bash
-# Stop all services but keep containers
+# Arrêter tous les services en conservant les conteneurs
 docker compose stop
 
-# Stop all services and remove containers
+# Arrêter tous les services et supprimer les conteneurs
 docker compose down
 
-# Stop all services, remove containers, and delete volumes (WARNING: This will delete all data)
+# Arrêter tous les services, supprimer les conteneurs et effacer les volumes (ATTENTION : supprime toutes les données)
 docker compose down -v
 ```
 
 ### Redémarrer les services
 
 ```bash
-# Restart all services
+# Redémarrer tous les services
 docker compose restart
 ```
 
 ### Vérifier l'état des services
 
 ```bash
-# List all services and their status
+# Lister tous les services et leur état
 docker compose ps
 
-# Check detailed status of a specific service
+# Vérifier l'état détaillé d'un service spécifique
 docker compose ps app
 
-# Check resource usage of all services
+# Vérifier l'utilisation des ressources de tous les services
 docker stats
 ```
 
@@ -136,10 +137,10 @@ docker stats
 Si vous avez modifié le code de l'application :
 
 ```bash
-# Rebuild and restart the app service
+# Reconstruire et redémarrer le service app
 docker compose up -d --build app
 
-# Rebuild all services
+# Reconstruire tous les services
 docker compose up -d --build
 ```
 
@@ -151,7 +152,7 @@ docker compose up -d --build
 
 #### Partie 1 : image de marque (couleur primaire clair/sombre et logo)
 
-##### 1. Configurer les variables d'environnement d'image de marque
+##### Configurer les variables d'environnement d'image de marque
 
 Créez `docker/.env` à partir de `docker/.env.example`, puis définissez :
 
@@ -162,7 +163,7 @@ APP_LIGHT_LOGO=/logo.svg
 APP_DARK_LOGO=/logo_dark.svg
 ```
 
-##### 2. Remplacer les fichiers de logo (optionnel)
+##### Remplacer les fichiers de logo (optionnel)
 
 Si vous conservez les chemins par défaut, remplacez directement ces fichiers :
 
@@ -182,24 +183,24 @@ Pour d'autres chemins ou URL, définissez `APP_LIGHT_LOGO` et `APP_DARK_LOGO`.
 
 #### Partie 2 : disposition et titres multilingues (layout / titre / sous-titre de connexion)
 
-##### 1. Configurer les variables d'environnement
+##### Configurer les variables d'environnement de disposition et de titre
 
 Définissez ce qui suit dans `docker/.env` :
 
 ```bash
-# Layout: side | top | mix
+# Disposition : side | top | mix
 APP_LAYOUT=mix
 
-# Platform title (header, browser tab, login title)
+# Titre de la plateforme (en-tête, onglet du navigateur, titre de connexion)
 APP_TITLE_ZH_CN='天工生命周期数据平台'
 APP_TITLE_EN_US='TianGong LCA Data Platform'
 
-# Login subtitle
-APP_LOGIN_SUBTITLE_ZH_CN='全球最大的开放生命周期数据平台'
-APP_LOGIN_SUBTITLE_EN_US="World's Largest Open LCA Data Platform"
+# Sous-titre de connexion (docker/.env.example fournit des valeurs par défaut à personnaliser pour votre instance)
+APP_LOGIN_SUBTITLE_ZH_CN='开放生命周期数据平台'
+APP_LOGIN_SUBTITLE_EN_US='Open LCA Data Platform'
 ```
 
-##### 2. Valeurs par défaut et règles de repli
+##### Valeurs par défaut et règles de repli
 
 | Configuration | Utilisé dans | Valeur par défaut/repli |
 | --- | --- | --- |
@@ -209,7 +210,7 @@ APP_LOGIN_SUBTITLE_EN_US="World's Largest Open LCA Data Platform"
 | `APP_LOGIN_SUBTITLE_ZH_CN` | Sous-titre de connexion en `zh-CN` | Repli sur i18n `pages.login.subTitle` |
 | `APP_LOGIN_SUBTITLE_EN_US` | Sous-titre de connexion en `en-US` | Repli sur i18n `pages.login.subTitle` |
 
-##### 3. Ordre de résolution
+##### Ordre de résolution
 
 - Titre de la plateforme : privilégie le `APP_TITLE_*` de la langue courante, sinon `pages.name`.
 - Sous-titre de connexion : privilégie le `APP_LOGIN_SUBTITLE_*` de la langue courante, sinon `pages.login.subTitle`.
@@ -221,26 +222,26 @@ L'installation inclut la prise en charge des Supabase Edge Functions. Les foncti
 Pour synchroniser les edge functions depuis un dépôt externe :
 
 ```bash
-# Create a temporary directory
+# Créer un répertoire temporaire
 mkdir -p temp_repo
 
-# Clone the edge functions repository
+# Cloner le dépôt des Edge Functions
 git clone --depth 1 https://github.com/tiangong-lca/edge-functions.git temp_repo
 
-# Copy edge functions to the Docker volumes directory
+# Copier les Edge Functions vers le répertoire de volumes Docker
 mkdir -p docker/volumes/functions
 cp -r temp_repo/supabase/functions/* docker/volumes/functions/
 
-# Copy edge functions to the local Supabase directory
+# Copier les Edge Functions vers le répertoire Supabase local
 cp -r temp_repo/supabase/functions/* supabase/functions/
 
-# Clean up
+# Nettoyer le répertoire temporaire
 rm -rf temp_repo
 ```
 
 ### Instructions et recommandations SMTP
 
-L'application Tiangong LCA s'appuie sur un service SMTP pour envoyer les e-mails d'inscription et d'authentification. Configurez correctement les variables SMTP dans votre fichier `.env`. Variables courantes :
+L'application TianGong LCA s'appuie sur un service SMTP pour envoyer les e-mails d'inscription et d'authentification. Configurez correctement les variables SMTP dans votre fichier `.env`. Variables courantes :
 
 - `SMTP_ADMIN_EMAIL` : e-mail de l'administrateur SMTP
 - `SMTP_HOST` : adresse du serveur SMTP
@@ -281,10 +282,10 @@ SMTP_SENDER_NAME=your_account@yourcompany.com
 Pour mettre à jour les services :
 
 ```bash
-# Pull the latest images
+# Télécharger les dernières images
 docker compose pull
 
-# Restart the services
+# Redémarrer les services
 docker compose up -d
 ```
 
@@ -294,9 +295,9 @@ docker compose up -d
 
 Les exemples suivants supposent les noms de services actuels du `docker-compose.yml` (le conteneur de base est `supabase-db`). Exécutez-les dans le répertoire `docker/`.
 
-L'approche la plus fiable est un instantané du répertoire `volumes/` entier (données Postgres, fichiers Supabase Storage, Redis et autres données d'exécution). Migrez ou restaurez en le remplaçant directement.
+L'approche recommandée consiste à créer un instantané de l'ensemble du répertoire `volumes/` (données Postgres, fichiers Supabase Storage, Redis et autres données d'exécution). Avant de migrer ou de restaurer en remplaçant le répertoire `volumes/` par un instantané, assurez-vous que l'environnement cible utilise la même version du code et les mêmes secrets dans `.env` (JWT, clés Supabase, etc.).
 
-##### 1. Créer un instantané
+##### Créer un instantané
 
 > Arrêtez d'abord tous les conteneurs pour éviter des données incohérentes.
 
@@ -307,7 +308,7 @@ tar -czf tiangong_volumes_snapshot_$(date +%Y-%m-%d_%H-%M-%S).tar.gz volumes
 docker compose up -d
 ```
 
-##### 2. Restaurer un instantané (même machine ou nouvelle machine)
+##### Restaurer un instantané (même machine ou nouvelle machine)
 
 ```bash
 cd docker
@@ -325,32 +326,32 @@ docker compose up -d
 
 #### Option B : sauvegarde logique PostgreSQL (pg_dumpall)
 
-##### 1. Créer une sauvegarde
+##### Créer une sauvegarde
 
 ```bash
-# Create a backup of the PostgreSQL database
+# Créer une sauvegarde de la base de données PostgreSQL
 docker exec -t supabase-db pg_dumpall -c -U postgres > backup_$(date +%Y-%m-%d_%H-%M-%S).sql
 ```
 
-##### 2. Restaurer une sauvegarde
+##### Restaurer une sauvegarde
 
 ```bash
-# Stop the services
+# Arrêter les services
 docker compose down
 
-# Reset the database volume
+# Réinitialiser le volume de la base de données
 rm -rf ./volumes/db/data
 
-# Start the database service
+# Démarrer le service de base de données
 docker compose up -d db
 
-# Wait for the database to be ready
+# Attendre que la base de données soit prête
 sleep 10
 
-# Restore from backup
+# Restaurer à partir de la sauvegarde
 cat your_backup_file.sql | docker exec -i supabase-db psql -U postgres
 
-# Start all services
+# Démarrer tous les services
 docker compose up -d
 ```
 
@@ -359,7 +360,7 @@ docker compose up -d
 Si vous devez réinitialiser complètement votre environnement :
 
 ```bash
-# Run the reset script
+# Exécuter le script de réinitialisation
 ./reset.sh
 ```
 
@@ -390,7 +391,7 @@ docker compose logs db
 
 #### Problèmes de connexion à la base
 
-Assurez-vous que la base tourne et est saine :
+Assurez-vous que le service de base de données fonctionne correctement :
 
 ```bash
 docker compose ps db
@@ -405,10 +406,10 @@ docker compose logs db
 ### Consulter les journaux
 
 ```bash
-# View all logs
+# Afficher tous les journaux
 docker compose logs -f
 
-# View logs for a specific service
+# Afficher les journaux d'un service spécifique
 docker compose logs -f app
 docker compose logs -f db
 docker compose logs -f auth
@@ -426,7 +427,7 @@ Pour les déploiements de production, envisagez les mesures de sécurité suivan
 
 ## Ressources supplémentaires
 
-- [Projet Tiangong LCA Next](https://github.com/tiangong-lca/platform)
+- [Projet TianGong LCA Next](https://github.com/tiangong-lca/platform)
 - [Site de la plateforme TianGong LCA](https://lca.tiangong.earth/welcome)
 - [Documentation Supabase](https://supabase.com/docs)
 - [Documentation Docker](https://docs.docker.com/)

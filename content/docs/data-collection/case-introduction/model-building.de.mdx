@@ -1,11 +1,13 @@
 ---
-title: "Modellierung des teilweise terminierten Systems"
+title: "Modellierung des teilterminierten Systems"
+description: "Aufbau eines teilterminierten Lebenszyklusmodells in TianGong LCA aus drei Einheitsprozessen der Biomasse-zu-Methanol-Synthese sowie ein ergänzendes Mehrprozess-Beispiel."
 ---
 
-Dieser Abschnitt beschreibt die Gesamtstruktur des Systems aus drei Unit-Prozessen und erläutert
-kurz deren Integration im Lebenszyklusmodell. Das zugehörige Lebenszyklus-Modellbild zeigt ebenfalls
-die Verbindungen zwischen diesen drei Unit-Prozessen und bildet vollständige Stoff- und
-Energieflusspfade innerhalb der Systemgrenze ab.
+Dieses teilterminierte Lebenszyklusmodell verbindet drei aufeinanderfolgende Einheitsprozesse —
+Biomasseaufbereitung → Biomassevergasung → Methanolproduktion — mit der Methanolproduktion als
+Referenzprozess (funktionelle Einheit: 1 kg Methanol). Das Lebenszyklusmodell-Diagramm zeigt, wie
+Zwischenproduktflüsse diese drei Einheitsprozesse verknüpfen und die Stoff- und Energieflusspfade
+innerhalb der Systemgrenze abbilden.
 
 Ein Modell besteht aus Prozessen und ihren Verbindungen; die allgemeinen Beziehungen zeigt das [TIDAS-Beziehungsdiagramm](https://tidas.tiangong.earth/de/docs/core-modules/data-relationships/). Wie Sie berechnete Ergebnisse auf der Plattform speichern und in weiteren Modellen verwenden, beschreibt [Modellergebnisse auf der Plattform speichern und wiederverwenden](/de/docs/overview/data-relationships/); Skalierungs-, Allokations- und Matrixregeln erläutert [Modellierungs- und Berechnungskonventionen](/de/docs/database/modeling/).
 
@@ -15,17 +17,20 @@ Referenz zur Plattformmodellierung:
 
 ## Modellierungsdemonstration
 
-![Alt text](/assets/docs/a02df392/view-model.png)
+Die Modellansicht zeigt die sequenzielle Verknüpfung der drei Einheitsprozesse der Biomasse-zu-Methanol-Synthese sowie die Markierung des Referenzprozesses:
+
+![Lebenszyklusmodell-Diagramm für Biomasse zu Methanol in der Modellansicht mit den verbundenen Einheitsprozessen Biomasseaufbereitung, Biomassevergasung und der mit Stern markierten Methanolproduktion als Referenzprozess](/assets/docs/a02df392/view-model.png)
 
 Referenz der Grundinformationsübersicht:
 
-![Alt text](/assets/docs/293b165c/pts-description.png)
+![Grundinformationsansicht des Modells mit dem zweisprachigen allgemeinen Kommentar zur funktionellen Einheit, Systemgrenze und den drei Einheitsprozessen des BOTM-Modells](/assets/docs/293b165c/pts-description.png)
 
 ## Weitere Modellierungshinweise
 
-### Unit-Prozess-Verbindungen beachten
+### Verbindungen zwischen Einheitsprozessen
 
-Für die Modellierung von [CO₂-Abscheidung zu Methanol] lauten die Unit-Prozess-Verbindungen wie
-folgt:
+Als ergänzendes Beispiel aus Pfad 5 derselben Literaturquelle zeigt das folgende Modell
+[CO₂-Abscheidung zu Methanol], wie mehrere vorgelagerte Einheitsprozesse mit einem nachgelagerten
+Zielprozess verbunden werden:
 
-![Alt text](/assets/docs/a8939377/carbon-dioxide-capture-model.png)
+![Lebenszyklusmodell-Diagramm für CO₂-Abscheidung zu Methanol mit den beiden vorgelagerten Einheitsprozessen CO₂-Abscheidung (DAC) und Wasserstofferzeugung durch Wasserelektrolyse, die in die Methanolproduktion münden](/assets/docs/a8939377/carbon-dioxide-capture-model.png)

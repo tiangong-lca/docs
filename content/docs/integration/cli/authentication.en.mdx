@@ -13,7 +13,7 @@ pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca auth login
 pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca auth doctor-auth --json
 ```
 
-Start sign-in yourself in a trusted terminal, then authenticate and consent in the browser. The CLI uses Supabase OAuth 2.1 + S256 PKCE, stores a private session locally, and refreshes it as needed. Never give an AI, command argument, or chat a username, password, authorization code, access token, or refresh token.
+Start sign-in yourself in a trusted terminal, then authenticate and consent in the browser. The CLI uses Supabase OAuth 2.1 + S256 PKCE, stores a private session locally, and refreshes it as needed. Never put a username, password, authorization code, access token, or refresh token into an AI prompt, a command argument, or a chat message.
 
 | Check | What it proves |
 | --- | --- |
@@ -26,7 +26,7 @@ Start sign-in yourself in a trusted terminal, then authenticate and consent in t
 
 The default callback is `http://127.0.0.1:49191/oauth/callback`. Run the CLI and authorizing browser on the same computer and keep the terminal running. `127.0.0.1` means that computer, not a remote server.
 
-If the port is busy, identify the owning program first. Do not kill arbitrary processes or change the callback to a public address. Remote hosts, containers, and SSH need reviewed client/callback configuration and are not the normal first-login flow. Do not copy authorization codes or tokens out of the browser.
+If the port is busy, identify the owning program first. Do not kill arbitrary processes or change the callback to a public address. Remote hosts, containers, and SSH sessions require reviewed client and callback configuration registered by the environment administrator and are outside the normal first-login flow (see “Dev, self-hosted, or custom clients only” below). Do not copy authorization codes or tokens out of the browser.
 
 ## Sign-out and revocation are different
 
@@ -34,7 +34,7 @@ If the port is busy, identify the owning program first. Do not kill arbitrary pr
 pnpm dlx --package=@tiangong-lca/cli@0.1.8 tiangong-lca auth logout
 ```
 
-`auth logout` only removes the current local session from this computer. To stop future refresh, revoke TianGong CLI in your account’s [Connected applications](/en/docs/user-guide/account-profile/). An already issued short-lived access token may remain valid until expiry; local sign-out does not instantly invalidate every token.
+`auth logout` only removes the current local session from this computer. To stop future refresh, revoke TianGong CLI under **Connected apps**{/*ui:pages.account.oauth.tab*/} (**Connected applications**{/*ui:pages.account.oauth.connected.title*/}) in [Account Management](/en/docs/user-guide/account-profile/). An already issued short-lived access token may remain valid until expiry; local sign-out does not instantly invalidate every token.
 
 Session files contain credentials. Never commit them to Git, sync them to shared folders, or paste them into bug reports. Use a different private `TIANGONG_LCA_SESSION_FILE` for each account/project/client context; normal single-account use needs no override. Normal command output omits tokens, full email addresses, and session paths.
 
@@ -53,7 +53,7 @@ TIANGONG_LCA_REGION=us-east-1
 
 - The URL may be the project root, `/functions/v1`, or `/rest/v1`.
 - Register the callback exactly. Another supported fixed loopback URI must match both CLI configuration and registration; wildcards are unsupported.
-- Any custom URL, key, client, or callback disables automatic Production completion. Incomplete configuration fails before browser/network access. Do not pair Production keys/clients with another project URL; `--base-url` follows the same rule.
+- Any custom URL, key, client, or callback disables automatic completion from the built-in Production profile. Incomplete configuration fails before browser/network access. Do not pair Production keys/clients with another project URL; `--base-url` follows the same rule.
 - Blank settings and exact official Production URL aliases can use the built-in profile. That public profile does not automatically select remote publishing for a local workflow: explicit destination, identity, `--commit`, and approval checks still apply.
 
 ## Limits of headless automation

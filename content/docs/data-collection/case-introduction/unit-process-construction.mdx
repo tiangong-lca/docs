@@ -1,53 +1,53 @@
 ---
 title: "单元过程构建"
+description: "以生物质制甲醇案例演示如何在 TianGong LCA 平台填写单元过程命名、建模与管理信息、输入输出交换、新建产品流以及重复流合并。"
 ---
 
-新建单元过程的平台操作流程参考[新建数据-新建过程](/zh/docs/user-guide/create-my-data/#新建过程process)
+新建单元过程的平台操作流程参考[新建数据-新建过程](/zh/docs/user-guide/create-my-data/#新建过程process)。
 
 ## 过程信息
 
-### 基本名称/处理、标准、路线/混合和位置类型/定量产品或过程属性
+### 过程命名与定量属性
 
-【**生物质加工**】 生物质加工; 预处理，造粒、干燥; 生产混合，在工厂
+【**生物质加工**】生物质加工; 预处理，造粒、干燥; 生产混合，在工厂
 
-见文献 “First, biomass is subjected to necessary pretreatment, which includes granulation and drying. ”
+见文献 “First, biomass is subjected to necessary pretreatment, which includes granulation and drying.”
 
 【**生物质气化**】生物质气化; 原料气冷凝; 生产混合，在工厂
 
-见文献 “Subsequently, biomass gasiffcation produces feedstock gas consisting mainly of CO, H2, CO2, and CH4. Condensation is then employed to extract the fuel gas from the reactor. ”
+见文献 “Subsequently, biomass gasification produces feedstock gas consisting mainly of CO, H₂, CO₂, and CH₄. Condensation is then employed to extract the fuel gas from the reactor.”
 
-【**甲醇生产**】甲醇生产; 生物质制甲醇; 生产混合，在工厂；甲醇质量分数> 99%
+【**甲醇生产**】甲醇生产; 生物质制甲醇; 生产混合，在工厂; 甲醇质量分数 > 99%
 
-见文献 “The puriffed syngas is compressed and added to the
-methanol synthesizer in the last step, where a catalyst helps to produce crude methanol. ”
+见文献 “The purified syngas is compressed and added to the methanol synthesizer in the last step, where a catalyst helps to produce crude methanol.”
 
 尽管文献未在当前单元过程描述中直接给出产品浓度，但在其他部分明确提及最终甲醇产品需满足“甲醇质量分数 > 99%”的标准（如：“Additional separation and purification of unreacted CO₂ and solvent are needed to produce a methanol product (with a methanol mass fraction > 99%) that satisfies criteria.”）。因此，可据此作为依据，在甲醇生产过程的命名中补充产品标准信息。
 
-**命名时需结合文献中的工艺描述或技术路线图，提炼出处理方式、产品标准与技术路径等信息，确保命名准确、具有代表性。**
+命名时需结合文献中的工艺描述或技术路线图，提炼出处理方式、产品标准与技术路径等信息，确保命名准确、具有代表性。
 
-**文献若未提供该过程中甲醇产品的浓度信息，建议参考其他公开文献或行业报告进行补充。对于最终产品，建议尽量补充浓度、温度等关键定量属性；对于中间体，如文献未提及，可不强制填写。**
+文献若未提供该过程中甲醇产品的浓度信息，建议参考其他公开文献或行业报告进行补充。对于最终产品，建议补充浓度、温度等关键定量属性；对于中间体，如文献未提及，可不强制填写。
 
-文章已明确给出的定量属性建议填写，如
+文献已明确给出的定量属性建议填写，例如：
 
-【煤焦化制甲醇】中可以写为：煤炭生产; 硬煤在焦炉中热解; 生产混合，在工厂; 约1100℃下
+【煤焦化制甲醇】中可以写为：煤炭生产; 硬煤在焦炉中热解; 生产混合，在工厂; 约 1100 ℃ 下
 
-【二氧化碳捕集制甲醇】中：二氧化碳捕集; 空气捕获（DAC）技术; 生产混合，在工厂; CO2 浓度 99.5%~99.7%
+【二氧化碳捕集制甲醇】中可以写为：二氧化碳捕集; 空气捕获（DAC）技术; 生产混合，在工厂; CO₂ 浓度 99.5%–99.7%
 
->注意点：
-所有字段均需填写中英文名称，确保模型兼容多语言显示。
+> 注意点：
+> 名称与描述类字段均需填写中英文，以确保模型兼容多语言显示。
 
 ### 数据集一般性说明
 
-以【生物质加工】为例
+以【生物质加工】为例：
 
 数据集的一般性说明应结合工艺流程特点、文献中的具体描述及所用数据的特性进行撰写，以全面反映该单元过程的过程定位、功能作用、工艺细节、数据来源、排放情况说明及适用性。
 
-![替代文字](/assets/docs/199ca293/dataset-description.png)
+![查看过程界面中的生物质加工数据集一般性说明与分类信息，包含中英文工艺描述](/assets/docs/199ca293/dataset-description.png)
 
 **时间代表性**
-参考年份：2020-2023
+参考年份：2020–2023
 
-备注：文献未明确说明数据采集或模拟对应的时间点或时间段。考虑到文章发表于 2024 年，且未涉及未来场景建模，故推定其数据代表性为 2020–2023 年期间的行业平均水平，用于当前工艺的生命周期分析具有适用性。
+备注：文献未明确说明数据采集或模拟对应的时间点或时间段。考虑到文献发表于 2024 年，且未涉及未来场景建模，故推定其数据代表性为 2020–2023 年期间的行业平均水平，适用于当前工艺的生命周期分析。
 
 ### 地理代表性
 
@@ -59,31 +59,31 @@ CN（中国）
 
 尽管文献已提供完整的系统边界图，但当前建模仅针对其中的单一过程，因此需从原图中提取该过程对应的部分另行上传，或根据文献描述自行绘制该过程的简化流程图，以便在平台中准确展示其边界与输入输出关系。
 
-![替代文字](/assets/docs/27e0503e/process-chart.png)
+![生物质制甲醇系统边界图，其中红框标出原料处理与运输对应的单一过程范围](/assets/docs/27e0503e/process-chart.png)
 
 ### 建模信息
 
-### LCI方法和分配
+### LCI 方法和分配
 
-数据集类型：单元过程，单一操作
+数据集类型：**单元过程，单一操作**{/*ui:pages.process.view.modellingAndValidation.typeOfDataSet.unitProcessSingleOperation*/}
 
 原因在于该过程在数据收集阶段已无法进一步拆分为更细的操作步骤。
 
-使用的数据来源：选取【来源（Sources）】中该篇文献所在文件
+**使用的数据来源**{/*ui:pages.process.view.modellingAndValidation.referenceToDataSource*/}：选取【来源（Sources）】中该篇文献对应的记录。
 
-![替代文字](/assets/docs/030e7011/reference-citation.png)
+![过程建模信息中的“使用的数据来源”模块，引用生物质制甲醇对照研究文献记录](/assets/docs/030e7011/reference-citation.png)
 
 ### 管理信息
 
-根据界面显示的模块内容，自行判断并选择引用已有数据源；如无适配项，可不选择。
+根据界面显示的模块内容，自行判断并选择引用已有的来源或联系人记录；如无适配项，可不选择。
 
-以下展示数据集收集者/数据集录入人/版本号的填写。
+以下展示数据集收集者、数据集录入人和版本号的填写示例：
 
-![替代文字](/assets/docs/0ea57770/data-set-generator.png)
+![管理信息中的数据集生成者/建模者联系人引用字段](/assets/docs/0ea57770/data-set-generator.png)
 
-![替代文字](/assets/docs/21dd8e32/data-entry-personnel.png)
+![管理信息中的数据录入人员或机构联系人引用字段](/assets/docs/21dd8e32/data-entry-personnel.png)
 
-![替代文字](/assets/docs/7ae801bd/data-set-version.png)
+![管理信息中的发布与所有权模块，红框标出数据集版本号字段 01.01.000](/assets/docs/7ae801bd/data-set-version.png)
 
 ### 输入/输出
 
@@ -93,66 +93,66 @@ CN（中国）
 
 注意，参考流需要选中量值参考。
 
-![替代文字](/assets/docs/bd904a1f/input-output-1.png)
+![生物质加工过程的输入输出列表，红框标出输出生物质流的定量参考勾选状态](/assets/docs/bd904a1f/input-output-1.png)
 
 【生物质气化】
 
 当前过程存在输入输出**不平衡**，主要原因在于锅炉用水为系统内部循环使用，未作为最终排放计入输出流。需在**备注中予以说明**，以保证物料守恒逻辑清晰。
 
-![替代文字](/assets/docs/a1f405d4/input-2.png)
+![生物质气化过程的输入流列表，红框标出作为锅炉用水的自来水输入项](/assets/docs/a1f405d4/input-2.png)
 
-![替代文字](/assets/docs/22ef0873/output-2.png)
+![生物质气化过程的输出流列表，红框标出一氧化碳参考流的定量参考勾选状态](/assets/docs/22ef0873/output-2.png)
 
-例：<u>锅炉用水在系统中通过闭路循环重复利用（如气化、合成、冷凝回用），输入的水大部分参与内部化学反应与能量传递，最终通过回收纯化重新投入流程，因此输出列表未单独列出水的“消耗”。</u>
+备注示例：“锅炉用水在系统中通过闭路循环重复利用（如气化、合成、冷凝回用），输入的水大部分参与内部化学反应与能量传递，最终通过回收纯化重新投入流程，因此输出列表未单独列出水的‘消耗’。”
 
-![替代文字](/assets/docs/11a83b19/water-usage-note.png)
+![查看交换界面中的中英文备注，说明锅炉用水闭路循环而不单独计为消耗的原因](/assets/docs/11a83b19/water-usage-note.png)
 
 ---
 
 【甲醇生产】
 
-当前过程存在输入输出不平衡。为满足物料守恒要求，依据输入水量补充设置废水项，作为相应的输出流以平衡整体质量流动。需在备注中予以说明。
+当前过程存在输入输出不平衡。为满足物料守恒要求，依据输入水量补充设置废水项，作为相应的输出流以平衡整体质量流动，并在备注中予以说明。
 
-![替代文字](/assets/docs/7cba249a/input-3.png)
+![甲醇生产过程的输入流列表，包含氢气、水、蒸汽、一氧化碳、二氧化碳与电力输入](/assets/docs/7cba249a/input-3.png)
 
-![替代文字](/assets/docs/1781bb8c/output-3.png)
+![甲醇生产过程的输出流列表，红框标出按物料守恒估算的废水输出与甲醇参考产品输出](/assets/docs/1781bb8c/output-3.png)
 
-例：<u>考虑物料平衡，基于输入水量添加废水量以修正数据表。</u>
+备注示例：“考虑物料平衡，基于输入水量添加废水量以修正数据表。”
 
-![替代文字](/assets/docs/eeb55e62/wastewater-note.png)
+![查看交换界面中的中英文备注，说明依据输入水量补充估算废水量以维持物料平衡](/assets/docs/eeb55e62/wastewater-note.png)
 
 ### 新建流
 
-其中【甲醇生产】过程需要新增流：**甲醇；生物质制甲醇；生产混合，在工厂；甲醇质量分数＞99%**
+其中【甲醇生产】过程需要新增流：**甲醇; 生物质制甲醇; 生产混合，在工厂; 甲醇质量分数 > 99%**
 
 新增的甲醇流名称依据所引用文献中的描述进行确定。
 
-新建流的操作流程见[新建数据-新建流](/zh/docs/user-guide/create-my-data/#新建流flow)
+新建流的操作流程见[新建数据-新建流](/zh/docs/user-guide/create-my-data/#新建流flow)。
 
-![替代文字](/assets/docs/b26cecf7/flow-name.png)
+![查看流界面中的流名称信息，包含中英文基本名称、处理路线、混合位置类型与定量流属性](/assets/docs/b26cecf7/flow-name.png)
 
-![替代文字](/assets/docs/7eeaec53/flow-information.png)
+![查看流界面中的同义词、产品流分类路径与中英文一般性说明](/assets/docs/7eeaec53/flow-information.png)
 
-![替代文字](/assets/docs/96d03427/flow-modelling.png)
+![查看流界面中的建模与验证标签页，显示所引用的 ILCD 数据网络合规体系](/assets/docs/96d03427/flow-modelling.png)
 
-![替代文字](/assets/docs/70fe3d52/flow-administration.png)
+![查看流界面中的管理信息标签页，显示 ILCD 数据集格式与数据录入联系人引用](/assets/docs/70fe3d52/flow-administration.png)
 
-为提升流数据的适用性与完整性，建议在填写流属性时尽量补充多个单位形式。对于甲醇等标准化工产品，可参考其他权威资料或文献，补充如密度、热值等关键参数，从而支持质量、体积、能量等不同建模需求。**并选定其中一个单位为参考量值。**
+为提升流数据的适用性与完整性，建议在填写流属性时尽量补充多个单位形式。对于甲醇等标准化工产品，可参考其他权威资料或文献，补充如密度、热值等关键参数，从而支持质量、体积、能量等不同建模需求，并选定其中一个属性作为定量参考。
 
-![替代文字](/assets/docs/d1b09081/flow-property.png)
+![查看流界面中的流属性标签页，列出质量、体积、高热值与低热值并以质量作为定量参考](/assets/docs/d1b09081/flow-property.png)
 
 ---
 
 ## 其他单元过程注意事项
 
-**输入或输出流中不能出现两个相同的流（通过UUID判断），如遇请合并，并备注说明。**
+输入或输出流中不能出现两个相同的流（通过 UUID 判断）；如遇重复，应合并为单一流项并在备注中说明。
 
 【二氧化碳捕集】
 
 涡轮机用天然气（Natural gas for gas turbine）和煅烧炉用天然气（Natural gas for calciner）的数据需合并。
 
-例：<u>其中，33.33%用于天然气涡轮机，66.67%用于煅烧炉。</u>
+备注示例：“其中，33.33% 用于天然气涡轮机，66.67% 用于煅烧炉。”
 
-![替代文字](/assets/docs/26082934/co2-natural-gas.png)
+![二氧化碳捕集过程的输入流列表，红框标出合并后的天然气输入项 0.15 m³](/assets/docs/26082934/co2-natural-gas.png)
 
-![替代文字](/assets/docs/ef5f8641/natural-gas-note.png)
+![查看交换界面中的中英文备注，说明合并后的天然气输入按 33.33% 与 66.67% 分配给涡轮机与煅烧炉](/assets/docs/ef5f8641/natural-gas-note.png)

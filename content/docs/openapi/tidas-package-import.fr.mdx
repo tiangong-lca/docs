@@ -1,11 +1,10 @@
 ---
 title: "API d'import de packages TIDAS"
-description: "Importer des packages TIDAS ZIP via l'API TianGong LCA avec un jeton acteur court issu d'un client OAuth enregistré."
+description: "Importer des packages TIDAS ZIP via l'API TianGong LCA avec un jeton d'accès OAuth obtenu par Authorization Code + PKCE (ou un jeton acteur court pour les workflows headless)."
 ---
 
 Ce guide explique comment importer un package TIDAS ZIP via l'API
-Edge Function de TianGong LCA. La base d'API recommandée est l'URL de votre Edge Function déployée
-avec `/functions/v1` ajouté.
+Edge Function de TianGong LCA. L'URL de base recommandée de l'API est celle de votre Edge Function déployée, suivie de `/functions/v1`.
 
 ## Cas d'usage typiques
 
@@ -22,7 +21,7 @@ L'en-tête d'authentification recommandé est :
 Authorization: Bearer <OAUTH_ACCESS_TOKEN>
 ```
 
-- Un client OAuth enregistré obtient les jetons d'accès/rafraîchissement par Authorization Code + PKCE et les stocke dans un secret store approuvé. N'exposez jamais les jetons à une IA, un chat, des logs ou un dépôt public
+- Un client OAuth enregistré obtient les jetons d'accès/rafraîchissement par Authorization Code + PKCE et les stocke dans un secret store approuvé. N'exposez jamais les jetons à une IA, une messagerie, des journaux ou un dépôt public
 - Supabase OAuth ne prend en charge ni grant password ni client-credentials. Un travail headless nécessite une session de rafraîchissement autorisée par un humain, un jeton acteur court injecté par l'orchestrateur ou une service capability auditée séparément
 - Pour les imports interactifs, préférez la CLI ou l'interface produit. Un client personnalisé doit préenregistrer son client/callback exact et gérer sa session OAuth en sécurité
 
@@ -47,8 +46,11 @@ Le flux d'import complet comporte quatre étapes :
 3. Appeler `POST /import_tidas_package` avec `action=enqueue`
 4. Interroger `GET /tidas_package_jobs/{job_id}` et examiner le rapport d'import
 
-Il est conseillé d'envoyer `X-Idempotency-Key` avec `prepare_upload` et
-`enqueue` afin que les clients puissent réessayer sans risque.
+Envoyez `X-Idempotency-Key` avec `prepare_upload` afin que les clients puissent
+réessayer sans risque (les tentatives répétées réutilisent le téléversement
+préparé). L'action `enqueue` ne lit pas `X-Idempotency-Key` ; elle déduplique
+les reprises par `job_id` et `source_artifact_id` (en renvoyant
+`mode: "in_progress"` ou `"completed"`).
 
 ## Pré-contrôle local avec `tidas`
 
@@ -71,7 +73,7 @@ Un pré-contrôle local ne crée pas de tâche d'import TianGong LCA et ne rempl
 validation côté serveur, les vérifications de conflits, ni l'`import_report` final. L'exécutable
 `tidas` et l'API de la plateforme sont des frontières d'exécution distinctes.
 
-## 1. Préparer le téléversement
+## Préparer le téléversement
 
 Requête :
 
@@ -103,7 +105,7 @@ Exemple de réponse :
     "path": "imports/example-package.zip",
     "token": "signed-upload-token",
     "signed_url": "https://example.supabase.co/storage/v1/upload/resumable",
-    "expires_in_seconds": 300,
+    "expires_in_seconds": 3600,
     "filename": "example-package.zip",
     "byte_size": 123456,
     "content_type": "application/zip"
@@ -117,10 +119,12 @@ Champs importants :
 - `source_artifact_id` : requis dans l'appel `enqueue` ultérieur
 - `upload.signed_url` : l'URL de téléversement direct que les clients CLI ou HTTP génériques
   peuvent utiliser
+- `upload.expires_in_seconds` : durée de validité (en secondes) de l'URL de téléversement
+  signée ; les clients doivent respecter le TTL renvoyé par le serveur
 - `upload.bucket` + `upload.path` + `upload.token` : utiles lorsque votre client
   est déjà intégré au SDK Supabase Storage
 
-## 2. Téléverser le fichier ZIP
+## Téléverser le fichier ZIP
 
 Lorsque `upload.signed_url` est présent, l'approche recommandée, adaptée au CLI, consiste à
 téléverser le ZIP directement :
@@ -147,16 +151,16 @@ const { error } = await supabase.storage
   });
 ```
 
-## 3. Mise en file d'attente
+## Mise en file d'attente
 
 Après un téléversement réussi, marquez l'artefact source comme prêt et mettez le worker d'import
-asynchrone en file d'attente :
+asynchrone en file d'attente. Les reprises avec le même couple `job_id` et
+`source_artifact_id` sont dédupliquées automatiquement :
 
 ```bash
 curl -i --location --request POST "${BASE_URL}/import_tidas_package" \
   --header 'Content-Type: application/json' \
   --header "Authorization: Bearer ${OAUTH_ACCESS_TOKEN}" \
-  --header 'X-Idempotency-Key: tidas-import-enqueue-001' \
   --data '{
     "action": "enqueue",
     "job_id": "4a56e7b2-8f18-4f0f-a6b4-cf40f343d8b8",
@@ -185,7 +189,7 @@ Valeurs `mode` possibles :
 - `in_progress` : la même tâche est déjà en cours
 - `completed` : la même tâche s'est déjà terminée précédemment
 
-## 4. Interroger l'état de la tâche
+## Interroger l'état de la tâche
 
 Requête d'interrogation recommandée :
 
@@ -199,7 +203,7 @@ L'API prend aussi en charge `GET /tidas_package_jobs?job_id=<job-id>` et
 
 Champs de réponse importants :
 
-- `status` : `queued`, `running`, `completed`, `failed` et états associés
+- `status` : `queued`, `running`, `ready`, `completed`, `failed` ou `stale`
 - `artifacts` : la liste des artefacts de la tâche
 - `artifacts_by_kind.import_report` : l'artefact de rapport d'import
 - `artifacts_by_kind.import_report.signed_download_url` : une URL temporaire pour
@@ -211,16 +215,17 @@ Champs de réponse importants :
   `download_error_message` : motif et action recommandée lorsque
   `signed_download_url` est vide ou indisponible
 
-Lorsque `status=completed`, les clients doivent généralement encore télécharger
-l'artefact `import_report` et interpréter cette charge utile comme résultat métier final.
+Lorsque `status=completed`, les clients doivent encore télécharger l'artefact
+`import_report` et interpréter cette charge utile comme résultat métier final.
 Si `download_status` n'est pas `available`, utilisez `download_error_code` pour décider
 de créer une nouvelle tâche, d'attendre l'artefact ou d'examiner le chemin de stockage / l'URL signée.
 Ne considérez pas `status=completed` seul comme une preuve que le rapport est téléchargeable.
 
 ## Sémantique du rapport d'import
 
-Une fois la tâche d'import terminée, la charge utile `import_report` appartient généralement à
-l'une de ces classes de résultats :
+Une fois la tâche d'import terminée (que l'import réussisse, rencontre un conflit
+ou échoue à la validation), la charge utile `import_report` relève de l'une de
+ces classes de résultats :
 
 - `IMPORTED` : import réussi
 - `USER_DATA_CONFLICT` : l'import a été rejeté car il entre en conflit avec des jeux de
@@ -231,7 +236,7 @@ Cela signifie :
 
 - `tidas_package_jobs.status=completed` ne signifie pas automatiquement que des données
   ont été importées
-- Le résultat métier final devrait être déterminé à partir de `import_report.ok` et
+- Le résultat métier final doit être déterminé à partir de `import_report.ok` et
   `import_report.code`
 
 Exemple de succès :
@@ -310,12 +315,6 @@ Recommandations pour les clients :
 - Affichez aussi les `message`, `file_path` et `location` bruts pour le débogage
 - Utilisez `summary.error_count`, `summary.warning_count` et
   `summary.validation_issue_count` pour les résumés de haut niveau
-- Für Produktfluss-Klassifikationen prüft die Validierung `@classId`, `@level`,
-  `#text` und die Elternkette gemeinsam. CPC-/ILCD-Produktklassifikationen
-  können spezifischere Issue-Codes zurückgeben wie
-  `product_category_unknown_class_id`, `product_category_level_mismatch`,
-  `product_category_text_mismatch` oder `product_category_parent_mismatch`;
-  extern benannte Klassifikationssysteme erhalten weiterhin strukturelle Validierung.
 
 ### Compatibilité des champs des jeux de processus
 
@@ -323,32 +322,38 @@ Le worker d'import valide `processes/*.json` par rapport au schéma TIDAS actuel
 Lors de la préparation des jeux de processus, portez une attention particulière à ces champs :
 
 - `processDataSet.modellingAndValidation.dataSourcesTreatmentAndRepresentativeness.annualSupplyOrProductionVolume`
-  ist nun erforderlich und nutzt eine feldspezifische mehrsprachige Textform. Jeder
-  `#text`-Wert sollte mit einer parsbaren Zahl beginnen und einen Einheiten- oder Kontext-
-  Suffix behalten, etwa `"123.45 kg/year"` oder `"1.2E3 kg/year"`.
-- Senden Sie `annualSupplyOrProductionVolume` nicht als alten schlichten numerischen String
-  und lassen Sie den Einheiten- oder Kontext-Suffix nicht weg.
-- `processDataSet.exchanges.exchange[].location` sollte nach Möglichkeit einen TIDAS-/ILCD-
-  Standortkategoriecode verwenden, etwa `CN`, `CN-BJ`, `RER` oder `GLO`.
-  Nicht-leere Alt-Strings werden aus Kompatibilität mit externen Daten weiterhin akzeptiert.
-- `exchange.location` ist kein mehrsprachiger Text; senden Sie kein `StringMultiLang`-
-  Objekt oder Array. Bei Produkteingabe-Austauschvorgängen dient dieses Feld zusätzlich als
-  expliziter Versorgungsregions-Anker der nachgelagerten Anbieter-Verknüpfung.
-- Klassifikationsfelder dürfen an ihrer natürlichen Kategorietiefe enden. Fügen Sie keine
-  leeren unteren Ebenen hinzu, nur um die Hierarchie zu füllen; gültige Ebene-0- oder
-  Ebene-0-1-Pfade können die Validierung bestehen.
-- `common:classification` / `common:category` erzwingen weiterhin maximale Tiefe,
-  einen Wert je Ebene und gültige Kategoriewerte. Zu tiefe Pfade, doppelte
-  Ebenen oder ungültige Kategoriewerte liefern weiterhin `schema_error` oder
-  einen Klassifikationshierarchie-Fehler.
-- Das veröffentlichte Produktfluss-Klassifikationsschema behält weiterhin den vollständigen
-  kontrollierten Klassifikationsvertrag. Der Plattform-Validator nutzt einen internen
-  Index zur Beschleunigung der Prüfungen von Klassenwert, Ebene, Text und Elternkette; dies
-  erweitert nicht die beim API-Import akzeptierten Produktklassifikationen.
+  est requis et utilise une structure de texte multilingue propre au champ. Chaque
+  valeur `#text` doit commencer par un nombre analysable suivi d'une unité ou d'un
+  suffixe de contexte, par exemple `"123.45 kg/year"` ou `"1.2E3 kg/year"`.
+- N'envoyez pas `annualSupplyOrProductionVolume` sous forme d'ancienne chaîne
+  purement numérique et n'omettez pas le suffixe d'unité ou de contexte.
+- `processDataSet.exchanges.exchange[].location` doit utiliser autant que possible un
+  code de localisation TIDAS / ILCD, par exemple `CN`, `CN-BJ`, `RER` ou `GLO`.
+  Les chaînes non vides issues de données externes historiques sont acceptées par compatibilité.
+- `exchange.location` n'est pas un texte multilingue ; n'envoyez ni objet ni tableau
+  `StringMultiLang`. Pour les échanges d'entrée de flux de produit, ce champ sert
+  également d'ancre explicite de région d'approvisionnement pour la liaison de fournisseur en aval.
+- Les champs de classification peuvent s'arrêter à leur profondeur de catégorie naturelle.
+  N'ajoutez pas de niveaux inférieurs vides uniquement pour remplir la hiérarchie ; des
+  chemins valides de niveau 0 ou de niveau 0-1 passent la validation.
+- `common:classification` / `common:category` imposent la profondeur maximale, une seule
+  valeur par niveau et des valeurs de catégorie valides. Les chemins trop profonds, les
+  niveaux dupliqués ou les valeurs invalides renvoient `schema_error` ou une erreur de
+  hiérarchie de classification.
+- Pour les classifications de flux de produit, la validation vérifie conjointement
+  `@classId`, `@level`, `#text` et la chaîne parente. Les classifications CPC / ILCD Product
+  peuvent renvoyer des codes d'anomalie plus précis tels que
+  `product_category_unknown_class_id`, `product_category_level_mismatch`,
+  `product_category_text_mismatch` ou `product_category_parent_mismatch` ; les systèmes de
+  classification nommés en externe font l'objet d'une validation structurelle.
+- Le schéma publié de classification des flux de produit conserve l'intégralité du contrat
+  de classification contrôlé. Le validateur de la plateforme s'appuie sur un index interne
+  pour accélérer la vérification des codes, niveaux, libellés et chaînes parentes ; cela
+  n'élargit pas l'ensemble des classifications de produit acceptées lors de l'import API.
 
-Pakete mit Feldformen oder -werten, die nicht zum aktuellen Schema passen, scheitern
-mit `schema_error`; der Importbericht verweist über `file_path`, `location` und
-`message` auf die Prozessdatei und das Feld.
+Les packages dont la structure ou les valeurs de champs ne respectent pas le schéma actuel
+échouent avec `schema_error` ; le rapport d'import indique le fichier de processus et le champ
+concernés via `file_path`, `location` et `message`.
 
 ### Validation des numéros CAS
 

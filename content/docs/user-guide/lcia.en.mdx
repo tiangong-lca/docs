@@ -1,45 +1,40 @@
 ---
 title: "LCIA Calculation & Results"
+description: "Explains process-level and model-level LCIA views in TianGong LCA, published Calculation Bundle and release artifact verification, characterization-coverage evidence boundaries, and provider-linking troubleshooting."
 ---
 
-This page covers the two common LCIA usage patterns in TianGong LCA:
+This page covers the two common LCIA (life cycle impact assessment) usage patterns in TianGong LCA:
 
-- Viewing LCIA results directly inside a **process** or **model**
-- Moving to the dedicated [Process Analysis Workspace](/en/docs/user-guide/process-analysis/) when you need
-  comparison, grouping, or contribution-path analysis
+- Viewing **LCIA Results**{/*ui:pages.process.view.lciaresults*/} directly inside a **process** or **model**
+- Moving to the dedicated [Process Analysis Workspace](/en/docs/user-guide/process-analysis/) when you need comparison, grouping, or contribution-path analysis
 
 ## What LCIA means here
 
-LCIA converts life cycle inventory results into impact-category results such as climate change,
-acidification, or ozone depletion.
+LCIA converts life cycle inventory (LCI) results into impact-category results such as climate change, acidification, or ozone depletion.
 
 The platform currently supports both:
 
 - **Process-level** LCIA results
 - **Model-level** LCIA results
 
-Both are useful for direct inspection. For cross-process comparison or path tracing, use the
-separate analysis workspace.
+Both are useful for direct inspection. For cross-process comparison or path tracing, use the separate analysis workspace.
 
 ## Before you run LCIA
 
 Confirm the following first:
 
-- The process or model has complete input/output modelling
+- The process or model has complete input/output modeling
 - A reference flow or functional unit has been defined correctly
-- You are reusing the platform's standard flow properties, unit groups, and elementary flows where
-  possible
-- The selected impact method actually contains matching characterisation factors
+- You are reusing the platform's standard flow properties, unit groups, and elementary flows where possible
+- The selected impact method actually contains matching characterization factors
 
-Heavy use of custom units, custom flow properties, or non-standard elementary flows can lead to
-missing results or incorrect magnitudes.
+Heavy use of custom units, custom flow properties, or non-standard elementary flows can lead to missing results or incorrect magnitudes.
 
 ## Process-level LCIA
 
 ### Process-level entry point
 
-Open a process in **My Data → Processes** and use the LCIA results area in the process editor or
-viewer.
+Open a process in **My Data**{/*ui:menu.mydata*/} → **Processes**{/*ui:menu.mydata.processes*/} and use the **LCIA Results**{/*ui:pages.process.view.lciaresults*/} area in the process editor or viewer.
 
 ![LCIA results panel](/assets/docs/3ef80253/lcia-calculation.png)
 
@@ -58,23 +53,17 @@ That means:
 - It is useful for **one process at a time**
 - It is not the same as a full product-system total
 - It should not replace multi-process comparison or contribution-path analysis
-- When you view process LCIA in the **Open Data** scope, the page prefers published LCIA result
-  sets. These result sets are generated, previewed, and published from the **Data Processing**
-  workspace by `data_product_manager` users, and include only inputs that satisfy published-state
-  eligibility rules. If the related result set has not been published, is empty, or is temporarily
-  unavailable, the page shows the corresponding empty or unavailable state.
-- If the process has a current Model / Result Release, the process viewer can also show release
-  version, readback status, validation items, manifest hashes, and downloadable ZIPs. When you
-  download the Calculation Bundle or a sidecar artifact, the page refreshes secure links and verifies
-  byte size plus SHA-256 before saving; expired links or changed artifact metadata prompt you to
-  refresh secure links or reload. Legacy LCIA-only results remain separate; they are not
-  automatically the same as a Calculation Bundle or model-result release.
+- When you view process LCIA in the **Open Data**{/*ui:menu.tgdata*/} scope, the page prefers published LCIA result sets. These result sets are generated, previewed, and published from the **Data Processing**{/*ui:menu.dataProcessing*/} workspace by Data Product Managers, and include only inputs that satisfy published-state eligibility rules. If the related result set has not been published, is empty, or is temporarily unavailable, the page shows the corresponding empty or unavailable state.
+- If the process has a current Model / Result Release, the **Releases**{/*ui:pages.process.view.releases*/} tab in the process viewer provides release metadata and verified downloads:
+  - **Release metadata**: displays the release version, readback verification status, validation checks, manifest hashes, and downloadable ZIP archives.
+  - **Download verification**: when downloading a Calculation Bundle or sidecar artifact, the page refreshes secure links and verifies byte size plus SHA-256 before saving; expired links or changed artifact metadata prompt you to refresh secure links or reload.
+  - **Legacy results distinction**: legacy LCIA-only results remain separate and are not automatically equivalent to a Calculation Bundle or model-result release.
 
 ## Model-level LCIA
 
 ### Model-level entry point
 
-Open a model in **My Data → Models** and use the LCIA results area in the model result workspace.
+Open a model in **My Data**{/*ui:menu.mydata*/} → **Models**{/*ui:menu.mydata.models*/} and use the **LCIA Results**{/*ui:pages.process.view.lciaresults*/} area in the model result workspace.
 
 ### Model-level best use cases
 
@@ -98,7 +87,7 @@ If your task is any of the following, the LCIA result panel is no longer enough:
 - **Impact comparison** across multiple processes
 - **Grouped** analysis by location, classification, dataset type, or team
 - **Contribution path** exploration from a root process
-- Switching between **Current user data**, **Open data**, and **All data**
+- Switching between **Public data + my drafts**{/*ui:pages.process.lca.page.dataScope.option.publicPlusOwnerDraft*/}, **Current user data**{/*ui:pages.process.lca.page.dataScope.option.currentUser*/}, **Open data**{/*ui:pages.process.lca.page.dataScope.option.openData*/}, and **All data**{/*ui:pages.process.lca.page.dataScope.option.allData*/}
 
 In those cases, go directly to [Process Analysis Workspace](/en/docs/user-guide/process-analysis/).
 
@@ -110,14 +99,9 @@ Check:
 
 - Whether flows are linked to the correct standard flow properties
 - Whether unit conversions are valid
-- Whether the selected impact method contains matching factors
+- Whether the selected impact method contains matching characterization factors
 
-The result panel also verifies the LCIA method bundle, solver snapshot evidence, and
-characterisation-factor coverage. A missing factor is shown as incomplete coverage, not as zero
-impact. If the method-bundle hash, source snapshot, method identity, or evidence version does not
-match, the page shows an untrusted or source-mismatch notice instead of continuing to display a
-numeric result. When gap evidence is shown, inspect the missing flow, direction, and impact method
-before deciding whether to add elementary-flow mappings or change the analysis scope.
+The result panel validates the LCIA method-bundle hash, source snapshot, method identities, and calculation evidence version; if verification fails, the page displays a localized failure or source-mismatch notice instead of showing untrusted numeric results. Missing characterization factors are never treated as zero impact and are recorded in backend calculation evidence and gap-evidence artifacts; however, the web UI result panel intentionally does not render an incomplete-coverage banner, gap counter, or replacement warning. To inspect unmatched elementary flows, directions, and impact methods, download and review the calculation evidence JSON or backend coverage artifacts before adding elementary-flow mappings or changing the analysis scope.
 
 ### Why do the result magnitudes look wrong?
 
@@ -126,27 +110,25 @@ Common causes include:
 - Incorrect unit conversion
 - Custom unit groups or flow properties that do not align with platform defaults
 - An incorrect reference flow or functional unit
-- A product input exchange `exchange.location` points to a different supply
-  region, or process annual supply / production volume changes the provider
-  shares across multiple providers
-- If the consumer process and an eligible reference-output provider for the
-  product flow share the same `model_id`, the system first uses that same-model
-  provider subset before geography-tier selection and annual-volume weighting.
-  Providers from another model do not enter that input's supply mix only because
-  they are geographically closer or have a larger annual volume
-- Missing, invalid, or non-positive annual volume uses a default positive
-  weight. When investigating, check snapshot coverage and provider-linking
-  diagnostics for fallback counts and supply-region sources
-- Automatic provider linking treats only a quantitative reference output as an
-  eligible provider for that product flow. Same-`flow_id` non-reference outputs
-  are recorded only as diagnostic candidates and do not automatically enter the
-  supply mix. If diagnostics report `rejected_non_reference_only`, repair the
-  reference output, add provider data, or model the market / co-product process
-  explicitly before recalculating.
+- A product input exchange location points to a different supply region, or annual production volume changes provider shares across multiple eligible suppliers. Under the default implicit regional supply mix strategy, the solver selects the first non-empty geography tier and normalizes shares by annual production volume within that tier; eligible providers from the same model and from other models compete under the same geography-tier and annual-production-volume rules.
+- Missing, invalid, or non-positive annual production volume receives a positive fallback weight (`1.0`) inside the matched geography tier. Note that provider-linking diagnostics such as supply-region sources and fallback counts are emitted in backend Worker snapshot-build and matrix-readiness diagnostics rather than displayed in the web UI result panel.
+- Automatic provider linking accepts only processes that expose the matching flow version as their quantitative reference with the opposite sign. Processes that list the same flow only as a non-reference co-product do not enter the supply mix automatically and are flagged as rejected candidates only in backend Worker diagnostics. When backend diagnostics report that only non-reference candidates matched, fix the quantitative reference, add eligible supplier data, or model the market or co-product process explicitly before recalculating.
 
-See [Supply Linking & Market Mechanism](/en/docs/database/supply-markets/) for the full implicit regional supply mix routing order, diagnostic signals, and when to model explicitly; [Generated Data & Release Artifacts](/en/docs/database/generated-data/) for Calculation Bundles, `U(P)/R(P)/M(P)` artifacts, and readback boundaries; and [Platform Modeling & Calculation Conventions](/en/docs/database/modeling/) for allocation and matrix calculation rules.
+For full reference details on these rules:
+
+- [Supply Linking & Market Mechanism](/en/docs/database/supply-markets/): full implicit regional supply mix routing order, backend diagnostic signals, and criteria for explicit modeling.
+- [Generated Data & Release Artifacts](/en/docs/database/generated-data/): Calculation Bundles, `U(P)/R(P)/M(P)` artifacts, and readback verification boundaries.
+- [Platform Modeling & Calculation Conventions](/en/docs/database/modeling/): multi-product allocation and matrix calculation rules.
 
 ### Why should I use Process Analysis instead?
 
-If you have moved beyond reading one result and now need comparison, grouping, or tracing, continue
-with [Process Analysis Workspace](/en/docs/user-guide/process-analysis/).
+If you have moved beyond reading one result and now need comparison, grouping, or tracing, continue with [Process Analysis Workspace](/en/docs/user-guide/process-analysis/).
+
+## Technical reference
+
+| Identifier | Plain meaning | Where you can encounter it |
+| --- | --- | --- |
+| `data_product_manager` | Role identifier for Data Product Manager accounts authorized to generate, preview, and publish Calculation Bundles and release artifacts in **Data Processing** | Role API payloads, access-control configuration, and Data Processing audit logs |
+| `flow_id` | Identifier of the flow referenced by an exchange or quantitative reference, paired with its exact version during provider candidate matching | Backend Worker snapshot diagnostics, matrix readiness reports, and TIDAS JSON exports |
+| `model_id` | Lifecycle model identifier attached to candidate processes for provenance tracing and candidate narrowing in selected non-default explicit strategies (not prioritized ahead of geography tiers under the default strategy) | Backend Worker provider-decision diagnostics and candidate provenance records |
+| `rejected_non_reference_only` | Backend Worker diagnostic rejection reason indicating all matching candidates expose the flow only as a non-reference co-product rather than a quantitative reference | Backend Worker provider-decision diagnostics and matrix readiness reports |

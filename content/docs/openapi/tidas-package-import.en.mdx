@@ -1,20 +1,20 @@
 ---
 title: "TIDAS Package Import API"
-description: "Import TIDAS ZIP packages through the TianGong LCA API with a short-lived actor token from a registered OAuth client."
+description: "Import TIDAS ZIP packages through the TianGong LCA API using an OAuth access token obtained via Authorization Code + PKCE (or a short-lived actor token for headless workflows)."
 ---
 
 This guide explains how to import a TIDAS ZIP package through the TianGong LCA
 Edge Function API. The recommended API base is your deployed Edge Function URL
 with `/functions/v1` appended.
 
-## Typical Use Cases
+## Typical use cases
 
 - Bulk-import TIDAS ZIP packages from an external system
 - Reuse the same async import flow as the product UI
 - Consume structured validation failures, open-data filtering results, and user
   conflict details
 
-## Authentication and Base URL
+## Authentication and base URL
 
 The recommended auth header is:
 
@@ -38,7 +38,7 @@ If you are using the current TianGong LCA cloud service, use:
 https://qgzvkongdjqiiamzbbts.supabase.co/functions/v1
 ```
 
-## Flow Overview
+## Flow overview
 
 The full import flow has four steps:
 
@@ -47,8 +47,10 @@ The full import flow has four steps:
 3. Call `POST /import_tidas_package` with `action=enqueue`
 4. Poll `GET /tidas_package_jobs/{job_id}` and inspect the import report
 
-It is a good idea to send `X-Idempotency-Key` with `prepare_upload` and
-`enqueue` so clients can retry safely.
+Send `X-Idempotency-Key` with `prepare_upload` so clients can retry safely
+(retries reuse the prepared upload). The `enqueue` action does not read
+`X-Idempotency-Key`; it deduplicates retries by `job_id` and
+`source_artifact_id` (returning `mode: "in_progress"` or `"completed"`).
 
 ## Preflight locally with `tidas`
 
@@ -72,7 +74,7 @@ Local preflight does not create a TianGong LCA import job and does not replace
 server-side validation, conflict checks, or the final `import_report`. The
 `tidas` executable and the platform API are separate execution boundaries.
 
-## 1. Prepare Upload
+## Prepare upload
 
 Request:
 
@@ -104,7 +106,7 @@ Example response:
     "path": "imports/example-package.zip",
     "token": "signed-upload-token",
     "signed_url": "https://example.supabase.co/storage/v1/upload/resumable",
-    "expires_in_seconds": 300,
+    "expires_in_seconds": 3600,
     "filename": "example-package.zip",
     "byte_size": 123456,
     "content_type": "application/zip"
@@ -118,10 +120,12 @@ Important fields:
 - `source_artifact_id`: required in the later `enqueue` call
 - `upload.signed_url`: the direct upload URL that CLI or generic HTTP clients
   can use
+- `upload.expires_in_seconds`: validity window (in seconds) for the signed
+  upload URL; clients should honor the server-returned TTL
 - `upload.bucket` + `upload.path` + `upload.token`: useful when your client is
   already integrated with the Supabase Storage SDK
 
-## 2. Upload the ZIP File
+## Upload the ZIP file
 
 If `upload.signed_url` is present, the recommended CLI-friendly approach is to
 upload the ZIP directly:
@@ -148,16 +152,16 @@ const { error } = await supabase.storage
   });
 ```
 
-## 3. Enqueue
+## Enqueue
 
 After the upload succeeds, mark the source artifact ready and enqueue the async
-import worker:
+import worker. Retries with the same `job_id` and `source_artifact_id` are
+deduplicated automatically:
 
 ```bash
 curl -i --location --request POST "${BASE_URL}/import_tidas_package" \
   --header 'Content-Type: application/json' \
   --header "Authorization: Bearer ${OAUTH_ACCESS_TOKEN}" \
-  --header 'X-Idempotency-Key: tidas-import-enqueue-001' \
   --data '{
     "action": "enqueue",
     "job_id": "4a56e7b2-8f18-4f0f-a6b4-cf40f343d8b8",
@@ -186,7 +190,7 @@ Possible `mode` values:
 - `in_progress`: the same job is already running
 - `completed`: the same job already finished earlier
 
-## 4. Poll Job Status
+## Poll job status
 
 Recommended polling request:
 
@@ -200,7 +204,7 @@ The API also supports `GET /tidas_package_jobs?job_id=<job-id>` and
 
 Key response fields:
 
-- `status`: `queued`, `running`, `completed`, `failed`, and related states
+- `status`: `queued`, `running`, `ready`, `completed`, `failed`, or `stale`
 - `artifacts`: the list of job artifacts
 - `artifacts_by_kind.import_report`: the import report artifact
 - `artifacts_by_kind.import_report.signed_download_url`: a temporary URL for
@@ -212,18 +216,18 @@ Key response fields:
   `download_error_message`: the reason and recommended action when
   `signed_download_url` is empty or unavailable
 
-When `status=completed`, clients usually still need to download the
-`import_report` artifact and interpret that payload as the final business
-result.
+When `status=completed`, clients still need to download the `import_report`
+artifact and interpret that payload as the final business result.
 If `download_status` is not `available`, use `download_error_code` to decide
 whether to create a new job, wait for the artifact to become ready, or investigate
 the storage path / signed URL. Do not treat `status=completed` alone as proof
 that the report is downloadable.
 
-## Import Report Semantics
+## Import report semantics
 
-Once the import job completes, the `import_report` payload usually falls into
-one of these result classes:
+Once the import job finishes (whether import succeeds, encounters a conflict,
+or fails validation), the `import_report` payload falls into one of these
+result classes:
 
 - `IMPORTED`: import succeeded
 - `USER_DATA_CONFLICT`: import was rejected because it conflicts with existing
@@ -260,7 +264,7 @@ Success example:
 }
 ```
 
-## Validation Failure Example
+## Validation failure example
 
 Validation runs asynchronously in the worker after `enqueue`. If validation
 fails, the `import_report` contains a machine-readable issue list.
@@ -313,38 +317,38 @@ Client recommendations:
 - Also display raw `message`, `file_path`, and `location` for debugging
 - Use `summary.error_count`, `summary.warning_count`, and
   `summary.validation_issue_count` for top-level summaries
-- For Product flow classifications, validation checks `@classId`, `@level`,
-  `#text`, and the parent chain together. CPC / ILCD Product classifications
-  can return more specific issue codes such as
-  `product_category_unknown_class_id`, `product_category_level_mismatch`,
-  `product_category_text_mismatch`, or `product_category_parent_mismatch`;
-  externally named classification systems still receive structural validation.
 
-### Process Dataset Field Compatibility
+### Process dataset field compatibility
 
 The import worker validates `processes/*.json` against the current TIDAS schema.
 When preparing process datasets, pay special attention to these fields:
 
 - `processDataSet.modellingAndValidation.dataSourcesTreatmentAndRepresentativeness.annualSupplyOrProductionVolume`
-  is now required and uses a field-specific multilingual text shape. Each
+  is required and uses a field-specific multilingual text shape. Each
   `#text` value should start with a parseable number and keep a unit or context
   suffix, such as `"123.45 kg/year"` or `"1.2E3 kg/year"`.
 - Do not send `annualSupplyOrProductionVolume` as an old plain numeric string,
   and do not omit the unit or context suffix.
 - `processDataSet.exchanges.exchange[].location` should use a TIDAS / ILCD
   location category code when possible, such as `CN`, `CN-BJ`, `RER`, or `GLO`.
-  Non-empty legacy strings are still accepted for external data compatibility.
+  Non-empty legacy strings are accepted for external data compatibility.
 - `exchange.location` is not multilingual text; do not send a `StringMultiLang`
   object or array. For product input exchanges, this field also acts as the
   explicit supply-region anchor used by downstream provider linking.
 - Classification fields may stop at their natural category depth. Do not add
   empty lower-level classes just to fill the hierarchy; valid level 0 or level
   0-1 paths can pass validation.
-- `common:classification` / `common:category` still enforce the maximum depth,
+- `common:classification` / `common:category` enforce the maximum depth,
   one value per level, and valid category values. Over-deep paths, duplicate
-  levels, or invalid category values still return `schema_error` or a
+  levels, or invalid category values return `schema_error` or a
   classification hierarchy error.
-- The published Product flow classification schema still keeps the full
+- For Product flow classifications, validation checks `@classId`, `@level`,
+  `#text`, and the parent chain together. CPC / ILCD Product classifications
+  can return more specific issue codes such as
+  `product_category_unknown_class_id`, `product_category_level_mismatch`,
+  `product_category_text_mismatch`, or `product_category_parent_mismatch`;
+  externally named classification systems receive structural validation.
+- The published Product flow classification schema keeps the full
   controlled classification contract. The platform validator uses an internal
   index to speed up class value, level, text, and parent-chain checks; this does
   not widen the Product classifications accepted by API import.
@@ -353,7 +357,7 @@ Packages with field shapes or values that do not match the current schema fail
 with `schema_error`; the import report points to the process file and field
 through `file_path`, `location`, and `message`.
 
-### CAS Number Validation
+### CAS number validation
 
 The current TIDAS schema marks CAS numbers with the `cas-number` format. The import worker checks
 the `64-17-5` style shape and then validates the final CAS check digit.
@@ -363,7 +367,7 @@ the `64-17-5` style shape and then validates the final CAS check digit.
 - If the report contains `issue_code: "cas_number_checksum_error"`, the value looks like a CAS
   number but its check digit does not match; fix the source CAS number before retrying.
 
-## Implementation Notes
+## Implementation notes
 
 - Package validation is not completed synchronously in the browser; it runs in
   the async worker

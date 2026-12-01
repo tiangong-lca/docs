@@ -1,9 +1,9 @@
 version: 1
 layout: repo
 lastReviewedAt: "2026-12-01"
-lastReviewedCommit: "10aa8ce72e24043ae6c5bbc477b640f77d6f8937"
+lastReviewedCommit: "b144029f1da72ced2ce2756c3644a4ef66dd2b89"
 reviewNote: "Docs #228: reviewed the nine-package cohort, scoped fixed RE2JS/KaTeX graph and real consumer contracts; existing Node/pnpm/TypeScript pins, strict policy, four-locale static/search/SEO and publication boundaries remain. Frozen install, parser comparison, consumer/toolchain, audit, lint and typecheck evidence is local; full build and hosted/deployment qualification remain separate."
-lastReviewedNote: "Docs #264: expanded database section to 21 logical pages across 4 locales (84 MDX files) with 4 localized Fumadocs separators, updated verify-out separator exclusion, synced 131 platform UI labels, cleared database editorial baseline entries, and logged 3 verified product/docs drifts in TODO.docs-system-gaps.md. Existing locale, route, build, and publication contracts remain unchanged."
+lastReviewedNote: "Docs #271 (Phase 5 D4c): applied Round-1 adjudicated revisions across 120 files in data-collection, integration, openapi, and deploy-and-dev, synced 123 platform UI label keys (1,394 verified bindings), achieved 300/300 authored page descriptions, and removed all 44 remaining non-database entries from scripts/editorial-baseline.json. Existing locale, routing, build, and publication contracts remain unchanged."
 
 catalog:
   repos:
@@ -59,6 +59,7 @@ ownership:
           - manifests/p0b/categories.json
           - manifests/p0b/site-routes.json
           - manifests/p0b/greenfield-deny.json
+          - manifests/screenshots/**
           - manifests/ui-labels/**
           - scripts/build.mjs
           - scripts/check-env.mjs
@@ -131,6 +132,7 @@ coverage:
     - manifests/p0b/categories.json
     - manifests/p0b/site-routes.json
     - manifests/p0b/greenfield-deny.json
+    - manifests/screenshots/**
     - manifests/ui-labels/**
   exclude:
     - .git/**
@@ -193,6 +195,7 @@ routing:
         - manifests/p0b/categories.json
         - manifests/p0b/site-routes.json
         - manifests/p0b/greenfield-deny.json
+        - manifests/screenshots/**
         - manifests/ui-labels/**
         - .github/workflows/publish-docs.yml
         - .github/workflows/reconcile-docs.yml
@@ -355,6 +358,8 @@ rules:
       - path: manifests/p0b/site-routes.json
         kind: site-contract
       - path: manifests/p0b/greenfield-deny.json
+        kind: site-contract
+      - path: manifests/screenshots/**
         kind: site-contract
       - path: manifests/ui-labels/**
         kind: site-contract

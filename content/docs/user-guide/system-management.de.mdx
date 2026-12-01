@@ -1,52 +1,47 @@
 ---
 title: "Systemverwaltung"
-description: "Erklärt den Arbeitsbereich für Systemrollen zur Verwaltung der Startseiten-Teamanzeige und der Systemmitglieder."
+description: "Erklärt den Arbeitsbereich für Systemrollen mit Verwaltung der Startseitendarstellung und Mitgliederverwaltung."
 ---
 
-Der Arbeitsbereich Systemverwaltung richtet sich an Rollen auf Plattformebene. Er dient der Pflege
-der Startseiten-Teamanzeige und der Systemmitglied-Berechtigungen. Normale Endnutzer brauchen diese
-Seite in der Regel nicht.
+Der Arbeitsbereich Systemverwaltung richtet sich an Systemrollen auf Plattformebene. Er dient der Pflege der Startseiten-Teamanzeige und der Systemmitglied-Berechtigungen. Reguläre Endnutzer benötigen diese Seite in der Regel nicht.
 
 ## Zielgruppe
 
-Dieser Arbeitsbereich ist in erster Linie für folgende Systemrollen gedacht:
+Dieser Arbeitsbereich ist in erster Linie für folgende Systemrollen auf Plattformebene gedacht:
 
-- **owner**
-- **admin**
-- **member**
+- **System-Eigentümer**
+- **Systemadministrator**
+- **Systemmitglied**
 
-Es handelt sich um Systemrollen auf Plattformebene — nicht dasselbe wie Teamrollen oder Prüfrollen.
+Es handelt sich um Systemrollen auf Plattformebene, nicht um Teamrollen oder Prüfrollen.
 
 ## So öffnen Sie ihn
 
-Hat Ihr Konto eine Systemrolle, zeigt das Profilmenü oben rechts den Eintrag **Systemverwaltung**.
+Hat Ihr Konto eine Systemrolle, zeigt das Profilmenü oben rechts den Eintrag **Systemverwaltung**{/*ui:menu.manageSystem*/}.
 
-Dies ist ein verborgener Arbeitsbereich, der nicht für alle in der linken Navigation sichtbar bleibt.
+Dies ist ein berechtigungsgesteuerter Arbeitsbereich, der nicht für alle Benutzer in der linken Navigation sichtbar ist.
 
 ![Reiter der Systemverwaltung](/assets/docs/7764be16/system-management-tabs.png)
 
-Der markierte Bereich `1` zeigt die Haupt-Reiterzone des Arbeitsbereichs mit derzeit **Show-Verwaltung**
-und **Mitgliederverwaltung**.
+Der markierte Bereich `1` zeigt die Haupt-Reiterzone des Arbeitsbereichs mit **Verwaltung der Startseitendarstellung**{/*ui:pages.manageSystem.tabs.teams*/} und **Mitgliederverwaltung**{/*ui:pages.manageSystem.tabs.members*/}.
 
-## Reiter 1: Show-Verwaltung
+## Verwaltung der Startseitendarstellung
 
-Der erste Reiter verwaltet derzeit, welche Teams auf der Startseite erscheinen — daher lautet das
-UI-Label derzeit **Show-Verwaltung**.
+**Verwaltung der Startseitendarstellung**{/*ui:pages.manageSystem.tabs.teams*/} steuert, welche Teams auf der Plattform-Startseite und in welcher Reihenfolge angezeigt werden.
 
-Er dient hauptsächlich zum:
+Dieser Reiter dient hauptsächlich dazu:
 
-- Durchsehen der Teams im Startseiten-Anzeigeset
-- Ändern der Anzeigereihenfolge
-- Bearbeiten der Anzeigeinformationen
-- Entfernen eines Teams aus der Startseitenanzeige
-- Auswählen der anzuzeigenden Teams
+- die aktuell auf der Startseite angezeigten Teams zu prüfen
+- die Anzeigereihenfolge zu ändern
+- die Anzeigeinformationen zu bearbeiten
+- ein Team aus der Startseitendarstellung zu entfernen
+- Teams für die Anzeige auszuwählen
 
-Wenn Ihre Verantwortung lautet „Welche Teams erscheinen in welcher Reihenfolge auf der Startseite",
-ist dies der richtige Einstiegspunkt.
+System-Eigentümer und Systemadministratoren können diese Änderungen vornehmen; Systemmitglieder haben in diesem Reiter nur Leserechte. Wenn Sie festlegen, welche Teams in welcher Reihenfolge auf der Startseite erscheinen, ist dies der richtige Einstiegspunkt.
 
-## Reiter 2: Mitgliederverwaltung
+## Mitgliederverwaltung
 
-In der **Mitgliederverwaltung** werden die Konto-Rollen auf Systemebene gepflegt.
+In der **Mitgliederverwaltung**{/*ui:pages.manageSystem.tabs.members*/} werden die Kontorollen auf Systemebene gepflegt.
 
 Die Tabelle listet üblicherweise:
 
@@ -56,33 +51,41 @@ Die Tabelle listet üblicherweise:
 
 ### Häufige Aktionen
 
-Verfügbare Aktionen hängen von der aktuellen Systemrolle ab:
+Die verfügbaren Aktionen hängen von der aktuellen Systemrolle ab:
 
-- **owner** kann `member` zum `admin` befördern
-- **owner** kann `admin` zurück zum `member` herabstufen
-- **owner / admin** können Nicht-`owner`-Mitglieder entfernen
-- **owner / admin** können Systemmitglieder hinzufügen
-- **member** hat hier in der Regel nur Leserechte
+- **System-Eigentümer** können ein Systemmitglied zum Systemadministrator befördern
+- **System-Eigentümer** können einen Systemadministrator wieder zum Systemmitglied herabstufen
+- **System-Eigentümer / Systemadministratoren** können Nicht-Eigentümer-Mitglieder entfernen
+- **System-Eigentümer / Systemadministratoren** können Systemmitglieder hinzufügen
+- **Systemmitglieder** haben hier nur Leserechte und können keine privilegierten Änderungen vornehmen
 
 ## Nutzungshinweise
 
 ### Bestätigen Sie, welchen Berechtigungsbereich Sie ändern
 
-Diese Seite verwaltet **Systemrollen auf Plattformebene**. Verwechseln Sie sie nicht mit:
+Diese Seite verwaltet **Systemrollen auf Plattformebene**. Verwechseln Sie diese nicht mit:
 
-- Team-Eigentümer- / Administrator- / Mitgliederrollen
-- review-admin- / review-member-Rollen
+- Team-Eigentümer-, Teamadministrator- und Teammitglied-Rollen
+- Prüfadministrator- und Prüfer-Rollen im Prüfungsarbeitsbereich
 
 ### Prüfen Sie die Auswirkungen, bevor Sie Zugang auf hoher Ebene ändern
 
 Bestätigen Sie vor dem Hinzufügen, Entfernen oder Ändern einer Systemrolle:
 
-- Ob die Person weiterhin Aufgaben der Wartung auf Plattformebene verantwortet
-- Ob die Änderung sichtbare Einstiegspunkte für andere betrifft
-- Ob betroffene Nutzer informiert werden sollten
+- ob die Person weiterhin Wartungsaufgaben auf Plattformebene verantwortet
+- ob die Änderung sichtbare Einstiegspunkte für andere betrifft
+- ob betroffene Benutzer informiert werden sollten
 
 ## Verwandte Seiten
 
-- Für gewöhnliche Teamzusammenarbeit siehe [Teamfunktionen](/de/docs/user-guide/team-function/)
+- Für reguläre Teamzusammenarbeit siehe [Teamfunktionen](/de/docs/user-guide/team-function/)
 - Für prüfspezifische Rollen siehe [Datenprüfung](/de/docs/user-guide/data-review/)
 - Für eine gebündelte Zugriffsübersicht siehe [Berechtigungen und Datenräume](/de/docs/user-guide/permissions-and-data-scopes/)
+
+## Technische Referenz
+
+| Bezeichner | Bedeutung | Wo der Bezeichner auftritt |
+| --- | --- | --- |
+| `owner` / `admin` / `member` | Systemrollencodes auf Plattformebene (System-Eigentümer, Systemadministrator, Systemmitglied) | Mitglieder-API-Antworten der Systemverwaltung und serverseitige Rollenkonfiguration |
+| `review-admin` | Rollenkennung für Prüfadministratoren (Aufgabenzuweisung, Fortschrittsprüfung und abschließende Prüfentscheidungen) | Prüfrollen-Konfiguration, API-Antworten und Berechtigungsdiagnosen |
+| `review-member` | Rollenkennung für Prüfer (Erstellen und Einreichen von Prüfkommentaren) | Prüfrollen-Konfiguration, API-Antworten und Berechtigungsdiagnosen |

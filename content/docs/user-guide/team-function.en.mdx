@@ -1,16 +1,17 @@
 ---
 title: "Team Functions"
+description: "Explain team workspaces in the TianGong LCA Platform, including creating or joining a team, invitations, role permissions, and troubleshooting."
 ---
 
-Team workspaces centralise shared datasets, enforce permissions, and streamline collaboration. This page explains why teams matter, how to join or create one, and what each role can do.
+Team workspaces centralize shared datasets, enforce role-based permissions, and support team collaboration. This page explains the purpose of teams, how to create or join one, the invitation workflow, what each role can do, and common troubleshooting steps.
 
 ## Why use teams?
 
-- **Centralised management**: Owners can oversee members, datasets, and review progress in one place.  
-- **Permission control**: Assign roles to ensure only authorised people can publish or remove assets.  
-- **Efficient collaboration**: Shared “Team Data” keeps everyone aligned on the latest versions.
+- **Centralized management**: Owners can oversee members, datasets, and review progress in one place.
+- **Permission control**: Assign roles so that only authorized people can manage members or remove assets.
+- **Efficient collaboration**: Shared **Team Data**{/*ui:menu.tedata*/} keeps members aligned on the latest versions without duplicate uploads.
 
-Open **My Team** in the sidebar to view your workspace. If you are not yet part of a team, you will be prompted to create or join one.
+Open **My Team**{/*ui:menu.account.team*/} in the sidebar to view your workspace. If you are not yet part of a team, you can choose **Create Team**{/*ui:teams.modal.noTeam.create*/} or **Join Team**{/*ui:teams.modal.noTeam.join*/}.
 
 ![My Team entry](/assets/docs/94247755/my-team.png)
 
@@ -18,28 +19,33 @@ Open **My Team** in the sidebar to view your workspace. If you are not yet part 
 
 ### Create a team
 
-1. Click **Create Team**.  
-2. Provide a name and description. **Publicize team information** is off by default; enable it only when others should be able to contact the team owner by email.  
-3. To apply for homepage display, enable **Apply to display on the homepage** and upload both light and dark team logos. Transparent PNG or SVG files are recommended so the logo stays clear in different themes.  
+1. Click **Create Team**{/*ui:teams.modal.noTeam.create*/}.
+2. Provide a name and description. **Public team information**{/*ui:pages.team.info.public*/} is off by default; enable it only when others should be able to contact the team owner by email.
+3. To apply for homepage display, enable **Apply to display on the homepage**{/*ui:pages.team.info.showInHome*/} and upload both light and dark team logos. Transparent PNG or SVG files are recommended so the logo stays clear in different themes.
 4. Confirm to become the team owner.
 
 ![Create team flow](/assets/docs/cbe70691/create-team.png)
 
 ### Join a team
 
-1. Use **Join Team** to search for existing teams and view contact information.  
-2. Reach out to the owner or administrator to request an invitation.  
-3. Membership is invitation-only; self-enrolment is not supported.
+1. Use **Join Team**{/*ui:teams.modal.noTeam.join*/} to search for existing teams and view contact information.
+2. Reach out to the owner or administrator to request an invitation.
+3. Membership is invitation-only; self-enrollment is not supported.
 
 ![Join team search](/assets/docs/95c64ae3/join-team.png)
 
 ## Invitation workflow
 
-1. **Send invitation**: Owners or admins search for a username and send an invite.  
+1. **Send invitation**: Owners or admins search for a username and send an invitation.
+
    ![Send invitation](/assets/docs/b0f5ddb5/add-member.png) ![Invitation email detail](/assets/docs/1f7d08c6/team-member-email.png)
-2. **Receive notification**: Invited users see a badge in the notification center; accepting joins them to the team.  
+
+2. **Receive notification**: Invited users see a notification in the notification center; accepting the invitation adds them to the team.
+
    ![Invitation notification](/assets/docs/fc1cc877/team-invitation.png)
-3. **Collaborate**: New members gain access to team datasets and can contribute through “My Data → Contribute to team”.  
+
+3. **Collaborate**: New members gain access to team datasets and can share updates from **My Data**{/*ui:menu.mydata*/} using **Contribute to team**{/*ui:pages.button.contribute*/}.
+
    ![Team data view](/assets/docs/cc528959/team-member-data.png)
 
 ## Permission matrix & common actions
@@ -55,18 +61,22 @@ Open **My Team** in the sidebar to view your workspace. If you are not yet part 
 
 ### Practical tips
 
-- Promote trusted collaborators to admins to distribute onboarding tasks.  
-- After editing in “My Data”, use **Contribute to team** to share updates with colleagues.  
-- Need help finding the right button? Check the controls listed in [Key Functions Overview](/en/docs/user-guide/key-functions-introduction/#collaboration-actions).
+- **Role management**: By default, only the owner can manage roles. To distribute onboarding and member-management tasks, promote trusted collaborators to admins.
+- **Contribute data**: After editing in **My Data**{/*ui:menu.mydata*/}, use **Contribute to team**{/*ui:pages.button.contribute*/} to share updates with colleagues.
+- **Control reference**: Check the controls listed in [Key Functions Overview](/en/docs/user-guide/key-functions-introduction/#collaboration-actions) for the location and behavior of invite, remove, and contribution actions.
 
 ## FAQ
 
-- **Why do contributed processes sometimes miss flow units?**  
-  Ensure the underlying flows (not just the processes) are also contributed or shared; otherwise unit definitions remain private.
-- **Why didn’t my teammate receive an invitation?**  
-  Ask them to verify the notification center. If nothing appears, confirm the account ID and resend the invite.
-- **Why can’t I edit datasets directly in Team Data?**  
-  Team Data is intentionally read-only to prevent conflicts. Copy the dataset to “My Data”, edit it there, and contribute the updated version back to the team.
+- **Why do contributed processes sometimes miss flow units?**
 
-If you want one place to compare team roles, review roles, system roles, and data spaces, continue
-with [Permissions & Data Spaces](/en/docs/user-guide/permissions-and-data-scopes/).
+  Unit metadata comes from each referenced flow's flow property and unit group. If you contribute only the processes without also sharing their referenced flows and unit groups, input and output units cannot be resolved or converted in the team space. Ensure the underlying flows (not just the processes) and unit groups are shared before contributing processes or models.
+
+- **Why didn't my teammate receive an invitation?**
+
+  Ask them to check the notification center in the top-right corner. If nothing appears, verify that the account exists and resend the invitation.
+
+- **Why can't I edit datasets directly in Team Data?**
+
+  **Team Data**{/*ui:menu.tedata*/} is read-only to prevent concurrent editing conflicts. Copy the dataset to **My Data**{/*ui:menu.mydata*/}, edit it there, and use **Contribute to team**{/*ui:pages.button.contribute*/} to share the updated version back to the team.
+
+If you want one place to compare team roles, review roles, system roles, and data spaces, continue with [Permissions & Data Spaces](/en/docs/user-guide/permissions-and-data-scopes/).

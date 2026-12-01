@@ -10,7 +10,7 @@ Check client discovery, local execution, sign-in, then remote responses—in tha
 | Client cannot find the skill | Open the same project used for installation, list records, start a new session, and name the skill |
 | Missing `run-flow-hybrid-search.mjs` | Run from the project root; Codex uses `.agents/skills/`, OpenClaw uses `skills/` |
 | Missing `scripts/lib/cli-launcher.mjs` | The package is incomplete; reinstall a supported standalone skill, not only its instructions |
-| Node/pnpm rejected | Current launcher needs exactly `24.19.0` / `11.24.0`; check in the client’s actual terminal |
+| Node/pnpm version rejected | Current launcher needs exactly `24.19.0` / `11.24.0`; check in the client’s actual terminal |
 | Local CLI missing or source build starts | Check development overrides; introductory commands use `--published-cli`, not local source |
 | `login-required` | Sign in yourself; confirm script and terminal use the same OS user and session context |
 | `401` / `403` | Check live identity, then ask an administrator about client/data access; never bypass with privileged keys |
