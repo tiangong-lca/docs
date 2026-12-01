@@ -383,3 +383,282 @@ test('CLI emits the stable JSON result contract', () => {
     cleanup(value);
   }
 });
+
+function changedPngVariant(buffer, tagByte) {
+  const chunk = Buffer.alloc(13);
+  chunk.writeUInt32BE(1, 0);
+  chunk.write('tEXt', 4, 'ascii');
+  chunk[8] = tagByte;
+  return Buffer.concat([buffer.subarray(0, -12), chunk, buffer.subarray(-12)]);
+}
+
+function writeLocalizedDocs(root, assetsByLocale) {
+  for (const [locale, doc] of DOCS) {
+    const asset = assetsByLocale.get(locale);
+    writeFile(
+      root,
+      doc,
+      '# Visual proof\n\nThis paragraph explains how readers interpret the localized evidence panel.\n\n![Localized LCIA evidence status panel](' +
+        assetUrl(asset) +
+        ')\n',
+    );
+  }
+}
+
+function localizedFixture(action = 'add', options = {}) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fumadocs-localized-screenshots-'));
+  initRepository(root);
+  const baseBuffer = fs.readFileSync(PNG_FIXTURE);
+  const legacyAsset = assetPath(baseBuffer, 'visual-proof.png');
+  const oldBuffers = new Map([
+    ['zh', changedPngVariant(baseBuffer, 65)],
+    ['en', changedPngVariant(baseBuffer, 66)],
+    ['de', changedPngVariant(baseBuffer, 67)],
+    ['fr', changedPngVariant(baseBuffer, 68)],
+  ]);
+  const oldLocalizedAssets = new Map(
+    DOCS.map(([locale]) => [
+      locale,
+      assetPath(oldBuffers.get(locale), 'visual-proof-' + locale + '.png'),
+    ]),
+  );
+  const newBuffers = new Map([
+    ['zh', changedPngVariant(baseBuffer, 97)],
+    ['en', changedPngVariant(baseBuffer, 98)],
+    ['de', changedPngVariant(baseBuffer, 99)],
+    ['fr', changedPngVariant(baseBuffer, 100)],
+  ]);
+  const newLocalizedAssets = new Map(
+    DOCS.map(([locale]) => [
+      locale,
+      assetPath(newBuffers.get(locale), 'visual-proof-' + locale + '.png'),
+    ]),
+  );
+
+  const makeLocalizedCapture = (captureAction, assetsMap, buffersMap) => ({
+    id: 'visual-proof-panel',
+    groupId: 'visual-proof',
+    action: captureAction,
+    assetContract: 'fumadocs-localized-v1',
+    assetKind: 'ui-localized',
+    documentBindings: DOCS.map(([locale, requiredDoc]) => {
+      const buf = buffersMap.get(locale);
+      const size = dimensions(buf);
+      return {
+        locale,
+        playwrightLocale: { zh: 'zh-CN', en: 'en-US', de: 'de-DE', fr: 'fr-FR' }[locale],
+        requiredDoc,
+        asset: assetsMap.get(locale),
+        sha256: digest(buf),
+        outputPixels: size,
+        aspectRatio: size.width / size.height,
+        dpi: 144,
+      };
+    }),
+    sourceRepo: 'tiangong-lca/platform',
+    sourceCommit: 'a'.repeat(40),
+    sourcePullRequests: ['tiangong-lca/platform#1'],
+    captureMode: 'local-candidate',
+    routePattern: '/process-analysis',
+    uiState: 'evidence panel open',
+    locale: 'multi',
+    viewport: { width: 1440, height: 900, deviceScaleFactor: 2 },
+    compositionClass: 'wide-workspace',
+    dpi: 144,
+    callouts: [],
+    privacyReview: {
+      syntheticOrPublicData: true,
+      opaqueMasksApplied: [],
+      secretsAbsent: true,
+      reviewed: true,
+    },
+  });
+
+  const localizedManifest = (capture) => ({
+    schemaVersion: 'docs-impact-visual-result.v1',
+    assetContract: 'fumadocs-localized-v1',
+    docsImpactIssue: 'tiangong-lca/workspace#1',
+    stage: 'mapped',
+    captures: [capture],
+    blockedCaptures: [],
+  });
+
+  if (action === 'add') {
+    writeBaselineDocs(root);
+    writeAsset(root, legacyAsset, baseBuffer);
+    runGit(root, ['add', '.']);
+    runGit(root, ['commit', '-m', 'baseline']);
+    writeLocalizedDocs(root, newLocalizedAssets);
+    for (const [locale] of DOCS) {
+      writeAsset(root, newLocalizedAssets.get(locale), newBuffers.get(locale));
+    }
+    const capture = makeLocalizedCapture('add', newLocalizedAssets, newBuffers);
+    capture.compositionReference = legacyAsset;
+    const diffText = [
+      ...DOCS.map(([, doc]) => 'M\t' + doc),
+      ...DOCS.map(([locale]) => 'A\t' + newLocalizedAssets.get(locale)),
+    ].join('\n') + '\n';
+    return { root, capture, manifest: localizedManifest(capture), diffText, baseRef: 'HEAD' };
+  }
+
+  if (action === 'replace-from-legacy') {
+    writeDocs(root, legacyAsset);
+    writeAsset(root, legacyAsset, baseBuffer);
+    runGit(root, ['add', '.']);
+    runGit(root, ['commit', '-m', 'baseline']);
+    writeLocalizedDocs(root, newLocalizedAssets);
+    for (const [locale] of DOCS) {
+      writeAsset(root, newLocalizedAssets.get(locale), newBuffers.get(locale));
+    }
+    fs.unlinkSync(path.join(root, legacyAsset));
+    const capture = makeLocalizedCapture('replace', newLocalizedAssets, newBuffers);
+    capture.previousAsset = legacyAsset;
+    const diffText = [
+      ...DOCS.map(([, doc]) => 'M\t' + doc),
+      'D\t' + legacyAsset,
+      ...DOCS.map(([locale]) => 'A\t' + newLocalizedAssets.get(locale)),
+    ].join('\n') + '\n';
+    return { root, capture, manifest: localizedManifest(capture), diffText, baseRef: 'HEAD' };
+  }
+
+  writeLocalizedDocs(root, oldLocalizedAssets);
+  for (const [locale] of DOCS) {
+    writeAsset(root, oldLocalizedAssets.get(locale), oldBuffers.get(locale));
+  }
+  runGit(root, ['add', '.']);
+  runGit(root, ['commit', '-m', 'baseline']);
+
+  if (action === 'reuse') {
+    const capture = makeLocalizedCapture('reuse', oldLocalizedAssets, oldBuffers);
+    return {
+      root,
+      capture,
+      manifest: localizedManifest(capture),
+      diffText: '',
+      baseRef: 'HEAD',
+      oldLocalizedAssets,
+    };
+  }
+
+  writeLocalizedDocs(root, newLocalizedAssets);
+  for (const [locale] of DOCS) {
+    writeAsset(root, newLocalizedAssets.get(locale), newBuffers.get(locale));
+    fs.unlinkSync(path.join(root, oldLocalizedAssets.get(locale)));
+  }
+  const capture = makeLocalizedCapture('replace', newLocalizedAssets, newBuffers);
+  capture.previousAssets = Object.fromEntries(oldLocalizedAssets.entries());
+  const diffText = [
+    ...DOCS.map(([, doc]) => 'M\t' + doc),
+    ...DOCS.map(([locale]) => 'D\t' + oldLocalizedAssets.get(locale)),
+    ...DOCS.map(([locale]) => 'A\t' + newLocalizedAssets.get(locale)),
+  ].join('\n') + '\n';
+  return { root, capture, manifest: localizedManifest(capture), diffText, baseRef: 'HEAD' };
+}
+
+test('accepts fumadocs-localized-v1 ui-localized add across four locales', () => {
+  const value = localizedFixture('add');
+  try {
+    const result = validateScreenshotManifest(value);
+    assert.equal(result.valid, true, result.errors.join('\n'));
+    assert.equal(result.assetContract, 'fumadocs-localized-v1');
+    assert.equal(result.status, 'pass');
+  } finally {
+    cleanup(value);
+  }
+});
+
+test('accepts fumadocs-localized-v1 replace migrating one legacy shared asset to four localized assets', () => {
+  const value = localizedFixture('replace-from-legacy');
+  try {
+    const result = validateScreenshotManifest(value);
+    assert.equal(result.valid, true, result.errors.join('\n'));
+    assert.equal(result.status, 'pass');
+  } finally {
+    cleanup(value);
+  }
+});
+
+test('accepts fumadocs-localized-v1 replace from previousAssets map and reuse', () => {
+  const replaced = localizedFixture('replace');
+  try {
+    const result = validateScreenshotManifest(replaced);
+    assert.equal(result.valid, true, result.errors.join('\n'));
+  } finally {
+    cleanup(replaced);
+  }
+
+  const reused = localizedFixture('reuse');
+  try {
+    const pass = validateScreenshotManifest(reused);
+    assert.equal(pass.valid, true, pass.errors.join('\n'));
+    reused.diffText = 'M\t' + reused.oldLocalizedAssets.get('de') + '\n';
+    const fail = validateScreenshotManifest(reused);
+    assert.equal(fail.valid, false);
+    assert.ok(fail.errors.some((error) => error.includes('reuse must not change asset')));
+  } finally {
+    cleanup(reused);
+  }
+});
+
+test('accepts neutral shared assets under fumadocs-localized-v1', () => {
+  const value = fixture('add');
+  try {
+    value.manifest.assetContract = 'fumadocs-localized-v1';
+    value.capture.assetContract = 'fumadocs-localized-v1';
+    value.capture.assetKind = 'neutral';
+    const result = validateScreenshotManifest(value);
+    assert.equal(result.valid, true, result.errors.join('\n'));
+    assert.equal(result.assetContract, 'fumadocs-localized-v1');
+  } finally {
+    cleanup(value);
+  }
+});
+
+test('rejects wrong locale suffix or mismatched semantic stem in fumadocs-localized-v1', () => {
+  const value = localizedFixture('add');
+  try {
+    const frBinding = value.capture.documentBindings.find((b) => b.locale === 'fr');
+    const enBinding = value.capture.documentBindings.find((b) => b.locale === 'en');
+    frBinding.asset = enBinding.asset;
+    frBinding.sha256 = enBinding.sha256;
+    const result = validateScreenshotManifest(value);
+    assert.equal(result.valid, false);
+    assert.ok(result.errors.some((error) => error.includes('must end with -fr.png')));
+  } finally {
+    cleanup(value);
+  }
+});
+
+test('screenshot classification manifest covers every PNG asset under public/assets/docs', () => {
+  const manifestPath = path.join(REPO_ROOT, 'manifests/screenshots/classification.json');
+  const data = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  assert.equal(data.schemaVersion, 'docs-screenshot-classification.v1');
+  assert.equal(data.assetContract, 'fumadocs-localized-v1');
+
+  const onDisk = [];
+  const base = path.join(REPO_ROOT, 'public/assets/docs');
+  for (const entry of fs.readdirSync(base, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const subdir = path.join(base, entry.name);
+    for (const file of fs.readdirSync(subdir, { withFileTypes: true })) {
+      if (file.isFile() && file.name.endsWith('.png')) {
+        onDisk.push('public/assets/docs/' + entry.name + '/' + file.name);
+      }
+    }
+  }
+  onDisk.sort();
+
+  const declared = data.assets.map((item) => item.asset).sort();
+  assert.deepEqual(declared, onDisk);
+  assert.equal(data.summary.total, onDisk.length);
+  assert.equal(
+    data.summary.uiLocalized + data.summary.neutral,
+    data.summary.total,
+  );
+  for (const item of data.assets) {
+    assert.ok(['ui-localized', 'neutral'].includes(item.classification), item.asset);
+    assert.equal(typeof item.referenced, 'boolean', item.asset);
+    assert.ok(Array.isArray(item.pages), item.asset);
+    assert.ok(typeof item.reason === 'string' && item.reason.trim().length > 0, item.asset);
+  }
+});

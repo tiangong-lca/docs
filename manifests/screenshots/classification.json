@@ -1,0 +1,784 @@
+{
+  "schemaVersion": "docs-screenshot-classification.v1",
+  "assetContract": "fumadocs-localized-v1",
+  "summary": {
+    "total": 86,
+    "uiLocalized": 74,
+    "neutral": 12
+  },
+  "assets": [
+    {
+      "asset": "public/assets/docs/030e7011/reference-citation.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/0a311ce8/data-check.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/data-review.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/0dbf9894/input-with-coal.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/search.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/0dcbf0ad/signup.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/quick-start/first-login.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/0ea57770/data-set-generator.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/11a83b19/water-usage-note.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/1781bb8c/output-3.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/199ca293/dataset-description.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/1a0fa84e/model1.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/create-my-data.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/1c8d0410/model6.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/create-my-data.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/1ee3fed5/model4.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/create-my-data.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/1f7d08c6/team-member-email.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/team-function.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/21dd8e32/data-entry-personnel.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/22ef0873/output-2.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/26082934/co2-natural-gas.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/27e0503e/process-chart.png",
+      "classification": "neutral",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "Conceptual biomass-to-methanol LCA system boundary diagram highlighting transport stage (not TianGong Platform UI)."
+    },
+    {
+      "asset": "public/assets/docs/293b165c/pts-description.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/model-building.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/2b7dc2a5/email-en.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/faq/email-verification.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/37198c14/tidas-zip-export-modal.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/tidas-zip-workflows.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/3b6ff4be/16.png",
+      "classification": "neutral",
+      "referenced": true,
+      "pages": [
+        "content/docs/integration/mcp-lca-local.mdx"
+      ],
+      "reason": "Third-party Dify marketplace UI screenshot for local MCP tutorial (not TianGong Platform UI)."
+    },
+    {
+      "asset": "public/assets/docs/3cbfb9d8/change-password.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/account-profile.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/3e94be89/language.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/create-my-data.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/3ef80253/lcia-calculation.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/lcia.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/44d54db6/process3.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/create-my-data.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/51ae3aa4/12.png",
+      "classification": "neutral",
+      "referenced": false,
+      "pages": [],
+      "reason": "Unreferenced legacy third-party MCP Inspector v0.16.2 screenshot (not TianGong Platform UI; kept untouched pending explicit retirement)."
+    },
+    {
+      "asset": "public/assets/docs/54940bbf/model2.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/create-my-data.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/561b27b2/open3.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/data-use.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/59d3cb52/flow1.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/create-my-data.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/5a3e95af/model5.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/create-my-data.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/5cda6150/top-bar-controls-current.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/key-functions-introduction.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/603f6b1d/basic-information.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/account-profile.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/616b3af6/flow3.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/create-my-data.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/67b11bbe/page-button-3.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/key-functions-introduction.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/6aff5542/7.png",
+      "classification": "neutral",
+      "referenced": true,
+      "pages": [
+        "content/docs/integration/mcp-lca-local.mdx"
+      ],
+      "reason": "Third-party MCP client UI screenshot for local MCP tutorial (not TianGong Platform UI)."
+    },
+    {
+      "asset": "public/assets/docs/6d05761e/process-analysis-workspace.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/process-analysis.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/6f8253df/1.png",
+      "classification": "neutral",
+      "referenced": true,
+      "pages": [
+        "content/docs/integration/mcp-lca-local.mdx"
+      ],
+      "reason": "Third-party openLCA desktop UI screenshot for local MCP tutorial (not TianGong Platform UI)."
+    },
+    {
+      "asset": "public/assets/docs/6f90cf4b/forgotpwd.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/quick-start/first-login.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/70fe3d52/flow-administration.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/71d2da51/9.png",
+      "classification": "neutral",
+      "referenced": true,
+      "pages": [
+        "content/docs/integration/mcp-lca-local.mdx"
+      ],
+      "reason": "Third-party MCP client UI screenshot for local MCP tutorial (not TianGong Platform UI)."
+    },
+    {
+      "asset": "public/assets/docs/75cd9267/notification.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/notifications.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/767973c3/2.png",
+      "classification": "neutral",
+      "referenced": true,
+      "pages": [
+        "content/docs/integration/mcp-lca-local.mdx"
+      ],
+      "reason": "Third-party MCP client UI screenshot for local MCP tutorial (not TianGong Platform UI)."
+    },
+    {
+      "asset": "public/assets/docs/7764be16/system-management-tabs.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/system-management.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/7a1e01b2/tidas-zip-import-modal.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/tidas-zip-workflows.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/7ae801bd/data-set-version.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/7cba249a/input-3.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/7cfea29e/choose.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/create-my-data.mdx",
+        "content/docs/user-guide/data-use.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/7eeaec53/flow-information.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/802f0f08/data-list.png",
+      "classification": "neutral",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/data-evaluation.mdx"
+      ],
+      "reason": "Excerpt of academic literature Table 4 LCI inventory (not TianGong Platform UI)."
+    },
+    {
+      "asset": "public/assets/docs/83e564da/page-button-1.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/key-functions-introduction.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/8e9c116a/review-workspace-member-tabs.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/data-review.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/94247755/my-team.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/team-function.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/956dc785/data-problem.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/data-review.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/95c64ae3/join-team.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/team-function.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/96d03427/flow-modelling.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/978c10ee/search.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/search.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/9cf0f2ae/25.png",
+      "classification": "neutral",
+      "referenced": true,
+      "pages": [
+        "content/docs/integration/mcp-lca-local.mdx"
+      ],
+      "reason": "Third-party Dify MCP authorization UI screenshot for local MCP tutorial (not TianGong Platform UI)."
+    },
+    {
+      "asset": "public/assets/docs/9fa6d4a0/review-status.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/data-review.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/a02df392/view-model.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/model-building.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/a1f405d4/input-2.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/a635edd1/filter-column-data.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/key-functions-introduction.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/a7e4adc1/page-button-2.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/key-functions-introduction.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/a8939377/carbon-dioxide-capture-model.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/model-building.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/abca08fc/process1.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/create-my-data.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/b0f5ddb5/add-member.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/team-function.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/b26cecf7/flow-name.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/b4702b56/6.png",
+      "classification": "neutral",
+      "referenced": true,
+      "pages": [
+        "content/docs/integration/mcp-lca-local.mdx"
+      ],
+      "reason": "Third-party MCP client UI screenshot for local MCP tutorial (not TianGong Platform UI)."
+    },
+    {
+      "asset": "public/assets/docs/bc7c31a8/open1.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/data-use.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/bd904a1f/input-output-1.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/be449243/model3.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/create-my-data.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/c122399f/change-email.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/account-profile.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/cb27d698/4.png",
+      "classification": "neutral",
+      "referenced": true,
+      "pages": [
+        "content/docs/integration/mcp-lca-local.mdx"
+      ],
+      "reason": "Third-party MCP client UI screenshot for local MCP tutorial (not TianGong Platform UI)."
+    },
+    {
+      "asset": "public/assets/docs/cbe70691/create-team.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/team-function.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/cc528959/team-member-data.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/team-function.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/d1b09081/flow-property.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/d2c9a40a/unitgroup.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/create-my-data.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/e76c1998/system-boundary-diagram.png",
+      "classification": "neutral",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/data-evaluation.mdx"
+      ],
+      "reason": "Conceptual biomass-to-methanol LCA system boundary diagram (not TianGong Platform UI)."
+    },
+    {
+      "asset": "public/assets/docs/e84f59e6/flow2.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/create-my-data.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/ea9a9ce7/members-message-actions.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/key-functions-introduction.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/eeb55e62/wastewater-note.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/ef5f8641/natural-gas-note.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/f5f03c1c/import.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/key-functions-introduction.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/f717d2e3/process4.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/create-my-data.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/f775f0d7/process2.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/create-my-data.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/fa42abab/open2.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/data-use.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/fc1cc877/team-invitation.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/team-function.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    },
+    {
+      "asset": "public/assets/docs/fcaf0468/login.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/quick-start/first-login.mdx"
+      ],
+      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+    }
+  ]
+}

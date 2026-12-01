@@ -11,6 +11,9 @@ import { maskMdxCode } from './check-links.mjs';
 const VISUAL_SCHEMA = 'docs-impact-visual-result.v1';
 const MARKER_SCHEMA = 'docs-impact-visual-evidence:v1';
 const ASSET_CONTRACT = 'fumadocs-shared-v1';
+const LOCALIZED_ASSET_CONTRACT = 'fumadocs-localized-v1';
+const ASSET_CONTRACTS = [ASSET_CONTRACT, LOCALIZED_ASSET_CONTRACT];
+const ASSET_KINDS = ['ui-localized', 'neutral'];
 const CHECK_SCHEMA = 'docs-screenshots-check.v2';
 const LOCALES = ['zh', 'en', 'de', 'fr'];
 const GENERIC_ALT_TEXT = new Set([
@@ -370,7 +373,15 @@ function changedStatus(status) {
   return Boolean(status && /^[AMR]/.test(status));
 }
 
-function validateBindings(root, capture, asset, diff, errors, label) {
+function isLocalizedUiCapture(capture) {
+  const contract = capture.assetContract || capture.manifestAssetContract;
+  return (
+    contract === LOCALIZED_ASSET_CONTRACT &&
+    (capture.assetKind ?? 'ui-localized') === 'ui-localized'
+  );
+}
+
+function validateBindingFamily(capture, errors, label) {
   if (!Array.isArray(capture.documentBindings)) {
     errors.push(label + ': documentBindings must be an array');
     return [];
@@ -382,6 +393,10 @@ function validateBindings(root, capture, asset, diff, errors, label) {
   const seen = new Set();
   for (const [index, value] of capture.documentBindings.entries()) {
     const itemLabel = label + ': documentBindings[' + index + ']';
+    if (!value || typeof value !== 'object' || Array.isArray(value)) {
+      errors.push(itemLabel + ': must be an object');
+      continue;
+    }
     const locale = requireString(value, 'locale', errors, itemLabel);
     const requiredDoc = requireString(value, 'requiredDoc', errors, itemLabel);
     if (!locale || !requiredDoc) continue;
@@ -391,7 +406,7 @@ function validateBindings(root, capture, asset, diff, errors, label) {
     try {
       const doc = normalizeRepoPath(requiredDoc);
       if (localeOfDoc(doc) !== locale) errors.push(itemLabel + ': locale does not match ' + doc);
-      bindings.push({ locale, requiredDoc: doc });
+      bindings.push({ ...value, locale, requiredDoc: doc });
     } catch (error) {
       errors.push(itemLabel + ': ' + error.message);
     }
@@ -411,34 +426,154 @@ function validateBindings(root, capture, asset, diff, errors, label) {
       errors.push(label + ': ' + error.message);
     }
   }
-  for (const binding of bindings) {
-    let markdown;
-    try {
-      markdown = fs.readFileSync(repoFile(root, binding.requiredDoc).absolutePath, 'utf8');
-    } catch (error) {
-      errors.push(label + ': cannot read ' + binding.requiredDoc + ': ' + error.message);
-      continue;
-    }
-    const references = markdownImageReferences(markdown, binding.requiredDoc).filter(
-      (reference) => reference.target === asset,
-    );
-    if (references.length === 0) {
-      errors.push(label + ': ' + binding.requiredDoc + ' does not reference ' + asset);
-      continue;
-    }
-    for (const reference of references) {
-      if (!meaningfulAlt(reference.alt)) {
-        errors.push(label + ': ' + binding.requiredDoc + ':' + reference.line + ' has generic alt text');
-      }
-    }
-    if (!references.some((reference) => hasNearbyExplanation(markdown, reference.line))) {
-      errors.push(label + ': ' + binding.requiredDoc + ' has no nearby explanatory prose');
-    }
-    if (['add', 'replace'].includes(capture.action) && !changedStatus(diff.get(binding.requiredDoc))) {
-      errors.push(label + ': ' + capture.action + ' requires a change in ' + binding.requiredDoc);
+  return bindings;
+}
+
+function validateDocAssetReference(root, capture, binding, asset, diff, errors, label) {
+  let markdown;
+  try {
+    markdown = fs.readFileSync(repoFile(root, binding.requiredDoc).absolutePath, 'utf8');
+  } catch (error) {
+    errors.push(label + ': cannot read ' + binding.requiredDoc + ': ' + error.message);
+    return;
+  }
+  const references = markdownImageReferences(markdown, binding.requiredDoc).filter(
+    (reference) => reference.target === asset,
+  );
+  if (references.length === 0) {
+    errors.push(label + ': ' + binding.requiredDoc + ' does not reference ' + asset);
+    return;
+  }
+  for (const reference of references) {
+    if (!meaningfulAlt(reference.alt)) {
+      errors.push(label + ': ' + binding.requiredDoc + ':' + reference.line + ' has generic alt text');
     }
   }
-  return bindings;
+  if (!references.some((reference) => hasNearbyExplanation(markdown, reference.line))) {
+    errors.push(label + ': ' + binding.requiredDoc + ' has no nearby explanatory prose');
+  }
+  if (['add', 'replace'].includes(capture.action) && !changedStatus(diff.get(binding.requiredDoc))) {
+    errors.push(label + ': ' + capture.action + ' requires a change in ' + binding.requiredDoc);
+  }
+}
+
+function validateBindings(root, capture, asset, diff, errors, label) {
+  const bindings = validateBindingFamily(capture, errors, label);
+  for (const binding of bindings) {
+    validateDocAssetReference(root, capture, binding, asset, diff, errors, label);
+  }
+  return bindings.map(({ locale, requiredDoc }) => ({ locale, requiredDoc }));
+}
+
+function validatePngAsset({
+  root,
+  assetValue,
+  declaredHash,
+  outputPixels,
+  aspectRatio,
+  dpi,
+  errors,
+  warnings,
+  label,
+  expectedLocaleSuffix,
+}) {
+  let asset;
+  let metadata;
+  if (!assetValue) return { asset, metadata, stem: undefined };
+  let stem;
+  try {
+    asset = normalizeRepoPath(assetValue);
+    const match = asset.match(ASSET_PATTERN);
+    if (!match) {
+      errors.push(label + ': asset path is not a content-addressed Fumadocs PNG');
+    } else if (expectedLocaleSuffix) {
+      const suffix = '-' + expectedLocaleSuffix + '.png';
+      if (!match[2].endsWith(suffix) || match[2].length <= suffix.length) {
+        errors.push(label + ': localized asset filename must end with ' + suffix);
+      } else {
+        stem = match[2].slice(0, -suffix.length);
+      }
+    }
+    metadata = parsePng(readRegularFile(root, asset));
+    if (match && match[1] !== metadata.sha256.slice(0, 8)) {
+      errors.push(label + ': asset directory must equal its SHA-256 prefix');
+    }
+    if (!metadata.dpi || Math.abs(metadata.dpi.x - 144) > 1 || Math.abs(metadata.dpi.y - 144) > 1) {
+      errors.push(label + ': asset must contain 144 DPI metadata');
+    }
+    if (metadata.bytes > MAX_IMAGE_BYTES) errors.push(label + ': asset exceeds 5 MiB');
+    else if (metadata.bytes > WARN_IMAGE_BYTES) warnings.push(label + ': asset exceeds 2 MiB');
+    if (declaredHash && declaredHash.toLowerCase() !== metadata.sha256) {
+      errors.push(label + ': sha256 does not match asset');
+    }
+    if (
+      !outputPixels ||
+      outputPixels.width !== metadata.width ||
+      outputPixels.height !== metadata.height
+    ) {
+      errors.push(label + ': outputPixels do not match PNG dimensions');
+    }
+    if (
+      !Number.isFinite(Number(aspectRatio)) ||
+      Math.abs(Number(aspectRatio) - metadata.aspectRatio) > 0.01
+    ) {
+      errors.push(label + ': aspectRatio does not match PNG dimensions');
+    }
+    if (Number(dpi) !== 144) errors.push(label + ': manifest dpi must be 144');
+  } catch (error) {
+    errors.push(label + ': asset ' + assetValue + ' ' + error.message);
+  }
+  return { asset, metadata, stem };
+}
+
+function validatePreviousAssetDeletion(root, previous, diff, errors, label) {
+  const remaining = referencesToAsset(root, previous);
+  const previousStatus = diff.get(previous);
+  if (remaining.length === 0 && (!previousStatus || !previousStatus.startsWith('D'))) {
+    errors.push(label + ': unreferenced previousAsset must be deleted');
+  }
+  if (remaining.length > 0 && previousStatus && previousStatus.startsWith('D')) {
+    errors.push(
+      label +
+        ': previousAsset remains referenced by ' +
+        remaining.map((reference) => reference.doc).join(', '),
+    );
+  }
+}
+
+function validatePreviousAssetComparison({
+  root,
+  previousValue,
+  asset,
+  metadata,
+  aspectRatioChangeReason,
+  baseRef,
+  errors,
+  warnings,
+  label,
+}) {
+  try {
+    const previous = normalizeRepoPath(previousValue);
+    if (!ASSET_PATTERN.test(previous)) errors.push(label + ': previousAsset path is invalid');
+    if (previous === asset) errors.push(label + ': replace must not overwrite the old path');
+    const baseline = gitFileAt(root, baseRef, previous);
+    if (!baseline) errors.push(label + ': previousAsset is absent at ' + baseRef);
+    else {
+      const old = parsePng(baseline);
+      if (old.sha256 === metadata.sha256) errors.push(label + ': replace did not change hash');
+      const delta = Math.abs(metadata.aspectRatio - old.aspectRatio) / old.aspectRatio;
+      if (delta > 0.02 && !aspectRatioChangeReason) {
+        errors.push(label + ': replace ratio changed by more than 2% without a reason');
+      }
+      if ((metadata.width !== old.width || metadata.height !== old.height) && delta <= 0.02) {
+        warnings.push(label + ': replace changed pixel dimensions');
+      }
+    }
+    return previous;
+  } catch (error) {
+    errors.push(label + ': previousAsset ' + error.message);
+    return undefined;
+  }
 }
 
 function validateCommonCapture(capture, errors, label) {
@@ -494,6 +629,169 @@ function validateCommonCapture(capture, errors, label) {
   return { id, action };
 }
 
+function validateLocalizedCapture({ root, capture, common, diff, baseRef, errors, warnings, label }) {
+  if (capture.asset !== undefined) {
+    errors.push(label + ': ui-localized capture must bind per-locale asset inside documentBindings');
+  }
+  const bindings = validateBindingFamily(capture, errors, label);
+  const validatedBindings = [];
+  let expectedStem;
+  const parsedByLocale = new Map();
+
+  for (const binding of bindings) {
+    const bindingLabel = label + ' [' + binding.locale + ']';
+    const assetValue = requireString(binding, 'asset', errors, bindingLabel);
+    const declaredHash = requireString(binding, 'sha256', errors, bindingLabel);
+    const { asset, metadata, stem } = validatePngAsset({
+      root,
+      assetValue,
+      declaredHash,
+      outputPixels: binding.outputPixels,
+      aspectRatio: binding.aspectRatio,
+      dpi: binding.dpi ?? capture.dpi,
+      errors,
+      warnings,
+      label: bindingLabel,
+      expectedLocaleSuffix: binding.locale,
+    });
+    if (stem) {
+      expectedStem ??= stem;
+      if (stem !== expectedStem) {
+        errors.push(bindingLabel + ': localized asset stem must match ' + expectedStem);
+      }
+    }
+    if (asset) {
+      validateDocAssetReference(root, capture, binding, asset, diff, errors, bindingLabel);
+    }
+    validatedBindings.push({
+      locale: binding.locale,
+      requiredDoc: binding.requiredDoc,
+      asset,
+    });
+    if (asset && metadata) {
+      parsedByLocale.set(binding.locale, { asset, metadata, bindingLabel });
+    }
+  }
+
+  if (
+    Array.isArray(capture.callouts) &&
+    capture.callouts.some(
+      (callout) => !Number.isInteger(callout.number) || !String(callout.target || '').trim(),
+    )
+  ) {
+    errors.push(label + ': every callout must contain a number and target');
+  }
+
+  if (!common.action || parsedByLocale.size === 0) {
+    return {
+      ...common,
+      assetKind: 'ui-localized',
+      previousAsset: capture.previousAsset,
+      previousAssets: capture.previousAssets,
+      documentBindings: validatedBindings,
+    };
+  }
+
+  if (common.action === 'add') {
+    if (capture.previousAsset) errors.push(label + ': add must not declare previousAsset');
+    if (capture.previousAssets) errors.push(label + ': add must not declare previousAssets');
+    const ref = capture.compositionReference;
+    const isRefMap = ref && typeof ref === 'object' && !Array.isArray(ref);
+    if (!isRefMap && (typeof ref !== 'string' || !ref.trim())) {
+      errors.push(label + ': compositionReference must be a non-empty string or locale map');
+    }
+    for (const [locale, { asset, metadata, bindingLabel }] of parsedByLocale.entries()) {
+      const status = diff.get(asset);
+      if (!status || !status.startsWith('A')) errors.push(bindingLabel + ': add requires an added asset');
+      if (gitFileAt(root, baseRef, asset)) errors.push(bindingLabel + ': add overwrites an existing asset');
+      const refValue = isRefMap ? ref[locale] : ref;
+      if (typeof refValue === 'string' && refValue.trim()) {
+        try {
+          const baseline = gitFileAt(root, baseRef, normalizeRepoPath(refValue));
+          if (!baseline) throw new Error('compositionReference does not exist at ' + baseRef);
+          const old = parsePng(baseline);
+          const delta = Math.abs(metadata.aspectRatio - old.aspectRatio) / old.aspectRatio;
+          if (delta > 0.1 && !capture.aspectRatioChangeReason) {
+            errors.push(bindingLabel + ': add ratio differs by more than 10% without a reason');
+          }
+        } catch (error) {
+          errors.push(bindingLabel + ': ' + error.message);
+        }
+      } else if (isRefMap) {
+        errors.push(bindingLabel + ': compositionReference missing locale ' + locale);
+      }
+    }
+  } else if (common.action === 'replace') {
+    const hasSingle = capture.previousAsset !== undefined;
+    const hasMap = capture.previousAssets !== undefined;
+    if (hasSingle && hasMap) {
+      errors.push(label + ': replace must declare either previousAsset or previousAssets, not both');
+    } else if (!hasSingle && !hasMap) {
+      errors.push(label + ': replace requires previousAsset or previousAssets');
+    }
+    const checkedPrevious = new Set();
+    for (const [locale, { asset, metadata, bindingLabel }] of parsedByLocale.entries()) {
+      const status = diff.get(asset);
+      if (!status || !status.startsWith('A')) errors.push(bindingLabel + ': replace requires a new asset');
+      if (hasSingle && typeof capture.previousAsset === 'string' && capture.previousAsset.trim()) {
+        const prev = validatePreviousAssetComparison({
+          root,
+          previousValue: capture.previousAsset,
+          asset,
+          metadata,
+          aspectRatioChangeReason: capture.aspectRatioChangeReason,
+          baseRef,
+          errors,
+          warnings,
+          label: bindingLabel,
+        });
+        if (prev) checkedPrevious.add(prev);
+      } else if (hasMap) {
+        const prevValue = capture.previousAssets?.[locale];
+        if (typeof prevValue !== 'string' || !prevValue.trim()) {
+          errors.push(bindingLabel + ': previousAssets missing locale ' + locale);
+        } else {
+          const prev = validatePreviousAssetComparison({
+            root,
+            previousValue: prevValue,
+            asset,
+            metadata,
+            aspectRatioChangeReason: capture.aspectRatioChangeReason,
+            baseRef,
+            errors,
+            warnings,
+            label: bindingLabel,
+          });
+          if (prev) checkedPrevious.add(prev);
+        }
+      }
+    }
+    for (const prev of checkedPrevious) {
+      validatePreviousAssetDeletion(root, prev, diff, errors, label);
+    }
+  } else if (common.action === 'reuse') {
+    if (capture.previousAsset) errors.push(label + ': reuse must not declare previousAsset');
+    if (capture.previousAssets) errors.push(label + ': reuse must not declare previousAssets');
+    for (const [, { asset, metadata, bindingLabel }] of parsedByLocale.entries()) {
+      const status = diff.get(asset);
+      if (status && /^[AMD]/.test(status)) errors.push(bindingLabel + ': reuse must not change asset');
+      const baseline = gitFileAt(root, baseRef, asset);
+      if (!baseline) errors.push(bindingLabel + ': reuse asset is absent at ' + baseRef);
+      else if (sha256(baseline) !== metadata.sha256) {
+        errors.push(bindingLabel + ': reuse differs from base');
+      }
+    }
+  }
+
+  return {
+    ...common,
+    assetKind: 'ui-localized',
+    previousAsset: capture.previousAsset,
+    previousAssets: capture.previousAssets,
+    documentBindings: validatedBindings,
+  };
+}
+
 function validateCapture({ root, capture, diff, baseRef, errors, warnings }) {
   const label = 'capture ' + ((capture && capture.id) || '<missing-id>');
   if (!capture || typeof capture !== 'object' || Array.isArray(capture)) {
@@ -501,48 +799,43 @@ function validateCapture({ root, capture, diff, baseRef, errors, warnings }) {
     return undefined;
   }
   const common = validateCommonCapture(capture, errors, label);
-  if ((capture.assetContract || capture.manifestAssetContract) !== ASSET_CONTRACT) {
-    errors.push(label + ': assetContract must be ' + ASSET_CONTRACT);
+  const contract = capture.assetContract || capture.manifestAssetContract;
+  if (!ASSET_CONTRACTS.includes(contract)) {
+    errors.push(label + ': assetContract must be one of ' + ASSET_CONTRACTS.join(', '));
+  }
+  if (contract === LOCALIZED_ASSET_CONTRACT) {
+    const assetKind = capture.assetKind ?? 'ui-localized';
+    if (!ASSET_KINDS.includes(assetKind)) {
+      errors.push(label + ': assetKind must be one of ' + ASSET_KINDS.join(', '));
+    }
+  } else if (capture.assetKind !== undefined) {
+    errors.push(label + ': assetKind is only valid for ' + LOCALIZED_ASSET_CONTRACT);
+  }
+  if (isLocalizedUiCapture(capture)) {
+    return validateLocalizedCapture({
+      root,
+      capture,
+      common,
+      diff,
+      baseRef,
+      errors,
+      warnings,
+      label,
+    });
   }
   const assetValue = requireString(capture, 'asset', errors, label);
   const declaredHash = requireString(capture, 'sha256', errors, label);
-  let asset;
-  let metadata;
-  if (assetValue) {
-    try {
-      asset = normalizeRepoPath(assetValue);
-      const match = asset.match(ASSET_PATTERN);
-      if (!match) errors.push(label + ': asset path is not a content-addressed Fumadocs PNG');
-      metadata = parsePng(readRegularFile(root, asset));
-      if (match && match[1] !== metadata.sha256.slice(0, 8)) {
-        errors.push(label + ': asset directory must equal its SHA-256 prefix');
-      }
-      if (!metadata.dpi || Math.abs(metadata.dpi.x - 144) > 1 || Math.abs(metadata.dpi.y - 144) > 1) {
-        errors.push(label + ': asset must contain 144 DPI metadata');
-      }
-      if (metadata.bytes > MAX_IMAGE_BYTES) errors.push(label + ': asset exceeds 5 MiB');
-      else if (metadata.bytes > WARN_IMAGE_BYTES) warnings.push(label + ': asset exceeds 2 MiB');
-      if (declaredHash && declaredHash.toLowerCase() !== metadata.sha256) {
-        errors.push(label + ': sha256 does not match asset');
-      }
-      if (
-        !capture.outputPixels ||
-        capture.outputPixels.width !== metadata.width ||
-        capture.outputPixels.height !== metadata.height
-      ) {
-        errors.push(label + ': outputPixels do not match PNG dimensions');
-      }
-      if (
-        !Number.isFinite(Number(capture.aspectRatio)) ||
-        Math.abs(Number(capture.aspectRatio) - metadata.aspectRatio) > 0.01
-      ) {
-        errors.push(label + ': aspectRatio does not match PNG dimensions');
-      }
-      if (Number(capture.dpi) !== 144) errors.push(label + ': manifest dpi must be 144');
-    } catch (error) {
-      errors.push(label + ': asset ' + assetValue + ' ' + error.message);
-    }
-  }
+  const { asset, metadata } = validatePngAsset({
+    root,
+    assetValue,
+    declaredHash,
+    outputPixels: capture.outputPixels,
+    aspectRatio: capture.aspectRatio,
+    dpi: capture.dpi,
+    errors,
+    warnings,
+    label,
+  });
   const bindings = asset ? validateBindings(root, capture, asset, diff, errors, label) : [];
   if (
     Array.isArray(capture.callouts) &&
@@ -579,34 +872,19 @@ function validateCapture({ root, capture, diff, baseRef, errors, warnings }) {
     const previousValue = requireString(capture, 'previousAsset', errors, label);
     if (!status || !status.startsWith('A')) errors.push(label + ': replace requires a new asset');
     if (previousValue) {
-      try {
-        const previous = normalizeRepoPath(previousValue);
-        if (!ASSET_PATTERN.test(previous)) errors.push(label + ': previousAsset path is invalid');
-        if (previous === asset) errors.push(label + ': replace must not overwrite the old path');
-        const baseline = gitFileAt(root, baseRef, previous);
-        if (!baseline) errors.push(label + ': previousAsset is absent at ' + baseRef);
-        else {
-          const old = parsePng(baseline);
-          if (old.sha256 === metadata.sha256) errors.push(label + ': replace did not change hash');
-          const delta = Math.abs(metadata.aspectRatio - old.aspectRatio) / old.aspectRatio;
-          if (delta > 0.02 && !capture.aspectRatioChangeReason) {
-            errors.push(label + ': replace ratio changed by more than 2% without a reason');
-          }
-          if ((metadata.width !== old.width || metadata.height !== old.height) && delta <= 0.02) {
-            warnings.push(label + ': replace changed pixel dimensions');
-          }
-        }
-        const remaining = referencesToAsset(root, previous);
-        const previousStatus = diff.get(previous);
-        if (remaining.length === 0 && (!previousStatus || !previousStatus.startsWith('D'))) {
-          errors.push(label + ': unreferenced previousAsset must be deleted');
-        }
-        if (remaining.length > 0 && previousStatus && previousStatus.startsWith('D')) {
-          errors.push(label + ': previousAsset remains referenced by ' +
-            remaining.map((reference) => reference.doc).join(', '));
-        }
-      } catch (error) {
-        errors.push(label + ': previousAsset ' + error.message);
+      const previous = validatePreviousAssetComparison({
+        root,
+        previousValue,
+        asset,
+        metadata,
+        aspectRatioChangeReason: capture.aspectRatioChangeReason,
+        baseRef,
+        errors,
+        warnings,
+        label,
+      });
+      if (previous) {
+        validatePreviousAssetDeletion(root, previous, diff, errors, label);
       }
     }
   } else if (common.action === 'reuse') {
@@ -689,7 +967,18 @@ export function validateScreenshotManifest({
 
   const declaredAssets = new Set();
   for (const capture of captures) {
-    for (const candidate of [capture && capture.asset, capture && capture.previousAsset]) {
+    const candidates = [capture && capture.asset, capture && capture.previousAsset];
+    if (capture && capture.previousAssets && typeof capture.previousAssets === 'object') {
+      candidates.push(...Object.values(capture.previousAssets));
+    }
+    if (capture && Array.isArray(capture.documentBindings)) {
+      for (const binding of capture.documentBindings) {
+        if (binding && typeof binding === 'object') {
+          candidates.push(binding.asset, binding.previousAsset);
+        }
+      }
+    }
+    for (const candidate of candidates) {
       if (!candidate) continue;
       try {
         declaredAssets.add(normalizeRepoPath(candidate));
@@ -710,9 +999,14 @@ export function validateScreenshotManifest({
       errors.push('blockedCaptures entries must be objects');
       continue;
     }
-    const claimed = ['asset', 'previousAsset', 'sha256', 'outputPixels', 'documentBindings'].filter(
-      (field) => blocked[field],
-    );
+    const claimed = [
+      'asset',
+      'previousAsset',
+      'previousAssets',
+      'sha256',
+      'outputPixels',
+      'documentBindings',
+    ].filter((field) => blocked[field]);
     if (claimed.length > 0) {
       errors.push(
         'blocked capture ' + (blocked.id || '<missing-id>') +
@@ -725,9 +1019,12 @@ export function validateScreenshotManifest({
     errors.length > 0 ? 'fail' :
       warnings.length > 0 ? 'warning' :
         captures.length > 0 ? 'pass' : 'not_applicable';
+  const manifestContract = ASSET_CONTRACTS.includes(manifest && manifest.assetContract)
+    ? manifest.assetContract
+    : ASSET_CONTRACT;
   return {
     schemaVersion: CHECK_SCHEMA,
-    assetContract: ASSET_CONTRACT,
+    assetContract: manifestContract,
     status,
     valid: errors.length === 0,
     root: absoluteRoot,

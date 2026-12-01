@@ -28,9 +28,9 @@ checkPaths:
   - context7.json
   - crowdin.yml
   - .github/workflows/**
-lastReviewedAt: 2026-11-27
-lastReviewedCommit: 0e4fa3ee502e26bf05f47d2fb55c9fcd2c2994b1
-lastReviewedNote: "Docs #239 / original PR #233: reviewed pnpm/setup v3.1.2 executable fa36a5e and the exact action expectation correction. Node/pnpm/TypeScript pins, complete action enumeration, cache inputs, frozen graph, locale/static/search/SEO checks and publication boundaries remain unchanged. Newer upstream v3.2.0 is outside this original-proposal repair; hosted and deployment qualification remain separate."
+lastReviewedAt: 2026-12-01
+lastReviewedCommit: 8d49a072d0944ca8f81f1ecee14fcaaae16c4d57
+lastReviewedNote: "Docs #265: added fumadocs-localized-v1 screenshot validator support alongside retained fumadocs-shared-v1 in scripts/check-screenshots.{mjs,test.mjs} (19/19 pass), added manifests/screenshots/classification.json classifying all 86 public PNGs (74 ui-localized, 12 neutral), and registered manifests/screenshots/** in .docpact/config.yaml. Existing locale, routing, build, and publication contracts remain unchanged."
 related:
   - AGENTS.md
   - .docpact/config.yaml
@@ -92,7 +92,7 @@ The required-check job then runs the generated shared SEO checker snapshot in `s
 
 Provider ownership verification is environment-driven: `BAIDU_SITE_VERIFICATION` publishes the exact Baidu marker on both the entry and locale homes, an unset or blank value publishes no marker, and `verify:out` fails a build that emits one it was not configured with.
 
-Docs-impact visual manifests are validated with `pnpm check:screenshots -- --manifest <visual-result.json> --diff-file <name-status> --base-ref <ref> --json`. The validator requires one content-addressed public PNG, explicit zh/en/de/fr MDX bindings, valid references and explanatory prose, verified image/privacy metadata, and safe add/replace/reuse diff semantics.
+Docs-impact visual manifests are validated with `pnpm check:screenshots -- --manifest <visual-result.json> --diff-file <name-status> --base-ref <ref> --json`. The validator supports both `fumadocs-localized-v1` (per-locale `public/assets/docs/<sha8>/<semantic>-<locale>.png` for `ui-localized` captures and shared single PNGs for `neutral` captures) and retained `fumadocs-shared-v1`, enforcing explicit zh/en/de/fr MDX bindings, valid references and explanatory prose, verified image/privacy metadata, and safe add/replace/reuse diff semantics. `manifests/screenshots/classification.json` records the `ui-localized` vs `neutral` classification of all public screenshot assets.
 
 `pnpm test:screenshots` is a dedicated validator test suite used only by the docs-impact mapped/replay worker when visual evidence is present. It is intentionally not included in `pnpm test`, the `pnpm build` wrapper, pull-request CI, or release CI.
 
