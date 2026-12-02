@@ -11,7 +11,7 @@ import { validateScreenshotManifest } from './check-screenshots.mjs';
 const REPO_ROOT = path.resolve(import.meta.dirname, '..');
 const PNG_FIXTURE = path.join(
   REPO_ROOT,
-  'public/assets/docs/1781bb8c/output-3.png',
+  'public/assets/docs/90d06d7c/output-3-en.png',
 );
 const DOCS = [
   ['zh', 'content/docs/user-guide/visual-proof.mdx'],

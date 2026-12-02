@@ -35,9 +35,9 @@ checkPaths:
   - edgeone.json
   - context7.json
   - .github/workflows/**
-lastReviewedAt: 2026-12-01
-lastReviewedCommit: 2ef6c9a0b4cef0dfbf5efb09c0682d4de34e3407
-lastReviewedNote: "Docs #276 (Phase 7 / D6): captured 43 live-reachable TianGong LCA Platform UI flows across all 4 locales (172 localized PNGs under fumadocs-localized-v1, 144 DPI, SHA-256 content-addressed, zero PII / email redaction), updated 52 MDX files and localized alt texts, removed 43 superseded legacy PNGs, reclassified icon-only top-bar-controls-current.png as neutral in manifests/screenshots/classification.json (215 assets: 202 ui-localized + 13 neutral), and tracked the 30 role/team/methanol-case-study blocked captures in Backlog docs#277. Existing routing, validation, build, and publication contracts remain unchanged."
+lastReviewedAt: 2026-12-02
+lastReviewedCommit: ea385eb33f2b35560f29a7b97008d49361a5b244
+lastReviewedNote: "Docs #277: captured all 30 remaining role-gated, team, and methanol case-study TianGong LCA Platform UI flows across zh/en/de/fr (120 localized Retina 144 DPI SHA-256 content-addressed PNGs under fumadocs-localized-v1 with universal email and personal-contact PII redaction), updated 28 MDX files (including team-function invitation/Notification Center filter and data-review left tab bar prose alignment across all 4 locales), removed all 30 superseded legacy PNGs, updated manifests/screenshots/classification.json to 100% localized UI coverage (305 total assets: 292 ui-localized across 73 flows + 13 neutral, 0 legacy unlocalized UI PNGs remaining), and updated PNG_FIXTURE in scripts/check-screenshots.test.mjs. Existing routing, validation, build, and publication contracts remain unchanged."
 related:
   - AGENTS.md
   - .docpact/config.yaml
