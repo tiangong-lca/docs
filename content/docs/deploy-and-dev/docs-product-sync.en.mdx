@@ -37,16 +37,16 @@ Never place credentials, API keys, environment values, or private data in docume
 ## Screenshot principles
 
 - Add a screenshot only when it materially reduces reader effort.
-- Use the English product UI by default unless language differences are the subject.
-- Prefer clear crops, readable labels, and a few numbered callouts over sentences drawn into the image.
-- Reuse one public asset across locale pages, with accurate localized alt text and nearby explanation in every page.
-- Store assets in the `public/assets/docs/<hash>/<slug>` namespace and require generated link validation to pass.
+- Capture product UI screenshots in all four locales (`zh`, `en`, `de`, `fr`) so each locale page shows its matching interface with accurate localized alt text; share a single asset across locales only for neutral diagrams or text-free icon strips.
+- Prefer clear crops, readable labels, and a few numbered callouts over sentences drawn into the image, and apply opaque redaction to account emails or personal contact details.
+- Store assets under the content-addressed namespace `public/assets/docs/<sha256-8>/<name>-<locale>.png` (or `<name>.png` for shared neutral diagrams), keep `manifests/screenshots/classification.json` in sync, and require `pnpm test:screenshots` and generated link validation to pass.
 
 ## Validation
 
 ```bash
 pnpm lint
 pnpm typecheck
+pnpm test:screenshots
 node --test scripts/check-links.test.mjs
 DEPLOY_ENV=ci CANONICAL_ORIGIN=http://localhost:3000 NEXT_PUBLIC_SEARCH_MODE=static pnpm build
 ```

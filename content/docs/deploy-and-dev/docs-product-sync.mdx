@@ -37,16 +37,16 @@ description: "维护 TianGong LCA 产品行为与四语言公共文档之间的�
 ## 截图原则
 
 - 只在图片能明显降低理解成本时添加截图。
-- 默认使用英文产品界面，除非主题本身是语言差异。
-- 使用清晰裁切、可读字号和少量编号标注；不要在图片中堆叠长句。
-- 复用同一公共资产给四个语言页面，在每种语言的正文中分别提供准确 alt 与解释。
-- 将图片存入 `public/assets/docs/<hash>/<slug>` 命名空间，并确认生成链接检查通过。
+- 平台界面截图按四语言分别采集（`zh` / `en` / `de` / `fr`），使每份语言文档都展示对应语言界面与准确本地化 alt 文本；仅对无界面文字的示意图、图标条或中立图示复用单一共享资源。
+- 使用清晰裁切、可读字号和少量编号标注；不要在图片中堆叠长句，并对账号邮箱或个人联系信息做不透明遮罩。
+- 将图片存入内容寻址命名空间 `public/assets/docs/<sha256-8>/<name>-<locale>.png`（共享中立图示使用 `<name>.png`），同步更新 `manifests/screenshots/classification.json`，并确认 `pnpm test:screenshots` 与生成链接检查通过。
 
 ## 验证
 
 ```bash
 pnpm lint
 pnpm typecheck
+pnpm test:screenshots
 node --test scripts/check-links.test.mjs
 DEPLOY_ENV=ci CANONICAL_ORIGIN=http://localhost:3000 NEXT_PUBLIC_SEARCH_MODE=static pnpm build
 ```

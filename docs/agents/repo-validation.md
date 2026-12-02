@@ -32,8 +32,8 @@ checkPaths:
   - .github/workflows/**
   - .githooks/**
 lastReviewedAt: 2026-12-02
-lastReviewedCommit: ea385eb33f2b35560f29a7b97008d49361a5b244
-lastReviewedNote: "Docs #277: captured all 30 remaining role-gated, team, and methanol case-study TianGong LCA Platform UI flows across zh/en/de/fr (120 localized Retina 144 DPI SHA-256 content-addressed PNGs under fumadocs-localized-v1 with universal email and personal-contact PII redaction), updated 28 MDX files (including team-function invitation/Notification Center filter and data-review left tab bar prose alignment across all 4 locales), removed all 30 superseded legacy PNGs, updated manifests/screenshots/classification.json to 100% localized UI coverage (305 total assets: 292 ui-localized across 73 flows + 13 neutral, 0 legacy unlocalized UI PNGs remaining), and updated PNG_FIXTURE in scripts/check-screenshots.test.mjs. Existing routing, validation, build, and publication contracts remain unchanged."
+lastReviewedCommit: 120fe3993a638b91c78de9ec09b2c42922db1fec
+lastReviewedNote: "Docs #280: removed national-carbon branch-specific dashboard section (/dashboard/national-carbon) and frontmatter description mentions from all four locales of content/docs/user-guide/key-functions-introduction.*.mdx, and updated content/docs/deploy-and-dev/docs-product-sync.*.mdx screenshot principles to match the active fumadocs-localized-v1 four-locale screenshot contract. Existing routing, validation, build, and publication contracts remain unchanged."
 related:
   - AGENTS.md
   - .docpact/config.yaml
