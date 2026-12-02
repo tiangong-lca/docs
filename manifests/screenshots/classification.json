@@ -2,8 +2,8 @@
   "schemaVersion": "docs-screenshot-classification.v1",
   "assetContract": "fumadocs-localized-v1",
   "summary": {
-    "total": 215,
-    "uiLocalized": 202,
+    "total": 305,
+    "uiLocalized": 292,
     "neutral": 13
   },
   "assets": [
@@ -24,15 +24,6 @@
         "content/docs/user-guide/create-my-data.en.mdx"
       ],
       "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
-    },
-    {
-      "asset": "public/assets/docs/030e7011/reference-citation.png",
-      "classification": "ui-localized",
-      "referenced": true,
-      "pages": [
-        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
-      ],
-      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
     },
     {
       "asset": "public/assets/docs/03bbade6/flow1-zh.png",
@@ -89,6 +80,15 @@
       "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
+      "asset": "public/assets/docs/08cd9a2e/data-set-version-en.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.en.mdx"
+      ],
+      "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/0960ef62/change-email-en.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -105,6 +105,15 @@
         "content/docs/user-guide/key-functions-introduction.fr.mdx"
       ],
       "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
+    },
+    {
+      "asset": "public/assets/docs/0a9e0409/wastewater-note-zh.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/0ab8a4a8/process-analysis-workspace-de.png",
@@ -134,13 +143,31 @@
       "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
-      "asset": "public/assets/docs/0ea57770/data-set-generator.png",
+      "asset": "public/assets/docs/0e4bdf19/data-set-version-zh.png",
       "classification": "ui-localized",
       "referenced": true,
       "pages": [
         "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
       ],
-      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+      "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/0ea33243/pts-description-fr.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/model-building.fr.mdx"
+      ],
+      "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/0f6578b8/members-message-actions-en.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/key-functions-introduction.en.mdx"
+      ],
+      "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/110b25c2/model2-en.png",
@@ -152,13 +179,22 @@
       "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
-      "asset": "public/assets/docs/11a83b19/water-usage-note.png",
+      "asset": "public/assets/docs/12cf9529/dataset-description-de.png",
       "classification": "ui-localized",
       "referenced": true,
       "pages": [
-        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+        "content/docs/data-collection/case-introduction/unit-process-construction.de.mdx"
       ],
-      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+      "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/12fd5f1a/flow-property-fr.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.fr.mdx"
+      ],
+      "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/1468e8be/data-problem-en.png",
@@ -179,22 +215,22 @@
       "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
-      "asset": "public/assets/docs/1781bb8c/output-3.png",
+      "asset": "public/assets/docs/19f74bd3/members-message-actions-de.png",
       "classification": "ui-localized",
       "referenced": true,
       "pages": [
-        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+        "content/docs/user-guide/key-functions-introduction.de.mdx"
       ],
-      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+      "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
-      "asset": "public/assets/docs/199ca293/dataset-description.png",
+      "asset": "public/assets/docs/1ae8d1b4/flow-modelling-fr.png",
       "classification": "ui-localized",
       "referenced": true,
       "pages": [
-        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+        "content/docs/data-collection/case-introduction/unit-process-construction.fr.mdx"
       ],
-      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+      "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/1b31edd0/import-de.png",
@@ -206,6 +242,24 @@
       "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
+      "asset": "public/assets/docs/1d3f1c06/pts-description-zh.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/model-building.mdx"
+      ],
+      "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/1d486d00/flow-name-zh.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/1e1072db/flow2-fr.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -215,13 +269,22 @@
       "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
-      "asset": "public/assets/docs/1f7d08c6/team-member-email.png",
+      "asset": "public/assets/docs/1e48446c/input-2-zh.png",
       "classification": "ui-localized",
       "referenced": true,
       "pages": [
-        "content/docs/user-guide/team-function.mdx"
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
       ],
-      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+      "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/1ebbdc69/unitgroup-de.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/create-my-data.de.mdx"
+      ],
+      "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/1fb4ad28/page-button-3-fr.png",
@@ -242,15 +305,6 @@
       "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
-      "asset": "public/assets/docs/21dd8e32/data-entry-personnel.png",
-      "classification": "ui-localized",
-      "referenced": true,
-      "pages": [
-        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
-      ],
-      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
-    },
-    {
       "asset": "public/assets/docs/22136519/process4-de.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -258,15 +312,6 @@
         "content/docs/user-guide/create-my-data.de.mdx"
       ],
       "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
-    },
-    {
-      "asset": "public/assets/docs/22ef0873/output-2.png",
-      "classification": "ui-localized",
-      "referenced": true,
-      "pages": [
-        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
-      ],
-      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
     },
     {
       "asset": "public/assets/docs/232522a8/process2-en.png",
@@ -278,6 +323,15 @@
       "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
+      "asset": "public/assets/docs/23751f56/data-set-version-de.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.de.mdx"
+      ],
+      "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/2525bbc9/open3-en.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -287,13 +341,22 @@
       "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
-      "asset": "public/assets/docs/26082934/co2-natural-gas.png",
+      "asset": "public/assets/docs/2586b2d0/co2-natural-gas-en.png",
       "classification": "ui-localized",
       "referenced": true,
       "pages": [
-        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+        "content/docs/data-collection/case-introduction/unit-process-construction.en.mdx"
       ],
-      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+      "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/2728177b/members-message-actions-zh.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/key-functions-introduction.mdx"
+      ],
+      "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/27e0503e/process-chart.png",
@@ -314,15 +377,6 @@
       "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
-      "asset": "public/assets/docs/293b165c/pts-description.png",
-      "classification": "ui-localized",
-      "referenced": true,
-      "pages": [
-        "content/docs/data-collection/case-introduction/model-building.mdx"
-      ],
-      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
-    },
-    {
       "asset": "public/assets/docs/29ae0ea8/notification-en.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -330,6 +384,15 @@
         "content/docs/user-guide/notifications.en.mdx"
       ],
       "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
+    },
+    {
+      "asset": "public/assets/docs/2b3b8984/flow-name-de.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.de.mdx"
+      ],
+      "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/2b8781a0/forgotpwd-fr.png",
@@ -350,6 +413,24 @@
       "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
+      "asset": "public/assets/docs/2c0b1fce/flow-administration-fr.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.fr.mdx"
+      ],
+      "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/2db79bba/natural-gas-note-en.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.en.mdx"
+      ],
+      "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/2eb0dd0d/language-en.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -357,6 +438,15 @@
         "content/docs/user-guide/create-my-data.en.mdx"
       ],
       "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
+    },
+    {
+      "asset": "public/assets/docs/30940b68/natural-gas-note-zh.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/313c9da4/page-button-2-de.png",
@@ -384,6 +474,15 @@
         "content/docs/faq/email-verification.de.mdx"
       ],
       "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
+    },
+    {
+      "asset": "public/assets/docs/32d5b249/unitgroup-fr.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/create-my-data.fr.mdx"
+      ],
+      "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/3389f7a4/change-password-zh.png",
@@ -458,6 +557,15 @@
       "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
+      "asset": "public/assets/docs/384c6c6e/data-set-generator-en.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.en.mdx"
+      ],
+      "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/38fb3acd/open3-zh.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -485,6 +593,15 @@
       "reason": "Third-party Dify marketplace UI screenshot for local MCP tutorial (not TianGong Platform UI)."
     },
     {
+      "asset": "public/assets/docs/3bcfe1d4/members-message-actions-fr.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/key-functions-introduction.fr.mdx"
+      ],
+      "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/3be38faa/process2-de.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -492,6 +609,15 @@
         "content/docs/user-guide/create-my-data.de.mdx"
       ],
       "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
+    },
+    {
+      "asset": "public/assets/docs/3c41bb4b/team-invitation-en.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/team-function.en.mdx"
+      ],
+      "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/3e0fb7f0/email-verification-failed-en.png",
@@ -512,6 +638,15 @@
       "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
+      "asset": "public/assets/docs/3f44fad5/input-output-1-de.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.de.mdx"
+      ],
+      "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/3f92daa6/open3-de.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -519,6 +654,42 @@
         "content/docs/user-guide/data-use.de.mdx"
       ],
       "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
+    },
+    {
+      "asset": "public/assets/docs/3fedef84/system-management-tabs-fr.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/system-management.fr.mdx"
+      ],
+      "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/40cbf560/output-3-de.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.de.mdx"
+      ],
+      "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/41787b84/input-output-1-fr.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.fr.mdx"
+      ],
+      "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/422ef215/flow-administration-de.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.de.mdx"
+      ],
+      "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/43eda8c2/data-check-zh.png",
@@ -530,6 +701,33 @@
       "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
+      "asset": "public/assets/docs/451c6ba0/dataset-description-en.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.en.mdx"
+      ],
+      "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/459f05c6/team-member-email-zh.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/team-function.mdx"
+      ],
+      "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/466e3687/reference-citation-en.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.en.mdx"
+      ],
+      "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/47285a4d/page-button-3-zh.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -537,6 +735,15 @@
         "content/docs/user-guide/key-functions-introduction.mdx"
       ],
       "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
+    },
+    {
+      "asset": "public/assets/docs/47742f14/add-member-fr.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/team-function.fr.mdx"
+      ],
+      "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/4a29aa91/language-de.png",
@@ -557,6 +764,15 @@
       "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
+      "asset": "public/assets/docs/4b03f17b/flow-information-en.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.en.mdx"
+      ],
+      "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/4b5ac5ca/flow1-en.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -564,6 +780,15 @@
         "content/docs/user-guide/create-my-data.en.mdx"
       ],
       "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
+    },
+    {
+      "asset": "public/assets/docs/4c14a7cd/water-usage-note-fr.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.fr.mdx"
+      ],
+      "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/4d185176/choose-en.png",
@@ -585,6 +810,15 @@
       "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
+      "asset": "public/assets/docs/4eb74e42/input-output-1-en.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.en.mdx"
+      ],
+      "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/4fd25649/process-analysis-workspace-zh.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -592,6 +826,15 @@
         "content/docs/user-guide/process-analysis.mdx"
       ],
       "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
+    },
+    {
+      "asset": "public/assets/docs/501aece6/carbon-dioxide-capture-model-en.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/model-building.en.mdx"
+      ],
+      "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/50a857dd/process1-en.png",
@@ -610,6 +853,24 @@
       "reason": "Unreferenced legacy third-party MCP Inspector v0.16.2 screenshot (not TianGong Platform UI; kept untouched pending explicit retirement)."
     },
     {
+      "asset": "public/assets/docs/5314d3bc/co2-natural-gas-zh.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/53357d64/natural-gas-note-de.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.de.mdx"
+      ],
+      "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/535c95ce/page-button-1-zh.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -617,6 +878,15 @@
         "content/docs/user-guide/key-functions-introduction.mdx"
       ],
       "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
+    },
+    {
+      "asset": "public/assets/docs/538c14f8/team-member-data-zh.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/team-function.mdx"
+      ],
+      "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/5536fdac/process3-de.png",
@@ -635,6 +905,33 @@
         "content/docs/user-guide/team-function.de.mdx"
       ],
       "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
+    },
+    {
+      "asset": "public/assets/docs/55df24be/unitgroup-en.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/create-my-data.en.mdx"
+      ],
+      "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/5615e8ba/flow-modelling-de.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.de.mdx"
+      ],
+      "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/56506cab/reference-citation-de.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.de.mdx"
+      ],
+      "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/58c38a3c/data-check-de.png",
@@ -673,6 +970,15 @@
       "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
+      "asset": "public/assets/docs/5a9f132e/output-2-fr.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.fr.mdx"
+      ],
+      "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/5b0d3245/tidas-zip-import-modal-de.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -680,6 +986,24 @@
         "content/docs/user-guide/tidas-zip-workflows.de.mdx"
       ],
       "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
+    },
+    {
+      "asset": "public/assets/docs/5badb6fc/add-member-zh.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/team-function.mdx"
+      ],
+      "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/5c5b878f/flow-information-de.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.de.mdx"
+      ],
+      "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/5c90cd8c/email-verification-failed-zh.png",
@@ -727,6 +1051,15 @@
       "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
+      "asset": "public/assets/docs/64ef2f37/team-member-email-de.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/team-function.de.mdx"
+      ],
+      "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/6622aa96/login-fr.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -743,6 +1076,24 @@
         "content/docs/user-guide/team-function.en.mdx"
       ],
       "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
+    },
+    {
+      "asset": "public/assets/docs/663ea722/input-3-de.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.de.mdx"
+      ],
+      "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/6706e627/co2-natural-gas-fr.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.fr.mdx"
+      ],
+      "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/6736a077/process3-fr.png",
@@ -790,6 +1141,15 @@
       "reason": "Third-party MCP client UI screenshot for local MCP tutorial (not TianGong Platform UI)."
     },
     {
+      "asset": "public/assets/docs/6cafd123/system-management-tabs-zh.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/system-management.mdx"
+      ],
+      "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/6e4d9eaa/lcia-calculation-en.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -797,6 +1157,15 @@
         "content/docs/user-guide/lcia.en.mdx"
       ],
       "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
+    },
+    {
+      "asset": "public/assets/docs/6e8e33cd/output-3-zh.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/6f8253df/1.png",
@@ -808,15 +1177,6 @@
       "reason": "Third-party openLCA desktop UI screenshot for local MCP tutorial (not TianGong Platform UI)."
     },
     {
-      "asset": "public/assets/docs/70fe3d52/flow-administration.png",
-      "classification": "ui-localized",
-      "referenced": true,
-      "pages": [
-        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
-      ],
-      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
-    },
-    {
       "asset": "public/assets/docs/71d2da51/9.png",
       "classification": "neutral",
       "referenced": true,
@@ -824,6 +1184,42 @@
         "content/docs/integration/mcp-lca-local.mdx"
       ],
       "reason": "Third-party MCP client UI screenshot for local MCP tutorial (not TianGong Platform UI)."
+    },
+    {
+      "asset": "public/assets/docs/720e385b/input-2-fr.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.fr.mdx"
+      ],
+      "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/724a1ade/dataset-description-fr.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.fr.mdx"
+      ],
+      "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/74399e2e/data-set-version-fr.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.fr.mdx"
+      ],
+      "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/74df66b6/review-workspace-member-tabs-de.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/data-review.de.mdx"
+      ],
+      "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/75d33763/language-zh.png",
@@ -844,15 +1240,6 @@
       "reason": "Third-party MCP client UI screenshot for local MCP tutorial (not TianGong Platform UI)."
     },
     {
-      "asset": "public/assets/docs/7764be16/system-management-tabs.png",
-      "classification": "ui-localized",
-      "referenced": true,
-      "pages": [
-        "content/docs/user-guide/system-management.mdx"
-      ],
-      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
-    },
-    {
       "asset": "public/assets/docs/7927a9ac/signup-zh.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -871,6 +1258,15 @@
       "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
+      "asset": "public/assets/docs/7a4ab28b/output-2-en.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.en.mdx"
+      ],
+      "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/7a69e64d/choose-fr.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -879,15 +1275,6 @@
         "content/docs/user-guide/data-use.fr.mdx"
       ],
       "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
-    },
-    {
-      "asset": "public/assets/docs/7ae801bd/data-set-version.png",
-      "classification": "ui-localized",
-      "referenced": true,
-      "pages": [
-        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
-      ],
-      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
     },
     {
       "asset": "public/assets/docs/7b433c4a/notification-fr.png",
@@ -899,15 +1286,6 @@
       "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
-      "asset": "public/assets/docs/7cba249a/input-3.png",
-      "classification": "ui-localized",
-      "referenced": true,
-      "pages": [
-        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
-      ],
-      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
-    },
-    {
       "asset": "public/assets/docs/7cef0d3c/filter-column-data-zh.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -917,6 +1295,15 @@
       "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
+      "asset": "public/assets/docs/7cefef77/unitgroup-zh.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/create-my-data.mdx"
+      ],
+      "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/7d4cf2d8/import-zh.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -924,6 +1311,15 @@
         "content/docs/user-guide/key-functions-introduction.mdx"
       ],
       "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
+    },
+    {
+      "asset": "public/assets/docs/7dac7373/review-workspace-member-tabs-en.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/data-review.en.mdx"
+      ],
+      "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/7de8a5af/open2-zh.png",
@@ -944,15 +1340,6 @@
       "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
-      "asset": "public/assets/docs/7eeaec53/flow-information.png",
-      "classification": "ui-localized",
-      "referenced": true,
-      "pages": [
-        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
-      ],
-      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
-    },
-    {
       "asset": "public/assets/docs/802f0f08/data-list.png",
       "classification": "neutral",
       "referenced": true,
@@ -960,6 +1347,15 @@
         "content/docs/data-collection/case-introduction/data-evaluation.mdx"
       ],
       "reason": "Excerpt of academic literature Table 4 LCI inventory (not TianGong Platform UI)."
+    },
+    {
+      "asset": "public/assets/docs/81436e24/review-workspace-member-tabs-fr.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/data-review.fr.mdx"
+      ],
+      "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/816b1993/signup-de.png",
@@ -978,6 +1374,51 @@
         "content/docs/user-guide/team-function.fr.mdx"
       ],
       "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
+    },
+    {
+      "asset": "public/assets/docs/823d267a/team-member-email-en.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/team-function.en.mdx"
+      ],
+      "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/82d696df/flow-name-en.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.en.mdx"
+      ],
+      "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/84147aa4/flow-property-de.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.de.mdx"
+      ],
+      "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/8578a8dc/view-model-de.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/model-building.de.mdx"
+      ],
+      "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/85b536e3/water-usage-note-en.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.en.mdx"
+      ],
+      "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/8604d809/model1-zh.png",
@@ -1034,6 +1475,24 @@
       "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
+      "asset": "public/assets/docs/89bcefbd/system-management-tabs-de.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/system-management.de.mdx"
+      ],
+      "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/89f5dc6b/reference-citation-fr.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.fr.mdx"
+      ],
+      "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/8b282d08/process4-en.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -1041,6 +1500,33 @@
         "content/docs/user-guide/create-my-data.en.mdx"
       ],
       "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
+    },
+    {
+      "asset": "public/assets/docs/8c72697b/wastewater-note-en.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.en.mdx"
+      ],
+      "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/8d8f0201/output-2-zh.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/8e147424/flow-administration-en.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.en.mdx"
+      ],
+      "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/8e209d23/change-email-fr.png",
@@ -1061,15 +1547,6 @@
       "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
-      "asset": "public/assets/docs/8e9c116a/review-workspace-member-tabs.png",
-      "classification": "ui-localized",
-      "referenced": true,
-      "pages": [
-        "content/docs/user-guide/data-review.mdx"
-      ],
-      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
-    },
-    {
       "asset": "public/assets/docs/8fe6c6bc/model4-de.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -1079,6 +1556,24 @@
       "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
+      "asset": "public/assets/docs/908d9553/team-invitation-de.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/team-function.de.mdx"
+      ],
+      "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/90d06d7c/output-3-en.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.en.mdx"
+      ],
+      "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/916a8c15/my-team-zh.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -1086,6 +1581,24 @@
         "content/docs/user-guide/team-function.mdx"
       ],
       "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
+    },
+    {
+      "asset": "public/assets/docs/916df63c/add-member-de.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/team-function.de.mdx"
+      ],
+      "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/9239e38d/team-member-email-fr.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/team-function.fr.mdx"
+      ],
+      "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/9258c6ee/model3-en.png",
@@ -1124,13 +1637,22 @@
       "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
-      "asset": "public/assets/docs/96d03427/flow-modelling.png",
+      "asset": "public/assets/docs/962218fe/output-2-de.png",
       "classification": "ui-localized",
       "referenced": true,
       "pages": [
-        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+        "content/docs/data-collection/case-introduction/unit-process-construction.de.mdx"
       ],
-      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+      "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/982a5e89/add-member-en.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/team-function.en.mdx"
+      ],
+      "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/98b767aa/forgotpwd-de.png",
@@ -1142,6 +1664,24 @@
       "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
+      "asset": "public/assets/docs/99424213/dataset-description-zh.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/99db5bfd/flow-property-en.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.en.mdx"
+      ],
+      "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/9aaf4bd1/basic-information-fr.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -1149,6 +1689,24 @@
         "content/docs/user-guide/account-profile.fr.mdx"
       ],
       "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
+    },
+    {
+      "asset": "public/assets/docs/9b01eb18/output-3-fr.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.fr.mdx"
+      ],
+      "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/9b1e56f1/review-workspace-member-tabs-zh.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/data-review.mdx"
+      ],
+      "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/9b55f2a1/model1-fr.png",
@@ -1160,6 +1718,15 @@
       "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
+      "asset": "public/assets/docs/9bc452c1/team-member-data-fr.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/team-function.fr.mdx"
+      ],
+      "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/9cf0f2ae/25.png",
       "classification": "neutral",
       "referenced": true,
@@ -1167,6 +1734,24 @@
         "content/docs/integration/mcp-lca-local.mdx"
       ],
       "reason": "Third-party Dify MCP authorization UI screenshot for local MCP tutorial (not TianGong Platform UI)."
+    },
+    {
+      "asset": "public/assets/docs/9e9e69eb/flow-name-fr.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.fr.mdx"
+      ],
+      "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/9eac4dc0/data-entry-personnel-fr.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.fr.mdx"
+      ],
+      "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/9f392404/model3-fr.png",
@@ -1178,6 +1763,15 @@
       "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
+      "asset": "public/assets/docs/9f810216/pts-description-en.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/model-building.en.mdx"
+      ],
+      "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/9f9ef479/filter-column-data-fr.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -1187,15 +1781,6 @@
       "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
-      "asset": "public/assets/docs/a02df392/view-model.png",
-      "classification": "ui-localized",
-      "referenced": true,
-      "pages": [
-        "content/docs/data-collection/case-introduction/model-building.mdx"
-      ],
-      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
-    },
-    {
       "asset": "public/assets/docs/a086957f/search-fr.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -1203,15 +1788,6 @@
         "content/docs/user-guide/search.fr.mdx"
       ],
       "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
-    },
-    {
-      "asset": "public/assets/docs/a1f405d4/input-2.png",
-      "classification": "ui-localized",
-      "referenced": true,
-      "pages": [
-        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
-      ],
-      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
     },
     {
       "asset": "public/assets/docs/a2945874/page-button-2-en.png",
@@ -1241,6 +1817,15 @@
       "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
+      "asset": "public/assets/docs/a52482e2/input-output-1-zh.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/a5287e02/search-en.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -1250,13 +1835,13 @@
       "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
-      "asset": "public/assets/docs/a8939377/carbon-dioxide-capture-model.png",
+      "asset": "public/assets/docs/a7290f58/view-model-zh.png",
       "classification": "ui-localized",
       "referenced": true,
       "pages": [
         "content/docs/data-collection/case-introduction/model-building.mdx"
       ],
-      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+      "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/a8fd3584/login-en.png",
@@ -1268,6 +1853,24 @@
       "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
+      "asset": "public/assets/docs/a9513702/water-usage-note-de.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.de.mdx"
+      ],
+      "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/aa1aafbd/wastewater-note-fr.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.fr.mdx"
+      ],
+      "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/aa425954/open1-de.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -1275,6 +1878,15 @@
         "content/docs/user-guide/data-use.de.mdx"
       ],
       "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
+    },
+    {
+      "asset": "public/assets/docs/aaa9c6d1/view-model-en.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/model-building.en.mdx"
+      ],
+      "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/abc53f96/review-status-zh.png",
@@ -1295,6 +1907,24 @@
       "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
+      "asset": "public/assets/docs/af4f7089/team-member-data-de.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/team-function.de.mdx"
+      ],
+      "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/af9f7b89/view-model-fr.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/model-building.fr.mdx"
+      ],
+      "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/b0bbf92d/join-team-de.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -1302,24 +1932,6 @@
         "content/docs/user-guide/team-function.de.mdx"
       ],
       "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
-    },
-    {
-      "asset": "public/assets/docs/b0f5ddb5/add-member.png",
-      "classification": "ui-localized",
-      "referenced": true,
-      "pages": [
-        "content/docs/user-guide/team-function.mdx"
-      ],
-      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
-    },
-    {
-      "asset": "public/assets/docs/b26cecf7/flow-name.png",
-      "classification": "ui-localized",
-      "referenced": true,
-      "pages": [
-        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
-      ],
-      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
     },
     {
       "asset": "public/assets/docs/b35ef6b6/lcia-calculation-de.png",
@@ -1367,6 +1979,24 @@
       "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
+      "asset": "public/assets/docs/b661ec54/natural-gas-note-fr.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.fr.mdx"
+      ],
+      "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/b8e775c7/pts-description-de.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/model-building.de.mdx"
+      ],
+      "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/b8f2aa7a/model6-zh.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -1412,6 +2042,15 @@
       "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
+      "asset": "public/assets/docs/bb9b63ba/input-3-zh.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/bbb24918/process1-de.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -1419,6 +2058,15 @@
         "content/docs/user-guide/create-my-data.de.mdx"
       ],
       "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
+    },
+    {
+      "asset": "public/assets/docs/bc58f5ef/data-set-generator-de.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.de.mdx"
+      ],
+      "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/bc944f04/basic-information-en.png",
@@ -1439,13 +2087,22 @@
       "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
-      "asset": "public/assets/docs/bd904a1f/input-output-1.png",
+      "asset": "public/assets/docs/bd6c2c36/water-usage-note-zh.png",
       "classification": "ui-localized",
       "referenced": true,
       "pages": [
         "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
       ],
-      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+      "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/be3302a3/carbon-dioxide-capture-model-de.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/model-building.de.mdx"
+      ],
+      "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/be6165db/input-with-coal-de.png",
@@ -1464,6 +2121,15 @@
         "content/docs/user-guide/data-use.fr.mdx"
       ],
       "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
+    },
+    {
+      "asset": "public/assets/docs/beba36c4/team-invitation-fr.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/team-function.fr.mdx"
+      ],
+      "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/c1177b0a/basic-information-de.png",
@@ -1502,6 +2168,24 @@
       "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
+      "asset": "public/assets/docs/c5d59ba6/input-3-fr.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.fr.mdx"
+      ],
+      "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/c773fc47/flow-property-zh.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/c94ffbe8/process4-fr.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -1509,6 +2193,15 @@
         "content/docs/user-guide/create-my-data.fr.mdx"
       ],
       "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
+    },
+    {
+      "asset": "public/assets/docs/c97d24f9/flow-modelling-en.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.en.mdx"
+      ],
+      "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/c9840e43/tidas-zip-export-modal-de.png",
@@ -1529,6 +2222,15 @@
       "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
+      "asset": "public/assets/docs/cb26878c/carbon-dioxide-capture-model-zh.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/model-building.mdx"
+      ],
+      "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/cb27d698/4.png",
       "classification": "neutral",
       "referenced": true,
@@ -1536,15 +2238,6 @@
         "content/docs/integration/mcp-lca-local.mdx"
       ],
       "reason": "Third-party MCP client UI screenshot for local MCP tutorial (not TianGong Platform UI)."
-    },
-    {
-      "asset": "public/assets/docs/cc528959/team-member-data.png",
-      "classification": "ui-localized",
-      "referenced": true,
-      "pages": [
-        "content/docs/user-guide/team-function.mdx"
-      ],
-      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
     },
     {
       "asset": "public/assets/docs/ccc20f30/flow2-zh.png",
@@ -1556,6 +2249,15 @@
       "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
+      "asset": "public/assets/docs/cd2c6e6b/co2-natural-gas-de.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.de.mdx"
+      ],
+      "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/ce2377f2/login-de.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -1563,6 +2265,24 @@
         "content/docs/quick-start/first-login.de.mdx"
       ],
       "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
+    },
+    {
+      "asset": "public/assets/docs/cf068d64/flow-modelling-zh.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/cf795e40/input-2-en.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.en.mdx"
+      ],
+      "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/cf9ff5db/notification-de.png",
@@ -1583,15 +2303,6 @@
       "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
-      "asset": "public/assets/docs/d1b09081/flow-property.png",
-      "classification": "ui-localized",
-      "referenced": true,
-      "pages": [
-        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
-      ],
-      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
-    },
-    {
       "asset": "public/assets/docs/d1d70647/model2-de.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -1601,13 +2312,13 @@
       "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
-      "asset": "public/assets/docs/d2c9a40a/unitgroup.png",
+      "asset": "public/assets/docs/d1e8fc2c/input-2-de.png",
       "classification": "ui-localized",
       "referenced": true,
       "pages": [
-        "content/docs/user-guide/create-my-data.mdx"
+        "content/docs/data-collection/case-introduction/unit-process-construction.de.mdx"
       ],
-      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+      "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/d39a15fe/process1-fr.png",
@@ -1617,6 +2328,33 @@
         "content/docs/user-guide/create-my-data.fr.mdx"
       ],
       "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
+    },
+    {
+      "asset": "public/assets/docs/d49873a4/data-set-generator-zh.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/d51e5537/wastewater-note-de.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.de.mdx"
+      ],
+      "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/d65e4b05/data-entry-personnel-zh.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/d69c69f3/process3-en.png",
@@ -1709,6 +2447,15 @@
       "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
+      "asset": "public/assets/docs/e098001f/data-entry-personnel-en.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.en.mdx"
+      ],
+      "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/e1e98f41/join-team-zh.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -1716,6 +2463,33 @@
         "content/docs/user-guide/team-function.mdx"
       ],
       "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
+    },
+    {
+      "asset": "public/assets/docs/e292e35e/team-member-data-en.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/team-function.en.mdx"
+      ],
+      "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/e466ccb0/flow-information-fr.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.fr.mdx"
+      ],
+      "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/e48726e2/carbon-dioxide-capture-model-fr.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/model-building.fr.mdx"
+      ],
+      "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/e64ed18c/create-team-fr.png",
@@ -1773,15 +2547,6 @@
       "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
-      "asset": "public/assets/docs/ea9a9ce7/members-message-actions.png",
-      "classification": "ui-localized",
-      "referenced": true,
-      "pages": [
-        "content/docs/user-guide/key-functions-introduction.mdx"
-      ],
-      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
-    },
-    {
       "asset": "public/assets/docs/eb524995/input-with-coal-zh.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -1818,24 +2583,6 @@
       "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
-      "asset": "public/assets/docs/eeb55e62/wastewater-note.png",
-      "classification": "ui-localized",
-      "referenced": true,
-      "pages": [
-        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
-      ],
-      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
-    },
-    {
-      "asset": "public/assets/docs/ef5f8641/natural-gas-note.png",
-      "classification": "ui-localized",
-      "referenced": true,
-      "pages": [
-        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
-      ],
-      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
-    },
-    {
       "asset": "public/assets/docs/ef7535b8/model5-zh.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -1861,6 +2608,33 @@
         "content/docs/user-guide/tidas-zip-workflows.fr.mdx"
       ],
       "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
+    },
+    {
+      "asset": "public/assets/docs/f089ab06/system-management-tabs-en.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/system-management.en.mdx"
+      ],
+      "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/f1765e81/data-entry-personnel-de.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.de.mdx"
+      ],
+      "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/f21b0ac0/data-set-generator-fr.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.fr.mdx"
+      ],
+      "reason": "Localized (fr) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/f2d5ce6a/open1-en.png",
@@ -1909,6 +2683,15 @@
       "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
+      "asset": "public/assets/docs/f8cbdf21/team-invitation-zh.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/user-guide/team-function.mdx"
+      ],
+      "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
       "asset": "public/assets/docs/f9724ce5/model6-de.png",
       "classification": "ui-localized",
       "referenced": true,
@@ -1918,13 +2701,31 @@
       "reason": "Localized (de) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
     },
     {
-      "asset": "public/assets/docs/fc1cc877/team-invitation.png",
+      "asset": "public/assets/docs/fa2b9634/flow-information-zh.png",
       "classification": "ui-localized",
       "referenced": true,
       "pages": [
-        "content/docs/user-guide/team-function.mdx"
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
       ],
-      "reason": "TianGong LCA Platform UI screenshot containing locale-dependent controls/labels; requires per-locale zh/en/de/fr captures under fumadocs-localized-v1."
+      "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/fb568318/reference-citation-zh.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
+    },
+    {
+      "asset": "public/assets/docs/fbd513cf/input-3-en.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.en.mdx"
+      ],
+      "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/fc34bda4/tidas-zip-export-modal-en.png",
@@ -1934,6 +2735,15 @@
         "content/docs/user-guide/tidas-zip-workflows.en.mdx"
       ],
       "reason": "Localized (en) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#276)."
+    },
+    {
+      "asset": "public/assets/docs/fcefc581/flow-administration-zh.png",
+      "classification": "ui-localized",
+      "referenced": true,
+      "pages": [
+        "content/docs/data-collection/case-introduction/unit-process-construction.mdx"
+      ],
+      "reason": "Localized (zh) TianGong LCA Platform UI screenshot captured under fumadocs-localized-v1 (tiangong-lca/docs#277)."
     },
     {
       "asset": "public/assets/docs/fe707185/signup-fr.png",
