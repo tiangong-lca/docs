@@ -32,16 +32,16 @@ Schreiben Sie niemals Zugangsdaten, API-Schlüssel, Umgebungswerte oder private 
 ## Screenshot-Grundsätze
 
 - Screenshots nur verwenden, wenn sie den Verständnisaufwand deutlich verringern.
-- Standardmäßig die englische Produktoberfläche verwenden.
-- Klare Ausschnitte, lesbare Beschriftungen und wenige nummerierte Hinweise bevorzugen.
-- Ein öffentliches Bild in allen Sprachseiten wiederverwenden und Alt-Text sowie Erklärung lokalisieren.
-- Medien unter `public/assets/docs/<hash>/<slug>` speichern und die generierte Linkprüfung bestehen lassen.
+- Produkt-Oberflächenscreenshots in allen vier Sprachen (`zh`, `en`, `de`, `fr`) aufnehmen, damit jede Sprachseite die passende Oberfläche samt lokalisiertem Alt-Text zeigt; eine gemeinsame Datei über alle Sprachen hinweg nur für neutrale Diagramme oder textfreie Symbolleisten verwenden.
+- Klare Ausschnitte, lesbare Beschriftungen und wenige nummerierte Hinweise bevorzugen sowie Konto-E-Mails und persönliche Kontaktdaten deckend schwärzen.
+- Medien inhaltsadressiert unter `public/assets/docs/<sha256-8>/<name>-<locale>.png` (oder `<name>.png` für neutrale Diagramme) ablegen, `manifests/screenshots/classification.json` aktuell halten und `pnpm test:screenshots` sowie die generierte Linkprüfung bestehen lassen.
 
 ## Validierung
 
 ```bash
 pnpm lint
 pnpm typecheck
+pnpm test:screenshots
 node --test scripts/check-links.test.mjs
 DEPLOY_ENV=ci CANONICAL_ORIGIN=http://localhost:3000 NEXT_PUBLIC_SEARCH_MODE=static pnpm build
 ```

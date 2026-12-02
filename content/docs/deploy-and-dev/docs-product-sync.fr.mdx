@@ -32,16 +32,16 @@ Ne placez jamais d'identifiants, clés API, valeurs d'environnement ou données 
 ## Principes pour les captures
 
 - Ajouter une capture seulement si elle réduit nettement l'effort du lecteur.
-- Utiliser par défaut l'interface anglaise du produit.
-- Préférer un cadrage clair, des libellés lisibles et quelques repères numérotés.
-- Réutiliser un même média public dans toutes les langues, avec alt et explication localisés.
-- Stocker les médias sous `public/assets/docs/<hash>/<slug>` et exiger la réussite du contrôle des liens générés.
+- Capturer les écrans d'interface produit dans les quatre langues (`zh`, `en`, `de`, `fr`) afin que chaque page affiche l'interface correspondante avec un texte alternatif localisé ; ne partager un média unique entre langues que pour les schémas neutres ou barres d'icônes sans texte.
+- Préférer un cadrage clair, des libellés lisibles et quelques repères numérotés, et masquer de façon opaque les adresses e-mail de compte ou coordonnées personnelles.
+- Stocker les médias sous l'espace adressé par contenu `public/assets/docs/<sha256-8>/<name>-<locale>.png` (ou `<name>.png` pour les schémas neutres partagés), tenir `manifests/screenshots/classification.json` à jour et exiger la réussite de `pnpm test:screenshots` ainsi que du contrôle des liens générés.
 
 ## Validation
 
 ```bash
 pnpm lint
 pnpm typecheck
+pnpm test:screenshots
 node --test scripts/check-links.test.mjs
 DEPLOY_ENV=ci CANONICAL_ORIGIN=http://localhost:3000 NEXT_PUBLIC_SEARCH_MODE=static pnpm build
 ```
