@@ -35,8 +35,8 @@ checkPaths:
   - edgeone.json
   - context7.json
   - .github/workflows/**
-lastReviewedAt: 2026-12-02
-lastReviewedCommit: 120fe3993a638b91c78de9ec09b2c42922db1fec
+lastReviewedAt: 2026-12-06
+lastReviewedCommit: a1356c103d868a5299e2c7ad1af7e64c8c9388c6
 lastReviewedNote: "Docs #280: removed national-carbon branch-specific dashboard section (/dashboard/national-carbon) and frontmatter description mentions from all four locales of content/docs/user-guide/key-functions-introduction.*.mdx, and updated content/docs/deploy-and-dev/docs-product-sync.*.mdx screenshot principles to match the active fumadocs-localized-v1 four-locale screenshot contract. Existing routing, validation, build, and publication contracts remain unchanged."
 related:
   - AGENTS.md
