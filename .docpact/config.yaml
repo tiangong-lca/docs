@@ -1,7 +1,7 @@
 version: 1
 layout: repo
-lastReviewedAt: "2026-12-02"
-lastReviewedCommit: "120fe3993a638b91c78de9ec09b2c42922db1fec"
+lastReviewedAt: "2026-12-06"
+lastReviewedCommit: "a1356c103d868a5299e2c7ad1af7e64c8c9388c6"
 reviewNote: "Docs #228: reviewed the nine-package cohort, scoped fixed RE2JS/KaTeX graph and real consumer contracts; existing Node/pnpm/TypeScript pins, strict policy, four-locale static/search/SEO and publication boundaries remain. Frozen install, parser comparison, consumer/toolchain, audit, lint and typecheck evidence is local; full build and hosted/deployment qualification remain separate."
 lastReviewedNote: "Docs #280: removed national-carbon branch-specific dashboard section (/dashboard/national-carbon) and frontmatter description mentions from all four locales of content/docs/user-guide/key-functions-introduction.*.mdx, and updated content/docs/deploy-and-dev/docs-product-sync.*.mdx screenshot principles to match the active fumadocs-localized-v1 four-locale screenshot contract. Existing routing, validation, build, and publication contracts remain unchanged."
 
