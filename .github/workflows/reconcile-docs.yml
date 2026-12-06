@@ -76,16 +76,38 @@ jobs:
           set -euo pipefail
           origin="$VERIFY_ORIGIN"
           sha="${{ steps.sha.outputs.sha }}"
-          for attempt in $(seq 1 20); do
+          max_wait_sec=1200
+          started_at="$(date +%s)"
+          delay=15
+          attempt=0
+          while true; do
+            attempt=$((attempt + 1))
             code="$(curl -s -o /tmp/llms.txt -w '%{http_code}' --max-time 30 "${origin%/}/llms.txt" || true)"
             if [ "$code" = "200" ] && grep -q "$sha" /tmp/llms.txt; then
-              echo "llms.txt exposes $sha (attempt $attempt)"
+              elapsed=$(( $(date +%s) - started_at ))
+              echo "llms.txt exposes $sha (attempt $attempt, elapsed ${elapsed}s)"
               exit 0
             fi
-            echo "attempt $attempt: HTTP $code; body head: $(head -c 300 /tmp/llms.txt 2>/dev/null | tr '\n' ' ' | head -c 300)"
-            sleep 30
+            elapsed=$(( $(date +%s) - started_at ))
+            remaining=$(( max_wait_sec - elapsed ))
+            echo "attempt $attempt (elapsed ${elapsed}s/${max_wait_sec}s): HTTP $code; body head: $(head -c 300 /tmp/llms.txt 2>/dev/null | tr '\n' ' ' | head -c 300)"
+            if [ "$remaining" -le 0 ]; then
+              break
+            fi
+            sleep_for="$delay"
+            if [ "$sleep_for" -gt "$remaining" ]; then
+              sleep_for="$remaining"
+            fi
+            echo "sleeping ${sleep_for}s before next poll"
+            sleep "$sleep_for"
+            if [ "$delay" -lt 60 ]; then
+              delay=$(( delay * 3 / 2 ))
+              if [ "$delay" -gt 60 ]; then
+                delay=60
+              fi
+            fi
           done
-          echo "::error::timeout waiting for ${origin}/llms.txt to expose ${sha}"
+          echo "::error::timeout waiting ${max_wait_sec}s for ${origin}/llms.txt to expose ${sha}"
           exit 1
 
       # --- phase: validating-live ---
