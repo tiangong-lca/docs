@@ -5,7 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { checkUiLabels, extractUiLabelBindings } from './check-ui-labels.mjs';
-import { parseLocaleFile } from './sync-ui-labels.mjs';
+import { extractUiMarkerKeys, parseLocaleFile } from './sync-ui-labels.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -57,6 +57,37 @@ test('extractUiLabelBindings separates valid bold bindings from orphan markers a
   assert.equal(orphans.length, 1);
   assert.equal(orphans[0].key, 'pages.button.orphan');
   assert.equal(orphans[0].line, 6);
+});
+
+test('4-backtick fences with nested 3-backtick blocks do not blind trailing UI-label checks or key sync', () => {
+  const mdx = [
+    '---',
+    'title: "Fence test"',
+    '---',
+    '',
+    '````mdx',
+    '```tsx',
+    '**Ignored**{/*ui:pages.ignored*/}',
+    '```',
+    '````',
+    '',
+    'Click **Save**{/*ui:pages.button.save*/} or {/*ui:pages.button.orphan*/}.',
+  ].join('\n');
+
+  const { bindings, orphans } = extractUiLabelBindings(mdx);
+  assert.deepEqual(bindings, [{ line: 11, label: 'Save', key: 'pages.button.save' }]);
+  assert.equal(orphans.length, 1);
+  assert.equal(orphans[0].key, 'pages.button.orphan');
+  assert.equal(orphans[0].line, 11);
+
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ui-labels-fence-test-'));
+  try {
+    fs.writeFileSync(path.join(dir, 'page.en.mdx'), mdx, 'utf8');
+    const keys = extractUiMarkerKeys(dir);
+    assert.deepEqual(keys, ['pages.button.orphan', 'pages.button.save']);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test('checkUiLabels validates all four locales and reports mismatches, missing keys, and orphans', () => {

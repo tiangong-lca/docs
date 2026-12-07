@@ -36,8 +36,8 @@ checkPaths:
   - context7.json
   - .github/workflows/**
 lastReviewedAt: 2026-12-07
-lastReviewedCommit: 584d95dea0a1cba9b189e20913232272cb13ba6c
-lastReviewedNote: "Docs #280: removed national-carbon branch-specific dashboard section (/dashboard/national-carbon) and frontmatter description mentions from all four locales of content/docs/user-guide/key-functions-introduction.*.mdx, and updated content/docs/deploy-and-dev/docs-product-sync.*.mdx screenshot principles to match the active fumadocs-localized-v1 four-locale screenshot contract. Existing routing, validation, build, and publication contracts remain unchanged."
+lastReviewedCommit: 5ab0ca7a48f949fce76d6a6c72113543a33fc354
+lastReviewedNote: "Docs #288: reviewed Tier-3 fixes aligning toolGuideSections with all 19 logical guide pages (76 four-locale routes including foundry), tightening public-doc-inventory and check-links dot-locale handling, hardening check-screenshots/search-sync/editorial/UI-label scripts, and removing dead languageNames export and stale pnpm-workspace.yaml exclusions. Site architecture, routes, and four-locale contracts remain unchanged."
 related:
   - AGENTS.md
   - .docpact/config.yaml

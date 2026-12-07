@@ -42,6 +42,12 @@ test('forbidden API-key generation fixtures are rejected in every locale', () =>
 });
 
 test('LCA auth pages contain no password-equivalent setup path', () => {
+  for (const locale of locales) {
+    assert.ok(
+      authPages.includes(`content/docs/integration/skills/foundry${locale}.mdx`),
+      `foundry${locale}.mdx must be covered by the OAuth contract gate`,
+    );
+  }
   for (const relativePath of authPages) {
     assert.doesNotMatch(read(relativePath), forbiddenCredentialSetup, relativePath);
   }

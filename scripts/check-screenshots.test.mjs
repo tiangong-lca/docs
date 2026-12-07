@@ -629,6 +629,78 @@ test('rejects wrong locale suffix or mismatched semantic stem in fumadocs-locali
   }
 });
 
+test('rejects empty, whitespace, or null previousAsset on localized replace', () => {
+  for (const invalidPrevious of ['', '   ', null]) {
+    const value = localizedFixture('replace-from-legacy');
+    try {
+      // Remove the old asset deletion from diffText so only the invalid previousAsset is under test
+      value.diffText = value.diffText
+        .split('\n')
+        .filter((line) => !line.startsWith('D\t'))
+        .join('\n');
+      value.capture.previousAsset = invalidPrevious;
+      const result = validateScreenshotManifest(value);
+      assert.equal(result.valid, false, `expected failure for previousAsset=${JSON.stringify(invalidPrevious)}`);
+      assert.ok(
+        result.errors.some((error) => error.includes('previousAsset must be a non-empty string')),
+        `expected requireString error for ${JSON.stringify(invalidPrevious)}, got: ${result.errors.join('; ')}`,
+      );
+    } finally {
+      cleanup(value);
+    }
+  }
+});
+
+test('builds declaredAssets strictly from validated captures and rejects smuggled unvalidated fields', () => {
+  const smuggled = 'public/assets/docs/12345678/smuggled.png';
+
+  // 1. Smuggled via binding.previousAsset on a localized add capture
+  const localizedAdd = localizedFixture('add');
+  try {
+    localizedAdd.capture.documentBindings[0].previousAsset = smuggled;
+    localizedAdd.diffText += 'A\t' + smuggled + '\n';
+    const result = validateScreenshotManifest(localizedAdd);
+    assert.equal(result.valid, false);
+    assert.ok(
+      result.errors.some((error) => error.includes('not declared by the manifest: ' + smuggled)),
+      result.errors.join('; '),
+    );
+  } finally {
+    cleanup(localizedAdd);
+  }
+
+  // 2. Smuggled via binding.asset / binding.previousAsset / previousAssets on a shared capture
+  const sharedAdd = fixture('add');
+  try {
+    sharedAdd.capture.documentBindings[0].asset = smuggled;
+    sharedAdd.capture.previousAssets = { extra: smuggled };
+    sharedAdd.diffText += 'A\t' + smuggled + '\n';
+    const result = validateScreenshotManifest(sharedAdd);
+    assert.equal(result.valid, false);
+    assert.ok(
+      result.errors.some((error) => error.includes('not declared by the manifest: ' + smuggled)),
+      result.errors.join('; '),
+    );
+  } finally {
+    cleanup(sharedAdd);
+  }
+
+  // 3. Smuggled via extra non-locale key in previousAssets on a localized replace capture
+  const localizedReplace = localizedFixture('replace');
+  try {
+    localizedReplace.capture.previousAssets.extra = smuggled;
+    localizedReplace.diffText += 'D\t' + smuggled + '\n';
+    const result = validateScreenshotManifest(localizedReplace);
+    assert.equal(result.valid, false);
+    assert.ok(
+      result.errors.some((error) => error.includes('not declared by the manifest: ' + smuggled)),
+      result.errors.join('; '),
+    );
+  } finally {
+    cleanup(localizedReplace);
+  }
+});
+
 test('screenshot classification manifest covers every PNG asset under public/assets/docs', () => {
   const manifestPath = path.join(REPO_ROOT, 'manifests/screenshots/classification.json');
   const data = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));

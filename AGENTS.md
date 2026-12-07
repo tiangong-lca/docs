@@ -37,8 +37,8 @@ checkPaths:
   - .github/workflows/**
   - .githooks/**
 lastReviewedAt: 2026-12-07
-lastReviewedCommit: e204f1ebbefef6d983e13acfdf884775e5e62c3d
-lastReviewedNote: "Docs #280: removed national-carbon branch-specific dashboard section (/dashboard/national-carbon) and frontmatter description mentions from all four locales of content/docs/user-guide/key-functions-introduction.*.mdx, and updated content/docs/deploy-and-dev/docs-product-sync.*.mdx screenshot principles to match the active fumadocs-localized-v1 four-locale screenshot contract. Existing routing, validation, build, and publication contracts remain unchanged."
+lastReviewedCommit: 5ab0ca7a48f949fce76d6a6c72113543a33fc354
+lastReviewedNote: "Docs #288: resolved Tier-3 audit defects across reconciliation, inventory, screenshot, search-sync, editorial/UI-label, and link gates (fixed conflicting grep -FqiE sitemap blacklist matcher, added foundry to toolGuideSections.skills and deduplicated scripts/tool-guides.test.mjs with 76-page OAuth/inventory coverage, rejected empty/null previousAsset on localized replace and built declaredAssets strictly from validatedCaptures, added non-empty/4-locale guards and 30s fetch timeout in search-sync.mjs, tracked fence lengths in maskFrontmatterAndFences and deduplicated sync-ui-labels.mjs, reported missing locale variants and rejected unrecognized dot-locale suffixes in check-links.mjs and public-doc-inventory.mjs, and removed unused languageNames and stale pnpm-workspace.yaml release-age exclusions). Existing routing, content, build, and publication contracts remain unchanged."
 related:
   - .docpact/config.yaml
   - docs/agents/repo-architecture.md

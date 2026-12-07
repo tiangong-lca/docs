@@ -686,11 +686,12 @@ function validateLocalizedCapture({ root, capture, common, diff, baseRef, errors
     return {
       ...common,
       assetKind: 'ui-localized',
-      previousAsset: capture.previousAsset,
-      previousAssets: capture.previousAssets,
       documentBindings: validatedBindings,
     };
   }
+
+  let validatedPreviousAsset;
+  let validatedPreviousAssets;
 
   if (common.action === 'add') {
     if (capture.previousAsset) errors.push(label + ': add must not declare previousAsset');
@@ -724,19 +725,28 @@ function validateLocalizedCapture({ root, capture, common, diff, baseRef, errors
   } else if (common.action === 'replace') {
     const hasSingle = capture.previousAsset !== undefined;
     const hasMap = capture.previousAssets !== undefined;
+    let singlePrevious;
     if (hasSingle && hasMap) {
       errors.push(label + ': replace must declare either previousAsset or previousAssets, not both');
     } else if (!hasSingle && !hasMap) {
       errors.push(label + ': replace requires previousAsset or previousAssets');
+    } else if (hasSingle) {
+      singlePrevious = requireString(capture, 'previousAsset', errors, label);
+    } else if (
+      !capture.previousAssets ||
+      typeof capture.previousAssets !== 'object' ||
+      Array.isArray(capture.previousAssets)
+    ) {
+      errors.push(label + ': previousAssets must be a locale object');
     }
     const checkedPrevious = new Set();
     for (const [locale, { asset, metadata, bindingLabel }] of parsedByLocale.entries()) {
       const status = diff.get(asset);
       if (!status || !status.startsWith('A')) errors.push(bindingLabel + ': replace requires a new asset');
-      if (hasSingle && typeof capture.previousAsset === 'string' && capture.previousAsset.trim()) {
+      if (singlePrevious) {
         const prev = validatePreviousAssetComparison({
           root,
-          previousValue: capture.previousAsset,
+          previousValue: singlePrevious,
           asset,
           metadata,
           aspectRatioChangeReason: capture.aspectRatioChangeReason,
@@ -745,9 +755,18 @@ function validateLocalizedCapture({ root, capture, common, diff, baseRef, errors
           warnings,
           label: bindingLabel,
         });
-        if (prev) checkedPrevious.add(prev);
-      } else if (hasMap) {
-        const prevValue = capture.previousAssets?.[locale];
+        if (prev) {
+          checkedPrevious.add(prev);
+          validatedPreviousAsset = prev;
+        }
+      } else if (
+        hasMap &&
+        !hasSingle &&
+        capture.previousAssets &&
+        typeof capture.previousAssets === 'object' &&
+        !Array.isArray(capture.previousAssets)
+      ) {
+        const prevValue = capture.previousAssets[locale];
         if (typeof prevValue !== 'string' || !prevValue.trim()) {
           errors.push(bindingLabel + ': previousAssets missing locale ' + locale);
         } else {
@@ -762,7 +781,11 @@ function validateLocalizedCapture({ root, capture, common, diff, baseRef, errors
             warnings,
             label: bindingLabel,
           });
-          if (prev) checkedPrevious.add(prev);
+          if (prev) {
+            checkedPrevious.add(prev);
+            validatedPreviousAssets ??= {};
+            validatedPreviousAssets[locale] = prev;
+          }
         }
       }
     }
@@ -786,8 +809,8 @@ function validateLocalizedCapture({ root, capture, common, diff, baseRef, errors
   return {
     ...common,
     assetKind: 'ui-localized',
-    previousAsset: capture.previousAsset,
-    previousAssets: capture.previousAssets,
+    previousAsset: validatedPreviousAsset,
+    previousAssets: validatedPreviousAssets,
     documentBindings: validatedBindings,
   };
 }
@@ -850,6 +873,7 @@ function validateCapture({ root, capture, diff, baseRef, errors, warnings }) {
   }
 
   const status = diff.get(asset);
+  let validatedPreviousAsset;
   if (common.action === 'add') {
     if (!status || !status.startsWith('A')) errors.push(label + ': add requires an added asset');
     if (gitFileAt(root, baseRef, asset)) errors.push(label + ': add overwrites an existing asset');
@@ -884,6 +908,7 @@ function validateCapture({ root, capture, diff, baseRef, errors, warnings }) {
         label,
       });
       if (previous) {
+        validatedPreviousAsset = previous;
         validatePreviousAssetDeletion(root, previous, diff, errors, label);
       }
     }
@@ -897,7 +922,7 @@ function validateCapture({ root, capture, diff, baseRef, errors, warnings }) {
   return {
     ...common,
     asset,
-    previousAsset: capture.previousAsset,
+    previousAsset: validatedPreviousAsset,
     documentBindings: bindings,
   };
 }
@@ -966,24 +991,17 @@ export function validateScreenshotManifest({
   }
 
   const declaredAssets = new Set();
-  for (const capture of captures) {
-    const candidates = [capture && capture.asset, capture && capture.previousAsset];
-    if (capture && capture.previousAssets && typeof capture.previousAssets === 'object') {
-      candidates.push(...Object.values(capture.previousAssets));
-    }
-    if (capture && Array.isArray(capture.documentBindings)) {
-      for (const binding of capture.documentBindings) {
-        if (binding && typeof binding === 'object') {
-          candidates.push(binding.asset, binding.previousAsset);
-        }
+  for (const capture of validatedCaptures) {
+    if (capture.asset) declaredAssets.add(capture.asset);
+    if (capture.previousAsset) declaredAssets.add(capture.previousAsset);
+    if (capture.previousAssets && typeof capture.previousAssets === 'object') {
+      for (const previousAsset of Object.values(capture.previousAssets)) {
+        if (previousAsset) declaredAssets.add(previousAsset);
       }
     }
-    for (const candidate of candidates) {
-      if (!candidate) continue;
-      try {
-        declaredAssets.add(normalizeRepoPath(candidate));
-      } catch {
-        // validateCapture reports the exact path error.
+    if (Array.isArray(capture.documentBindings)) {
+      for (const binding of capture.documentBindings) {
+        if (binding && binding.asset) declaredAssets.add(binding.asset);
       }
     }
   }

@@ -172,3 +172,54 @@ test('recognizes docs roots so missing canonical trailing slashes fail', (t) => 
   const report = checkSourceLinks({ contentDir });
   assert.equal(report.issues.filter((issue) => /canonical trailing slash/.test(issue.reason)).length, 4);
 });
+
+test('reports missing locale variants instead of silently skipping incomplete groups', (t) => {
+  const contentDir = fixture({
+    'guide.mdx': '[目标](/zh/docs/target/)',
+    'guide.en.mdx': '[Target](/en/docs/target/)',
+    'guide.de.mdx': 'Kein Link',
+  });
+  t.after(() => fs.rmSync(contentDir, { recursive: true, force: true }));
+  const report = checkSourceLinks({ contentDir });
+  assert.ok(
+    report.issues.some(
+      (issue) =>
+        issue.attribute === 'locale-variant' &&
+        issue.source === 'guide.fr.mdx' &&
+        /missing fr locale variant/u.test(issue.reason),
+    ),
+    JSON.stringify(report.issues),
+  );
+  assert.ok(
+    report.issues.some(
+      (issue) => issue.attribute === 'md-link-set' && issue.source === 'guide.de.mdx',
+    ),
+    'still checks link parity across present locales',
+  );
+});
+
+test('rejects unrecognized pseudo-locale and explicit default-locale dot suffixes', (t) => {
+  const contentDir = fixture({
+    'guide.mdx': '[目标](/zh/docs/target/)',
+    'guide.en-US.mdx': '[Target](/en/docs/target/)',
+    'guide.de.mdx': '[Ziel](/de/docs/target/)',
+    'guide.fr.mdx': '[Cible](/fr/docs/target/)',
+  });
+  t.after(() => fs.rmSync(contentDir, { recursive: true, force: true }));
+  const report = checkSourceLinks({ contentDir });
+  assert.ok(
+    report.issues.some(
+      (issue) =>
+        issue.attribute === 'locale-variant' &&
+        issue.source === 'guide.en-US.mdx' &&
+        /unrecognized locale suffix "\.en-US"/u.test(issue.reason),
+    ),
+    JSON.stringify(report.issues),
+  );
+  assert.ok(
+    report.issues.some(
+      (issue) => issue.attribute === 'locale-variant' && issue.source === 'guide.en.mdx',
+    ),
+    JSON.stringify(report.issues),
+  );
+});
