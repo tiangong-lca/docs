@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { listMdxFiles, maskFrontmatterAndFences } from './check-editorial.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -93,52 +94,18 @@ export function parseLocaleFile(sourceText) {
   return entries;
 }
 
-function stripFencedCodeAndFrontmatter(raw) {
-  const lines = raw.split(/\r?\n/u);
-  let i = 0;
-  if (lines[0]?.trim() === '---') {
-    i = 1;
-    while (i < lines.length && lines[i].trim() !== '---') i += 1;
-    i += 1;
-  }
-  let fence = null;
-  const kept = [];
-  for (; i < lines.length; i += 1) {
-    const line = lines[i];
-    const m = line.match(/^\s*(`{3,}|~{3,})/u);
-    if (!fence && m) {
-      fence = m[1][0];
-      continue;
-    }
-    if (fence) {
-      const close = fence === '`' ? /^\s*`{3,}\s*$/u : /^\s*~{3,}\s*$/u;
-      if (close.test(line)) fence = null;
-      continue;
-    }
-    kept.push(line);
-  }
-  return kept.join('\n');
-}
-
 export function extractUiMarkerKeys(contentRoot) {
   const keys = new Set();
-  function walk(dir) {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (entry.name.startsWith('.')) continue;
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) {
-        walk(full);
-      } else if (entry.isFile() && entry.name.endsWith('.mdx')) {
-        const text = stripFencedCodeAndFrontmatter(fs.readFileSync(full, 'utf8'));
-        UI_MARKER_REGEX.lastIndex = 0;
-        let match;
-        while ((match = UI_MARKER_REGEX.exec(text)) !== null) {
-          keys.add(match[1]);
-        }
-      }
+  for (const relativePath of listMdxFiles(contentRoot)) {
+    const text = maskFrontmatterAndFences(
+      fs.readFileSync(path.join(contentRoot, relativePath), 'utf8'),
+    ).join('\n');
+    UI_MARKER_REGEX.lastIndex = 0;
+    let match;
+    while ((match = UI_MARKER_REGEX.exec(text)) !== null) {
+      keys.add(match[1]);
     }
   }
-  walk(contentRoot);
   return [...keys].sort((a, b) => a.localeCompare(b, 'en'));
 }
 

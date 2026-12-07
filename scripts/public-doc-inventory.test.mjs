@@ -31,11 +31,25 @@ test('source inventory rejects duplicate flat and folder-index public URLs', (t)
   assert.throws(() => readPublicDocInventory(root), /Duplicate public source route: \/en\/docs\/integration\/cli\//u);
 });
 
+test('source inventory rejects unrecognized pseudo-locale and explicit default-locale dot suffixes', (t) => {
+  for (const [file, pattern] of [
+    ['integration/guide.en-US.mdx', /Unrecognized locale suffix "\.en-US"/u],
+    ['integration/guide.ja.mdx', /Unrecognized locale suffix "\.ja"/u],
+    ['integration/guide.zh.mdx', /Default locale "zh" must not use a "\.zh" suffix/u],
+  ]) {
+    const root = fixture(t, [file]);
+    assert.throws(() => readPublicDocInventory(root), pattern, file);
+  }
+});
+
 test('all guide routes are unique and normalize without losing locale or nested slugs', () => {
   const routes = toolGuideRoutes();
-  assert.equal(routes.length, 72);
+  assert.equal(routes.length, 76);
   assert.equal(new Set(routes).size, routes.length);
   assert.ok(routes.includes('/fr/docs/integration/skills/first-task/'));
+  for (const locale of ['zh', 'en', 'de', 'fr']) {
+    assert.ok(routes.includes(`/${locale}/docs/integration/skills/foundry/`), `missing foundry guide for ${locale}`);
+  }
   assert.equal(normalizeRoute('https://docs.tiangong.earth/de/docs/integration/cli'), '/de/docs/integration/cli/');
   assert.equal(normalizeRoute('/'), '/');
 });

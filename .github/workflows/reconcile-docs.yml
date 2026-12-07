@@ -150,7 +150,7 @@ jobs:
               exit 1
             fi
           fi
-          if ! grep -Fq "<loc>${canonical_origin}/" /tmp/sitemap.xml || grep -FqiE 'localhost|127\.0\.0\.1|preview\.docs\.tiangong\.earth' /tmp/sitemap.xml; then
+          if ! grep -Fq "<loc>${canonical_origin}/" /tmp/sitemap.xml || grep -qiE 'localhost|127\.0\.0\.1|preview\.docs\.tiangong\.earth' /tmp/sitemap.xml; then
             echo "::error::sitemap.xml does not use the production canonical origin" >&2
             exit 1
           fi

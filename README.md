@@ -29,8 +29,8 @@ checkPaths:
   - crowdin.yml
   - .github/workflows/**
 lastReviewedAt: 2026-12-07
-lastReviewedCommit: e204f1ebbefef6d983e13acfdf884775e5e62c3d
-lastReviewedNote: "Docs #264 (Phase 4): expanded Database & Methodology to 21 logical pages across 4 locales (84 MDX + 4 Fumadocs separators), adjudicated and applied all 259 Round-2 DeepSeek review findings, synced 261 platform UI label keys (3,052 verified bindings), emptied scripts/editorial-baseline.json to {} across all 348 MDX files, achieved 348/348 authored page descriptions, updated editorial-style.md/terminology.json/verify-out.mjs/TODO.docs-system-gaps.md. Existing locale, routing, build, and publication contracts remain unchanged."
+lastReviewedCommit: 5ab0ca7a48f949fce76d6a6c72113543a33fc354
+lastReviewedNote: "Docs #288: reviewed Tier-3 reconciliation, search-sync, screenshot, inventory, editorial/UI-label, and link gate fixes. Contributor commands, build environment contract, and publication/reconciliation boundaries remain unchanged."
 related:
   - AGENTS.md
   - .docpact/config.yaml

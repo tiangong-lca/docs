@@ -3,14 +3,10 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { toolGuideSections as sections } from '../lib/public-doc-inventory.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const locales = [{ code: 'zh', suffix: '' }, { code: 'en', suffix: '.en' }, { code: 'de', suffix: '.de' }, { code: 'fr', suffix: '.fr' }];
-const sections = {
-  cli: ['index', 'getting-started', 'queries', 'data-quality', 'authentication', 'automation', 'publishing', 'maintenance'],
-  skills: ['index', 'getting-started', 'first-task', 'foundry', 'catalog', 'safe-workflows', 'troubleshooting'],
-  tidas: ['index', 'installation', 'first-package', 'reference'],
-};
 const read = (relative) => readFileSync(path.join(root, relative), 'utf8');
 const page = (section, slug, suffix) => `content/docs/integration/${section}/${slug}${suffix}.mdx`;
 

@@ -64,14 +64,22 @@ export function maskFrontmatterAndFences(rawContent) {
     const line = lines[i];
     const fenceMatch = line.match(/^\s*(`{3,}|~{3,})/u);
     if (!activeFence && fenceMatch) {
-      activeFence = fenceMatch[1][0];
+      const fenceChar = fenceMatch[1][0];
+      const infoString = line.slice(fenceMatch[0].length);
+      if (fenceChar === '`' && infoString.includes('`')) {
+        masked[i] = line;
+        continue;
+      }
+      activeFence = { char: fenceChar, length: fenceMatch[1].length };
       masked[i] = '';
       continue;
     }
     if (activeFence) {
       masked[i] = '';
-      const closePattern = activeFence === '`' ? /^\s*`{3,}\s*$/u : /^\s*~{3,}\s*$/u;
-      if (closePattern.test(line)) {
+      const closeMatch = line.match(
+        activeFence.char === '`' ? /^\s*(`{3,})\s*$/u : /^\s*(~{3,})\s*$/u,
+      );
+      if (closeMatch && closeMatch[1].length >= activeFence.length) {
         activeFence = null;
       }
       continue;

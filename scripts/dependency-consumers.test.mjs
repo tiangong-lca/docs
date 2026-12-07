@@ -6,6 +6,13 @@ import { performance } from 'node:perf_hooks';
 import { createRequire } from 'node:module';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+import {
+  FETCH_TIMEOUT_MS,
+  REQUIRED_LOCALES,
+  fetchSearchRecords,
+  validateSearchRecords,
+} from './search-sync.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 let childMilliseconds = 0;
@@ -191,10 +198,12 @@ const algolia = String.raw`
 const mode = process.env.DOCS_CONTRACT_MODE;
 const sha = 'a'.repeat(40);
 const locales = ['zh', 'en', 'de', 'fr'];
-const records = locales.map((tag) => ({ _id: tag, title: tag, url: '/' + tag + '/docs/', tag, extra_data: { sourceCommit: sha }, structured: { headings: [], contents: [{ content: tag + ' fixture', heading: undefined }] } }));
+const activeLocales = mode === 'empty' ? [] : mode === 'missing-locale' ? ['zh', 'en', 'de'] : locales;
+const records = activeLocales.map((tag) => ({ _id: tag, title: tag, url: '/' + tag + '/docs/', tag, extra_data: { sourceCommit: sha }, structured: { headings: [], contents: [{ content: tag + ' fixture', heading: undefined }] } }));
 const { createHash } = await import('node:crypto');
 fs.mkdirSync(path.join(fixture, 'out'));
-fs.writeFileSync(path.join(fixture, 'out/search-records.json'), JSON.stringify({ schemaVersion: 1, sourceCommit: sha, digest: 'sha256:' + createHash('sha256').update(JSON.stringify(records)).digest('hex'), count: records.length, countsByLocale: Object.fromEntries(locales.map((l) => [l, 1])), records }));
+const countsByLocale = Object.fromEntries(locales.map((l) => [l, activeLocales.includes(l) ? 1 : 0]));
+fs.writeFileSync(path.join(fixture, 'out/search-records.json'), JSON.stringify({ schemaVersion: 1, sourceCommit: sha, digest: 'sha256:' + createHash('sha256').update(JSON.stringify(records)).digest('hex'), count: records.length, countsByLocale, records }));
 Object.assign(process.env, { ALGOLIA_APP_ID: 'DOCSFIXTURE', ALGOLIA_WRITE_KEY: 'docs-fixture-key', ALGOLIA_INDEX_NAME: 'tiangong-lca-docs', EXPECTED_SHA: sha });
 const calls = [];
 let task = 0, batches = 0;
@@ -252,7 +261,8 @@ registerHooks({
   },
 });
 process.on('exit', () => {
-  if (mode === 'denied') assert.equal(calls.length, 1);
+  if (mode === 'empty' || mode === 'missing-locale') assert.equal(calls.length, 0);
+  else if (mode === 'denied') assert.equal(calls.length, 1);
   else {
     assert.equal(batches, 1);
     assert.equal(calls[0].pathname.endsWith('/settings'), true);
@@ -268,12 +278,64 @@ assert.equal(calls.filter((call) => call.pathname.endsWith('/query')).length, 5)
 
 for (const [mode, status, error] of [
   ['success', 0, undefined],
+  ['empty', 1, /records must be non-empty/u],
+  ['missing-locale', 1, /countsByLocale\.fr must be a positive integer/u],
   ['denied', 1, /synthetic permission denial/u],
   ['sentinel', 1, /sentinel readback failed/u],
   ['locale', 1, /locale leak/u],
 ]) test('real Algolia/Fumadocs reconciliation with offline requester: ' + mode, { timeout: 15_000 }, async (t) => {
   const result = await child(t, algolia, { mode, status, error });
   if (status === 0) assert.match(result.stdout, /ALL GREEN/u);
+});
+
+test('search-sync contract validator and fetch timeout guard reject empty/partial payloads and slow origins', async () => {
+  assert.equal(FETCH_TIMEOUT_MS, 30_000);
+  assert.deepEqual(REQUIRED_LOCALES, ['zh', 'en', 'de', 'fr']);
+  const sha = 'b'.repeat(40);
+  const makePayload = (records, countsByLocale) => ({
+    schemaVersion: 1,
+    sourceCommit: sha,
+    digest: `sha256:${createHash('sha256').update(JSON.stringify(records)).digest('hex')}`,
+    count: records.length,
+    countsByLocale,
+    records,
+  });
+
+  // Non-array records fail cleanly without throwing
+  assert.ok(validateSearchRecords({ schemaVersion: 1, records: null }, sha).some((p) => /records must be an array/u.test(p)));
+
+  // Empty records with valid digest must fail
+  const emptyProblems = validateSearchRecords(makePayload([], { zh: 0, en: 0, de: 0, fr: 0 }), sha);
+  assert.ok(emptyProblems.some((p) => /records must be non-empty/u.test(p)));
+
+  // Forged countsByLocale claiming positive fr while records omit fr must fail
+  const partialRecords = ['zh', 'en', 'de'].map((tag) => ({ _id: tag, url: `/${tag}/docs/`, tag }));
+  const forgedProblems = validateSearchRecords(makePayload(partialRecords, { zh: 1, en: 1, de: 1, fr: 1 }), sha);
+  assert.ok(forgedProblems.some((p) => /countsByLocale\.fr \(1\) != actual records \(0\)/u.test(p)));
+  assert.ok(forgedProblems.some((p) => /records missing locale fr/u.test(p)));
+
+  // fetchSearchRecords passes an AbortSignal timeout and aborts when the origin hangs
+  let seenSignal;
+  const okData = await fetchSearchRecords('https://docs.tiangong.earth/', {
+    fetchImpl: async (url, init) => {
+      assert.equal(url, 'https://docs.tiangong.earth/search-records.json');
+      seenSignal = init?.signal;
+      assert.ok(seenSignal instanceof AbortSignal, 'fetch must receive AbortSignal.timeout');
+      assert.equal(seenSignal.aborted, false);
+      return { ok: true, status: 200, json: async () => ({ schemaVersion: 1 }) };
+    },
+  });
+  assert.deepEqual(okData, { schemaVersion: 1 });
+
+  await assert.rejects(
+    () => fetchSearchRecords('https://docs.tiangong.earth', {
+      timeoutMs: 25,
+      fetchImpl: (_url, init) => new Promise((_resolve, reject) => {
+        init.signal.addEventListener('abort', () => reject(init.signal.reason), { once: true });
+      }),
+    }),
+    (err) => err?.name === 'TimeoutError',
+  );
 });
 
 test('Fumadocs public Node loader and macro compile through the real yuku native consumer', { timeout: 15_000 }, async (t) => {

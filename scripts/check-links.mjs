@@ -212,10 +212,27 @@ export function checkSourceLinks({ contentDir }) {
 
   for (const file of files) {
     const relative = path.relative(absoluteContent, file).split(path.sep).join('/');
-    const match = relative.match(/^(.*?)(?:\.(en|de|fr))?\.mdx$/);
-    if (!match) continue;
-    const logicalPath = match[1];
-    const locale = match[2] ?? 'zh';
+    if (!relative.endsWith('.mdx')) continue;
+    const basename = path.posix.basename(relative, '.mdx');
+    const dotIndex = basename.lastIndexOf('.');
+    let locale = 'zh';
+    let logicalPath = relative.slice(0, -4);
+    if (dotIndex !== -1) {
+      const suffix = basename.slice(dotIndex + 1);
+      if (!['en', 'de', 'fr'].includes(suffix)) {
+        issues.push({
+          source: relative,
+          line: 1,
+          column: 1,
+          attribute: 'locale-variant',
+          value: `.${suffix}`,
+          reason: `unrecognized locale suffix ".${suffix}" in source filename`,
+        });
+        continue;
+      }
+      locale = suffix;
+      logicalPath = relative.slice(0, -(suffix.length + 5));
+    }
     const source = fs.readFileSync(file, 'utf8');
     const targets = new Set();
 
@@ -265,10 +282,22 @@ export function checkSourceLinks({ contentDir }) {
 
   const locales = ['zh', 'en', 'de', 'fr'];
   for (const [logicalPath, group] of groups) {
-    if (!locales.every((locale) => group.files.has(locale))) continue;
-    const union = new Set(locales.flatMap((locale) => [...group.targets.get(locale)]));
+    const missingLocales = locales.filter((locale) => !group.files.has(locale));
+    for (const locale of missingLocales) {
+      const expectedFile = locale === 'zh' ? `${logicalPath}.mdx` : `${logicalPath}.${locale}.mdx`;
+      issues.push({
+        source: expectedFile,
+        line: 1,
+        column: 1,
+        attribute: 'locale-variant',
+        value: locale,
+        reason: `missing ${locale} locale variant for ${logicalPath}`,
+      });
+    }
+    const presentLocales = locales.filter((locale) => group.files.has(locale));
+    const union = new Set(presentLocales.flatMap((locale) => [...group.targets.get(locale)]));
     for (const target of union) {
-      for (const locale of locales) {
+      for (const locale of presentLocales) {
         if (group.targets.get(locale).has(target)) continue;
         issues.push({
           source: group.files.get(locale),

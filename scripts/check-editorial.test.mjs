@@ -57,6 +57,54 @@ test('flags banned phrases across zh, en, de, and fr while ignoring code and fro
   }
 });
 
+test('tracks 4-backtick and 4-tilde fence lengths so nested 3-char fences do not blind trailing prose', () => {
+  const backtickDoc = [
+    '---',
+    'title: "Nested fence"',
+    '---',
+    '',
+    '````mdx',
+    '```bash',
+    'echo "seamless"',
+    '```',
+    '````',
+    '',
+    'This trailing seamless sentence must still be checked.',
+  ].join('\n');
+
+  const backtickViolations = checkEditorialFile({
+    relativePath: 'sample.en.mdx',
+    content: backtickDoc,
+    termsConfig,
+    terminology,
+  }).filter((v) => v.rule === 'banned-phrases');
+  assert.equal(backtickViolations.length, 1);
+  assert.equal(backtickViolations[0].line, 11);
+
+  const tildeDoc = [
+    '---',
+    'title: "Nested tilde"',
+    '---',
+    '',
+    '~~~~md',
+    '~~~',
+    'seamless inside fence',
+    '~~~',
+    '~~~~',
+    '',
+    'Trailing seamless text after tilde fence.',
+  ].join('\n');
+
+  const tildeViolations = checkEditorialFile({
+    relativePath: 'sample.en.mdx',
+    content: tildeDoc,
+    termsConfig,
+    terminology,
+  }).filter((v) => v.rule === 'banned-phrases');
+  assert.equal(tildeViolations.length, 1);
+  assert.equal(tildeViolations[0].line, 11);
+});
+
 test('flags internal identifiers in body prose but permits them in the locale appendix', () => {
   const cases = [
     { file: 'p.mdx', heading: '## 技术参考' },

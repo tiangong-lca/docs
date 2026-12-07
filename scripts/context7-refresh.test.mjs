@@ -161,3 +161,50 @@ describe(
     }
   },
 );
+
+describe('reconcile-docs sitemap blacklist matcher', () => {
+  it('never combines conflicting GNU grep -F and -E matcher flags', () => {
+    for (const match of workflowText.matchAll(/\bgrep\s+-[A-Za-z]+/gu)) {
+      const flags = match[0].slice(match[0].indexOf('-') + 1);
+      assert.equal(
+        flags.includes('F') && flags.includes('E'),
+        false,
+        `conflicting grep matcher flags in reconcile-docs.yml: ${match[0]}`,
+      );
+    }
+    assert.match(
+      workflowText,
+      /grep -qiE 'localhost\|127\\\.0\\\.0\\\.1\|preview\\\.docs\\\.tiangong\\\.earth' \/tmp\/sitemap\.xml/u,
+    );
+  });
+
+  it(
+    'rejects localhost, loopback IP, and preview origins in sitemap.xml while accepting production',
+    { skip: !bashAvailable && 'Requires POSIX bash and grep' },
+    () => {
+      const folder = mkdtempSync(path.join(tmpdir(), 'next-docs-sitemap-grep-'));
+      try {
+        const sitemap = path.join(folder, 'sitemap.xml');
+        const check = (xml) => {
+          writeFileSync(sitemap, xml, 'utf8');
+          return spawnSync(
+            'bash',
+            [
+              '-c',
+              'grep -qiE \'localhost|127\\.0\\.0\\.1|preview\\.docs\\.tiangong\\.earth\' "$1"',
+              '--',
+              sitemap,
+            ],
+            { encoding: 'utf8' },
+          ).status;
+        };
+        assert.equal(check('<url><loc>https://docs.tiangong.earth/en/docs/</loc></url>'), 1);
+        assert.equal(check('<url><loc>http://localhost:3000/en/docs/</loc></url>'), 0);
+        assert.equal(check('<url><loc>http://127.0.0.1:3000/en/docs/</loc></url>'), 0);
+        assert.equal(check('<url><loc>https://preview.docs.tiangong.earth/en/docs/</loc></url>'), 0);
+      } finally {
+        rmSync(folder, { recursive: true, force: true });
+      }
+    },
+  );
+});
