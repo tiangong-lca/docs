@@ -1,0 +1,187 @@
+---
+title: "Data review handbook"
+description: "Check your first life cycle inventory against plant records. A crude steel example shows how to recalculate consumption per tonne, assess what the data represent, recommend approval or rejection and check revisions."
+---
+
+A crude steel inventory lists two inputs that add up to exactly 1 t. The output is also 1 t. Work out each production route’s share from the names in the inventory and you get the reverse of the percentages in the technical description. Can you just swap the two quantities?
+
+Leave the figures as they are for now. Find out what each row means, what the inventory represents and which records can establish the shares. The steps below take you from your first assignment to checking a revised submission. For your first review, copy the worksheet at the end and fill it in as you go.
+
+> These examples draw on actual reviews involving conflicting process names, production shares, fuel inputs, transport and maintenance. The names, quantities and circumstances have been adapted for teaching. The additional evidence, follow-up findings and sample recommendations are for practice only. They do not describe the final decisions in the original reviews.
+
+## Decide which checks you can carry out
+
+If you can read process diagrams, production logs and meter records, you can start with an inventory for a process in your industry. You should be able to convert monthly or annual totals to consumption per unit of product and identify the evidence needed to explain unusual figures. You can review that process without first learning to calculate results for an entire supply chain. Before accepting an assignment, confirm your responsibilities and the confidentiality and independence requirements with the review organiser. Disclose any role in preparing the data or potential conflict of interest so the organiser can decide who should do the work.
+
+| Ask yourself | What you can check if you answer yes | Who can help if you are unsure |
+| --- | --- | --- |
+| Can I use a process diagram to identify the main raw materials, energy sources, products, wastes and potentially missing emissions? | Check the production steps and whether the inputs and outputs make sense in practice. | Ask a colleague familiar with the operation to join the review. |
+| Can I trace a main meter reading to a specific line and period, and identify the production volume used as the denominator? | Recalculate consumption per unit and distinguish measurements from estimates and allocated amounts. | Ask the author or the metering team to explain. |
+| Can I explain how products share inputs, which upstream process has been replaced and how the results were calculated? | Check the relevant methods and results within your assignment. | Refer specific questions to a life cycle assessment (LCA) specialist. |
+
+If you can do the first two checks independently, you can give an industry assessment backed by evidence. If the third could change your conclusion about the whole dataset, record what you have verified and tell the review admin which questions still need a specialist’s assessment.
+
+## Describe the assignment in one sentence
+
+Find your task in the review member workspace described in [Data review](/en/docs/user-guide/data-review/). Record the dataset name, identifier, version, review round and dates of the materials you saw. Keep a snapshot if authorised. Otherwise, note where to find the materials again. The content may change when the author revises a submission, even if the version stays the same.
+
+Open **Process information**{/*ui:pages.process.view.processInformation*/} and complete this sentence in your own words.
+
+> This dataset describes [process] in [location] in [year] from [start] to [end], includes [activities] per [quantity and specification of product or service] and represents [plant, group of sampled sites or market].
+
+The start and end points define the **system boundary**. You would use different records to check electricity use for steelmaking at the plant and to check total emissions per tonne of steel from mining to the factory gate. First establish what you have been asked to review.
+
+| What you received | What to check first | What you need to draw broader conclusions |
+| --- | --- | --- |
+| A table of inputs and outputs for one operation, known as a unit process | Reference quantity, technology, sources, units and main material and energy balances | To assess the whole supply chain, also check the links to upstream processes. |
+| An average across plants or production routes | List of plants or routes sampled, reporting period, output of each, weights and possible duplicates | To apply the result to an industry or region, identify the target population and check how much of it the sample covers. |
+| A lifecycle model linking several processes | Which process supplies each input and where the model accounts for transport, waste treatment and other activities | To verify the results, also check the versions, methods and calculation sheets actually used. |
+| A single carbon footprint figure and a report summary | Source, declared unit, system boundary and scope of the original report | Without the underlying inventory and calculations, limit your comments to what you can see. |
+
+If the subject, unit or boundary is unclear, list the missing details first. Continue any checks you can complete independently and hold off on recommending approval of the full dataset.
+
+## Read each inventory row
+
+In **Inputs and Outputs**{/*ui:pages.process.view.exchanges*/}, find the row marked **Quantitative reference**{/*ui:pages.process.exchange.quantitativeReference*/}. It tells you what quantity of product or service the other rows refer to. For waste treatment, the reference may be the amount of waste the process receives as an input. Check the marker and flow direction before reading the figures.
+
+Each row records one exchange of material, energy, services or emissions. Start by tracing where it comes from or goes.
+
+- Purchased electricity, steel and transport services come from other production activities. Check the supplier, specification and unit.
+- Water drawn directly from nature and carbon dioxide released to air are exchanges with the environment, called elementary flows. Check where the withdrawal or release occurs, which part of the environment it involves and what supports the quantity.
+- Waste oil sent off site goes to a treatment process. Check the transfer records and treatment destination. Counting the entire drum as a direct discharge to water would misrepresent what happened.
+
+Open **Modelling and validation**{/*ui:pages.process.view.modellingAndValidation*/} to check sources, data processing methods, exclusions and limits on use. See [How to read a dataset](/en/docs/database/reading-a-dataset/) for field locations. Follow the process diagram forwards, then work backwards from the products, emissions and wastes. For each important step, note the inventory row number or the reason for its omission.
+
+## Trace a tonne of crude steel back to the records
+
+### Check the names and what they refer to
+
+Suppose you are reviewing a crude steel production mix for two routes in a given year. The author says that electric furnaces account for 60% and converters for 40%. Here is the inventory.
+
+| Row | Direction and name | Quantity | What to verify |
+| --- | --- | --- | --- |
+| 1 | Input. The Chinese name is “electric furnace steel”. Another language gives “converter steel”. | 400 kg | Open the referenced version of the flow. Check the process description and which process actually supplies the steel. |
+| 2 | Input. Converter steel. | 600 kg | Confirm that this route differs from the one in row 1 and that both routes have the same product specification and delivery point. |
+| 3 | Output. Crude steel production mix, marked as the quantitative reference. | 1 t | Is this a weighted average of two routes or an actual mixing operation in the plant? |
+
+In a production mix, the two rows give each route’s share of an average tonne of product. For a physical mixing operation, you would also need records of inputs, losses, energy use and output. These are different processes. The title or a name in one language alone cannot tell you which figure, if any, to change.
+
+### Use the same denominator and recalculate
+
+1. Express 1 t as 1 000 kg. Check that the two inputs add up to the output. Here, 400 + 600 = 1 000 kg.
+2. Use the Chinese names provisionally. The electric furnace share is 400 ÷ 1 000 = 40% and the converter share is 60%. The technical description gives the reverse. **You have confirmed that the records disagree. The correct shares are still unknown.**
+3. Ask the author for output figures by route for the same period, counting only steel that met the specification. Request the reporting scope and weighting sheet. Ask how the author handled rework, internal transfers and duplicate reports. Check whether either source process already includes this mix.
+4. If you receive separate records for the two lines as well as a combined record covering both, follow each reference back to its source. The same batch can appear twice even when the weights add up to 100%.
+
+Pick one input for an independent check. Suppose the electric furnace line used 1 800 000 kWh of metered electricity and produced 4 000 t of steel that met the specification over the same period. Its electricity use was 450 kWh/t. At a 40% share of the mix, this route contributes 180 kWh/t. The other route’s contribution is still unknown, so 180 kWh/t is only part of the total. If the referenced electric furnace process already includes this electricity, use the calculation only as a check. Adding it again to the mix would count it twice.
+
+### Trace one figure, then extend the checks
+
+For the 450 kWh/t figure, find the meter readings or electricity bill, line submeter records, output records for the same period and conversion sheet. Does the meter cover other workshops? Do the electricity and output figures refer to the same month, line and product definition? If there is only a plant-wide meter, check how the author allocated consumption to the line. Multiplying 450 by 4 000 checks the arithmetic. Verifying the inputs takes independent records.
+
+Start with rows that identify the product, major inputs and emissions, unusual values and estimates that could change the conclusion. If someone has mixed up tonnes and kilograms, check every relevant row that uses the same conversion sheet. Record what you checked, why you chose it and what you left unchecked. For restricted documents, request controlled access or obtain other evidence that verifies the point in question. Note any remaining limitations.
+
+## Decide what to ask when a figure looks wrong
+
+### Two reviewers disagree about the same power generation data
+
+In an actual review, one reviewer found that the dataset clearly described the process and its boundary. Another questioned the energy balance. Try the second check using the figures in this exercise.
+
+A power generation process lists 1 MJ of electricity as its reference output. The only listed energy input is 0.00025 kg of fuel oil. Suppose the supporting document gives a lower heating value of 40 MJ/kg. The energy input comes to just 0.00025 × 40 = 0.01 MJ. That cannot account for the 1 MJ of electricity produced.
+
+First check whether the electricity was recorded in MJ or kWh (1 kWh = 3.6 MJ). Then check for missing inputs such as recovered gas, waste heat or steam supplied from outside. Was the oil used only for ignition? Ask for a complete energy balance for the same period and reference quantity. You can report that the current inventory does not support the claim. The shortfall alone cannot tell you which fuel, if any, is missing. Counting the reviewers’ votes cannot resolve the discrepancy either.
+
+### Fuel consumption for transport looks unusual
+
+For 300 loaded one-way trips of 1 000 km each, the total distance is 300 000 vehicle-kilometres. Dividing total diesel use of 360 000 kg by this distance gives 1.2 kg per vehicle-kilometre. Check whether the fuel records include empty return trips, idling or other vehicles. To calculate tonne-kilometres, you also need the actual payload on each trip. Converting kilograms to litres requires evidence of the fuel’s density. Ask for clarification. The ratio alone does not establish an error.
+
+### Maintenance waste appears without corresponding inputs
+
+If you see waste oil and worn parts, check material issue slips, replacement work orders, opening and closing stocks, outsourced services and waste transfer records. The maintenance contractor’s service may already include fresh oil. The old parts may date from the previous period. If the description says recycling but the selected category is household waste, check who received the waste and how they handled it. Avoid filling in new material inputs to match the weight of the waste.
+
+## When to involve an LCA specialist
+
+| What you find | What to check as an industry reviewer | What to ask the specialist |
+| --- | --- | --- |
+| One installation makes two products | List shared inputs and those you can meter separately. Check the quantity of each product and where it goes. | How are shared inputs and emissions divided between the products? Is the basis for allocation appropriate? Do the totals match before and after allocation? |
+| The author has deliberately excluded some inputs or emissions | Check the list of omissions, their size, the reasons for excluding them and their role in the process. | Do the cut-off rules allow these exclusions? Could a small mass of a substance with a high impact change the conclusion? |
+| The author uses data from another region, year or production route | Describe how the substitute differs from the actual source and check whether closer matches are available. | Does the substitution change the main results or limit where the data can be used? |
+| The author plans to publish calculated results | Check which processes supply each input, their versions and shares, and any gaps or duplicates. Verify the explanation of the production process. | Can you reproduce the results using the same inventory and assessment method? Have any important emissions been omitted or counted twice? |
+
+A life cycle inventory (LCI) brings together resource use and emissions for a given product system. Life cycle impact assessment (LCIA) converts these quantities into measures of impact using a selected method. For example, it can express several greenhouse gases in carbon dioxide equivalents. A change in how electricity is supplied can affect the product’s calculated impacts even when the plant’s electricity use is recorded correctly. Check whether the calculation used the new electricity supply process, then recalculate the affected results. Keep separate evidence for process approval and for publishing results. See [Data modeling rules](/en/docs/database/modeling-rules/) and [Supply linking and market mechanisms](/en/docs/database/supply-markets/).
+
+## Support each quality rating with evidence
+
+In **Validation**{/*ui:pages.process.validation*/}, describe your involvement, the scope of your checks and the methods you used. If you only read the report, specify which sections. If you checked the electricity calculation, give the source and show your working. The first round of the steel review illustrates how to explain each rating under **Data quality indicators**{/*ui:pages.process.modellingAndValidation.validation.review.dataQualityIndicators*/}.
+
+| Indicator | What to check | What you can record in this round |
+| --- | --- | --- |
+| Technological representativeness | Do the process, raw materials and equipment match the description? | The names in row 1 conflict. The production route is still uncertain. |
+| Time representativeness | Check the data collection period, reference year and any process changes during that period. | The target year is clear. The actual reporting periods for both lines still need checking. |
+| Geographical representativeness | Check production locations, purchasing locations and supply regions at each stage. | We can identify the sites of both lines. We have no evidence that they represent national production. |
+| Completeness | Compare the inventory with the process diagram, balances and reasons for exclusions. | The totals match. We still need to check for omissions and double counting across the two routes. |
+| Precision | Check measurement methods, estimates, sampling and variation. | We can reproduce the electricity calculation. We have yet to verify what the submeter covers. |
+| Methodological appropriateness and consistency | Check weighting, allocation, cut-off rules and the system boundary. | We still need to establish whether this is a physical mixing operation or a production mix. |
+| Overall quality | Explain how the above findings affect the stated use. | Until we confirm both routes and their shares, the evidence cannot support the stated production mix. |
+
+If an indicator applies but you lack evidence, select **Not evaluated / unknown**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.notEvaluatedUnknown*/} and explain the gap. Select **Not applicable**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.notApplicable*/} only if the indicator is irrelevant to this review. If the evidence shows a clear mismatch, use the qualitative ratings in [Data quality and review](/en/docs/database/data-quality/) to record the extent of the problem. Describe the key limitations in your overall assessment. Avoid converting the ratings to numbers and averaging them. A score alone cannot explain your recommendation.
+
+Check the scheme, version, scope and evidence for each entry in **Compliance declarations**{/*ui:pages.process.complianceDeclarations*/}. Even if the form is prefilled, check which items you can substantiate. Sign off only on checks you have performed. Specific compliance statements, independent reviews and certification follow their own procedures.
+
+## Write comments the author can act on
+
+Start with the location and what you observed. Explain how you reached your conclusion, why it matters, what you want the author to do and how you will check the revision. Give each issue a separate entry. Distinguish confirmed errors, open questions and suggestions for improvement.
+
+> The two language versions of input row 1 in the crude steel inventory identify different processes. Using the Chinese name gives an electric furnace share of 40%, compared with 60% in the technical description. This affects the amount of steel from each route in the mix. Please check the referenced flow and the process supplying the steel. Provide output records by route for the same period and a weighting sheet with duplicates removed. Bring the description and inventory into agreement. I will check again once the route is identified consistently and I can reproduce both shares from the original records. **I do not recommend approval in this first round.**
+>
+> **Separate finding on electricity use.** Please provide the list of equipment covered by the electric furnace submeter and its readings for the same period. If you allocated a plant total, explain the basis, reconcile the line totals and correct the label “measured”.
+
+| Evidence available | How to respond |
+| --- | --- |
+| You cannot open a document or the issue falls outside your expertise. | Record the gap, save a draft and ask the review admin to check access or arrange an additional review. Lack of access does not establish that the author has no records. |
+| The author needs to supply evidence for a key requirement. | Specify which claim you cannot verify, what is missing and how you will check it. If the submission needs to go back for correction in this round, recommend rejection. |
+| You have direct evidence against a claim, or a revision still fails to meet an explicit submission requirement. | Identify the unmet requirement and give the evidence. Avoid speculating about the accuracy of figures you have yet to verify. |
+| You have completed your assigned checks, the evidence supports the claims and no open issue affects the intended use. | Recommend approval. State what you covered, any limitations and which other uses you have yet to assess. |
+
+How much does an issue matter? Try calculating the result under each of two plausible interpretations. If a punctuation change leaves the product identity, values and intended use unchanged, record it as an editorial suggestion. Swapping the two routes changes the upstream processes used even if total mass stays the same. Resolve that issue first. Investigate even a small input if it could account for important emissions.
+
+## Choose the platform action that matches your recommendation
+
+If your task is to review the process or lifecycle model itself, check what each action does before submitting.
+
+- **Temporary Save**{/*ui:pages.button.temporarySave*/} keeps your draft. If you edit a submitted opinion and save it as a draft before the final decision, you need to submit it again.
+- **Submit Review**{/*ui:pages.review.button.submitReview*/} records a recommendation to approve, even if your comments say “awaiting evidence”. Avoid using this action to request documents while key questions remain open.
+- **Reject Review**{/*ui:pages.review.ReviewProcessDetail.assigned.reject*/} records a recommendation to reject and requires a reason. Review members make recommendations. The review admin makes the final decision.
+
+If the confirmation dialog lists related references, check each selection and deselect anything you have not reviewed or lack authority to review. Referenced records can be reviewed separately. Approval of the main process does not establish that every related record has passed review. If a simplified review has no full review form, keep your supporting evidence in an authorised location. If an unchecked reference could change your conclusion on the main item, withhold approval of that item too.
+
+The review admin can run a joint quality diagnostic to identify calculation dependencies and numerical stability issues. It cannot establish whether a plant’s measurements are reliable. A failed run alone cannot establish that a particular process is wrong. If reviewers disagree, tell the admin what remains unresolved and how it affects the review. For responsibilities at each stage, see [Data production and release pipeline](/en/docs/database/production/).
+
+## Check what changed in the revision
+
+Suppose the author supplies production logs for the same period. The electric furnace line produced 4 000 t of steel that met the specification and the converter line produced 6 000 t. The figures do not overlap. Both lines have the same product specification and delivery point. The author confirms this is a production mix of the two routes, corrects the name in the reference and updates the technical description to 40% and 60% respectively.
+
+Check electricity use separately. Suppose the new metering schedule confirms that the submeter covers only the electric furnace line. The change in readings multiplied by the meter factor gives 1 800 000 kWh for the period. Close this finding only once you reproduce 450 kWh/t using the corresponding output that met the specification.
+
+1. Retrieve the current submission and compare it with the previous round issue by issue. Keep the issue open if all you have seen is a reply saying “corrected”.
+2. Recalculate the shares. The electric furnace share is 4 000 ÷ 10 000 = 40% and the converter share is 6 000 ÷ 10 000 = 60%. For 1 t, these correspond to 400 kg and 600 kg respectively. Check which processes the two rows actually reference and verify the output name.
+3. Trace any effects on providers, downstream calculations and quality ratings. Recheck the affected parts. Keep the earlier comment, the author’s reply, the location of the new evidence and your reason for closing the issue.
+4. Revisit the affected quality indicators. For example, if the output tables for both lines cover the target year and the process remained stable, you can rate time representativeness as **Good**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.good*/} and record the table numbers. Confirm that you have completed your other assigned checks and address each outstanding issue before submitting your recommendation for this round. Output from two lines alone cannot establish the national production mix.
+
+> In this follow-up review, I checked the annual output tables for both routes, the weighting sheet and the current references. The electric furnace share of 40% and converter share of 60% agree with the inventory per tonne and the revised technical description. This resolves the issues with the names and shares. I confirmed that the submeter covers only the electric furnace line and reproduced the reported electricity use per tonne. **I recommend approval** for use as the crude steel production mix of these two lines for the year in question. I did not verify whether the data represent the national average or check the carbon footprint of downstream products.
+
+## Review worksheet to copy
+
+Use this worksheet for your own notes. Repeat the middle four lines for each issue. For confidential material, record only the location where you are authorised to consult it again.
+
+```text
+Subject, version, review round, reviewer, date
+Intended use, reference quantity, process start and end points, period and region
+Assigned scope, rules applied, items sampled and reasons for choosing them
+Issue number, inventory row, document version and page or table location
+Original value, unit, calculation used to check it, finding
+Claim affected, remaining uncertainty, who should supply what
+Author’s reply, actual change, evidence checked, reason for closing or keeping the issue open
+Rating for each quality indicator, limits on use, areas outside the review
+Recommendation for this round and reasons, questions for other reviewers
+```

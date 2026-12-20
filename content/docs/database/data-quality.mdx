@@ -5,6 +5,8 @@ description: "详述 TianGong LCA 的七项 TIDAS 定性数据质量指标（DQI
 
 评估一条生命周期数据是否“够用”，不能只看数值精确到几位小数，而要同时审视它的技术、时间与地理代表性、清单完整性、估算精度、方法一致性以及独立审核证据。本页系统说明 TianGong LCA 中七项数据质量指标（DQI）的评级定义、EF 审核团队与报告规则、平台多角色评审与 **待审核数据质量诊断**{/*ui:pages.review.qualityDiagnostic.title*/} 的完整机制，以及定性 DQI 与欧盟 EF 数值 DQR 之间的区别。
 
+第一次评审可先按[数据评审手册](/zh/docs/database/review-handbook/)核对一份粗钢清单，复算路线占比，写出意见，再回到本页查各项评级的含义。
+
 ## 七项 TIDAS 数据质量指标（DQI）
 
 TianGong 遵循 ILCD 与 TIDAS 规范，在过程审核记录中提供七项标准化数据质量指标，全面刻画单条数据集的可信度：
@@ -80,7 +82,7 @@ TianGong 遵循 ILCD 与 TIDAS 规范，在过程审核记录中提供七项标�
 | 顶层结论：**正常**{/*ui:pages.review.qualityDiagnostic.outcome.clear*/} | 已执行的完整性与数值稳定性检查均未发现问题；或者当前没有任何待审核过程（此时两个分项均显示 **不适用**{/*ui:pages.review.qualityDiagnostic.sectionStatus.notApplicable*/}） | 注意：没有待审核过程时的 **正常**{/*ui:pages.review.qualityDiagnostic.outcome.clear*/} 仅表示无需构建过程矩阵，不代表其他非过程类待审核数据已通过独立质量认证 |
 | 顶层结论：**发现问题**{/*ui:pages.review.qualityDiagnostic.outcome.findings*/} | 联合矩阵可成功构建，但在完整性或数值稳定性检查中检出需要关注的问题 | 展开每条发现的级别与详情，结合人工评审判断对应待审核过程是否需驳回修改 |
 | 顶层结论：**无法评估**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/} | 任务本身成功完成，但因数据缺失、依赖不完整或结构非法导致联合矩阵无法完整构建，因此数值稳定性未能执行 | 优先排查缺失的流/过程引用、无效定量参考或非法分配条目 |
-| 任务状态：**运行失败**{/*ui:pages.review.qualityDiagnostic.status.failed*/} | 后台进程启动、超时、信号中断或传输协议故障导致本次诊断未能产出报告（与数据内容导致的 **无法评估**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/} 不同） | 属于运行态故障而非数据结论，不影响审核操作，待服务恢复后重新点击 **运行质量诊断**{/*ui:pages.review.qualityDiagnostic.run*/} |
+| 任务状态：**运行失败**{/*ui:pages.review.qualityDiagnostic.status.failed*/} | 任务在产出报告前中断。先核对运行错误和引用是否能按指定版本解析。这与已有报告给出**无法评估**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/}不同 | 该状态不影响审核操作，也不能据此判定单条数据有误。请先查明原因，再决定是否重跑 |
 | 发现级别：**信息**{/*ui:pages.review.qualityDiagnostic.findingLevel.info*/} / **警告**{/*ui:pages.review.qualityDiagnostic.findingLevel.warning*/} / **错误**{/*ui:pages.review.qualityDiagnostic.findingLevel.error*/} | 分别表达提示、需留意风险与严重数据质量问题（将矩阵就绪检查中的高严重度项映射为 **错误**{/*ui:pages.review.qualityDiagnostic.findingLevel.error*/}） | **关键边界**：此处的 **错误**{/*ui:pages.review.qualityDiagnostic.findingLevel.error*/} 仅反映质量严重度，**不是工作流阻断条件**，系统不会因此禁用任何审核按钮 |
 
 ## 数据质量与“研究适用性”的区别

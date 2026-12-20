@@ -114,12 +114,13 @@ description: "说明天工 LCA 平台的数据审核流程、提交前检查、�
 
 **待审核任务**{/*ui:pages.review.tabs.pending*/}是审核成员的主要工作台，列出已分配给当前用户且尚未提交意见的任务。
 
-常见动作包括：
+过程或生命周期模型本身的审核任务可按[数据评审手册](/zh/docs/database/review-handbook/)核对证据，再选择与意见一致的操作。
 
-- 打开任务详情
-- 填写审核意见
-- 点击**暂存**{/*ui:pages.button.temporarySave*/}保存当前审核草稿进度
-- 点击**提交审核意见**{/*ui:pages.review.button.submitReview*/}正式提交审核意见
+- 还在核实材料时，点击**暂存**{/*ui:pages.button.temporarySave*/}保留草稿。
+- 同意通过时，点击**提交审核意见**{/*ui:pages.review.button.submitReview*/}。此操作会记录通过意见。
+- 建议退回时，点击**驳回审核**{/*ui:pages.review.ReviewProcessDetail.assigned.reject*/}并填写理由。审核管理员作最终决定。
+
+如果确认窗口同时列出关联引用，请逐项核对，取消未核实的项目。
 
 不同对象类型的审核界面略有差异：
 

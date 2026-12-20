@@ -1,0 +1,187 @@
+---
+title: "Manuel de revue des données"
+description: "Pour votre première revue de données d’ACV, partez d’un inventaire d’acier brut. Vérifiez les sources, recalculez les consommations, évaluez la représentativité, motivez votre avis et contrôlez les corrections."
+---
+
+Un inventaire de production d’acier brut comporte deux intrants qui totalisent exactement 1 t pour 1 t d’acier en sortie. Les parts des deux filières calculées à partir des libellés sont l’inverse de celles qu’annonce la description technique. Pouvez-vous en conclure qu’il suffit d’intervertir les deux quantités ?
+
+Conservez les valeurs d’origine. Que désigne chaque ligne ? Que cherche à représenter cet inventaire ? Quel document permet de vérifier les proportions ? Ce manuel suit le déroulement d’une revue, de l’attribution de la tâche au contrôle des corrections. Pour votre première revue, copiez la fiche en fin de page et remplissez-la au fil de vos vérifications.
+
+> Ces exemples s’inspirent de revues réelles portant sur des noms de procédés contradictoires, les parts des filières, les combustibles, le transport et la maintenance. Les noms, les quantités et le contexte ont été adaptés à des fins pédagogiques. Les pièces complémentaires, les conclusions du réexamen et les exemples d’avis servent à l’exercice. Ils ne rendent pas compte des décisions finales prises dans les projets d’origine.
+
+## Déterminer ce que vous pouvez vérifier vous-même
+
+Vous savez lire les schémas de procédé, les registres de production et les relevés de compteurs de votre secteur ? Si vous savez aussi ramener un total mensuel ou annuel à une unité de produit et préciser quels justificatifs permettraient d’expliquer un écart, vous pouvez commencer par l’inventaire d’un processus de votre secteur. Vous n’avez pas besoin de maîtriser au préalable les calculs sur toute la chaîne d’approvisionnement. Avant d’accepter la mission, vérifiez avec l’organisateur la répartition des tâches et les exigences de confidentialité et d’indépendance. Si vous avez contribué à préparer ces données ou si vous avez un intérêt dans le projet, signalez-le à l’organisateur pour qu’il décide de la répartition des tâches.
+
+| Questions à vous poser | Si vous savez répondre | Sinon, à qui faire appel ? |
+| --- | --- | --- |
+| Sur un schéma de procédé, repérez-vous les principales matières premières, les sources d’énergie, les produits, les déchets et les émissions qui pourraient manquer dans l’inventaire ? | Vérifiez les opérations, les intrants et les extrants au regard des conditions réelles de production. | Associez à la revue un collègue qui connaît l’opération. |
+| Pouvez-vous relier le relevé du compteur général à une ligne, à une période et à la quantité produite qui sert de dénominateur ? | Recalculez les consommations unitaires et distinguez les mesures, les estimations et les quantités réparties entre plusieurs lignes. | Demandez des précisions à l’auteur ou au responsable du comptage. |
+| Pouvez-vous expliquer comment les intrants se répartissent entre plusieurs produits, quel processus amont a été remplacé et comment le résultat a été calculé ? | Vérifiez les méthodes et les résultats qui relèvent de votre mission. | Soumettez les questions précises à un spécialiste des méthodes d’analyse du cycle de vie (ACV). |
+
+Si vous pouvez effectuer les deux premiers contrôles en autonomie, vous pouvez donner un avis technique étayé dans votre domaine. Si la troisième question peut changer la conclusion sur l’ensemble du jeu de données, conservez vos constats et indiquez à l’administrateur de revue les points qui restent à examiner avec le spécialiste des méthodes.
+
+## Résumer la mission en une phrase
+
+Dans l’espace de l’évaluateur décrit dans le guide [Revue de données](/fr/docs/user-guide/data-review/), retrouvez la tâche qui vous a été attribuée. Notez le nom, l’identifiant et la version du jeu de données, le numéro du cycle de revue et la date des pièces consultées. Si vous y êtes autorisé, conservez une copie de ces pièces. Sinon, notez où les retrouver. Après un retour pour correction, le contenu peut changer même si le numéro de version reste le même.
+
+Ouvrez **Informations sur le processus**{/*ui:pages.process.view.processInformation*/} et complétez la phrase suivante avec vos propres mots.
+
+> Ce jeu de données décrit [procédé, lieu et année], de [étape initiale] à [étape finale], inclut [activités] pour la fourniture de [quantité et spécifications du produit ou du service] et représente [usine, échantillon ou marché].
+
+Le périmètre délimité par ces étapes définit la **frontière du système**. Les pièces à consulter diffèrent selon que vous vérifiez l’électricité consommée sur place pour produire l’acier ou les émissions totales par tonne d’acier depuis l’extraction du minerai jusqu’à la sortie de l’usine. Précisez d’abord sur quoi porte la revue.
+
+| Documents reçus | Premiers points à vérifier | Pour aller plus loin |
+| --- | --- | --- |
+| Tableau des intrants et extrants d’une opération, appelée processus élémentaire | Quantité de référence, procédé, sources, unités et principaux bilans de matière et d’énergie | Pour évaluer toute la chaîne d’approvisionnement, contrôlez aussi les liaisons avec les processus amont. |
+| Moyenne de plusieurs usines ou filières | Composition de l’échantillon, période, volumes de production respectifs, pondérations et doublons | Pour généraliser à un secteur ou à une région, identifiez la population visée et vérifiez dans quelle mesure l’échantillon la couvre. |
+| Modèle de cycle de vie reliant plusieurs processus | Fournisseur de chaque intrant et étape à laquelle sont comptabilisés le transport, le traitement des déchets et les autres activités | Pour confirmer le résultat, vérifiez les versions, la méthode et les feuilles de calcul effectivement utilisées. |
+| Valeur de l’empreinte carbone et résumé du rapport uniquement | Source, unité déclarée, frontière du système et portée du rapport initial | Sans l’inventaire sous-jacent et le détail du calcul, limitez votre avis aux éléments consultables. |
+
+Si l’objet, l’unité ou la frontière du système manque, notez ce qui reste à préciser. Poursuivez les contrôles que vous pouvez mener séparément. À ce stade, ne recommandez pas encore l’approbation du jeu de données dans son ensemble.
+
+## Comprendre chaque ligne de l’inventaire
+
+Dans **Intrants et extrants**{/*ui:pages.process.view.exchanges*/}, repérez la ligne marquée **Référence quantitative**{/*ui:pages.process.exchange.quantitativeReference*/}. Elle indique à quelle quantité de produit ou de service se rapportent les quantités des autres lignes. Pour un processus de traitement des déchets, la référence peut être la quantité de déchets reçus en entrée. Avant de lire les valeurs, vérifiez le repère et le sens de l’échange.
+
+Chaque ligne décrit un échange, par exemple une entrée de matière ou d’énergie, un service fourni ou une émission. Pour l’identifier, regardez d’où il vient ou où il va.
+
+- L’électricité, l’acier et les services de transport achetés proviennent d’autres activités de production. Vérifiez le fournisseur, les spécifications et l’unité.
+- Un prélèvement d’eau dans le milieu naturel ou un rejet de dioxyde de carbone dans l’air est un échange direct entre le processus et l’environnement, appelé flux élémentaire. Vérifiez le lieu, le milieu concerné et les justificatifs de la quantité prélevée ou rejetée.
+- Un fût d’huile usagée confié à un prestataire passe encore par un processus de traitement. Vérifiez les documents de remise et la destination de l’huile. Ne comptabilisez pas le contenu du fût comme un rejet direct dans l’eau.
+
+Revenez à **Modélisation et validation**{/*ui:pages.process.view.modellingAndValidation*/} pour trouver les sources, les méthodes de traitement des données, les exclusions et les limites d’utilisation. Le guide [Lire un jeu de données](/fr/docs/database/reading-a-dataset/) vous aide à retrouver les champs. Suivez le schéma dans le sens de la production, puis remontez-le à partir des produits, des émissions et des déchets. Pour chaque étape importante, notez le numéro de ligne de l’inventaire ou le motif de son absence.
+
+## Remonter aux justificatifs pour une tonne d’acier brut
+
+### Vérifier les noms et ce qu’ils désignent
+
+Vous examinez le mix de production d’acier brut de deux filières pour une année donnée. L’auteur attribue 60 % de la production au four électrique et 40 % au convertisseur. Voici l’inventaire reçu.
+
+| Ligne | Sens et libellé | Quantité | Vérification |
+| --- | --- | --- | --- |
+| 1 | Intrant nommé « acier au four électrique » en chinois et « acier au convertisseur » dans une autre langue | 400 kg | Ouvrez la version du flux indiquée en référence. Vérifiez la description du procédé et le processus qui fournit réellement cet acier. |
+| 2 | Intrant, acier au convertisseur | 600 kg | Vérifiez que la filière diffère de celle de la ligne 1, avec les mêmes spécifications de produit et le même point de livraison. |
+| 3 | Extrant, mix de production d’acier brut, référence quantitative | 1 t | S’agit-il d’une moyenne pondérée des deux filières ou d’un mélange physique réalisé dans l’atelier ? |
+
+Dans un mix de production, chaque ligne indique combien d’acier la filière apporte en moyenne par tonne produite. Pour un mélange physique, vérifiez aussi les relevés des quantités introduites, des pertes, de l’énergie consommée et des quantités produites. Ces deux interprétations décrivent des processus différents. Le titre et le libellé dans une seule langue ne permettent pas de savoir quelle valeur corriger.
+
+### Recalculer les parts avec le même dénominateur
+
+1. Convertissez 1 t en 1 000 kg. Vérifiez d’abord le total, soit 400 + 600 = 1 000 kg.
+2. En prenant provisoirement les libellés chinois, vous obtenez 400 ÷ 1 000 = 40 % pour le four électrique et 60 % pour le convertisseur. C’est l’inverse des proportions annoncées. **La contradiction entre les documents est établie. Les parts réelles restent à vérifier.**
+3. Demandez à l’auteur les volumes de production conforme par filière sur la même période, le périmètre des relevés et le tableau de pondération. Faites préciser comment il a traité les reprises, les transferts internes et les déclarations en double. Pour chacun des deux processus fournisseurs, vérifiez s’il inclut déjà ce mix.
+4. Si vous recevez les relevés de chaque ligne de production et un récapitulatif des deux lignes, suivez chaque référence jusqu’au détail. Même si la somme des pondérations atteint 100 %, un même lot peut avoir été compté deux fois.
+
+Choisissez une consommation à vérifier séparément. Supposons que la ligne du four électrique ait consommé 1 800 000 kWh d’après les compteurs et produit 4 000 t d’acier conforme aux spécifications sur la même période. Cette ligne consomme donc 450 kWh/t. Si elle assure 40 % de la production, sa contribution au mix est de 180 kWh/t. Il reste à calculer celle de l’autre filière. Les 180 kWh/t ne représentent donc pas la consommation totale du mix. Si le processus du four électrique cité en référence inclut déjà cette consommation, utilisez le calcul pour la vérifier, sans l’ajouter une seconde fois au mix.
+
+### Vérifier une valeur à la source puis élargir le contrôle
+
+Pour vérifier les 450 kWh/t, recherchez les relevés du compteur ou la facture d’électricité, les relevés du sous-compteur de la ligne, le tableau de production de la période et la feuille de conversion. Le compteur dessert-il d’autres ateliers ? La consommation et la production concernent-elles le même mois, la même ligne et la même catégorie de produit ? Si vous ne disposez que du compteur général de l’usine, vérifiez la clé de répartition. Multiplier 450 par 4 000 permet de contrôler l’arithmétique. Pour vérifier les données de départ, cherchez un relevé indépendant.
+
+Examinez en priorité les lignes qui permettent d’identifier le produit, les principales consommations et émissions, les valeurs atypiques et les estimations susceptibles de modifier votre conclusion. Si vous repérez une confusion entre tonnes et kilogrammes, contrôlez toutes les lignes qui utilisent la même feuille de conversion. Notez les lignes vérifiées, les motifs de votre sélection et les lignes laissées de côté. Pour les pièces à accès restreint, demandez une consultation encadrée ou un autre justificatif couvrant le point à vérifier. Précisez les limites qui subsistent.
+
+## Quelles questions poser en cas d’anomalie ?
+
+### Deux avis divergent sur la même production d’électricité
+
+Lors d’une revue, un évaluateur a jugé que l’objet et la frontière du système étaient clairement définis. Un autre a soulevé une objection en vérifiant le bilan énergétique. Refaites ce second contrôle avec les chiffres de l’exercice.
+
+Pour 1 MJ d’électricité produite, l’inventaire ne mentionne qu’un seul apport d’énergie, soit 0,00025 kg de fioul. Supposons que le justificatif indique un pouvoir calorifique inférieur de 40 MJ/kg. L’apport énergétique se limite alors à 0,00025 × 40 = 0,01 MJ. L’énergie indiquée ne suffit pas à expliquer la production de 1 MJ d’électricité.
+
+Vérifiez d’abord si l’électricité est exprimée en MJ ou en kWh (1 kWh = 3,6 MJ). A-t-on omis du gaz récupéré, de la chaleur résiduelle ou de la vapeur fournie par un tiers ? Le fioul sert-il seulement à l’allumage ? Demandez un bilan énergétique complet pour la même période et la même quantité de référence. Vous pouvez conclure que l’inventaire en l’état ne justifie pas la production annoncée. L’écart seul ne permet pas d’identifier un éventuel combustible manquant. Compter les voix des deux évaluateurs ne résout pas la contradiction.
+
+### La consommation de carburant pour le transport paraît anormale
+
+Pour 300 trajets aller en charge de 1 000 km chacun, la distance totale atteint 300 000 véhicules-kilomètres. Une consommation de 360 000 kg de gazole donne un premier ratio de 1,2 kg par véhicule-kilomètre. Les relevés incluent-ils les retours à vide, les périodes de marche au ralenti ou d’autres véhicules ? Pour calculer les tonnes-kilomètres, il vous faut aussi la charge réelle de chaque trajet. Ne convertissez pas les kilogrammes en litres sans connaître la masse volumique du gazole. Demandez des précisions. Ce ratio seul ne permet pas de conclure à une erreur.
+
+### Des déchets de maintenance apparaissent sans intrants correspondants
+
+Si vous repérez de l’huile usagée et des pièces remplacées, consultez les bons de sortie de stock, les ordres de travail pour les remplacements, les états des stocks en début et en fin de période, les relevés des prestations sous-traitées et les bordereaux de remise des déchets. L’huile neuve peut déjà être comprise dans la prestation et les pièces usées peuvent dater de la période précédente. Si la description annonce un recyclage alors que l’inventaire indique des ordures ménagères, vérifiez le destinataire et la filière de traitement. Ne déduisez pas du poids des déchets une quantité identique de matières neuves à saisir en entrée.
+
+## Quand associer un spécialiste des méthodes d’ACV ?
+
+| Situation | Contrôles du spécialiste de la production | Questions à poser au spécialiste des méthodes |
+| --- | --- | --- |
+| Une installation fournit deux produits à la fois | Distinguez les consommations communes de celles que vous pouvez mesurer séparément. Vérifiez les quantités produites et leurs destinations. | Comment les intrants et les émissions communs sont-ils répartis entre les produits ? La clé d’allocation est-elle adaptée ? Retrouve-t-on les mêmes totaux avant et après répartition ? |
+| Certains intrants ou rejets sont volontairement exclus | Relevez les éléments exclus, leur ordre de grandeur, le motif de l’exclusion et leur rôle dans le procédé. | Les règles de coupure autorisent-elles ces exclusions ? Une substance présente en faible quantité mais à fort impact pourrait-elle changer la conclusion ? |
+| L’auteur utilise des données d’une autre région, d’une autre année ou d’un autre procédé | Décrivez les écarts entre la situation réelle et les données de substitution. Cherchez des données plus proches. | La substitution modifie-t-elle les principaux résultats ou les limites d’utilisation ? |
+| La publication des résultats du calcul est prévue | Vérifiez les processus fournisseurs réellement utilisés, leurs versions et leurs parts, les lacunes, les doublons et l’explication du procédé. | Peut-on reproduire le résultat avec le même inventaire et la même méthode d’évaluation ? Des émissions importantes ont-elles été omises ou comptées deux fois ? |
+
+L’inventaire du cycle de vie (ICV) recense les consommations de ressources et les émissions d’un système de produits. L’évaluation de l’impact du cycle de vie (ÉICV) traduit ces quantités en indicateurs d’impact selon la méthode choisie. Elle peut par exemple exprimer les émissions de plusieurs gaz à effet de serre en équivalent dioxyde de carbone. Si l’approvisionnement électrique change en amont, la consommation relevée en usine peut rester exacte alors que le résultat de l’ACV du produit change. Vérifiez d’abord si le calcul utilise réellement le nouveau processus fournisseur, puis recalculez les résultats concernés. Conservez séparément les justificatifs de l’approbation du processus et de la publication des résultats. Consultez les [règles de modélisation](/fr/docs/database/modeling-rules/) et le guide sur le [mix d’approvisionnement](/fr/docs/database/supply-markets/).
+
+## Justifier chaque appréciation de la qualité
+
+Dans **Validation**{/*ui:pages.process.validation*/}, précisez votre rôle et vos liens avec le projet, l’étendue des contrôles réalisés et les méthodes employées. Si vous avez seulement lu le rapport, indiquez les parties consultées. Si vous avez recalculé la consommation électrique, donnez vos sources et la formule. Voici comment justifier les appréciations de la rubrique **Indicateurs de qualité des données**{/*ui:pages.process.modellingAndValidation.validation.review.dataQualityIndicators*/} à partir du premier dossier sur l’acier brut.
+
+| Critère | Vérification | Constat à ce stade |
+| --- | --- | --- |
+| Représentativité technologique | Comparez le procédé, les matières premières et les équipements à la description. | Les libellés contradictoires de la ligne 1 ne permettent pas d’identifier la filière. |
+| Représentativité temporelle | Vérifiez la période de collecte, l’année de référence et les changements de procédé sur la période. | L’année visée est connue. Les périodes couvertes par les relevés des deux lignes restent à vérifier. |
+| Représentativité géographique | Vérifiez à chaque étape les lieux de production et d’achat et la zone d’approvisionnement. | Les sites des deux lignes sont identifiables. La représentativité nationale reste à démontrer. |
+| Exhaustivité | Comparez l’inventaire au schéma de procédé, aux bilans et aux motifs d’exclusion. | Les totaux concordent. Il reste à vérifier qu’aucune filière n’a été omise ou comptée deux fois. |
+| Précision | Examinez les méthodes de mesure, les estimations, l’échantillon et les fluctuations. | La consommation d’électricité peut être recalculée. Le périmètre du sous-compteur reste à vérifier. |
+| Pertinence et cohérence méthodologiques | Vérifiez la pondération, l’allocation, les règles de coupure et la frontière du système. | Il reste à déterminer si l’inventaire décrit un mélange physique ou un mix de production. |
+| Qualité globale | Expliquez l’effet des constats précédents sur l’usage déclaré. | L’identité des filières et leurs parts restent incertaines. Les pièces ne permettent pas encore de confirmer le mix annoncé. |
+
+Si un critère s’applique mais que les justificatifs manquent, sélectionnez **Non évaluée / inconnue**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.notEvaluatedUnknown*/} et indiquez ce qui manque. Réservez **Non applicable**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.notApplicable*/} aux critères sans rapport avec l’objet examiné. Si les pièces établissent un écart manifeste, qualifiez-le à l’aide de l’échelle décrite dans [Qualité des données et revue](/fr/docs/database/data-quality/). Précisez les principales limites dans l’appréciation globale. Évitez de convertir les niveaux en chiffres pour en faire la moyenne. Une note seule ne tient pas lieu d’avis motivé.
+
+Dans **Déclarations de conformité**{/*ui:pages.process.complianceDeclarations*/}, vérifiez pour chaque déclaration le référentiel, sa version, le périmètre et les justificatifs. Même si le formulaire est prérempli, vérifiez les éléments sur lesquels vous pouvez vous prononcer. N’attestez que les contrôles réalisés. Des procédures distinctes s’appliquent aux attestations de conformité spécifiques, aux revues indépendantes et aux certifications.
+
+## Rédiger un avis qui aide l’auteur à corriger les données
+
+Indiquez d’abord où se situe le problème et ce que vous avez constaté. Présentez ensuite les éléments qui fondent votre jugement, les conséquences, ce que vous demandez et les conditions de réexamen. Traitez chaque problème séparément. Distinguez les erreurs confirmées, les points à vérifier et les suggestions d’amélioration.
+
+> **Premier avis sur l’acier brut** À la ligne 1 des intrants, les libellés dans les deux langues désignent des procédés différents. D’après le libellé chinois, le calcul donne 40 % pour le four électrique, contre 60 % dans la description technique. Cet écart modifie la quantité attribuée à chaque filière dans le mix. Veuillez vérifier le flux et le processus fournisseur cités. Joignez les volumes de production par filière sur la même période et le tableau de pondération sans doublons. Mettez la description en accord avec l’inventaire. Je réexaminerai ce point quand les références désigneront les mêmes filières que les libellés et que les tableaux sources permettront de recalculer les deux parts. Je ne recommande pas l’approbation à ce stade.
+>
+> **Observation distincte sur la consommation électrique.** Veuillez fournir la liste des équipements couverts par le sous-compteur de la ligne au four électrique et les relevés de la même période. Si vous avez réparti le total de l’usine, expliquez la clé de répartition, rapprochez la somme des lignes du total et corrigez la mention « mesuré ».
+
+| État des justificatifs | Marche à suivre |
+| --- | --- |
+| Une pièce est inaccessible ou la question dépasse votre domaine de compétence. | Notez la limite, conservez votre brouillon et demandez à l’administrateur de revue de vérifier les accès ou d’organiser une revue complémentaire. Une restriction d’accès ne prouve pas que l’auteur ne dispose pas du document. |
+| Une exigence essentielle reste à vérifier à l’aide d’un justificatif à demander à l’auteur. | Précisez quelle déclaration reste invérifiable, quelle pièce fournir et comment vous la contrôlerez. Si le dossier est à renvoyer pour correction, recommandez le rejet pour ce cycle. |
+| Une pièce contredit directement une déclaration ou une exigence explicite de soumission reste insatisfaite après correction. | Citez l’exigence concernée et les éléments de preuve. Ne vous prononcez pas sur l’exactitude des valeurs encore à vérifier. |
+| Vous avez couvert le périmètre confié, les pièces étayent les déclarations et aucun point en suspens n’affecte l’usage prévu. | Donnez un avis favorable en précisant le périmètre couvert, les limites et les autres usages que vous n’avez pas examinés. |
+
+Comment apprécier l’importance d’un problème ? Refaites le calcul pour chacune des deux interprétations plausibles. Une correction de ponctuation sans effet sur l’identité du produit, les valeurs ou l’usage peut rester une suggestion de rédaction. Intervertir les filières change les processus amont mobilisés, même si la masse totale reste identique. Réglez ce point en priorité. Poursuivez aussi la vérification si une faible quantité consommée entraîne des émissions importantes.
+
+## Choisir sur la plateforme l’action qui correspond à votre avis
+
+Quand la revue porte sur le processus ou le modèle de cycle de vie lui-même, vérifiez l’effet de chaque commande avant de l’utiliser.
+
+- **Enregistrer temporairement**{/*ui:pages.button.temporarySave*/} conserve le brouillon. Si vous modifiez un avis déjà soumis et l’enregistrez temporairement avant la décision finale, soumettez-le de nouveau.
+- **Soumettre la revue**{/*ui:pages.review.button.submitReview*/} transmet un **avis favorable**. La plateforme l’enregistre comme tel même si vous écrivez « en attente de justificatifs ». Tant qu’une question essentielle reste ouverte, n’utilisez pas cette commande pour réclamer des pièces.
+- **Rejeter la revue**{/*ui:pages.review.ReviewProcessDetail.assigned.reject*/} transmet un avis de rejet et exige un motif. Les évaluateurs donnent leur avis et l’administrateur de revue prend la décision finale.
+
+Si la fenêtre de confirmation liste des références associées, vérifiez chaque sélection et décochez les éléments que vous n’avez pas examinés ou qui dépassent votre mandat. Les fiches citées peuvent faire l’objet de revues distinctes. L’approbation du processus principal ne prouve pas que toutes ces fiches ont été approuvées. Si la revue simplifiée ne propose pas de formulaire complet, conservez les justificatifs de vos contrôles à un emplacement autorisé. Si une référence non vérifiée peut modifier votre conclusion sur l’élément principal, réservez aussi votre avis sur cet élément.
+
+Le diagnostic qualité conjoint aide l’administrateur à repérer des problèmes de stabilité numérique ou de dépendances entre les processus utilisés dans le calcul. Il ne permet pas d’établir la fiabilité des mesures d’une usine. L’échec d’une tâche de diagnostic ne suffit pas non plus à conclure qu’un processus est erroné. En cas de désaccord entre évaluateurs, précisez à l’administrateur les questions en suspens et leurs conséquences. La répartition des rôles est décrite dans [Production et publication des données](/fr/docs/database/production/).
+
+## Vérifier les changements lors du réexamen
+
+Supposons que les registres fournis par l’auteur confirment les volumes d’acier conforme produits sur la même période, soit 4 000 t au four électrique et 6 000 t au convertisseur, sans double comptage entre les lignes. Les spécifications du produit et le point de livraison concordent. L’auteur confirme qu’il s’agit du mix de production des deux filières, corrige les libellés des références et indique désormais 40 % et 60 % dans la description technique.
+
+Vérifiez séparément la consommation électrique. Supposons que la liste des points de comptage confirme que le sous-compteur couvre uniquement la ligne au four électrique. La différence des index multipliée par le coefficient du compteur donne 1 800 000 kWh pour la période. Ne clôturez ce point qu’après avoir retrouvé 450 kWh/t à partir de la production conforme de la même période.
+
+1. Récupérez le dossier soumis pour cette nouvelle revue et comparez-le point par point au précédent. La seule mention « corrigé » ne suffit pas pour clore une observation.
+2. Refaites les calculs, soit 4 000 ÷ 10 000 = 40 % et 6 000 ÷ 10 000 = 60 %. Pour 1 t, vous obtenez respectivement 400 kg et 600 kg. Vérifiez ensuite les procédés auxquels renvoient les deux lignes et le libellé de l’extrant.
+3. Déterminez si les corrections ont modifié les processus fournisseurs, les calculs en aval ou l’appréciation de la qualité. Si oui, réexaminez les éléments concernés. Conservez l’avis initial, la réponse, l’emplacement des nouveaux justificatifs et le motif de clôture.
+4. Réévaluez les indicateurs de qualité concernés. Si, par exemple, les tableaux de production des deux lignes couvrent l’année visée et que les procédés sont restés stables, vous pouvez sélectionner **Bonne**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.good*/} pour la représentativité temporelle et noter les références des tableaux. Vérifiez que les autres contrôles confiés sont terminés et traitez chaque question en suspens avant de soumettre votre nouvel avis. Les volumes des deux filières ne permettent pas de déduire la répartition de la production à l’échelle nationale.
+
+> **Exemple d’avis favorable après réexamen** J’ai vérifié les tableaux de production annuelle des deux filières, le tableau de pondération et les références du dossier révisé. Les parts respectives de 40 % et 60 % concordent avec l’inventaire par tonne et la description technique révisée. Les problèmes de libellés et de proportions sont résolus. Le sous-compteur couvre uniquement la ligne au four électrique. Le calcul confirme la consommation par tonne. Je recommande d’approuver ce jeu de données comme mix de production d’acier brut des deux lignes pour l’année considérée. Je n’ai vérifié ni sa représentativité à l’échelle nationale ni l’empreinte carbone des produits en aval.
+
+## Fiche de revue à copier
+
+Adaptez cette fiche de travail à votre mission. Répétez les quatre lignes centrales pour chaque problème. Pour les pièces confidentielles, indiquez uniquement où vous êtes autorisé à les consulter.
+
+```text
+Objet, version, cycle de revue, évaluateur, date
+Usage déclaré, quantité de référence, début et fin du procédé, période et région
+Périmètre confié, règles appliquées, points contrôlés par sondage et motifs du choix
+Numéro du problème, ligne de l’inventaire, version du justificatif et page ou emplacement dans le tableau
+Valeur initiale, unité, formule de vérification, résultat du contrôle
+Déclaration concernée, incertitudes restantes, complément demandé et destinataire
+Réponse de l’auteur, modifications constatées, base du réexamen, motif de clôture ou de maintien
+Appréciation par critère, limites d’utilisation, périmètre non examiné
+Avis motivé pour ce cycle, points à faire vérifier par d’autres personnes
+```

@@ -1,0 +1,187 @@
+---
+title: "Handbuch zur Datenprüfung"
+description: "Für Fachleute aus der Produktion, die erstmals Ökobilanzdaten prüfen. Am Beispiel von Rohstahl verfolgen Sie einzelne Angaben bis zur Quelle, rechnen Verbräuche nach, beurteilen die Repräsentativität, begründen Ihre Zustimmung oder Ablehnung und prüfen die überarbeitete Fassung."
+---
+
+In einer Sachbilanz für Rohstahl ergeben zwei Einsatzmengen zusammen genau 1 t. Auch die ausgewiesene Produktion beträgt 1 t. Berechnen Sie die Anteile der beiden Produktionsrouten anhand der Bezeichnungen in der Tabelle, erhalten Sie genau die umgekehrte Verteilung wie in der technischen Beschreibung. Können Sie die beiden Mengen einfach vertauschen?
+
+Lassen Sie die Zahlen zunächst unverändert. Klären Sie, wofür die einzelnen Zeilen stehen, was die Sachbilanz abbilden soll und welcher Beleg die Anteile nachweist. Dieses Handbuch begleitet Sie vom Erhalt des Auftrags bis zur Prüfung der überarbeiteten Fassung. Kopieren Sie für Ihre erste Prüfung die Vorlage am Ende der Seite und füllen Sie sie Schritt für Schritt aus.
+
+> Die Beispiele greifen Fragen aus der Prüfpraxis auf. Sie betreffen widersprüchliche Verfahrensbezeichnungen, Anteile von Produktionsrouten, Brennstoffeinsatz, Transport und Instandhaltung. Namen, Mengen und Rahmenbedingungen wurden für die Übungen angepasst. Die nachgereichten Unterlagen, die Ergebnisse der erneuten Prüfung und die Musterstellungnahmen dienen der Übung. Sie geben keine abschließenden Entscheidungen aus den ursprünglichen Projekten wieder.
+
+## Was Sie selbst prüfen können
+
+Können Sie Verfahrensfließbilder, Produktionsaufzeichnungen und Messprotokolle lesen? Können Sie Monats- oder Jahresmengen auf eine Produkteinheit umrechnen und sagen, welche Belege eine Auffälligkeit klären würden? Dann können Sie mit der Sachbilanz eines Prozesses aus Ihrer Branche beginnen. Dafür brauchen Sie noch keine Erfahrung mit der Berechnung ganzer Lieferketten. Klären Sie vor der formellen Übernahme des Auftrags mit der zuständigen Stelle die Aufgabenverteilung sowie die Anforderungen an Vertraulichkeit und Unabhängigkeit. Legen Sie offen, ob Sie an der Erstellung des Datensatzes beteiligt waren oder eigene Interessen berührt sind. Die zuständige Stelle entscheidet dann über die Aufgabenverteilung.
+
+| Was können Sie bereits beurteilen? | Was können Sie damit prüfen? | Wen können Sie bei offenen Fragen hinzuziehen? |
+| --- | --- | --- |
+| Erkennen Sie im Fließbild die wichtigsten Rohstoffe, Energieträger, Produkte, Abfälle und möglicherweise fehlende Emissionen? | Verfahrensschritte, Inputs und Outputs sowie die Plausibilität der Produktionsdaten | Fachleute mit Erfahrung im betreffenden Verfahrensschritt |
+| Können Sie die Werte des Hauptzählers einer Linie und einem Zeitraum zuordnen und die Produktionsmenge im Nenner ermitteln? | Den Verbrauch je Produkteinheit nachrechnen und Messwerte, Schätzungen und anteilig zugeordnete Mengen unterscheiden | Das Team, das die Daten erstellt hat, oder das Messpersonal |
+| Können Sie erklären, wie sich der Einsatz auf mehrere Produkte verteilt, welcher vorgelagerte Prozess ersetzt wurde und wie sich die Ergebnisse berechnen? | Die betreffenden Methoden und Ergebnisse im Rahmen Ihres Auftrags | Fachleute für die Methodik der Ökobilanz (LCA), denen Sie die konkreten Fragen vorlegen |
+
+Wenn Sie die ersten beiden Aufgaben selbstständig bewältigen, können Sie eine fachlich begründete Stellungnahme aus Sicht Ihrer Branche abgeben. Kann die dritte Frage die Beurteilung des gesamten Datensatzes verändern, halten Sie Ihre gesicherten Feststellungen fest. Teilen Sie dem Prüfadministrator mit, was bis zur ergänzenden Methodenprüfung noch offen ist.
+
+## Den Prüfgegenstand in einem Satz festhalten
+
+Suchen Sie die Ihnen zugewiesene Aufgabe im Arbeitsbereich für Prüfer unter [Datenprüfung](/de/docs/user-guide/data-review/). Notieren Sie Name, Kennung und Version des Datensatzes, die Prüfrunde und das Datum der eingesehenen Unterlagen. Sichern Sie den vorliegenden Stand, soweit Sie dazu berechtigt sind. Halten Sie andernfalls fest, wo Sie die Unterlagen wiederfinden. Nach einer Rückgabe zur Überarbeitung kann sich der Inhalt auch bei gleicher Versionsnummer ändern.
+
+Öffnen Sie **Prozessinformationen**{/*ui:pages.process.view.processInformation*/} und ergänzen Sie den folgenden Satz in eigenen Worten.
+
+> Der Datensatz beschreibt [Verfahren] im Jahr [Jahr] in [Ort] von [Anfangspunkt] bis [Endpunkt], berücksichtigt [Tätigkeiten] je [Menge und Spezifikation des Produkts oder der Dienstleistung] und soll [Werk, Stichprobe von Betrieben oder Markt] abbilden.
+
+Anfang und Ende des erfassten Bereichs beschreiben die **Systemgrenze**. Für die Prüfung des Stromverbrauchs bei der Stahlerzeugung im Werk brauchen Sie andere Unterlagen als für die Prüfung der gesamten Emissionen je Tonne Stahl vom Erzabbau bis zum Werkstor. Klären Sie daher zunächst, was Ihnen zur Prüfung vorliegt.
+
+| Was liegt Ihnen vor? | Was prüfen Sie zuerst? | Was brauchen Sie für weitergehende Aussagen? |
+| --- | --- | --- |
+| Eine Tabelle mit den Inputs und Outputs eines einzelnen Verfahrensschritts, also eines Einheitsprozesses | Bezugsmenge, Verfahren, Quellen, Einheiten sowie die wichtigsten Stoff- und Energiebilanzen | Für die gesamte Lieferkette prüfen Sie zusätzlich die Verknüpfungen mit vorgelagerten Prozessen. |
+| Durchschnittswerte mehrerer Werke oder Produktionsrouten | Liste der erfassten Werke oder Routen, Erhebungszeitraum, jeweilige Produktionsmengen, Gewichtung und mögliche Doppelzählungen | Für Aussagen über eine Branche oder Region brauchen Sie eine Beschreibung der Grundgesamtheit und Belege dafür, wie weit die Stichprobe sie abdeckt. |
+| Ein Lebenszyklusmodell, das mehrere Prozesse verknüpft | Wer die einzelnen Inputs liefert und welchen Abschnitten Transport, Abfallbehandlung und weitere Tätigkeiten zugerechnet werden | Um die Ergebnisse zu bestätigen, prüfen Sie auch die tatsächlich verwendeten Versionen, Methoden und Berechnungstabellen. |
+| Nur einen Wert für den CO₂-Fußabdruck und eine Berichtszusammenfassung | Quelle, deklarierte Einheit, Systemgrenze und Umfang des Originalberichts | Fehlen die zugrunde liegende Sachbilanz und die Berechnungsgrundlagen, beschränken Sie Ihre Stellungnahme auf die einsehbaren Angaben. |
+
+Fehlen Angaben zum Prüfgegenstand, zur Einheit oder zur Systemgrenze, listen Sie diese Lücken zuerst auf. Unabhängig davon prüfbare Teile können Sie weiter bearbeiten. Empfehlen Sie vorerst keine Genehmigung des gesamten Datensatzes.
+
+## Was die einzelnen Zeilen der Sachbilanz bedeuten
+
+Suchen Sie unter **Inputs und Outputs**{/*ui:pages.process.view.exchanges*/} die Zeile mit der Kennzeichnung **Quantitative Referenz**{/*ui:pages.process.exchange.quantitativeReference*/}. Sie zeigt, auf welche Menge eines Produkts oder einer Dienstleistung sich die übrigen Zeilen beziehen. Bei der Abfallbehandlung kann ein Input als Bezugsmenge dienen, etwa die zur Behandlung angenommene Abfallmenge. Prüfen Sie zuerst die Kennzeichnung und die Richtung des Flusses, dann den Zahlenwert.
+
+Jede Zeile beschreibt einen Austausch, etwa den Einsatz von Material oder Energie, eine erbrachte Dienstleistung oder eine freigesetzte Emission. Unterscheiden Sie die Zeilen zunächst nach Herkunft und Verbleib.
+
+- Zugekaufter Strom, Stahl und Transportleistungen stammen aus anderen wirtschaftlichen Tätigkeiten. Prüfen Sie Anbieter, Spezifikation und Einheit.
+- Die direkte Wasserentnahme aus der Natur und die Abgabe von Kohlendioxid an die Luft sind Beispiele für einen Austausch zwischen Prozess und Umwelt. Einen solchen Fluss nennt man Elementarfluss. Prüfen Sie den Ort der Entnahme oder Emission, das Umweltmedium und die Belege für die Menge.
+- Altöl, das den Betrieb zur externen Behandlung verlässt, geht an einen Behandlungsprozess. Prüfen Sie Übergabe und weiteren Behandlungsweg. Die Übergabe eines Fasses Altöl bedeutet keine direkte Einleitung des gesamten Inhalts in ein Gewässer.
+
+Suchen Sie unter **Modellierung und Validierung**{/*ui:pages.process.view.modellingAndValidation*/} nach Quellen, Verfahren zur Datenaufbereitung, ausgeschlossenen Posten und Nutzungseinschränkungen. Wo Sie die einzelnen Felder finden, zeigt die Anleitung [Einen Datensatz lesen](/de/docs/database/reading-a-dataset/). Gehen Sie das Fließbild einmal in Prozessrichtung durch. Verfolgen Sie anschließend Produkte, Emissionen und Abfälle zurück bis zu ihrem Ursprung. Notieren Sie für jeden wichtigen Schritt die zugehörige Zeilennummer oder den Grund, weshalb er in der Sachbilanz fehlt.
+
+## Eine Tonne Rohstahl bis zu den Originalbelegen zurückverfolgen
+
+### Bezeichnungen und Produktionsrouten abgleichen
+
+Sie prüfen den Produktionsmix für Rohstahl aus zwei Routen in einem bestimmten Jahr. Laut technischer Beschreibung entfallen 60 % auf den Elektroofen und 40 % auf den Konverter. In der Sachbilanz finden Sie folgende Angaben.
+
+| Zeile | Richtung und Bezeichnung | Menge | Was Sie klären sollten |
+| --- | --- | --- | --- |
+| 1 | Input, auf Chinesisch „Stahl aus dem Elektroofen“, in einer anderen Sprache „Stahl aus dem Konverter“ | 400 kg | Öffnen Sie den referenzierten Fluss in der angegebenen Version. Prüfen Sie die Verfahrensbeschreibung und den Prozess, der den Stahl tatsächlich liefert (Anbieterprozess). |
+| 2 | Input, Stahl aus dem Konverter | 600 kg | Klären Sie, ob die Route von der in Zeile 1 abweicht und Produktspezifikation und Übergabepunkt übereinstimmen. |
+| 3 | Output, Produktionsmix für Rohstahl, quantitativer Bezug | 1 t | Handelt es sich um einen gewichteten Durchschnitt der beiden Routen oder um einen tatsächlichen Mischvorgang im Werk? |
+
+Bei einem Produktionsmix geben die beiden Inputzeilen an, welchen Anteil jede Route zu einer durchschnittlichen Tonne Rohstahl beiträgt. Bei einem tatsächlichen Mischvorgang prüfen Sie zusätzlich die Aufzeichnungen zu Materialeinsatz, Verlusten, Energieverbrauch und Ausbringung. Die beiden Deutungen beschreiben unterschiedliche Prozesse. Aus dem Titel oder einer Bezeichnung in nur einer Sprache lässt sich nicht ableiten, welche Zahl zu ändern ist.
+
+### Mit einer gemeinsamen Bezugsmenge nachrechnen
+
+1. Rechnen Sie 1 t in 1 000 kg um. Als Summe der beiden Inputs erhalten Sie 400 + 600 = 1 000 kg.
+2. Gehen Sie für eine erste Rechnung von den chinesischen Bezeichnungen aus. Auf den Elektroofen entfallen 400 ÷ 1 000 = 40 %, auf den Konverter 60 %. In der Beschreibung sind die Anteile genau umgekehrt. **Der Widerspruch zwischen den Unterlagen ist belegt. Die richtigen Anteile sind noch offen.**
+3. Bitten Sie das Autorenteam um die spezifikationsgerechte Produktionsmenge (Gutmenge) je Route für denselben Zeitraum, Angaben zum Erhebungsumfang und die Gewichtungstabelle. Fragen Sie, wie Nacharbeit, innerbetriebliche Transporte und Mehrfachmeldungen berücksichtigt wurden. Prüfen Sie, ob die beiden zugrunde liegenden Prozesse den Mix bereits enthalten.
+4. Liegen Ihnen sowohl Einzelaufzeichnungen der beiden Linien als auch eine gemeinsame Übersicht vor, verfolgen Sie jeden Verweis bis zu den Ausgangsdaten. Selbst wenn die Gewichte zusammen 100 % ergeben, kann dieselbe Produktionsmenge doppelt erfasst sein.
+
+Prüfen Sie unabhängig davon stichprobenartig einen Verbrauchswert. Angenommen, die Elektroofenlinie hat im selben Zeitraum laut Messung 1 800 000 kWh Strom verbraucht und 4 000 t Gutmenge erzeugt. Ihr Stromverbrauch beträgt 450 kWh/t. Bei einem Anteil von 40 % am Produktionsmix trägt diese Route 180 kWh/t bei. Der Beitrag der anderen Route steht noch aus. Die 180 kWh/t reichen daher nicht aus, um den Stromverbrauch des gesamten Mixes anzugeben. Enthält der verknüpfte Elektroofenprozess diesen Stromverbrauch bereits, dient Ihre Rechnung nur der Kontrolle. Addieren Sie den Verbrauch auf Ebene des Mixes kein zweites Mal.
+
+### Einen Wert belegen und die Prüfung gezielt ausweiten
+
+Suchen Sie für die 450 kWh/t die Zählerstände oder die Stromabrechnung, die Messwerte des Unterzählers der Linie, den Produktionsnachweis für denselben Zeitraum und die Umrechnungstabelle heraus. Erfasst der Zähler weitere Werkstätten? Beziehen sich Stromverbrauch und Produktionsmenge auf denselben Monat, dieselbe Linie und dieselbe Produktabgrenzung? Gibt es nur einen Hauptzähler für das Werk, prüfen Sie den Verteilungsschlüssel. Wenn Sie 450 wieder mit 4 000 multiplizieren, prüfen Sie nur die Rechnung. Um die Ausgangswerte zu bestätigen, benötigen Sie einen unabhängigen Beleg.
+
+Prüfen Sie vorrangig Zeilen, die das Produkt eindeutig bestimmen, die größten Verbrauchs- und Emissionsposten, auffällige Werte sowie Schätzungen, die das Urteil verändern könnten. Entdecken Sie eine Verwechslung von Tonnen und Kilogramm, prüfen Sie alle betroffenen Zeilen, die dieselbe Umrechnungstabelle verwenden. Halten Sie fest, was Sie aus welchem Grund ausgewählt haben und was ungeprüft blieb. Fehlt Ihnen der Zugang zu geschützten Unterlagen, bitten Sie um kontrollierte Einsicht oder um einen Prüfnachweis, der den fraglichen Punkt abdeckt. Dokumentieren Sie verbleibende Einschränkungen.
+
+## Welche Rückfragen bei Auffälligkeiten helfen
+
+### Unterschiedliche Urteile über dieselben Daten zur Stromerzeugung
+
+Bei einer Prüfung in der Praxis hielt ein Mitglied des Prüfteams den Gegenstand und die Systemgrenze für klar beschrieben. Ein anderes äußerte Bedenken wegen der Energiebilanz. Vollziehen Sie die zweite Prüfung mit den folgenden Übungswerten nach.
+
+Ein Prozess zur Stromerzeugung bezieht sich auf 1 MJ elektrische Energie. Als einzigen Energieeinsatz nennt die Sachbilanz 0,00025 kg Heizöl. Der Beleg in diesem Beispiel gibt einen unteren Heizwert von 40 MJ/kg an. Daraus ergibt sich ein Energieeinsatz von nur 0,00025 × 40 = 0,01 MJ. Die aufgeführte Energiemenge kann die Erzeugung von 1 MJ Strom nicht erklären.
+
+Prüfen Sie zuerst, ob die Strommenge in MJ oder kWh angegeben ist (1 kWh = 3,6 MJ). Klären Sie anschließend, ob zurückgewonnenes Gas, Abwärme oder von außen bezogener Dampf fehlen und ob das Öl nur zum Zünden diente. Fordern Sie eine vollständige Energiebilanz für denselben Zeitraum und dieselbe Bezugsmenge an. Sie können festhalten, dass die vorliegende Sachbilanz die Angabe nicht stützt. Aus der Differenz lässt sich kein bestimmter fehlender Brennstoff ableiten. Auch eine Abstimmung der beiden Prüfenden löst den Widerspruch nicht auf.
+
+### Auffälliger Kraftstoffverbrauch beim Transport
+
+Für 300 Hinfahrten mit Ladung über jeweils 1 000 km ergeben sich 300 000 Fahrzeugkilometer. Mit insgesamt 360 000 kg Diesel errechnen Sie zunächst 1,2 kg je Fahrzeugkilometer. Klären Sie, ob die Verbrauchsaufzeichnungen auch leere Rückfahrten, Leerlaufzeiten oder andere Fahrzeuge erfassen. Für Tonnenkilometer brauchen Sie zusätzlich die tatsächliche Ladungsmasse jeder Fahrt. Rechnen Sie Kilogramm nur mit einem belegten Dichtewert in Liter um. Bitten Sie zunächst um Überprüfung. Das Verhältnis allein belegt noch keinen Fehler.
+
+### Abfälle aus der Instandhaltung ohne erkennbaren Materialeinsatz
+
+Finden Sie Altöl und ausgebaute Teile in der Sachbilanz, prüfen Sie zunächst Materialentnahmescheine, Arbeitsaufträge zum Teiletausch, Anfangs- und Endbestände, extern erbrachte Leistungen und Übergabenachweise für Abfälle. Das Frischöl kann bereits in einer Fremdleistung enthalten sein. Die ausgebauten Teile können aus dem vorigen Zeitraum stammen. Steht in der Beschreibung „Recycling“, ist aber Hausmüll ausgewählt, prüfen Sie den Empfänger und den Behandlungsweg. Tragen Sie nicht allein aufgrund des Abfallgewichts die gleiche Menge an Neumaterial als Input nach.
+
+## Wann Sie Fachleute für Ökobilanzmethoden hinzuziehen
+
+| Situation | Was Sie mit Ihrer Branchenkenntnis prüfen | Fragen an die Fachleute für Ökobilanzmethoden |
+| --- | --- | --- |
+| Eine Anlage erzeugt gleichzeitig zwei Produkte. | Listen Sie gemeinsame und getrennt messbare Verbräuche auf. Prüfen Sie die Produktionsmengen und den Verbleib beider Produkte. | Wie verteilen sich gemeinsame Verbräuche und Emissionen auf die Produkte? Eignet sich der gewählte Schlüssel für diese Aufteilung (Allokation)? Stimmen die Summen vor und nach der Aufteilung überein? |
+| Bestimmte Inputs oder Emissionen wurden bewusst weggelassen. | Was fehlt, in welcher Größenordnung und warum? Klären Sie auch, welche Posten für das Verfahren erforderlich sind. | Erlauben die Abschneideregeln diese Auslassungen? Könnten Stoffe mit geringer Masse und großer Umweltwirkung das Ergebnis verändern? |
+| Daten aus einer anderen Region, einem anderen Jahr oder einem anderen Verfahren dienen als Ersatz. | Beschreiben Sie, wie sich die Ersatzdaten von der tatsächlichen Situation unterscheiden. Suchen Sie nach passenderen Daten. | Ändern sich dadurch die wesentlichen Ergebnisse oder die Grenzen der Verwendbarkeit? |
+| Berechnungsergebnisse sollen veröffentlicht werden. | Prüfen Sie die tatsächlich verwendeten Anbieterprozesse, Versionen, Lieferanteile, Lücken und Doppelzählungen. Gleichen Sie die Erläuterungen mit dem Produktionsverfahren ab. | Lassen sich die Ergebnisse mit derselben Sachbilanz und Bewertungsmethode reproduzieren? Fehlen wichtige Emissionen oder wurden sie doppelt erfasst? |
+
+Die Sachbilanz (LCI) fasst Ressourcenverbrauch und Emissionen eines Produktsystems zusammen. Die Wirkungsabschätzung (LCIA) rechnet diese Mengen nach einer gewählten Methode um, etwa die Mengen verschiedener Treibhausgase in Kohlendioxidäquivalente. Ändert sich die vorgelagerte Stromversorgung, kann der Stromverbrauch im Werk weiterhin richtig angegeben sein, während sich das Ergebnis für das Produkt ändert. Prüfen Sie zuerst, ob der neu hinzugefügte Anbieterprozess tatsächlich ausgewählt wurde. Rechnen Sie anschließend die betroffenen Ergebnisse nach. Dokumentieren Sie die Genehmigung des Prozesses und die Veröffentlichung der Ergebnisse getrennt. Weitere Hinweise finden Sie unter [Datenmodellierungsregeln](/de/docs/database/modeling-rules/) und [Versorgungsmix](/de/docs/database/supply-markets/).
+
+## Die Datenqualität anhand der Belege beurteilen
+
+Geben Sie unter **Validierung**{/*ui:pages.process.validation*/} an, in welcher Beziehung Sie zur Erstellung der Daten standen, was Sie tatsächlich geprüft und welche Methoden Sie verwendet haben. Haben Sie nur den Bericht gelesen, nennen Sie die eingesehenen Abschnitte. Haben Sie den Stromverbrauch nachgerechnet, geben Sie Belege und Rechenweg an. Die Tabelle zeigt, wie Sie Ihre Beurteilung der einzelnen **Datenqualitätsindikatoren**{/*ui:pages.process.modellingAndValidation.validation.review.dataQualityIndicators*/} mit den Unterlagen der ersten Prüfrunde zum Rohstahl begründen können.
+
+| Kriterium | Was prüfen Sie? | Was können Sie in dieser Runde festhalten? |
+| --- | --- | --- |
+| Technologische Repräsentativität | Entsprechen Verfahren, Rohstoffe und Anlagen der Beschreibung? | Die Bezeichnungen in Zeile 1 widersprechen sich. Die Route ist noch unklar. |
+| Zeitliche Repräsentativität | Erhebungszeitraum, Referenzjahr und Änderungen am Verfahren im erfassten Zeitraum | Das Zieljahr ist bekannt. Die tatsächlichen Erhebungszeiträume beider Linien sind noch zu prüfen. |
+| Geografische Repräsentativität | Produktionsorte, Beschaffungsorte und Versorgungsgebiete je Abschnitt | Die Standorte der beiden Linien sind nachvollziehbar. Ihre Repräsentativität für das ganze Land ist nicht belegt. |
+| Vollständigkeit | Abgleich mit Fließbild, Stoff- und Energiebilanzen und den Gründen für Ausschlüsse | Die Gesamtmengen stimmen überein. Ob eine Route fehlt oder doppelt erfasst wurde, ist noch offen. |
+| Präzision | Messverfahren, Schätzungen, Stichproben und Schwankungen | Der Stromverbrauch lässt sich nachrechnen. Welche Verbraucher der Unterzähler erfasst, ist noch ungeklärt. |
+| Methodische Eignung und Konsistenz | Gewichtung, Allokation, Abschneideregeln und Systemgrenze | Ob ein tatsächlicher Mischvorgang oder ein Produktionsmix gemeint ist, bleibt zu klären. |
+| Gesamtqualität | Auswirkungen der genannten Probleme auf den vorgesehenen Verwendungszweck | Solange die maßgeblichen Routen und ihre Anteile unklar sind, ist der angegebene Produktionsmix nicht belegt. |
+
+Ist ein Kriterium relevant, fehlen aber ausreichende Belege, wählen Sie **Nicht bewertet / unbekannt**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.notEvaluatedUnknown*/} und erläutern Sie die Lücke. Wählen Sie **Nicht anwendbar**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.notApplicable*/} nur, wenn das Kriterium für den Prüfgegenstand tatsächlich keine Rolle spielt. Belegen die Unterlagen eine deutliche Abweichung, stufen Sie diese gemäß den qualitativen Bewertungsstufen unter [Datenqualität & Prüfung](/de/docs/database/data-quality/) ein. Nennen Sie bei der Gesamtqualität die wesentlichen Einschränkungen. Bilden Sie aus den Bewertungsstufen keinen numerischen Mittelwert. Ein einzelner Punktwert ersetzt keine Stellungnahme.
+
+Prüfen Sie unter **Konformitätserklärungen**{/*ui:pages.process.complianceDeclarations*/} für jeden Eintrag das zugehörige Regelwerk, die Version, den Geltungsbereich und die Nachweise. Prüfen Sie auch bei vorausgefüllten Feldern, welche Angaben Sie selbst bestätigen können. Bestätigen Sie nur Prüfungen, die Sie tatsächlich durchgeführt haben. Für besondere Konformitätsnachweise, unabhängige Prüfungen oder Zertifizierungen gelten jeweils eigene Verfahren und Regeln.
+
+## Eine Stellungnahme formulieren, die das Autorenteam umsetzen kann
+
+Nennen Sie zuerst die Fundstelle und Ihre Beobachtung. Erläutern Sie dann die Grundlage Ihrer Einschätzung, die Auswirkungen, Ihre konkrete Bitte und die Bedingungen für die erneute Prüfung. Führen Sie jedes eigenständige Problem einzeln auf. Trennen Sie belegte Fehler, offene Fragen und Verbesserungsvorschläge.
+
+> **Stellungnahme zur ersten Prüfrunde für Rohstahl** Die Bezeichnungen des Inputs in Zeile 1 verweisen in den beiden Sprachen auf unterschiedliche Verfahren. Aus den chinesischen Bezeichnungen ergibt sich vorläufig ein Elektroofenanteil von 40 %. Die technische Beschreibung nennt 60 %. Die Abweichung beeinflusst die Einsatzmengen beider Routen im Mix. Bitte prüfen Sie den referenzierten Fluss und den Anbieterprozess. Legen Sie die Produktionsmengen je Route für denselben Zeitraum sowie eine um Doppelzählungen bereinigte Gewichtungstabelle vor. Bringen Sie Beschreibung und Sachbilanz in Einklang. Ich prüfe den Punkt erneut, sobald die Routen eindeutig und einheitlich bezeichnet sind und sich beide Anteile aus den Originaltabellen nachrechnen lassen. Für diese Runde empfehle ich keine Genehmigung.
+>
+> **Getrennter Befund zum Stromverbrauch.** Bitte legen Sie die Liste der vom Unterzähler erfassten Anlagen und die Zählerstände für denselben Zeitraum vor. Falls Sie den Gesamtverbrauch des Werks aufgeteilt haben, erläutern Sie den Verteilungsschlüssel, gleichen Sie die Summe der Linienwerte mit dem Gesamtverbrauch ab und korrigieren Sie die Angabe „gemessen“.
+
+| Ausgangslage | Vorgehen |
+| --- | --- |
+| Die Unterlagen lassen sich nicht öffnen oder die Frage liegt außerhalb Ihres Fachgebiets. | Halten Sie die Lücke fest und sichern Sie den Entwurf. Bitten Sie den Prüfadministrator, die Zugriffsrechte zu klären oder eine ergänzende Prüfung zu organisieren. Fehlender Zugriff belegt nicht, dass dem Autorenteam die Unterlagen fehlen. |
+| Für eine wesentliche Anforderung fehlen Belege, die das Autorenteam nachreichen soll. | Nennen Sie die derzeit nicht überprüfbare Aussage, die fehlenden Belege und das Vorgehen bei der erneuten Prüfung. Soll die Einreichung in dieser Runde zur Korrektur zurückgehen, empfehlen Sie die Ablehnung. |
+| Es gibt einen direkten Gegenbeleg oder eine ausdrückliche Anforderung an die Einreichung ist auch nach der Korrektur noch nicht erfüllt. | Nennen Sie die nicht erfüllte Anforderung und führen Sie die Belege auf. Lassen Sie offen, ob bislang ungeprüfte Werte richtig oder falsch sind. |
+| Sie haben den Auftrag für diese Runde vollständig bearbeitet. Die Belege stützen die Aussagen und keine offene Frage beeinträchtigt die vorgesehene Nutzung. | Empfehlen Sie die Genehmigung und nennen Sie den geprüften Umfang, die Einschränkungen und weitere, noch ungeprüfte Verwendungszwecke. |
+
+Wie wichtig ist ein Problem? Rechnen Sie versuchsweise beide plausiblen Deutungen durch. Geht es nur um ein Satzzeichen und bleiben Produkt, Werte und Verwendungszweck unverändert, reicht ein redaktioneller Hinweis. Vertauschte Routen ändern selbst bei gleicher Gesamtmasse die einbezogenen vorgelagerten Prozesse. Klären Sie diesen Punkt vorab. Gehen Sie auch kleinen Einsatzmengen nach, wenn sie mit bedeutenden Emissionen verbunden sind.
+
+## Auf der Plattform die passende Aktion zur Stellungnahme wählen
+
+Prüfen Sie bei einem Auftrag, der den Prozess oder das Lebenszyklusmodell selbst betrifft, was die einzelnen Aktionen bewirken.
+
+- Mit **Zwischenstand speichern**{/*ui:pages.button.temporarySave*/} sichern Sie Ihren Entwurf. Wenn Sie eine bereits eingereichte Stellungnahme vor der abschließenden Entscheidung ändern und zwischenspeichern, reichen Sie sie anschließend erneut ein.
+- Mit **Prüfkommentare einreichen**{/*ui:pages.review.button.submitReview*/} stimmen Sie der Genehmigung zu. Auch wenn Sie im Text „Nachweise stehen noch aus“ schreiben, wertet die Plattform die Aktion als Zustimmung. Nutzen Sie diese Aktion daher bei offenen wesentlichen Fragen nicht, um Unterlagen anzufordern.
+- Mit **Prüfung ablehnen**{/*ui:pages.review.ReviewProcessDetail.assigned.reject*/} geben Sie eine ablehnende Stellungnahme ab. Dafür ist eine Begründung erforderlich. Die Prüfenden geben ihre Stellungnahmen ab. Die abschließende Entscheidung trifft der Prüfadministrator.
+
+Listet das Bestätigungsfenster verknüpfte Datensätze auf, prüfen Sie jeden ausgewählten Eintrag. Wählen Sie Einträge ab, die Sie nicht geprüft haben oder für die Ihnen die Berechtigung fehlt. Referenzierte Datensätze können eigenständig geprüft werden. Die Genehmigung des Hauptprozesses belegt daher keine Genehmigung aller verknüpften Datensätze. Enthält eine vereinfachte Prüfung kein vollständiges Prüfformular, bewahren Sie Ihre Nachweise am dafür zugelassenen Ort auf. Kann ein ungeprüfter Verweis das Urteil über den Haupteintrag ändern, stellen Sie auch dessen Genehmigungsempfehlung zurück.
+
+Mit der gemeinsamen Qualitätsdiagnose kann der Prüfadministrator Abhängigkeiten in der Berechnung und Probleme mit der numerischen Stabilität erkennen. Die Diagnose kann die Zuverlässigkeit von Messwerten eines Werks nicht belegen. Aus einem einzelnen fehlgeschlagenen Diagnoselauf lässt sich auch kein Fehler in einem bestimmten Prozess ableiten. Bei unterschiedlichen Einschätzungen teilen Sie dem Prüfadministrator genau mit, welche Fragen offen sind und wie sie sich auswirken. Die Aufgabenverteilung erläutert [Datenproduktion & Release-Pipeline](/de/docs/database/production/).
+
+## Bei der erneuten Prüfung die Änderungen nachvollziehen
+
+Angenommen, die nachgereichten Produktionsaufzeichnungen weisen für denselben Zeitraum 4 000 t Gutmenge aus dem Elektroofen und 6 000 t aus dem Konverter aus. Die Mengen der beiden Linien überschneiden sich nicht. Produktspezifikation und Übergabepunkt stimmen überein. Das Autorenteam bestätigt, dass es sich um den Produktionsmix beider Routen handelt, hat die Bezeichnung der Referenz korrigiert und die Anteile in der technischen Beschreibung auf 40 % und 60 % geändert.
+
+Prüfen Sie den Stromverbrauch gesondert. Angenommen, die nachgereichte Messstellenliste bestätigt, dass der Unterzähler nur die Elektroofenlinie erfasst. Die Differenz der Zählerstände ergibt mit dem Zählerfaktor für den Zeitraum 1 800 000 kWh. Schließen Sie den Befund erst ab, wenn Sie mit der Gutmenge desselben Zeitraums auf 450 kWh/t kommen.
+
+1. Rufen Sie die aktuell eingereichte Fassung ab. Vergleichen Sie jeden Punkt mit der vorigen Prüfrunde. Der Vermerk „geändert“ allein reicht zum Abschluss eines Punkts nicht aus.
+2. Rechnen Sie beide Anteile nach. Sie erhalten 4 000 ÷ 10 000 = 40 % und 6 000 ÷ 10 000 = 60 %. Bezogen auf 1 t entspricht das 400 kg und 600 kg. Prüfen Sie noch einmal die tatsächlich verknüpften Verfahren beider Zeilen und die Bezeichnung des Outputs.
+3. Klären Sie, ob sich die Änderungen auf Anbieterprozesse, nachgelagerte Berechnungen oder die Qualitätsbeurteilung auswirken. Prüfen Sie betroffene Teile erneut. Halten Sie die frühere Stellungnahme, die Antwort, die Fundstellen der neuen Belege und die Gründe für den Abschluss fest.
+4. Bewerten Sie die betroffenen Qualitätsindikatoren erneut. Decken etwa die Produktionsnachweise beider Linien das Zieljahr ab und blieb das Verfahren in diesem Zeitraum stabil, können Sie für die zeitliche Repräsentativität **Gut**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.good*/} wählen. Notieren Sie die Tabellennummer. Vergewissern Sie sich, dass alle weiteren beauftragten Prüfungen abgeschlossen sind, und bearbeiten Sie jeden offenen Punkt, bevor Sie Ihre Stellungnahme für diese Runde einreichen. Aus den Produktionsmengen zweier Routen lässt sich die landesweite Produktionsstruktur nicht ableiten.
+
+> **Beispiel für eine Zustimmung nach erneuter Prüfung** Ich habe die Tabellen zur Jahresproduktion beider Routen, die Gewichtungstabelle und die Verweise der aktuellen Fassung geprüft. Die Anteile von 40 % und 60 % stimmen mit der Sachbilanz je Tonne und der überarbeiteten technischen Beschreibung überein. Die Fragen zu Bezeichnungen und Anteilen sind geklärt. Der Unterzähler erfasst nur die Elektroofenlinie. Die Nachrechnung bestätigt den Stromverbrauch je Tonne. Ich empfehle die Genehmigung als Produktionsmix für Rohstahl aus diesen beiden Linien im betreffenden Jahr. Ich habe weder die Repräsentativität für den Landesdurchschnitt noch den CO₂-Fußabdruck nachgelagerter Produkte geprüft.
+
+## Prüfprotokoll zum Kopieren
+
+Nutzen Sie die folgende Vorlage als persönliche Arbeitsunterlage für Ihren Auftrag. Wiederholen Sie die vier mittleren Zeilen für jedes einzelne Problem. Vermerken Sie bei vertraulichen Unterlagen nur die Stelle, an der Sie diese mit entsprechender Berechtigung wieder einsehen können.
+
+```text
+Prüfgegenstand, Version, Prüfrunde, prüfende Person, Datum
+Verwendungszweck, Bezugsmenge, Beginn und Ende des Verfahrens, Zeitraum und Region
+Prüfauftrag, angewandte Regeln, Stichproben und Auswahlgründe
+Nummer des Problems, Zeile der Sachbilanz, Dokumentversion und Seite oder Tabellenstelle
+Ausgangswert, Einheit, Kontrollrechnung, Prüfergebnis
+Betroffene Aussage, offene Fragen, wer welche Unterlagen nachreichen soll
+Antwort des Autorenteams, tatsächliche Änderungen, Grundlage der erneuten Prüfung, Grund für Abschluss oder weiteres Offenhalten
+Qualitätsurteil je Kriterium, Nutzungseinschränkungen, ungeprüfte Bereiche
+Stellungnahme und Begründung für diese Runde, Fragen zur Prüfung durch weitere Fachleute
+```

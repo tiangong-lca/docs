@@ -147,7 +147,7 @@ test('Knowledge Base MCP pages, public references and exclusive screenshots stay
   }
 });
 
-test('Database & Methodology full section (21 pages + 4 separators) is complete across all four locales with index excluded from AI/search', () => {
+test('Database & Methodology navigation is complete across all four locales with index excluded from AI/search', () => {
   const root = path.resolve(import.meta.dirname, '..');
   const contentRoot = path.join(root, 'content', 'docs');
   const pages = readPublicDocInventory(contentRoot);
@@ -163,6 +163,7 @@ test('Database & Methodology full section (21 pages + 4 separators) is complete 
     'production',
     'modeling-rules',
     'data-quality',
+    'review-handbook',
     'uncertainty',
     'modeling',
     'supply-markets',
@@ -210,7 +211,7 @@ test('Database & Methodology full section (21 pages + 4 separators) is complete 
   }
 });
 
-test('Fumadocs sidebar separator entries are excluded from category-directory target counts', () => {
+test('Database directory targets match indexable pages without category indexes or separators', () => {
   const root = path.resolve(import.meta.dirname, '..');
   const read = (relative) => fs.readFileSync(path.join(root, relative), 'utf8');
   const verifyOutSource = read('scripts/verify-out.mjs');
@@ -219,9 +220,13 @@ test('Fumadocs sidebar separator entries are excluded from category-directory ta
   assert.match(verifyOutSource, /!\/\^---\.\*---\$\/u\.test\(page\)/u, 'verify-out.mjs must skip Fumadocs separator strings');
   assert.match(categoryDirectorySource, /if \(node\.type === 'page'\) return \[node\];[\s\S]*if \(node\.type === 'folder'\)[\s\S]*return \[\];/u, 'CategoryDirectory must ignore separator page-tree nodes');
 
-  for (const suffix of ['', '.en', '.de', '.fr']) {
+  const pages = readPublicDocInventory(path.join(root, 'content', 'docs'));
+  for (const [locale, suffix] of [['zh', ''], ['en', '.en'], ['de', '.de'], ['fr', '.fr']]) {
     const meta = JSON.parse(read(`content/docs/database/meta${suffix}.json`));
     const targets = meta.pages.filter((page) => page !== 'index' && !/^---.*---$/u.test(page));
-    assert.equal(targets.length, 20, `database/meta${suffix}.json must yield 20 directory targets excluding index and 4 separators`);
+    const expected = pages
+      .filter((page) => page.locale === locale && page.slugs[0] === 'database' && page.indexable)
+      .map((page) => page.slugs.slice(1).join('/'));
+    assert.deepEqual(targets.sort(), expected.sort(), `database/meta${suffix}.json directory targets`);
   }
 });
