@@ -1,9 +1,9 @@
 version: 1
 layout: repo
-lastReviewedAt: "2026-12-20"
-lastReviewedCommit: "cb02063345b6a070d8b0691fa346d8206114f7dc"
+lastReviewedAt: "2026-12-21"
+lastReviewedCommit: "4a6953fcdbaa34e8d7c28c5504fd03a096bc1795"
 reviewNote: "Docs #228: reviewed the nine-package cohort, scoped fixed RE2JS/KaTeX graph and real consumer contracts; existing Node/pnpm/TypeScript pins, strict policy, four-locale static/search/SEO and publication boundaries remain. Frozen install, parser comparison, consumer/toolchain, audit, lint and typecheck evidence is local; full build and hosted/deployment qualification remain separate."
-lastReviewedNote: "The revised review methodology, its navigation order and the inventory test remain covered by the current public content and site structure rules."
+lastReviewedNote: "The existing Docs rules cover the nested methodology, its Markdown download, the two referring guides and the inventory test."
 
 catalog:
   repos:

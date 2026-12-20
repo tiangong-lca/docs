@@ -36,9 +36,9 @@ checkPaths:
   - context7.json
   - .github/workflows/**
   - .githooks/**
-lastReviewedAt: 2026-12-20
-lastReviewedCommit: cb02063345b6a070d8b0691fa346d8206114f7dc
-lastReviewedNote: "Reviewed the four-locale life cycle data review methodology. Scope, evidence and technical conclusions are separate from platform actions. Existing ownership and locale policies apply."
+lastReviewedAt: 2026-12-21
+lastReviewedCommit: 4a6953fcdbaa34e8d7c28c5504fd03a096bc1795
+lastReviewedNote: "Reviewed the methodology entry, four matching chapter sets and the Chinese discussion draft download under the existing public content policy."
 related:
   - .docpact/config.yaml
   - docs/agents/repo-architecture.md
