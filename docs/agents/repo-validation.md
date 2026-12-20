@@ -31,9 +31,9 @@ checkPaths:
   - context7.json
   - .github/workflows/**
   - .githooks/**
-lastReviewedAt: 2026-12-07
-lastReviewedCommit: 5ab0ca7a48f949fce76d6a6c72113543a33fc354
-lastReviewedNote: "Docs #288: verified Tier-3 validation hardening across reconcile-docs.yml sitemap blacklist matcher, 76-page foundry tool-guide/OAuth inventory coverage, localized screenshot replace/allowlist checks, Algolia non-empty/4-locale/timeout guards, 4-backtick fence masking across editorial and UI-label gates, and 4-locale parity plus unrecognized dot-suffix rejection in link/inventory checks. Existing canonical validation commands and proof boundaries remain unchanged."
+lastReviewedAt: 2026-12-20
+lastReviewedCommit: 1955cb2dce098c62787da78ef21c75f648b72bc5
+lastReviewedNote: "Reviewed the handbook against the four-locale navigation and static output checks. Directory targets are checked against the indexable page inventory while the ordered slug check is retained."
 related:
   - AGENTS.md
   - .docpact/config.yaml

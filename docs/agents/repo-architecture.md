@@ -35,9 +35,9 @@ checkPaths:
   - edgeone.json
   - context7.json
   - .github/workflows/**
-lastReviewedAt: 2026-12-07
-lastReviewedCommit: 5ab0ca7a48f949fce76d6a6c72113543a33fc354
-lastReviewedNote: "Docs #288: reviewed Tier-3 fixes aligning toolGuideSections with all 19 logical guide pages (76 four-locale routes including foundry), tightening public-doc-inventory and check-links dot-locale handling, hardening check-screenshots/search-sync/editorial/UI-label scripts, and removing dead languageNames export and stale pnpm-workspace.yaml exclusions. Site architecture, routes, and four-locale contracts remain unchanged."
+lastReviewedAt: 2026-12-20
+lastReviewedCommit: 1955cb2dce098c62787da78ef21c75f648b72bc5
+lastReviewedNote: "The data review handbook uses the existing database category, four dot-locale pages and source-derived search and route inventory."
 related:
   - AGENTS.md
   - .docpact/config.yaml
