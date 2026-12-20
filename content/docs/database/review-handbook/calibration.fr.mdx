@@ -1,0 +1,96 @@
+---
+title: "Annexe G. Exercices de décision et d’étalonnage"
+description: "Testez la cohérence entre notes, conclusions et portée des déclarations sur des données simulées."
+---
+
+[Sommaire de la méthodologie](/fr/docs/database/review-handbook/) · Annexe G · Projet de discussion v0.1 du 20 décembre 2026
+
+- [G.1　Quels usages un même jeu de données permet-il ?](/fr/docs/database/review-handbook/calibration/#sg-1)
+- [G.2　Pourquoi des notes proches conduisent-elles à des conclusions différentes ?](/fr/docs/database/review-handbook/calibration/#sg-2)
+- [G.3　Mettre les déclarations externes à l’épreuve](/fr/docs/database/review-handbook/calibration/#sg-3)
+- [G.4　Deux déclarations fondées sur les mêmes preuves](/fr/docs/database/review-handbook/calibration/#sg-4)
+
+## Quels usages un même jeu de données permet-il ? [#sg-1]
+
+**Toutes les valeurs de cette annexe sont fictives et destinées à l’apprentissage. Les conclusions servent à étalonner les appréciations. Elles ne constituent aucune preuve de conformité pour une entreprise, un secteur, un produit ou une base de données réels.**
+
+### Dossier soumis
+
+Sur une même période, deux filières ont produit respectivement 4 000 t et 6 000 t de produit conforme. Les spécifications, le point de livraison et la frontière sont identiques. Les volumes ne se recoupent pas. La filière A a consommé 1 800 000 kWh et la filière B, 1 200 000 kWh. Les registres d’origine associent un sous-compteur distinct à chaque ligne. Vérifiez d’abord séparément la consommation et la production, puis calculez la moyenne de l’échantillon.
+
+| Déclaration envisagée | Contrôle de l’évaluateur | Conclusion justifiée |
+| --- | --- | --- |
+| Consommation unitaire d’électricité de la filière A | 1 800 000 ÷ 4 000 ＝ 450 kWh/t. Vérifiez le sous-compteur, la période et le dénominateur. | La consommation unitaire de cette filière est étayée pour la période couverte par les preuves. |
+| Consommation unitaire des deux lignes réunies | La ligne B consomme 200 kWh/t. La moyenne pondérée par la production vaut 450 × 40 % ＋ 200 × 60 % ＝ 300 kWh/t. | Le rapport entre la consommation totale et la production totale de la même période donne aussi 300 kWh/t. Les deux calculs concordent pour l’échantillon combiné. |
+| Consommation unitaire nationale | Seuls les relevés des deux lignes sont disponibles. Même avec des parts de filières identiques aux parts nationales, la représentativité au sein des strates reste à établir. | La moyenne nationale ne peut être confirmée. Pour limiter la déclaration aux deux lignes, fixez séparément le nouveau périmètre. |
+| Empreinte carbone du produit | Le mix électrique réel, les autres opérations, les émissions directes et le calcul intégral manquent. | Vous pouvez citer la consommation unitaire vérifiée sans confirmer l’empreinte du produit. |
+
+### Modifier une seule preuve
+
+Retirez les deux sous-compteurs. Conservez uniquement le compteur général de 3 000 000 kWh qui dessert les deux lignes sans autre charge et les volumes de production respectifs. Vous pouvez toujours recalculer directement la consommation combinée de 300 kWh/t. Vous ne pouvez plus confirmer séparément les consommations unitaires mesurées des lignes A et B. Les valeurs obtenues au prorata de la production sont à présenter comme des valeurs réparties, avec explication de la répartition.
+
+Ce test vérifie que vous savez retirer uniquement les conclusions qui ont perdu leur fondement et conserver celles qui restent étayées indépendamment. L’appréciation technique générale de cet exemple ne vaut pas reconnaissance de conformité à un référentiel externe complet.
+
+## Pourquoi des notes proches conduisent-elles à des conclusions différentes ? [#sg-2]
+
+### Distinguer la couverture du calcul et l’évaluation de la qualité
+
+Supposons une évaluation selon la voie des jeux de données secondaires de la section 6.6. Quatre postes sans recoupement contribuent respectivement à 60 %, 25 %, 10 % et 5 % du score environnemental unique total. Les deux premiers représentent ensemble 85 %. Dans le tableau, on suppose que les valeurs des quatre dimensions ont été établies séparément selon les grilles de la version concernée et que les notes temporelles ont déjà été combinées comme prévu.
+
+| Poste | Poids parmi les postes retenus | TeR | GR | TiR | P |
+| --- | --- | --- | --- | --- | --- |
+| Poste A | 60 ÷ 85 | 1 | 2 | 1,5 | 2 |
+| Poste B | 25 ÷ 85 | 2 | 3 | 2,5 | 3 |
+| Notes agrégées | Précision intermédiaire conservée | 1,294 | 2,294 | 1,794 | 2,294 |
+
+La moyenne des notes non arrondies donne un DQR global d’environ 1,919, soit 1,9 à une décimale. Cet exemple illustre uniquement le choix du dénominateur des contributions et le calcul des notes. Il ne permet pas de confirmer le respect des clauses applicables, de la procédure et des exigences relatives aux personnes et à la déclaration.
+
+Pour un autre jeu de données, les quatre notes agrégées sont 4, 1, 1 et 1. La moyenne non arrondie vaut 1,75. Malgré cette moyenne plus faible, la première note dépasse le plafond individuel de 3,0. Cette exigence n’est pas satisfaite.
+
+### Réévaluer après un changement de règles
+
+Pour passer à la section 6.8, reprenez l’évaluation des valeurs d’inventaire, des jeux inclus et des liaisons. Les quatre notes antérieures ne permettent pas de déduire les nouvelles. Sept appréciations qualitatives seules ne permettent pas non plus de produire ces valeurs. Pour une évaluation volontaire selon l’algorithme initial à trois dimensions de PACT, réexaminez aussi l’objet de chaque dimension, les contributions aux émissions et l’adéquation à l’usage effectif.
+
+### Éviter une impression trompeuse de couverture
+
+Dans une même catégorie d’impact, supposons 12 composantes non notées, chacune avec une contribution positive de 4 %. Toutes les autres sont notées et aucune contribution n’est négative. En contributions positives, la part non couverte atteint 48 % et la part couverte 52 %. Un contrôle limité aux postes dépassant individuellement 5 % manquerait la lacune cumulée. Ces 5 % constituent un critère de sélection fictif, sans valeur de seuil d’acceptation pour EF ou TianGong.
+
+## Mettre les déclarations externes à l’épreuve [#sg-3]
+
+Avant de mettre en service un nouveau référentiel, changez les entrées une par une pour vérifier que seules les conclusions correspondantes évoluent. Consignez d’abord la suite effectivement donnée, puis comparez-la au tableau. Un format qui accepte une valeur n’établit pas que des preuves la justifient.
+
+| Modification volontaire | Changement attendu | Éléments à conserver |
+| --- | --- | --- |
+| Indiquer uniquement la réussite de la validation du fichier et retirer le rapport de revue | Suspendez les déclarations exigeant une revue indépendante et un rapport. | La validation du fichier dans la version donnée. |
+| Indiquer une conformité globale intégrale sur la ligne du jeu de référence | Selon la section 6.7, comparez avec la version cible, refusez cet export et contrôlez les sources et chaque point. | Le contrôle de nomenclature vérifié indépendamment. |
+| Indiquer une conformité globale et une non-conformité pour une dimension applicable de qualité | Signalez l’incohérence et n’émettez pas la déclaration complète. | Les appréciations initiales par point et les motifs d’échec. |
+| Recouper trois copies transmises d’un même tableau | Regroupez-les en une source et réévaluez l’indépendance des preuves. | Le périmètre étayé par la pièce d’origine. |
+| Rendre autonome un sous-processus réservé à un modèle | Complétez l’évaluation indépendante et le contrôle des restrictions pour ce nouvel usage. | L’appréciation de son emploi dans le modèle initial. |
+| Changer le mix d’approvisionnement à consommation électrique de l’usine et autres contributions constantes | Vérifiez les liaisons effectives. Pour 2 kWh par unité et un facteur électrique passant de 0,50 à 0,40 kg CO₂e/kWh, le résultat diminue de 0,20 kg CO₂e. | L’avis sur la consommation initiale d’électricité. Conservez le résultat initial dans l’ancienne version. |
+| Retirer le justificatif de qualification pour la revue externe indépendante | Suspendez les déclarations exigeant cette qualification et réorganisez la revue si nécessaire. | Les contrôles internes effectués et encore vérifiables. |
+| Conserver seulement l’avis favorable de la revue générale après expiration du droit de publication | Suspendez la publication ou la distribution touchée et vérifiez la portée de l’autorisation. | Les traces techniques internes dans la limite des droits accordés. |
+
+### Valider les résultats des essais
+
+Confirmez que les changements attendus se produisent et que les points non touchés ne sont pas modifiés par erreur. Conservez les pièces nécessaires à la reproduction des écarts. Après correction de la clause ou de sa mise en œuvre, refaites le test sur d’autres dossiers comparables. Le tableau donne les résultats attendus sans attester la réussite de ces tests par un système particulier.
+
+## Deux déclarations fondées sur les mêmes preuves [#sg-4]
+
+### Mandat et preuves
+
+L’exercice porte sur une fiche de processus en version A. Le commanditaire souhaite indiquer que la nomenclature des flux élémentaires correspond à un jeu de référence précis et déclarer la conformité intégrale du jeu de données à EF. Supposons que tous les flux élémentaires aient été comparés à une version identifiée du jeu de référence et que le rapport de validation ne signale aucun écart. Un évaluateur sectoriel a vérifié les principaux intrants. Il manque encore un rapport complet d’une équipe de revue qualifiée, les vérifications du modèle concerné et l’évaluation spécifique de la qualité.
+
+| Contrôle | Preuves disponibles | Concordance de nomenclature | Conformité intégrale à EF |
+| --- | --- | --- | --- |
+| Jeu de référence et liste des flux | Outil, version, objet et résultats de comparaison de tous les flux clairement identifiés. | Les contrôles techniques énumérés sont satisfaisants. | Seul le volet nomenclature est étayé. |
+| Processus et modèle | Preuves partielles sur le procédé et avis sectoriel. | La conclusion sur la nomenclature conserve sa portée. | Les autres exigences applicables restent à confirmer. |
+| Procédure de revue | Seulement des traces partielles du spécialiste du secteur. | Vous pouvez rapporter les contrôles effectués dans les limites autorisées. | Les conditions de la procédure complète de revue ne sont pas remplies. |
+| Formulation externe envisagée | On suppose la diffusion des faits vérifiés autorisée. | Vous pouvez préciser l’objet, la version et le résultat de la comparaison. | Ne générez pas de déclaration de conformité pour l’ensemble du jeu. |
+
+### Exemple de formulation technique utilisable
+
+« Tous les noms de flux élémentaires de la fiche de processus en version A ont été comparés au jeu de référence indiqué. Les noms contrôlés concordent avec ce jeu. Le contrôle ne couvre ni le modèle complet, ni l’évaluation spécifique de la qualité, ni la procédure de revue EF. »
+
+### Pourquoi la ligne officielle de déclaration EF reste-t-elle exclue ?
+
+La description d’un contrôle partiel et les champs officiels de déclaration d’un jeu EF complet engagent des responsabilités différentes. Si l’export cible requiert toutes les déclarations, remplissez d’abord l’ensemble des conditions avant l’export selon le tableau 5. Dans un dossier complet de déclarations EF, une ligne de contrôle de nomenclature ne peut tenir lieu de toutes les autres lignes absentes. Cet exemple ne vaut pas davantage admission, enregistrement ou reconnaissance par un tiers.

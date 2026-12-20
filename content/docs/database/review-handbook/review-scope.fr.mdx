@@ -1,0 +1,82 @@
+---
+title: "Conception de la revue"
+description: "Définissez le produit, la quantité de référence, la population et l’usage visé. Choisissez les contrôles et les preuves nécessaires."
+---
+
+[Sommaire de la méthodologie](/fr/docs/database/review-handbook/) · Chapitre 2 · Projet de discussion v0.1 du 20 décembre 2026
+
+- [2.1　Formuler des questions vérifiables à partir de la déclaration](/fr/docs/database/review-handbook/review-scope/#s2-1)
+- [2.2　Distinguer les valeurs d’inventaire, les jeux de données et les liaisons](/fr/docs/database/review-handbook/review-scope/#s2-2)
+- [2.3　Applicabilité et pièces minimales à soumettre](/fr/docs/database/review-handbook/review-scope/#s2-3)
+
+## Formuler des questions vérifiables à partir de la déclaration [#s2-1]
+
+### Définir la référence quantitative et la frontière du système
+
+La référence quantitative indique la quantité de produit ou de service à laquelle se rapportent les valeurs de l’inventaire d’un processus. Pour un service de traitement, il peut s’agir de la quantité de déchets reçue. L’unité fonctionnelle précise notamment la fonction étudiée, son niveau de performance et sa durée. Le flux de référence correspond à la quantité de produit effectivement nécessaire pour remplir cette fonction. Deux résultats exprimés par unité de masse peuvent correspondre à des fonctions différentes.
+
+Décrivez la frontière du système en indiquant les opérations, étapes du cycle de vie, zones géographiques et points de livraison inclus ainsi que les exclusions. Précisez de quel périmètre relèvent les boucles internes, les utilités, la production simultanée de plusieurs produits, les matières recyclées et les traitements externalisés. Indiquez les charges déjà comprises dans le processus fournisseur et celles qui restent à la charge du processus étudié.
+
+### Une référence pour chaque affirmation
+
+| Propriété à évaluer | Éléments à comparer | Contre-preuve susceptible de modifier la conclusion |
+| --- | --- | --- |
+| Fiabilité des relevés | Valeur communiquée et relevés d’origine portant sur le même périmètre de mesure, la même période et le même objet. | Un justificatif commun à plusieurs lignes de production est présenté comme une mesure directe sur une seule ligne. |
+| Exhaustivité de la description du procédé | Inventaire et activités nécessaires déduites indépendamment du fonctionnement du procédé, des équipements et de la destination des flux. | Une consommation d’énergie ou une émission directe déterminante, pourtant connue, ne figure ni dans l’inventaire ni en amont. |
+| Représentativité | Période, zone, technologies et composition de l’échantillon observées par rapport à la population cible. | Une filière majeure est absente ou l’échantillon surreprésente systématiquement des conditions de fonctionnement atypiques. |
+| Pertinence des liaisons | Processus de fourniture ou de traitement effectivement modélisé et processus censé satisfaire le besoin. | Les spécifications, le lieu de livraison, l’étape de la prestation ou la voie de traitement diffèrent. |
+| Adéquation du résultat à l’usage prévu | Résultat obtenu et exigences de méthode, de précision et de comparabilité liées à l’usage déclaré. | Une autre hypothèse justifiée change la conclusion de la comparaison. |
+
+### Définir les critères
+
+Identifiez d’abord les règles externes et les conventions du projet qui s’appliquent. Établissez ensuite les critères selon les conditions de mesure, les principes techniques et l’usage prévu. Si plusieurs démarches sont admises, convenez à l’avance des motifs du choix et des tests de sensibilité. Les données de pairs servent à repérer les anomalies. Avant de prendre la moyenne du secteur comme seuil d’acceptation, démontrez la comparabilité des conventions de calcul et des conditions de fonctionnement.
+
+## Distinguer les valeurs d’inventaire, les jeux de données et les liaisons [#s2-2]
+
+**Dans un même système de produits, évaluez séparément les valeurs établies en interne, les jeux de données externes et les choix qui les relient. Cette distinction reprend les trois objets d’évaluation du JRC. TianGong examine en complément les conditions de validité de l’agrégation entre sites ou processus comparables et des résultats finaux.** [(1)](#note-1)
+
+**Figure 2** – Objets de la revue dans une relation d’approvisionnement
+
+Processus fournisseur externe → Relation d’approvisionnement → Intrant du processus étudié → Émissions directes et extrants
+
+| Objet | Questions à examiner | Confusions courantes et traitement |
+| --- | --- | --- |
+| Valeurs d’inventaire | Comment a-t-on mesuré ou calculé les quantités de matières premières, la consommation d’électricité, les émissions directes, etc. ? Correspondent-elles aux conditions de fonctionnement décrites ? | Une quantité inconnue est une lacune de l’inventaire. Si le besoin est quantifié mais qu’aucun fournisseur n’a été trouvé, signalez séparément la liaison manquante. |
+| Jeux de données externes | Les données externes reprises directement dans le modèle décrivent-elles fidèlement l’objet qu’elles sont censées représenter ? | Vérifiez d’abord la qualité des données d’origine et la portée de leur revue. En cas de modification substantielle, réexaminez les parties modifiées. |
+| Liaisons entre données | Le fournisseur ou le processus de traitement des déchets choisi correspond-il au besoin du modèle ? Les parts attribuées et les conversions sont-elles correctes ? | Un choix inadapté peut modifier le résultat même si les données amont sont fiables. Examinez séparément la liaison effective. |
+
+### Établir si un point s’applique
+
+Selon la déclaration visée, la revue d’un processus élémentaire soumis isolément et sans jeu de données externe peut se limiter aux valeurs d’inventaire. Pour décrire une chaîne d’approvisionnement complète, signalez tout besoin sans liaison. Le manque de pièces ne justifie pas de classer un point comme sans objet. Si les données agrégées sont déterminantes pour la conclusion, prévoyez un accès contrôlé aux données sous-jacentes pour les évaluateurs habilités.
+
+### Quand évaluer la qualité
+
+Après avoir défini l’objectif et la frontière, l’équipe qui prépare les données fixe les objectifs de qualité. Une fois les lacunes comblées, les données de substitution choisies et les liaisons arrêtées, conservez l’intégralité des justificatifs d’évaluation avant agrégation. Après le calcul, vérifiez les contributions aux impacts environnementaux, les effets des coupures et la robustesse des conclusions. Si vous ne recevez que des totaux, limitez votre avis technique aux éléments vérifiables.
+
+## Applicabilité et pièces minimales à soumettre [#s2-3]
+
+Dans la fiche de revue, indiquez d’abord si l’exigence s’applique, puis si vous avez effectué le contrôle et ce que montrent les preuves. Justifiez les exclusions. Si l’applicabilité reste à établir, inscrivez « à confirmer » et suspendez toute conclusion favorable qui dépend de cette appréciation.
+
+| Objet | Pièces minimales | Limites en cas de dossier incomplet |
+| --- | --- | --- |
+| Tous les objets | Identifiant, version, contenu exact soumis, description technique, restrictions d’usage, sources et accès, déclaration envisagée et règles applicables. | Si l’objet est mal identifié, limitez-vous à énumérer les éléments manquants sans valider cette version. |
+| Processus isolé | Schéma du procédé, période de mesure, quantité de référence, inventaire, bases de calcul, justification des allocations et des exclusions, emplacement des justificatifs. | Si la référence ou les quantités déterminantes restent incertaines, ne validez pas l’inventaire unitaire. |
+| Données moyennes ou combinées | Base de sondage, traces de sélection et de dédoublonnage, stratification, numérateurs et dénominateurs, sources des parts, couverture et lacunes. | Vous pouvez conserver les appréciations sur les échantillons vérifiés et différer la conclusion sur la population. |
+| Modèle | Processus et versions des sources, schéma des liaisons, fournisseurs effectifs et parts, unités, mise à l’échelle, paramètres, liaisons manquantes et substitutions. | Si les liaisons ne sont pas traçables, ne validez pas le résultat pour toute la chaîne d’approvisionnement. |
+| Résultats et études | Inventaire, méthode de caractérisation, version du calcul, éléments permettant de le reproduire, analyses de contribution et de sensibilité, texte à publier et rapport d’étude. | Isolez les éléments non reproductibles et précisez les parties du rapport d’origine que vous avez vérifiées. |
+
+### Traitement du dossier
+
+Si un dossier relève de plusieurs catégories, combinez les exigences applicables. Distinguez une indisponibilité temporaire du système, un défaut de droits d’accès, un document non transmis par son auteur et une absence avérée de relevé d’origine. Demandez d’abord confirmation au responsable concerné. Vous pouvez poursuivre les contrôles indépendants du point en suspens.
+
+Un rapport de vérification existant peut éviter une nouvelle consultation des pièces si le référentiel visé le permet et si vous pouvez établir le périmètre initial, la version, la procédure, les qualifications des évaluateurs et les limites de la revue. Le résumé d’un rapport ne suffit pas quand une règle exige un examen direct du modèle sous-jacent.
+
+### Portée de la déclaration externe et des preuves internes
+
+Consignez les droits de consultation, de recalcul, de citation, de création de données dérivées et de redistribution conférés par la licence. Vous pouvez omettre des détails commerciaux dans la version publique tout en maintenant l’accès contrôlé des évaluateurs désignés aux justificatifs. Distinguez la validation technique, l’octroi des droits et l’autorisation de publier.
+
+> Au dépôt d’une demande de revue technique, les conclusions du rapport et les signatures des évaluateurs peuvent encore manquer. Ne relevez une pièce manquante que si le responsable concerné est censé la fournir à ce stade. Confirmez au moment prévu les conclusions du réexamen, les signatures finales et l’autorisation de diffusion publique.
+
+## Sources
+
+- <span id="note-1">1.</span> [JRC142199](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC142199/JRC142199_01.pdf#page=14) Sections 2.1 à 2.3, figures 2 et 4 à 7, tableau 1.

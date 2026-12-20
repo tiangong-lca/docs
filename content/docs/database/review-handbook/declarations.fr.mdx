@@ -1,0 +1,110 @@
+---
+title: "Déclarations de conformité et mises à jour"
+description: "Vérifiez les conditions de signature, la responsabilité, la communication et la traçabilité. Déterminez quand réévaluer, suspendre ou retirer une déclaration."
+---
+
+[Sommaire de la méthodologie](/fr/docs/database/review-handbook/) · Chapitre 7 · Projet de discussion v0.1 du 20 décembre 2026
+
+- [7.1　Quand émettre une déclaration de conformité](/fr/docs/database/review-handbook/declarations/#s7-1)
+- [7.2　Signature, communication et traçabilité](/fr/docs/database/review-handbook/declarations/#s7-2)
+- [7.3　Réévaluation, suspension et retrait après modification](/fr/docs/database/review-handbook/declarations/#s7-3)
+- [7.4　Validation et amélioration de la méthode](/fr/docs/database/review-handbook/declarations/#s7-4)
+
+## Quand émettre une déclaration de conformité [#s7-1]
+
+Pour un objet et un référentiel précis, formulez d’abord une appréciation technique, puis vérifiez la procédure et l’habilitation à signer. Le déclarant assume la responsabilité du texte diffusé. Une déclaration de première partie émise par un fournisseur peut citer les travaux d’un tiers sans que l’identité de l’émetteur ou la nature de sa responsabilité change.  [(30)](#note-30) [(31)](#note-31)
+
+**Tableau 7** – Six contrôles avant signature
+
+| Point à vérifier | Condition d’émission | Si la condition manque |
+| --- | --- | --- |
+| Objet identifié sans ambiguïté | Le rapport, les fichiers livrés, le modèle évalué, les résultats et le projet de déclaration renvoient à la même version et au même périmètre. | Vérifiez le contenu effectif ou figez-le à nouveau. |
+| Règles applicables | La version des règles, le référentiel principal, la catégorie applicable, les options, le jeu de référence et la procédure sont confirmés. | Différez la déclaration concernée. |
+| Exigences techniques | Toutes les obligations applicables sont suffisamment étayées. Les voies d’équivalence ou de dérogation admises sont explicitement justifiées et vérifiées. | Complétez les preuves, corrigez ou constatez la non-conformité. |
+| Procédure de revue | Les conditions de qualification, d’indépendance, d’échantillonnage, de périmètre, de réexamen et de signature sont remplies. | Associez des personnes qualifiées ou reprenez la revue selon les règles. |
+| Habilitation à communiquer | Le déclarant est habilité à signer. Les confirmations externes, les droits d’utilisation et de diffusion et les justificatifs nécessaires sont valides. | Conservez uniquement une conclusion interne ou le statut « en attente d’autorisation ». |
+| Cohérence des livrables | Le texte accessible au public visé, les champs lisibles par machine, les pièces jointes, les dates, les restrictions et le statut concordent avec le rapport signé. | Différez la publication, corrigez et vérifiez à nouveau les sorties. |
+
+### Déclaration combinée
+
+Si un livrable vise la conformité à deux référentiels A et B, réalisez les six contrôles séparément pour chacun. Citez-les ensemble uniquement si les deux conclusions sont fondées et si la présentation commune est autorisée. Si seul A est satisfait et qu’une déclaration limitée à A est admise, vérifiez aussi que le contrat, l’usage et les règles d’étiquetage n’exigent pas le respect simultané des deux référentiels.
+
+> Lorsqu’une déclaration complète est inutile, vous pouvez décrire les vérifications factuelles terminées en précisant les points non évalués. Si un référentiel exclut les formulations partielles, respectez ses restrictions de communication externe.
+
+### Portée d’un empêchement
+
+Si seule une autorisation en attente empêche la publication, conservez les appréciations techniques vérifiées. Si une clause déterminante de modélisation n’est pas satisfaite, ne publiez pas de livrable revendiquant cette conformité, même si vous disposez des droits de diffusion.
+
+## Signature, communication et traçabilité [#s7-2]
+
+### Une base vérifiable par déclaration
+
+Précisez dans la déclaration le numéro unique, le nom et l’adresse de l’émetteur, l’objet et sa version, les documents de référence avec leurs éditions et options, le libellé de conformité, le domaine d’application, la validité et les restrictions, le lieu et la date d’émission, le nom et la fonction de la personne habilitée et sa signature ou une confirmation équivalente vérifiable. Maintenez la traçabilité entre déclaration et justificatifs.  [(32)](#note-32) [(33)](#note-33)
+
+| Livrable | Contenu minimal | Conditions d’accès |
+| --- | --- | --- |
+| Déclaration externe | Objet et portée identifiables, règles, émetteur, conclusion, restrictions, moyen de vérifier le statut et coordonnées de contact. | Les destinataires peuvent consulter restrictions et modifications. |
+| Rapport de revue | Conclusion technique, couverture, qualité par dimension, clauses spécifiques, exceptions, corrections, répartition des tâches et signatures. | Accès des personnes habilitées selon le référentiel visé. |
+| Dossier de travail à accès contrôlé | Pièces d’origine, modèle et traces de calcul, rapprochements, preuves de revue, questions et réponses. | Gestion selon les droits, la confidentialité et les exigences de conservation. |
+
+### Traiter les déclarations lisibles par machine
+
+Conservez en interne le statut de chaque point. À l’export, sélectionnez les référentiels et les valeurs détaillées admis par les règles cibles. Vérifiez la cohérence des sources, versions, documents, méthodes, nomenclatures, revues, notes de qualité et statuts globaux. En l’absence de preuve, gardez le point en attente de vérification. Si le format externe ne prévoit pas cet état, interrompez la génération de la déclaration. Évitez de le remplacer par une validation ou par « non défini » au sens du référentiel.
+
+Si le référentiel exige la confirmation de son propriétaire ou d’un organisme particulier, obtenez-la d’abord et consignez sa source. Les droits d’approbation de la plateforme valent uniquement pour son circuit de traitement. Une déclaration préremplie, une validation automatique réussie ou l’envoi du dossier par l’évaluateur ne remplacent pas la vérification de chaque clause invoquée.
+
+### Liens entre déclarations
+
+Vous pouvez citer la même preuve par son numéro dans plusieurs rapports. Chaque version du modèle a sa déclaration distincte. Même dans un rapport commun autorisé, présentez séparément les conclusions, les limites et l’émetteur pour chaque référentiel. Si les droits ne permettent pas de communiquer les preuves au public, limitez leur utilisation au périmètre autorisé.
+
+> Numérotez séparément rapports, déclarations et certificats. Lorsque vous les citez à l’extérieur, précisez s’il s’agit d’une déclaration du fournisseur des données, d’un avis de vérification du mandataire ou d’une décision de l’organisme du programme. Réservez les mentions « officiellement reconnu » ou « certifié » aux cas où l’organisme compétent a rendu une décision formelle.
+
+## Réévaluation, suspension et retrait après modification [#s7-3]
+
+Reliez par version les données, les modèles, les résultats, les rapports de revue et les déclarations. Avant de reprendre un avis, vérifiez que les entrées, la frontière, l’usage et les règles de l’appréciation initiale restent inchangés. Conservez les conditions historiques de la conclusion d’origine et déterminez séparément son applicabilité à la nouvelle version.
+
+| Changement | Points à réexaminer | Traitement des conclusions existantes |
+| --- | --- | --- |
+| Correction orthographique ou de mise en page | Vérifiez que l’identité, les unités, les valeurs, les références, les langues et le domaine d’application restent inchangés. | Consignez le contrôle des différences et appliquez les règles de nouvelle signature du référentiel. |
+| Changement de source, de valeur ou de part | Revérifiez les pièces d’origine, la qualité et l’allocation. Retrouvez les modèles et résultats qui utilisent cette valeur. | Réexaminez les parties touchées et justifiez la reprise des appréciations non affectées. |
+| Ajout ou remplacement d’un fournisseur | Comparez les liaisons et poids effectifs avant et après. Si seul un candidat non retenu a été ajouté, conservez les preuves d’absence d’effet. | En cas d’effet sur les résultats, recalculez et vérifiez. Les mesures initiales de l’usine peuvent rester valables. |
+| Changement de méthode, de jeu de référence ou de règles | Vérifiez la date d’effet de la nouvelle version, la transition, les écarts de caractérisation, les clauses et les procédures applicables. | La conformité à l’ancienne édition ne vaut pas automatiquement pour la nouvelle. |
+| Erreur grave ou perte d’une autorisation nécessaire | Identifiez la première version touchée, les destinataires, les déclarations concernées et l’étendue des effets. | Selon la procédure applicable, suspendez, corrigez, signez à nouveau ou retirez la déclaration et informez les utilisateurs concernés. |
+
+### Validité et conservation
+
+Planifiez les réexamens selon le référentiel visé, les droits, les évolutions technologiques et les mises à jour des preuves. Distinguez la période de collecte, l’année de référence, la durée de validité, la date de revue et la date d’émission. À l’échéance ou dès qu’un réexamen s’impose, vérifiez d’abord si les fondements initiaux étayent encore la déclaration. Appliquez les délais ou modalités de déclassement propres au référentiel.  [(34)](#note-34)
+
+### Corrections et objections
+
+À réception d’une objection, consignez l’objet, la version, le problème, les preuves fournies et les usages concernés. Confiez le réexamen à une personne compétente sans conflit d’intérêts. Communiquez la décision et ses motifs. Conservez dans l’historique la déclaration initiale, la date du changement, la version de remplacement et les personnes informées. Préservez les écarts historiques lors de la révision du texte.
+
+## Validation et amélioration de la méthode [#s7-4]
+
+### Comment valider la méthode de revue elle-même
+
+Évaluez séparément l’accord entre avis, l’exactitude des preuves et la capacité à détecter les problèmes importants. Deux évaluateurs peuvent arriver à la même conclusion en passant à côté du même problème. Pour l’étalonnage, choisissez des problèmes établis par des pièces d’origine ou un recalcul indépendant. Gardez les réponses proposées confidentielles avant la revue.
+
+| Indicateur | Calcul ou contrôle | Limites d’interprétation |
+| --- | --- | --- |
+| Taux d’accord par point | Pour une déclaration, des critères et un dossier identiques, divisez le nombre de conclusions concordantes par le nombre de points à évaluer en commun. | Présentez à part les désaccords d’applicabilité et le nombre de contrôles non exécutés. Conservez les cas difficiles dans le calcul. |
+| Problèmes importants non détectés | Nombre et proportion de problèmes importants connus classés à tort comme exigences satisfaites. | Utilisez des cas dont la réponse a été établie indépendamment. Indiquez l’effectif. |
+| Rejets injustifiés | Nombre de points dont la conformité est démontrable, rejetés à tort ou ayant donné lieu à une demande de pièces sans rapport. | Recherchez les confusions entre règles, droits d’accès aux preuves et portée de la revue. |
+| Reproduction à partir des preuves | Une personne extérieure à la revue initiale reconstitue à partir des traces les vérifications, les calculs de contrôle et les motifs. | Retrouver une valeur identique ne signifie pas avoir reproduit l’appréciation. |
+| Réaction aux changements | Modifiez un paramètre déterminant ou retirez une autorisation et vérifiez le réexamen des déclarations touchées. | Cherchez aussi les suspensions injustifiées d’objets non touchés. |
+
+### Étapes d’acceptation lors des essais
+
+Choisissez des dossiers variés couvrant au minimum un processus élémentaire, une combinaison d’échantillons, un modèle de processus reliés et des résultats. Formulez indépendamment les appréciations par point et les projets d’avis à signer. Comparez ensuite les divergences selon leur origine dans l’objet, les preuves, la méthode, l’importance ou les habilitations de signature. Révisez selon le cas les critères, les exemples, les formulaires ou la formation et recommencez sur des dossiers non discutés.
+
+Pour la réutilisation entre référentiels, testez en priorité les cas où les mêmes données conduisent à des conclusions différentes selon les règles. Si vous pouvez encore produire une déclaration de conformité sans réserve après retrait d’une preuve indispensable, ou si une mise à jour renvoie encore à l’ancien modèle, corrigez la procédure de revue.
+
+> Les classes générales, fiches et modalités de traitement proposées dans ce rapport restent en discussion. L’annexe G sert à tester la cohérence interne. Elle ne permet de revendiquer ni une validation dans plusieurs secteurs ni la reconnaissance d’un référentiel externe.
+
+## Sources
+
+- <span id="note-30">30.</span> [ISO/IEC 17050-1:2004](https://www.iso.org/standard/29373.html) Articles 5, 6 et 10.
+- <span id="note-31">31.</span> [ISO/CASCO](https://committee.iso.org/attestations-of-conformity.html) Différence entre déclaration du fournisseur et attestation par tierce partie.
+- <span id="note-32">32.</span> [ISO/IEC 17050-1:2004](https://www.iso.org/standard/29373.html) Articles 6.1, 6.2 et 10.
+- <span id="note-33">33.</span> [ISO/IEC 17050-2:2004](https://www.iso.org/standard/35516.html) Articles 4 et 5.
+- <span id="note-34">34.</span> [ISO/IEC 17050-1:2004](https://www.iso.org/standard/29373.html) Article 10 sur le maintien de la validité, les modifications, la suspension et le retrait.

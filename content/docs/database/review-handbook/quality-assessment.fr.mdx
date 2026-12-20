@@ -1,0 +1,107 @@
+---
+title: "Évaluation de la qualité des données"
+description: "Évaluez séparément les valeurs d’inventaire, les jeux de données intégrés et leurs liens. Justifiez l’appréciation globale, la représentativité et les lacunes."
+---
+
+[Sommaire de la méthodologie](/fr/docs/database/review-handbook/) · Chapitre 4 · Projet de discussion v0.1 du 20 décembre 2026
+
+- [4.1　Objets, dimensions et préalables de l’évaluation](/fr/docs/database/review-handbook/quality-assessment/#s4-1)
+- [4.2　Justifier une note de qualité](/fr/docs/database/review-handbook/quality-assessment/#s4-2)
+- [4.3　Appréciation globale, couverture et transmission](/fr/docs/database/review-handbook/quality-assessment/#s4-3)
+- [4.4　Quantifier la représentativité et les objectifs de qualité](/fr/docs/database/review-handbook/quality-assessment/#s4-4)
+
+## Objets, dimensions et préalables de l’évaluation [#s4-1]
+
+**L’évaluation de la qualité précise les points fiables, les biais et les usages que les données permettent encore. Le contrôle de conformité détermine si des exigences précises sont remplies. La conclusion de la revue s’appuie sur ces deux types d’informations, à consigner séparément.**
+
+Avant d’attribuer une note, vérifiez que l’objet est bien défini, que les éléments importants sont couverts, que les méthodes applicables sont cohérentes et que les preuves permettent de conclure. En cas d’omission majeure, vous pouvez encore évaluer les valeurs vérifiables indépendamment. Délimitez clairement le périmètre affecté. De bonnes notes sur les autres dimensions ne compensent pas cette lacune.
+
+**Tableau 3** – Appréciations à conserver par niveau dans l’évaluation générale de TianGong
+
+| Niveau | Éléments à évaluer séparément | Présentation |
+| --- | --- | --- |
+| Valeurs d’inventaire | Précision des mesures et estimations, couverture temporelle, géographique, technologique et des conditions de fonctionnement. | Décrivez les principaux groupes de données, les écarts par point et les sources. |
+| Jeux de données externes | Qualité au regard de la déclaration initiale, exhaustivité, revue d’origine et domaine de validité. | Conservez les notes, l’échelle et la version d’origine. Réévaluez séparément les mises à jour et modifications. |
+| Liaisons entre données | Adéquation du choix au besoin en termes de fonction, de technologie, de zone, de période et d’étape. Quantités sans liaison. | Précisez la pertinence des liaisons et listez les exceptions. Vérifiez les conversions séparément. |
+| Combinaison et extrapolation | Composition de l’échantillon, stratification, biais et fiabilité des bases de pondération. | Indiquez la population représentée et les parties non couvertes. |
+| Résultats et usages | Degré de reproductibilité, sensibilité aux hypothèses déterminantes et décisions que les résultats peuvent éclairer. | Valeurs, erreurs ou intervalles, robustesse et limites. |
+
+### Profil général et notes propres aux référentiels
+
+La méthode présente les conclusions générales sous forme de profil de qualité. Ce profil réunit, pour chaque dimension, l’appréciation, ses fondements et ses limites. Si vous appliquez une méthode externe, effectuez et consignez son calcul séparément. En particulier, les notes relatives aux valeurs d’inventaire, aux jeux de données inclus et aux liaisons utilisés dans la préparation des jeux de données EF de l’Union européenne répondent à des objets et à des règles spécifiques.  [(2)](#note-2)
+
+Les classes générales de ce chapitre et de l’annexe A constituent une proposition de TianGong à l’essai. La cohérence du classement reste à vérifier sur des échantillons sectoriels. Sans reconnaissance du référentiel concerné, ces classes ne remplacent pas sa notation spécifique.
+
+## Justifier une note de qualité [#s4-2]
+
+### Définir d’abord les objectifs de qualité
+
+Traduisez les conditions visées par la déclaration en caractéristiques vérifiables. Pour la dimension temporelle, précisez la période cible et les cycles de fonctionnement à couvrir. Pour la géographie, indiquez le lieu de production, l’origine des achats ou le marché de consommation. Pour la technologie, précisez la filière, les matières, la génération des équipements, les conditions de fonctionnement et les spécifications à la livraison. Pour la précision, justifiez le degré d’incertitude admis sur les paramètres déterminants.
+
+### Classer selon la couverture et les écarts observés
+
+Comparez la cible et les observations à l’aide de l’annexe A. Vérifiez d’abord si le classement est possible, puis appréciez l’ampleur et les conséquences des écarts. Pour chaque point, consignez les observations, le sens du biais, les corrections, l’erreur résiduelle et le motif de la note. En cas de désaccord entre deux classes voisines, réexaminez les preuves qui les départagent. Évitez la moyenne arithmétique des notes des deux évaluateurs.
+
+**Tableau 4** – Classes générales proposées à l’essai par TianGong
+
+| Appréciation générale | Critère proposé | Conséquence pour la revue |
+| --- | --- | --- |
+| Très bonne | Correspondance directe avec la cible, preuves déterminantes complètes, contrôle indépendant et absence établie de biais important. | Confirmez le périmètre et la période examinés. |
+| Bonne | Des preuves montrent que les écarts mineurs ne changent ni la déclaration ni l’usage prévu. | Consignez les écarts et expliquez pourquoi ils ne modifient pas l’appréciation. |
+| Moyenne | Une substitution ou correction substantielle a été vérifiée et permet encore de soutenir la déclaration initiale dans les conditions indiquées. | Vérifiez que les restrictions peuvent être transmises avec les données. |
+| Mauvaise | Un biais connu invalide l’usage initial. Seul un usage plus limité ou exploratoire reste fondé. | Statuez séparément sur l’usage initial et évitez toute recommandation inconditionnelle. |
+| Très mauvaise | Des preuves suffisantes établissent une incompatibilité grave avec la cible qui exclut l’usage annoncé. | Précisez le conflit et les éléments à reconstruire. |
+| Non évaluée ou inconnue | Contrôle non effectué ou preuves insuffisantes pour classer. Distinguez les deux motifs dans les dossiers internes. | Précisez l’incidence sur la conclusion. N’attribuez pas par défaut la plus mauvaise note effective. |
+| Sans objet | La dimension n’a pas de rapport évaluable avec cet objet dans ce périmètre. | Justifiez cette appréciation et faites-la confirmer lors du contrôle. |
+
+> Les champs qualitatifs de la plateforme servent à transmettre l’évaluation. Conservez avec celle d’origine les valeurs numériques, statuts particuliers et justifications prévus par le référentiel applicable.
+
+## Appréciation globale, couverture et transmission [#s4-3]
+
+### Passer des appréciations détaillées à un avis global
+
+Reliez les affirmations déterminantes aux dimensions de qualité dont elles dépendent. Pour chaque dimension, évaluez les groupes selon l’annexe A et conservez les différences entre eux. Si une classe qualitative globale est nécessaire, appliquez la convention proposée à l’essai dans ce rapport. Pour un usage donné, retenez la plus basse des classes justifiées parmi les points déterminants vérifiés qui influent sur cet usage. Nommez les points qui fixent cette classe et signalez à part les faiblesses secondaires. La classe globale ne remplace pas la conclusion technique.
+
+Si un point déterminant manque de preuves ou de contrôle, n’attribuez pas de classe globale et consignez la cause de l’incertitude. Signalez séparément comme exigences non satisfaites les erreurs substantielles établies. Si un écart apparemment secondaire peut changer l’appréciation de l’usage, donnez priorité à sa vérification avant de décider si vous pouvez conserver la classe globale.
+
+### Préciser le dénominateur de la couverture
+
+Lorsqu’un résultat se décompose en contributions cᵢ sans recoupement, notez S le sous-ensemble déjà soumis à une évaluation donnée. L’équation (8) indique la couverture de cette évaluation parmi les contributions connues de la catégorie d’impact. Additionnez au numérateur les contributions absolues évaluées et au dénominateur toutes les contributions absolues connues. Cet indicateur de diagnostic propre à la méthode ne remplace aucun taux de couverture spécifique.
+
+**Équation (8)**　Couverture des contributions absolues connues ＝ Σᵢ∈S |cᵢ| ÷ Σᵢ |cᵢ| × 100 %
+
+Présentez aussi les contributions positives, les absorptions et les déductions. Précisez quelles lacunes restent hors du calcul. Si le dénominateur est nul ou le détail inaccessible, indiquez « non calculable ». Additionner les cumuls d’un nœud parent et de ses enfants entraîne un double comptage. Choisissez au préalable une décomposition en postes disjoints à un même niveau ou des contributions directes dédoublonnées.
+
+### Quelles évaluations reprendre ?
+
+Selon les autorisations, vous pouvez reprendre les pièces d’origine, les traitements documentés et les vérifications des parties inchangées. Consignez séparément la qualité des données externes pour leur usage initial et leur adéquation au nouveau modèle. Réévaluez la population si l’échantillon change, les liaisons si les fournisseurs effectifs changent et les résultats concernés si la méthode ou les facteurs de caractérisation changent.
+
+Quand un référentiel prévoit l’emploi de la valeur la plus défavorable, consignez le point initial non évalué, la règle d’imputation et la valeur utilisée dans le calcul. N’attribuez pas rétrospectivement cette valeur aux données d’origine comme si elle résultait d’une observation.
+
+### Limites de la propagation des appréciations
+
+Si plusieurs modèles sectoriels utilisent la même matière première, vous pouvez vérifier une seule fois sa source initiale. Reconstituez l’étendue des effets à partir de chaque liaison effective. Le nombre de citations de cette matière ne mesure pas sa contribution dans un modèle.
+
+## Quantifier la représentativité et les objectifs de qualité [#s4-4]
+
+Pour une évaluation quantitative, choisissez d’abord une grandeur qui décrit l’écart. Indiquez au minimum sa définition, le dénominateur, le périmètre de calcul, les preuves, le motif du choix et les parties non couvertes. Le tableau propose des grandeurs générales. Si le projet prévoit sa propre méthode, documentez-la séparément selon ses règles.
+
+| Dimension | Grandeur observable et recalculable | Précisions pour l’appréciation |
+| --- | --- | --- |
+| Temps | Durée de fonctionnement mesurée pendant la période cible divisée par la durée de fonctionnement à couvrir. Indiquez séparément l’écart en années et la part de chaque saison. | Inclusion des arrêts dans la cible et changements technologiques intervenus sur la période. |
+| Géographie | Part des achats dont l’origine est attestée et conforme à la cible dans les achats totaux du même produit. Ventilez les fournitures par origine. | Différences d’énergie et de matières premières dans une même zone et part réelle des approvisionnements interrégionaux. |
+| Technologie | Pour chaque filière, donnez sa part dans la cible, sa part dans l’échantillon et l’écart. L’équation (9) permet de décrire l’écart structurel global. | Vérifiez les conditions de fonctionnement, les matières et la taille au sein de chaque strate. Une même filière peut utiliser des équipements différents. |
+| Précision | Pour des mesures répétées à conditions identiques, donnez l’effectif, la moyenne, l’écart-type et l’étendue de mesure. Justifiez la précision de mesure ou l’erreur de calcul. | Écartez le coefficient de variation relatif si la moyenne est proche de zéro ou si les observations mêlent valeurs positives et négatives. |
+| Exhaustivité | À partir de l’inventaire attendu, distinguez les postes couverts, remplacés, exclus et non examinés. Cumulez séparément les lacunes de matière, d’énergie et de contribution aux impacts. | Ne donnez pas de valeur nulle aux inconnues. Une part quantitative ne suffit pas à évaluer les conséquences possibles. |
+
+### Écart de structure technologique
+
+Pour deux distributions de parts selon les mêmes catégories disjointes et exhaustives, pⱼ et qⱼ désignent les parts de la catégorie j dans l’échantillon et dans la cible. Chaque distribution a pour somme 1. L’équation (9) mesure la part à redistribuer, comprise entre 0 et 1.
+
+**Équation (9)**　Écart de structure ＝ ½ × Σ |pⱼ − qⱼ|
+
+L’égalité parfaite des deux distributions établit seulement que leur composition coïncide pour les catégories observées. Si la structure cible est inconnue, si une catégorie de l’échantillon reste indéterminée ou si les périmètres statistiques diffèrent, signalez les parties non identifiées et différez la comparaison. Cet indicateur ne constitue pas un seuil de publication et ne remplace pas l’examen du procédé réel.
+
+## Sources
+
+- <span id="note-2">2.</span> [JRC142199](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC142199/JRC142199_01.pdf#page=10) Sections 2.1, 2.2 et 2.3.4.

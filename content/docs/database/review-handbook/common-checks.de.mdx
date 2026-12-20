@@ -1,0 +1,258 @@
+---
+title: "Gemeinsame Prüfanforderungen"
+description: "Prüfen Sie Quellen, Messwerte, Bilanzen, Stichproben, Anbieterprozesse und Ergebnisse. Halten Sie fest, welche Befunde übertragbar sind."
+---
+
+[Zur Übersicht der Methodik](/de/docs/database/review-handbook/) · Kapitel 3 · Diskussionsentwurf V0.1 vom 20. Dezember 2026
+
+- [3.1　Nachweise für die allgemeinen Anforderungen](/de/docs/database/review-handbook/common-checks/#s3-1)
+- [3.2　Aus der Produktion unabhängig Erwartungen ableiten](/de/docs/database/review-handbook/common-checks/#s3-2)
+- [3.3　Quellen, Nachweise und Wertermittlung](/de/docs/database/review-handbook/common-checks/#s3-3)
+- [3.4　Mengen auf denselben Bezug umrechnen](/de/docs/database/review-handbook/common-checks/#s3-4)
+- [3.5　Vollständigkeit, Erhaltung und Cut-off](/de/docs/database/review-handbook/common-checks/#s3-5)
+- [3.6　Mehrproduktprozesse, Abfälle und Recycling](/de/docs/database/review-handbook/common-checks/#s3-6)
+- [3.7　Stichprobe, Grundgesamtheit und Gewichtung](/de/docs/database/review-handbook/common-checks/#s3-7)
+- [3.8　Übernommene Datensätze und Modellverknüpfungen](/de/docs/database/review-handbook/common-checks/#s3-8)
+- [3.9　Sachbilanz, Wirkungsergebnisse und Reproduzierbarkeit](/de/docs/database/review-handbook/common-checks/#s3-9)
+- [3.10　Unsicherheit, Sensitivität und Robustheit](/de/docs/database/review-handbook/common-checks/#s3-10)
+
+## Nachweise für die allgemeinen Anforderungen [#s3-1]
+
+**Wählen Sie für jeden Gegenstand, zu dem Sie nach dieser Methodik eine fachliche Stellungnahme abgeben wollen, die einschlägigen Punkte der folgenden Tabelle aus. Jede Nummer steht für eine Gruppe überprüfbarer Fragen. Führen Sie zusätzliche Bestimmungen einzelner Regelwerke gesondert mit Querverweisen auf die Prüfprotokolle auf.**
+
+**Tabelle 1** Allgemeine Prüfpunkte
+
+| Nr. | Prüfpunkt | Nachweise für eine positive Beurteilung | Erster Schritt bei unzureichenden Nachweisen |
+| --- | --- | --- | --- |
+| C01 | Gegenstand und Version | Eingereichter Inhalt, Kennung des Gegenstands, Prüfrunde, Quellversion und Archivort lassen sich eindeutig bestimmen. | Tatsächlichen Inhalt sichern und Unterschiede klären. |
+| C02 | Ziel und Grenzen | Bezugsmenge, Funktion, Übergabepunkt, Verfahrensumfang, Zielgesamtheit und Zweck stimmen miteinander überein. | Erklärung präzisieren oder überarbeiten. |
+| C03 | Herkunft und Verarbeitung | Wesentliche Werte lassen sich vom Originalbeleg oder einem gültigen Ersatznachweis über alle Umrechnungen bis zum verwendeten Wert verfolgen. | Zuordnung der Nachweise rekonstruieren. |
+| C04 | Messung und Mengen | Zähler und Nenner, Zeiträume, Einheiten, Richtungen und statistische Abgrenzungen sind vergleichbar. Die Nachrechnung erklärt die Unterschiede. | Originaltabellen und Formeln prüfen. |
+| C05 | Vollständigkeit und Bilanz | Notwendige Aktivitäten, Emissionen und Verbleib der Stoffströme sind dokumentiert. Ungeklärte Differenzen beeinflussen zentrale Urteile nicht. | Lücken und Doppelzählungen suchen. |
+| C06 | Methodenwahl | Gemeinsame Lasten, Cut-off, Recycling und Substitution sind nach dem gewählten Regelwerk behandelt. Die Gründe sind nachprüfbar. | Nach der anwendbaren Methode neu modellieren. |
+| C07 | Repräsentativität und Aggregation | Stichprobenrahmen, Schichtung, Abdeckung, Gewichtung und Verzerrungen erlauben Schlüsse auf die Zielgesamtheit. | Hochrechnung einschränken oder Stichprobe ergänzen. |
+| C08 | Übernommene Datensätze | Identität der Quelle, ursprünglicher Zweck, Qualität und Umfang der Wiederverwendbarkeit sind geprüft. | Originalunterlagen und Versionen prüfen. |
+| C09 | Datenverknüpfungen | Tatsächliche Anbieter, Spezifikationen, verknüpfte Mengen, Versorgungsstruktur und Lücken sind belegt. | Tatsächliche Verknüpfungen aufschlüsseln. |
+| C10 | Berechnung und Auswertung | Sachbilanz und Ergebnisse sind reproduzierbar. Wesentliche Abweichungen, nicht charakterisierte Positionen und Unsicherheiten sind erläutert. | Abschnittsweise nachrechnen und Ursachen ermitteln. |
+| C11 | Qualitätsdokumentation | Einzelbewertungen, Einschränkungen und nicht bewertbare Punkte sind den jeweiligen Nachweisen zugeordnet. | Unbegründete Einstufungen zurückgeben. |
+| C12 | Bericht und Verwendung | Prüfumfang, Unterschriften, Befugnisse, Nutzungsbeschränkungen und Änderungsprotokoll stimmen mit der geplanten Veröffentlichung überein. | Betroffene Erklärung oder Veröffentlichung aussetzen. |
+
+> C01 bis C12 sind interne Verweise dieses Berichts. Sie ersetzen keine Abschnittsnummern externer Normen. Behalten Sie bei nicht anwendbaren Punkten die Zeile mit der Begründung bei.
+
+## Aus der Produktion unabhängig Erwartungen ableiten [#s3-2]
+
+### Zuerst die Grenzen skizzieren, dann die eingereichte Sachbilanz prüfen
+
+Die Prüfenden leiten aus Verfahrensschema, Anlagen, Stoffeigenschaften, Messstellen, Betriebszyklen und tatsächlichem Verbleib der Stoffströme zunächst die zu erwartenden Beziehungen zwischen Inputs und Outputs ab. Auch Positionen, die in der eingereichten Sachbilanz fehlen, gehören zum Prüfumfang. Durch Stichproben aus vorhandenen Zeilen allein lassen sich vollständig fehlende Verfahrensschritte nicht erkennen.
+
+**Abbildung 3** Zwei Prüfwege innerhalb derselben Grenzen
+
+Verfahren und Anlagen → Erwartete Aktivitäten → Erforderliche Inputs und Outputs → Zugehörige Sachbilanzzeilen
+
+Sachbilanzzeile → Tatsächlicher Verfahrensschritt → Originalbeleg → Nachrechenbarer Verbrauch
+
+> Der erste Weg prüft die Abdeckung, der zweite die Zuordnung. Gehen zwei Aufzeichnungen auf dieselbe Ausgangstabelle zurück, belegt ihre getrennte Rückverfolgung nur die übereinstimmende Übertragung. Eine unabhängige Gegenprüfung steht dann noch aus.
+
+### Für jede erwartete Aktivität den Verbleib dokumentieren
+
+| Verbleib | Beurteilung | Aufzubewahrende Nachweise |
+| --- | --- | --- |
+| Separat ausgewiesen | Art, Richtung, Einheit und Menge lassen sich dem verursachenden Schritt zuordnen. | Sachbilanzzeile, Messprotokoll und Umrechnungsformel. |
+| Durch andere Daten abgedeckt | Grenzen der Dienstleistung, des Halbfabrikats oder des aggregierten Prozesses prüfen und sicherstellen, dass die zugehörige Last im System nur einmal erfasst ist. | Referenzierte Version, Stelle der Erfassung und abgedeckter Anteil. |
+| Außerhalb der Grenze | Der Ausschluss lässt sich aus der ursprünglichen Erklärung und den anwendbaren Regeln ableiten. | Grenzdiagramm, Bestimmungen und Übergabepunkt. |
+| Nach Abwägung ausgeschlossen | Ursprünglich in den Rahmen fallende Aktivitäten ermitteln und die Folgen des Ausschlusses einzeln und kumuliert prüfen. | Größenordnung, Schätzgrundlage und verbleibendes Risiko. |
+| Ungeklärt | Zugehörige Aufzeichnung fehlt oder Zuordnung unklar. | Offene Frage, zuständige Stelle und noch zu prüfende Nachweise. |
+
+### Identität des Gegenstands prüfen
+
+Gleich bezeichnete Materialien können sich in Reinheit, Wassergehalt, Druck oder Lieferzustand unterscheiden. Prüfen Sie Definition, physikalische Eigenschaften, Einheit und Version des Flusses, bevor Sie Mengen vergleichen. Widersprechen sich Bezeichnung, mehrsprachige Beschreibungen und referenzierter Gegenstand, lässt sich die Inkonsistenz feststellen. Das richtige Verfahren oder der richtige Wert ist weiterhin anhand der Quelle zu ermitteln.
+
+## Quellen, Nachweise und Wertermittlung [#s3-3]
+
+Ein Wert kann aus Messung, Aufteilung, Umrechnung und Hochrechnung hervorgehen. Dokumentieren Sie Eingaben, Regeln und Ergebnisse jedes Schritts getrennt und richten Sie die Aussage an der tatsächlichen Ermittlung aus. Der Messwert eines betrieblichen Hauptzählers belegt nur für dessen Erfassungsbereich eine direkte Messung. Nach Produktionsmengen aufgeschlüsselte Teilwerte hängen zusätzlich von der Allokationsannahme ab.
+
+| Ermittlungsweg | Mindestens erforderliche prüfbare Angaben | Unabhängige Gegenprüfung |
+| --- | --- | --- |
+| Direkte Messung | Messstelle, Gerät oder Messsystem, Zeitraum, Multiplikator, Einheit, Kalibrierstatus und Umgang mit Messausfällen und Auffälligkeiten. | Mit Abrechnungsmengen, anderen Messstellen oder physikalisch unabhängigen Zusammenhängen abgleichen. |
+| Erhebung und Statistik | Definition der Grundgesamtheit, Stichprobenherkunft, Abdeckungsgrad, Auswahlverfahren, Antwortausfälle, Berichtsjahr und Aggregationsregeln. | Mit unabhängigen Statistiken oder auf dieselbe Abgrenzung umrechenbaren Kontrollsummen vergleichen. |
+| Formeln und technische Modelle | Formelquelle, Variablendefinitionen, Dimensionen, Parameterversionen, Gültigkeitsbereich und Validierungsprotokolle. | Wesentliche Berechnungen unabhängig umsetzen und Extrembedingungen sowie Größenordnungen prüfen. |
+| Literatur und Datenbanken | Seite und Tabelle, ursprünglicher Erhebungszeitraum, Stichprobe und technologische Abgrenzung oder genaue Datensatzversion und ursprünglicher Prüfumfang. | Originaltext, verwendeten Wert und Korrekturen einzeln abgleichen. Bibliografische Angaben allein belegen keinen Zahlenwert. |
+| Ersatzdaten und Expertenschätzungen | Beschreibung der Lücke, Alternativen, Auswahlgründe, Korrekturbetrag, fachliche Begründung, plausibler Bereich und Bedingungen für den Austausch. | Mit Alternativen oder technisch begründeten Ober- und Untergrenzen vergleichen und Sensitivität des Urteils prüfen. |
+
+### Eignung der Nachweise
+
+Nachweise sind ausreichend, wenn sie auffindbar sind, für den aktuellen Gegenstand und Zeitraum gelten, genügend Prüftiefe erlauben und wesentliche Widersprüche geklärt sind. Bei Widersprüchen prüfen Sie zunächst Version, statistische Abgrenzung und Unabhängigkeit der Quellen, dann Messumfang und Methode. Entscheiden Sie weder nach der Anzahl übereinstimmender Unterlagen noch durch einfache Mittelung zweier widersprüchlicher Werte.
+
+### Automatische Extraktion und künstliche Intelligenz
+
+Dokumentieren Sie Werkzeug, Version, Eingabequellen, Einsatzschritt und betroffene Werte. Unterscheiden Sie direkte Textentnahme, regelbasierte Berechnung, Modellschätzung und manuelle Korrektur. Prüfen Sie entscheidungsrelevante automatische Zuordnungen und Schlussfolgerungen anhand des Originaltexts, des Verfahrens oder einer unabhängigen Rechnung. Eine vom Werkzeug erzeugte Erläuterung erhöht für sich genommen die Beweiskraft nicht.
+
+> Grenzen Sie den Prüfumfang für jeden Nachweisschritt ab. Die Einsichtnahme in Originalbelege erlaubt eine Aussage über deren Prüfung. Eine Vor-Ort-Prüfung lässt sich nur für tatsächlich vor Ort beobachtete Tätigkeiten protokollieren.
+
+## Mengen auf denselben Bezug umrechnen [#s3-4]
+
+### Normierung und Nenner
+
+Aᵢ bezeichnet die dem Zielprodukt im Zeitraum zugeordnete Gesamtmenge der Position i, Q die Produktgesamtmenge derselben Abgrenzung und q die deklarierte Bezugsmenge. Berechnen Sie mit Gleichung (1) den mittleren Verbrauch xᵢ im Zeitraum je Bezugsmenge nach. Rechnen Sie Q und q zuvor in dieselbe Einheit um. Q sollte positiv sein.
+
+**Gleichung （1）**　xᵢ ＝ Aᵢ × q ÷ Q
+
+Der Mittelwert des Zeitraums kann fixe Verbräuche enthalten. Prüfen Sie bei Prognosen für andere Produktionsmengen oder Betriebszustände die Proportionalität oder modellieren Sie fixe Verbräuche, Chargenverluste und variable Lasten gesondert. Klären Sie, ob sich die Produktmenge auf spezifikationsgerechte Erzeugnisse, die Gesamtproduktion, den Nettoabsatz an Dritte oder die erbrachte Dienstleistung bezieht und ob Nacharbeit, Bestände und Eigenverbrauch berücksichtigt sind.
+
+### Umrechnungen zwischen Einheiten und Eigenschaften prüfen
+
+| Umrechnung | Zu prüfende physikalische Bedingungen | Typische Fehlerquellen |
+| --- | --- | --- |
+| Volumen und Masse | Dichte, Temperatur, Druck, Trocken- oder Feuchtbasis und Normzustand von Gasen. | Nur das Einheitenzeichen wird geändert, die physikalische Größe bleibt unumgerechnet. |
+| Reinstoff und Lösung | Massenanteil, Volumenanteil und Konzentrationsbezug. | Die Gesamtmasse der Lösung wird als Reinstoffmenge angesetzt. |
+| Brennstoff und Energie | Heizwert oder Brennwert, Brennstoffzustand, Zähler und Nenner des Wirkungsgrads. | Primärenergie, Endenergie und Nutzenergie werden vermischt. |
+| Transportleistung | Tatsächliche Ladungsmasse, Strecke, Behandlung von Leerrückfahrten und Fahrzeugtyp je Abschnitt. | Fahrzeugkilometer werden als Tonnenkilometer angesetzt oder im Transport bereits enthaltener Kraftstoff wird erneut erfasst. |
+
+### Nachrechnung und Sachverhaltsprüfung getrennt dokumentieren
+
+Ergibt sich mit denselben Quellen und Formeln derselbe Wert, belegt dies die Nachrechenbarkeit der Verarbeitung. Prüfen Sie zusätzlich, ob die Quelle zur angegebenen Tätigkeit gehört, die Aufteilung sachgerecht und der Ausgangswert glaubwürdig ist. Prüfen Sie für Nullwerte, leere Felder, fehlende Messungen, Werte unter der Nachweisgrenze und nicht anwendbare Positionen jeweils die zugehörige Verarbeitungsregel. Eine pauschale Ergänzung mit null verwischt die Unterschiede.
+
+> Zeigt die Nachprüfung einen Größenordnungsfehler in einer Umrechnungstabelle, verfolgen Sie alle betroffenen Zeilen, Produkte und Modelle, die auf diese Tabelle zugreifen. Prüfen Sie die korrigierten Ergebnisse vor Abschluss des Vorgangs.
+
+## Vollständigkeit, Erhaltung und Cut-off [#s3-5]
+
+### Physikalische Bilanzen vor der Allokation prüfen
+
+Prüfen Sie für dieselbe Anlage, denselben Berichtszeitraum und dieselbe Erhaltungsgröße zunächst externe Inputs I, externe Outputs O, Anfangsbestand S₀ und Endbestand S₁. Interne Kreisläufe heben sich innerhalb derselben Grenze auf. Zu den Outputs zählen Produkte, Abfälle, Emissionen und weitere unabhängig belegte Verbleibswege.
+
+**Gleichung （2）**　Ungeklärte Differenz Δ ＝ I ＋ S₀ − O − S₁
+
+Die Gesamtmassenbilanz sollte die relevanten Gase und Wasseranteile umfassen. Bei Reaktionen sind zusätzlich geeignete Elemente zu bilanzieren. Verwenden Sie für die Energiebilanz eine einheitliche Heiz- oder Brennwertbasis und berücksichtigen Sie zugeführte Wärme, Arbeit, Wärmeabgabe und Änderungen der gespeicherten Energie. Ein unbelegter Verlust, der nachträglich zum Schließen der Bilanz eingesetzt wird, macht die Gleichung als Nachweis der Zuverlässigkeit untauglich.
+
+Vergleichen Sie die gemessene Differenz mit Messtoleranzen, Schwankungen der Betriebsbedingungen und dem Berichtszeitraum. Wählen Sie für die Angabe einer relativen Differenz vorab eine physikalisch sinnvolle positive Bezugsgröße und behalten Sie die absolute Differenz bei. Verwenden Sie keinen Nettooutput nahe null als Nenner. Gibt es keine anwendbare einheitliche Toleranz, erläutern die Prüfenden die technische Grundlage und die verbleibenden Auswirkungen.
+
+### Kumulierte Folgen des Cut-off prüfen
+
+Cut-off bezeichnet den Ausschluss von Positionen innerhalb der Systemgrenze, die nach den geltenden Regeln vernachlässigt werden dürfen. Erfassen Sie Auslassungen, Ersatzdaten, gezielte Ausschlüsse nach dem Cut-off und nicht charakterisierte Positionen einzeln. Gibt das Regelwerk getrennte Grenzwerte für Masse, Energie oder Umweltwirkungen vor, ermitteln Sie jeweils Nenner, Einzelobergrenze und kumulierte Obergrenze.
+
+| Fall | Beurteilungsverfahren | Folgen für das Urteil |
+| --- | --- | --- |
+| Fehlmenge schätzbar | Möglichen Beitrag anhand einer physikalischen Obergrenze oder eines konservativen Szenarios schätzen. Modell und Datenquellen angeben. | Prozentanteile innerhalb der erfassten Positionen belegen keine geringe Fehlmenge. |
+| Mehrere jeweils kleine Positionen | Bei gleicher Abgrenzung Dubletten bereinigen, Beiträge aufsummieren und gleichartige Positionen sowie mehrere Phasen prüfen. | Bei möglicher Überschreitung in der Summe die Erhebung ausweiten oder Positionen wieder modellieren. |
+| Lücke nicht quantifizierbar | Prüfen, ob sich die Größenordnung anhand benachbarter Stoffströme, Elemente oder Aufzeichnungen mit gleicher Funktion eingrenzen lässt. | Bleibt eine wesentliche Auswirkung möglich, den Punkt offenlassen und die Vollständigkeit nicht bestätigen. |
+
+## Mehrproduktprozesse, Abfälle und Recycling [#s3-6]
+
+### Zuerst Produktionszusammenhänge klären, dann die Methode wählen
+
+Ermitteln Sie gemeinsame Verfahrensschritte, Kopplungsprodukte, verkäufliche Nebenprodukte, nach der Übergabe anfallende Abfälle und zurückgewonnene Stoffe. Klären Sie Funktionen, Qualitätsanforderungen, Eigentumsübergang und Behandlungswege. Schreiben die maßgeblichen Produktregeln eine Methode vor, prüfen Sie zunächst deren Anwendungsbedingungen und Umsetzung. Begründen Sie bei mehreren zulässigen Wegen die Eignung für das Studienziel.
+
+| Vorgehen | Von den Prüfenden zu bestätigende Sachverhalte | Unabhängige Gegenprüfung |
+| --- | --- | --- |
+| Prozessunterteilung oder getrennte Messung | Trennbare Inputs, Anlagen oder Dienstleistungen sind den unmittelbar begünstigten Gegenständen zugeordnet. | Erfassungsbereich der Unterzähler und noch nicht aufgeteilte gemeinsame Verbräuche prüfen. |
+| Systemerweiterung oder Substitution | Funktionsgleichheit, substituiertes Produkt, Substitutionsverhältnis, Markt, Zeitraum und vermiedener Prozess sind belegt. | Prüfen, ob derselbe Nutzen anderweitig nochmals abgezogen wurde. |
+| Allokation nach physikalischen Beziehungen | Der Schlüssel bildet den technischen Zusammenhang zwischen gemeinsamen Inputs und Outputs ab. | Einheiten, Betriebsbedingungen und Allokationsschlüssel für unterschiedliche Lasten prüfen. |
+| Ökonomische oder andere Beziehungen | Preiszeitraum, Verkaufsort, Währungsbasis und Repräsentativität sind geklärt. Die Methodenwahl ist begründet. | Einfluss von Preisschwankungen auf das Urteil prüfen. |
+
+### Allokationsergebnisse prüfen
+
+Bei anteiliger Aufteilung der gemeinsamen Last B bezeichnet aⱼ den Anteil des Gegenstands j. Prüfen Sie, ob der Nenner alle Begünstigten umfasst, weisen Sie direkt zugeordnete Lasten getrennt aus und gleichen Sie die Summen nach Gleichung (3) ab. Bei Substitution, Systemerweiterung oder abweichenden Regelvorgaben ist diese Gleichung nicht anzuwenden.
+
+**Gleichung （3）**　Bⱼ ＝ aⱼ × B　　　Σ aⱼ ＝ 1　　　Σ Bⱼ ＝ B
+
+Nach ökonomischer Allokation entspricht die Sachbilanz eines Einzelprodukts nicht unbedingt einer eigenständigen physischen Anlage. Prüfen Sie die Anlagenbilanz vor der Allokation. Danach kommt es darauf an, dass die Summe gemeinsamer Lasten erhalten bleibt, direkte Lasten nur einmal eingehen und alle Annahmen rückverfolgbar sind.
+
+### Recycling
+
+Dokumentieren Sie den Übergang vom Abfall zum nutzbaren Material, Rückgewinnungsquote, Qualitätsunterschiede, Verluste, Energieverbrauch, Entsorgung und Zuordnung des Nutzens. Prüfen Sie den vorgelagerten Rezyklatanteil gemeinsam mit den Recyclinggutschriften am Lebenswegende. Verlangen Regelwerke unterschiedliche Verfahren, bewahren Sie die Unterlagen vor der Allokation, die Parameter und die Ergebnisse der einzelnen Versionen getrennt auf.
+
+## Stichprobe, Grundgesamtheit und Gewichtung [#s3-7]
+
+### Zuerst die Stichprobe, dann die Schlüsse auf die Grundgesamtheit prüfen
+
+Fassen Sie Beobachtungen mit gleichem Produkt, gleicher Spezifikation, gleichem Zeitraum und Übergabepunkt sowie gleichen Grenzen und Methoden zu vergleichbaren Gruppen zusammen. Ordnen Sie die Stichprobe den Werken, Verfahrenswegen, Regionen, Größenklassen und Betriebsbedingungen der Zielgesamtheit zu. Liegen Konzern- und Werksaufzeichnungen nebeneinander vor, ermitteln Sie zuerst doppelt erfasste Produktionsmengen und Überschneidungen.
+
+Geht es um den mittleren Verbrauch je Produkteinheit, ist Qᵢ die spezifikationsgerechte Produktionsmenge der überschneidungsfreien Stichprobeneinheit i und xᵢ deren Verbrauch je Einheit. Gleichung (4) ergibt das produktionsgewichtete Stichprobenmittel. Eine Gleichgewichtung der Unternehmen beschreibt dagegen die Leistung des durchschnittlichen Unternehmens.
+
+**Gleichung （4）**　Stichprobenmittel ＝ Σ（Qᵢ × xᵢ）÷ Σ Qᵢ
+
+### Geschichtete Schätzung für die Zielgesamtheit
+
+Wₕ sei der unabhängig ermittelte Anteil der Schicht h an der Zielgesamtheit, mₕ der Schätzwert dieser Schicht. Sind die Schichten überschneidungsfrei und decken sie die gesamte Grundgesamtheit ab, ergibt Gleichung (5) den repräsentativen geschichteten Wert. Stimmen Sie die Schätzung innerhalb jeder Schicht auf das Stichprobendesign ab. Kennzeichnen Sie Schichten ohne Nachweise als Lücken oder legen Sie die Ersatzlösung offen.
+
+**Gleichung （5）**　Schätzwert für die Grundgesamtheit ＝ Σ（Wₕ × mₕ）　　　Σ Wₕ ＝ 1
+
+**Tabelle 2** Drei getrennt zu erläuternde Größen zur Repräsentativität
+
+| Frage | Berechenbare Größe | Grenzen der Interpretation |
+| --- | --- | --- |
+| Wie viel wurde erfasst? | Produktionsmenge der gültigen, um Dubletten bereinigten Stichprobe ÷ Gesamtproduktionsmenge bei gleicher Abgrenzung. | Nur bei bekannter Grundgesamtheit so ausweisbar. Auch hohe Abdeckung schließt eine Auswahlverzerrung nicht aus. |
+| Wie stark weichen die Schichten ab? | Anteile in Stichprobe und Grundgesamtheit nach derselben Einteilung vergleichen und die Differenz je Schicht in Prozentpunkten angeben. | Korrigierte Schichtgewichte gleichen eine ausschließliche Auswahl effizienter Werke innerhalb einer Schicht nicht aus. |
+| Wie wirkt sich die Lücke aus? | Für fehlende Schichten begründete Unter- und Obergrenzen ansetzen, den Gesamtwert neu berechnen und zentrale Schlussfolgerungen erneut prüfen. | Kann sich das Urteil ändern, ist eine ungeprüfte Hochrechnung als Repräsentation der Grundgesamtheit ungeeignet. |
+
+Der Produktionsmittelwert richtet sich nach der tatsächlichen örtlichen Produktionsstruktur. Für den Versorgungsmittelwert zählen die Bezugsquellen am Verbrauchsort unter Berücksichtigung von Zuflüssen aus anderen Regionen, Importen, Lieferungen nach außen und unterschiedlichen Lebenswegabschnitten. Der Emissionsbeitrag eines einzelnen Prozesses kann keine dieser Gewichtungen ersetzen.
+
+## Übernommene Datensätze und Modellverknüpfungen [#s3-8]
+
+### Qualität vorgelagerter Daten und Eignung für die aktuelle Verwendung getrennt prüfen
+
+Bewahren Sie für externe Datensätze ursprüngliche Kennung, Quelle, Version, Produkteigenschaften, Referenzmenge, Grenzen, Gebiet, Technologie, Bezugsjahr, Gültigkeit, ursprüngliche Qualitätsbewertung und Prüfbericht auf. Prüfen Sie zuerst, worauf sich die ursprüngliche Bewertung bezog. Beurteilen Sie dann die tatsächliche Verwendung gesondert. Frühere Einstufungen lassen sich nur direkt zitieren, wenn Definition, Skala und anwendbare Anforderungen übereinstimmen und die Übernahme zulässig ist.
+
+| Prüfpunkt | Konkrete Prüfung | Erforderliche Nachweise |
+| --- | --- | --- |
+| Produktidentität | Entsprechen Reinheit, Trocken- oder Feuchtbasis, Heizwert, Druck, Güte und Lieferzustand dem Bedarf? | Spezifikation, Einheitenumrechnung und Mengenbezug. |
+| Anbieter und Markt | Handelt es sich um einen bestimmten Lieferanten, einen Beschaffungsmix, einen statistisch abgebildeten Markt oder um Ersatzdaten für eine Lücke? | Beschaffungsbelege, Marktstatistik oder Auswahlprotokoll. |
+| Tatsächliche Verknüpfung | Welche Anbieter gingen in die abschließende Berechnung ein? Welche Quellen decken welchen Bedarf? Sind die Anteile belegt? | Liste der im Rechenlauf verwendeten Verknüpfungen, Anbieterversionen, Anteile und Auswahlgründe. |
+| Überschneidungen und Auslassungen | Sind Transport, Behandlung, vorgelagerte Produktion und Recycling bereits enthalten? Wird dieselbe Menge auf Werks- und auf Aggregatebene erfasst? | Aufschlüsselung der tatsächlichen Zusammensetzung und Abgrenzung der Abdeckung. |
+| Nicht verknüpfte Positionen | Zwischen belegtem Ausschluss aus der Systemgrenze, zulässigem Cut-off, fehlendem Anbieter und fehlender Ursprungsmenge unterscheiden. | Liste der Lücken und Abschätzung der Auswirkungen. |
+
+### Mengenbeziehungen der Verknüpfungen prüfen
+
+Rechnen Sie die effektive Bedarfsmenge d auf denselben Übergabepunkt und dieselbe Einheit um und berechnen Sie die Liefermengen anhand der tatsächlich gewählten Anteile sⱼ nach. Bei einfacher Aufteilung ohne weitere Umwandlung und Verluste sollte Σ（d × sⱼ）＝ d gelten. Bei Übertragungs- und Verteilverlusten oder Qualitätsumrechnungen halten Sie die Mengen vor und nach der Umrechnung sowie die Behandlung der Verluste fest.
+
+Die Normierung der Anteile belegt nur die rechnerische Konsistenz. Prüfen Sie zusätzlich, ob die Anbieter tatsächlich infrage kommen, ob bei fehlendem jährlichem Produktionsvolumen unbegründet gleich aufgeteilt oder eine explizite Auswahl ersetzt wurde. Prüfen Sie interne Wiederverwendung, Abfallbehandlung und Substitutionsgutschriften getrennt nach ihrer tatsächlichen Funktion.
+
+## Sachbilanz, Wirkungsergebnisse und Reproduzierbarkeit [#s3-9]
+
+### Berechnungsbedingungen festhalten
+
+Um von den Einheitsprozessen zur Sachbilanz (LCI) zu gelangen, wird der Produktbedarf an die tatsächlich gewählten Anbieterprozesse weitergegeben. Ressourcen und Emissionen werden summiert. Die Wirkungsabschätzung (LCIA) kombiniert anschließend die Sachbilanz mit den zugehörigen Charakterisierungsfaktoren. Prüfen Sie beide Schritte gesondert, damit zufällig gleiche Summen keine Zwischenfehler verdecken.
+
+Für ein durch lineare Gleichungen darstellbares Produktsystem bezeichnet A die Technologiematrix. Ihre Spalten enthalten die Referenzoutputs und Zwischeninputs nach einheitlicher Vorzeichenkonvention. f steht für die Endnachfrage, x für die Aktivitätsniveaus der Prozesse, B für die Matrix der Elementarflüsse je Aktivitätseinheit und K für die Charakterisierungsmatrix. Bei positiver Produktion und negativem Verbrauch erfolgt die Prüfung nach Gleichung (6).
+
+**Gleichung （6）**　A x ＝ f　　　　g ＝ B x　　　　h ＝ K g
+
+> g bezeichnet die Systemsachbilanz, h die Ergebnisse je Wirkungskategorie. Gleichung (6) veranschaulicht die Prüfzusammenhänge. Bei anderen Vorzeichenkonventionen oder nichtlinearen Modellen gelten die tatsächlichen Gleichungen und Randbedingungen.
+
+| Prüfebene | Vorgehen | Bei Abweichungen untersuchen |
+| --- | --- | --- |
+| Nachfrage und Aktivitätsniveau | Quantitativen Bezug und Skalierung nachrechnen, Differenzen zwischen A x und f zeilenweise prüfen und Kreisläufe sowie ungedeckte Bedarfe untersuchen. | Einheiten, Richtungen, Anteile, Anbieter und Grenzen. |
+| Systemsachbilanz | Wesentliche Pfade auswählen, Einheitswerte mit dem tatsächlichen Aktivitätsniveau multiplizieren und Summierung sowie Dublettenbereinigung der Elementarflüsse prüfen. | Auslassungen, Doppelzählungen, Vorzeichen und bereits aggregierte Prozesse. |
+| Wirkungsabschätzung | Flussidentität, Emissionsmedium, Region, Einheit, Methodenversion und nicht zugeordnete Sachbilanzpositionen prüfen. | Eine fehlende Zuordnung bedeutet nicht ohne Weiteres eine Wirkung von null. |
+| Deklarierte Ergebnisse | Bei festgelegter Version unabhängig nachrechnen und Punkt für Punkt mit Lieferübersichten, Bericht und Exportdateien vergleichen. | Eingaben, Zuordnung, Lösung des Gleichungssystems, Aggregation, Rundung und Übertragung. |
+
+Geben Sie im Vergleich Referenzwert, nachgerechneten Wert und absolute Differenz an und benennen Sie den Nenner der relativen Differenz. Prüfen Sie bei Nullwerten, Nettowerten nahe null oder sich aufhebenden positiven und negativen Beiträgen zuerst die Einzelpositionen. Anwendbare externe Toleranzen haben Vorrang. Eine erfolgreiche Softwareausgabe belegt nur den Abschluss der jeweiligen Berechnung.
+
+### Ursachen von Abweichungen
+
+Halten Sie zunächst Nachfrage und Sachbilanz konstant und ändern Sie nur die Charakterisierungsmethode. Halten Sie anschließend die Methode konstant und wechseln Sie nur Anbieter oder Parameter. Dokumentieren Sie die Ergebnisse getrennt. Ändern sich mehrere Faktoren gemeinsam, kann die Summe der Einzeleffekte von der Gesamtdifferenz abweichen. Weisen Sie Wechselwirkungen und ungeklärte Anteile gesondert aus.
+
+## Unsicherheit, Sensitivität und Robustheit [#s3-10]
+
+### Wertestreuung und systematische Verzerrung unterscheiden
+
+Eng beieinanderliegende Wiederholungsmessungen mit demselben Gerät schließen einen Kalibrierfehler nicht aus. Auch große Stichproben können sich auf bestimmte Jahreszeiten oder besonders effiziente Produktionslinien konzentrieren. Erläutern Sie Präzision, Repräsentativität und Sensitivität der Schlussfolgerungen gegenüber Annahmen getrennt. Aus einer Qualitätsstufe allein ergibt sich kein Konfidenzintervall.
+
+| Quelle | Mögliche Prüfverfahren | Prüfprotokoll |
+| --- | --- | --- |
+| Messung und Probenahme | Kalibrierung, Stichprobenverteilung, Berichtszeitraum, Nachweisgrenze und Umgang mit Ausreißern prüfen. | Datenbereich, Fehlerquellen und Anzahl unabhängiger Stichprobeneinheiten. |
+| Szenarienwahl | Plausible Alternativen für Anbieter, Verfahrensstruktur, Lebensdauer, Auslastung und Zeitfenster einsetzen. | Grundlage der Alternative, betroffene Ergebnisse und geänderte Schlussfolgerungen. |
+| Modellwahl | Zulässige Varianten für Systemgrenze, Allokation, Recycling und Ein- oder Ausschlüsse vergleichen. | Annahmen, die Rangfolge oder Eignung bestimmen. |
+| Korrelation | Prozessübergreifend genutzte Strom-, Transport- und Rohstoffdaten oder gemeinsame statistische Quellen ermitteln. | Parameter gleicher Herkunft nicht ungeprüft als unabhängig behandeln. |
+
+### Quantifizierung auf nachvollziehbare Fehlerangaben stützen
+
+Liegen Parameterverteilungen oder nutzbare Kovarianzdaten vor, dokumentieren Sie Verteilungsquellen, Parameterkorrelationen, Stichprobenverfahren, Berechnungskonfiguration, Konvergenzprüfung und Bedeutung der Intervalle. Bei kleinen Störungen lässt sich die Varianz eines lokal linearisierbaren Ergebnisses y mit dem Sensitivitätsvektor b und der Eingangskovarianzmatrix Σ näherungsweise bestimmen.
+
+**Gleichung （7）**　Var（y）≈ bᵀ Σ b　　　　bᵢ ＝ ∂y ÷ ∂xᵢ
+
+Fehlt eine statistische Grundlage, beschreiben Sie mögliche Änderungen anhand begründeter Spannen oder Szenarien und vermeiden Sie dafür den Begriff Konfidenzintervall. Kehren plausible Änderungen die Rangfolge zweier Varianten um, überschreiten sie eine Entscheidungsgrenze oder ändern sie die Hauptquelle, ist die bisherige eindeutige Schlussfolgerung einzugrenzen oder zusätzlich zu belegen. Externe Vergleiche erfordern außerdem eine unabhängige Prüfung der Vergleichbarkeit und der entsprechenden Verfahren.
+
+### Offene Punkte im Bericht
+
+Dokumentieren Sie, welche wichtigen Parameter sich nicht quantifizieren lassen, welche Ersatzdaten gewählt wurden und in welche Richtung diese einzelne Ergebnisse beeinflussen. Kann ein wesentlicher Einfluss nicht ausgeschlossen werden, benennen Sie die konkrete Aussage, die unbestätigt bleibt.

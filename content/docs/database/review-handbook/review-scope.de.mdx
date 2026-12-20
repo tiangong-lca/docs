@@ -1,0 +1,82 @@
+---
+title: "Prüfplanung"
+description: "Legen Sie Produkt, Bezugsmenge, Grundgesamtheit und Verwendungszweck fest. Bestimmen Sie die nötigen Prüfungen und Nachweise."
+---
+
+[Zur Übersicht der Methodik](/de/docs/database/review-handbook/) · Kapitel 2 · Diskussionsentwurf V0.1 vom 20. Dezember 2026
+
+- [2.1　Aussagen in überprüfbare Fragen fassen](/de/docs/database/review-handbook/review-scope/#s2-1)
+- [2.2　Sachbilanzwerte, Datensätze und Verknüpfungen unterscheiden](/de/docs/database/review-handbook/review-scope/#s2-2)
+- [2.3　Anwendbarkeit und Mindestvoraussetzungen für die Einreichung](/de/docs/database/review-handbook/review-scope/#s2-3)
+
+## Aussagen in überprüfbare Fragen fassen [#s2-1]
+
+### Mengenbezug und Systemgrenze festlegen
+
+Der quantitative Bezug gibt an, welcher Produkt- oder Dienstleistungsmenge die einzelnen Mengen einer Prozesssachbilanz entsprechen. Bei der Abfallbehandlung kann die angenommene Abfallmenge als Bezug dienen. Die funktionelle Einheit beschreibt unter anderem die zu erfüllende Funktion, das Leistungsniveau und die Dauer. Der Referenzfluss entspricht der Produktmenge, die tatsächlich zur Erfüllung dieser Funktion benötigt wird. Auch zwei Ergebnisse je Masseneinheit können sich auf unterschiedliche Funktionen beziehen.
+
+Die Systemgrenze legt die einbezogenen Verfahrensschritte, Lebenswegabschnitte, Gebiete, Übergabepunkte und Ausschlüsse fest. Dokumentieren Sie, wie interne Kreisläufe, Hilfs- und Versorgungsanlagen, Mehrproduktprozesse, Sekundärmaterialien und externe Behandlung abgegrenzt sind. Beschreiben Sie, welche Lasten der Anbieterprozess bereits umfasst und welche beim betrachteten Prozess verbleiben.
+
+### Jede Aussage braucht einen Vergleichsmaßstab
+
+| Merkmal | Vergleich | Möglicher Gegenbeleg, der das Urteil ändert |
+| --- | --- | --- |
+| Zuverlässigkeit der Aufzeichnung | Gemeldeter Wert und Originalaufzeichnungen für denselben Messbereich, Zeitraum und Gegenstand. | Ein Beleg, der mehrere Produktionslinien umfasst, wird als direkte Messung einer einzelnen Linie behandelt. |
+| Vollständigkeit der Prozessbeschreibung | Sachbilanz und unabhängig aus Verfahrensprinzip, Anlagen und Verbleib der Stoffströme abgeleitete notwendige Aktivitäten. | Ein bekannter wesentlicher Energieträger oder eine direkte Emission fehlt sowohl in der Sachbilanz als auch in den vorgelagerten Prozessen. |
+| Repräsentativität | Beobachteter Zeitraum, Gebiet, Technologie und Stichprobenstruktur im Vergleich zur Zielgesamtheit. | Ein wichtiger Verfahrensweg fehlt oder außergewöhnliche Betriebszustände sind systematisch überrepräsentiert. |
+| Plausibilität der Verknüpfung | Tatsächlich verknüpfter Anbieter- oder Behandlungsprozess im Vergleich zu dem Prozess, der den Bedarf decken sollte. | Spezifikation, Lieferort, Dienstleistungsphase oder Behandlungsweg stimmen nicht überein. |
+| Eignung des Ergebnisses | Vorliegendes Ergebnis und die für den angegebenen Zweck erforderliche Methode, Genauigkeit und Vergleichsbedingungen. | Eine begründete Alternativannahme ändert das Vergleichsergebnis. |
+
+### Kriterien festlegen
+
+Klären Sie zunächst die anwendbaren externen Regeln und Projektvereinbarungen. Legen Sie dann anhand von Messbedingungen, technischen Prinzipien und Verwendungszweck die Kriterien fest. Sind mehrere Vorgehensweisen zulässig, vereinbaren Sie vorab die Auswahlgründe und die Sensitivitätsprüfung. Daten vergleichbarer Betriebe helfen, Auffälligkeiten zu erkennen. Ohne Nachweis gleicher Abgrenzungen und Betriebsbedingungen eignen sich Branchenmittelwerte nicht unmittelbar als Grenzwerte für das Bestehen.
+
+## Sachbilanzwerte, Datensätze und Verknüpfungen unterscheiden [#s2-2]
+
+**Bewerten Sie innerhalb desselben Produktsystems die selbst ermittelten Werte, die referenzierten Datensätze und die Entscheidungen über deren Verknüpfung getrennt. Diese Unterscheidung orientiert sich an den drei Bewertungsgegenständen der Gemeinsamen Forschungsstelle der EU (JRC). TianGong prüft zusätzlich die Voraussetzungen für die horizontale Aggregation und die Gültigkeit der Endergebnisse.** [(1)](#note-1)
+
+**Abbildung 2** Prüfgegenstände innerhalb einer Lieferbeziehung
+
+Externer Anbieterprozess → Lieferbeziehung → Input des betrachteten Prozesses → Direkte Emissionen und Outputs
+
+| Gegenstand | Bewertungsfrage | Häufige Verwechslungen und Vorgehen |
+| --- | --- | --- |
+| Sachbilanzwert | Wie wurden Rohstoffverbrauch, Stromverbrauch, direkte Emissionen und andere Größen gemessen oder hergeleitet? Entsprechen sie den beschriebenen Betriebsbedingungen? | Bei unbekannter Menge fehlt ein Zahlenwert. Ist der Bedarf bekannt, aber kein Anbieter zu finden, dokumentieren Sie die fehlende Verknüpfung gesondert. |
+| Übernommener Datensatz | Beschreiben die aus externen Quellen direkt in dieses Modell übernommenen Daten zuverlässig den Gegenstand, den sie selbst angeben? | Prüfen Sie zuerst die Qualität der Originaldaten und die Abdeckung der ursprünglichen Prüfung. Bei wesentlichen Änderungen prüfen Sie die geänderten Teile erneut. |
+| Datenverknüpfung | Entspricht der ausgewählte Anbieter- oder Abfallbehandlungsprozess dem Bedarf im Modell? Stimmen Anteile und Umrechnung? | Auch zuverlässige vorgelagerte Daten können bei falscher Auswahl das Ergebnis verändern. Prüfen Sie die tatsächliche Verknüpfung gesondert. |
+
+### Anwendbarkeit eines Prüfpunkts
+
+Bei einem separat eingereichten Einheitsprozess ohne übernommene Datensätze kann die Bewertung je nach angestrebter Aussage auf die Sachbilanzwerte beschränkt bleiben. Soll die gesamte Lieferkette abgebildet werden, sind Bedarfe ohne Verknüpfung als Lücken zu dokumentieren. Fehlende Unterlagen begründen keine Nichtanwendbarkeit. Sind aggregierte Inhalte für das Urteil wesentlich, sollten befugte Prüfende die zugrunde liegenden Daten unter kontrollierten Bedingungen einsehen können.
+
+### Zeitpunkt der Bewertung
+
+Nach Festlegung von Ziel und Grenzen bestimmen die Datenersteller zunächst die Qualitätsziele. Sobald Lücken geschlossen, Ersatzdaten benannt und Verknüpfungen festgelegt sind, sichern sie die vollständige Bewertungsgrundlage vor der Aggregation. Nach der Berechnung prüfen sie die Beiträge zu den Umweltwirkungen, die Folgen des Cut-off und die Robustheit der Schlussfolgerungen. Werden nur aggregierte Werte vorgelegt, beschränkt sich die fachliche Stellungnahme auf die überprüfbaren Teile.
+
+## Anwendbarkeit und Mindestvoraussetzungen für die Einreichung [#s2-3]
+
+Bestimmen Sie im Prüfformular zuerst, ob eine Anforderung anwendbar ist. Vermerken Sie dann, ob die Prüfung abgeschlossen wurde und was die Nachweise ergeben haben. Begründen Sie jeden Ausschluss. Kennzeichnen Sie ungeklärte Anwendbarkeit als offen. Bis zur Klärung ist kein davon abhängiges positives Urteil möglich.
+
+| Gegenstand | Mindestens erforderliche Unterlagen | Grenze bei unzureichenden Unterlagen |
+| --- | --- | --- |
+| Alle Gegenstände | Kennung, Version, genauer Einreichungsumfang, technische Beschreibung, Nutzungsbeschränkungen, Quellen und Zugang, vorgesehene Erklärung, geltende Regeln. | Bei unklarer Identität lassen sich nur fehlende Angaben auflisten. Die Datenversion bleibt unbestätigt. |
+| Einzelprozess | Verfahrensschema, Messzeitraum, Bezugsmenge, Sachbilanz, Berechnungsgrundlagen, Begründung der Allokation und der Ein- und Ausschlüsse, Fundstellen der Nachweise. | Bei unklarem Bezug oder unbekannten wesentlichen Mengen lässt sich die Sachbilanz je Einheit nicht bestätigen. |
+| Mittelwerte oder kombinierte Daten | Stichprobenrahmen, Auswahl und Dublettenbereinigung, Schichtung, Zähler und Nenner, Quellen für Anteile, Angaben zu Abdeckung und Lücken. | Urteile über geprüfte Stichprobeneinheiten können bestehen bleiben. Das Urteil über die Grundgesamtheit wird zurückgestellt. |
+| Modell | Prozesse und referenzierte Versionen, Verknüpfungsdiagramm, tatsächliche Anbieter und Anteile, Einheiten und Skalierung, Parameter, fehlende Verknüpfungen und Ersatzdaten. | Bei nicht rückverfolgbaren Beziehungen lässt sich das Ergebnis für die gesamte Lieferkette nicht bestätigen. |
+| Ergebnisse und Studien | Sachbilanz, Charakterisierungsmethode, Berechnungsversion, Unterlagen zur Nachrechnung, Beitrags- und Sensitivitätsanalyse, geplanter Veröffentlichungstext und Studienbericht. | Weisen Sie nicht nachrechenbare Teile separat aus und geben Sie an, in welchem Umfang der Originalbericht geprüft wurde. |
+
+### Umgang mit Unterlagen
+
+Fällt eine Einreichung in mehrere Kategorien, wenden Sie die einschlägigen Anforderungen gemeinsam an. Unterscheiden Sie in der Dokumentation zwischen vorübergehender technischer Unlesbarkeit, fehlenden Zugriffsrechten, ausstehender Vorlage durch die Ersteller und tatsächlich fehlenden Originalaufzeichnungen. Lassen Sie den Sachverhalt zunächst von der zuständigen Stelle prüfen. Unabhängige Teile können weiter geprüft werden.
+
+Ein vorhandener Prüfbericht kann eine erneute Einsichtnahme ersetzen, wenn das angestrebte Regelwerk dies zulässt und ursprünglicher Prüfumfang, Version, Verfahren, Qualifikation der Prüfenden und Einschränkungen nachweisbar sind. Verlangt ein Regelwerk die direkte Prüfung des zugrunde liegenden Modells, reicht eine Berichtszusammenfassung allein nicht aus.
+
+### Umfang der externen Erklärung und der internen Nachweise
+
+Dokumentieren Sie, in welchem Umfang die Lizenz Einsichtnahme, Nachrechnung, Zitieren, Ableitungen und Weiterverteilung gestattet. Geschäftliche Details können in der öffentlichen Darstellung entfallen. Die benannten Prüfenden benötigen weiterhin Zugang zu den kontrolliert verwahrten Nachweisen. Fachliche Zustimmung, Einräumung von Nutzungsrechten und Freigabe zur Veröffentlichung erfolgen getrennt.
+
+> Bei Beantragung der fachlichen Prüfung können das Berichtsurteil und die Unterschriften der Prüfenden noch ausstehen. Beurteilen Sie fehlende Unterlagen nur für die aktuelle Phase und die jeweils zuständige Person. Ergebnis der Nachprüfung, abschließende Unterzeichnung und Erlaubnis zur Veröffentlichung werden in den entsprechenden Phasen bestätigt.
+
+## Quellen
+
+- <span id="note-1">1.</span> [JRC142199](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC142199/JRC142199_01.pdf#page=14) Abschnitte 2.1–2.3, Abbildungen 2 und 4–7, Tabelle 1.

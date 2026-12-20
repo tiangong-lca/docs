@@ -1,0 +1,82 @@
+---
+title: "Review design"
+description: "Define the product, reference quantity, population and intended use. Select the checks and minimum evidence for the submitted material."
+---
+
+[Methodology contents](/en/docs/database/review-handbook/) · Chapter 2 · Discussion draft v0.1, 20 December 2026
+
+- [2.1　Turn claims into testable questions](/en/docs/database/review-handbook/review-scope/#s2-1)
+- [2.2　Distinguish inventory values, datasets and links](/en/docs/database/review-handbook/review-scope/#s2-2)
+- [2.3　Applicability and minimum submission requirements](/en/docs/database/review-handbook/review-scope/#s2-3)
+
+## Turn claims into testable questions [#s2-1]
+
+### Define the quantitative basis and system boundary
+
+The quantitative reference states the quantity of product or service to which all amounts in a process inventory relate. For a waste treatment service, the reference may be the waste received. The functional unit specifies the function, performance level, duration and other characteristics the study requires. The reference flow is the actual quantity of product needed to deliver that function. Two results expressed per unit of mass may still represent different functions.
+
+The system boundary specifies the operations, life cycle stages, geographical areas and delivery points covered and any exclusions. Record how the boundary treats internal recirculation, utilities, multi-product production, recycled materials and off-site treatment. Describe which burdens the provider already covers and which remain with the process under review.
+
+### Every claim needs a reference for comparison
+
+| Attribute | What to compare | Counterevidence that could change the conclusion |
+| --- | --- | --- |
+| Record reliability | Reported value against original records for the same measurement scope, period and subject. | A record covering several production lines is treated as a direct measurement of one line. |
+| Process completeness | Inventory against necessary activities derived independently from process mechanisms, equipment and flow destinations. | A known key energy input or direct emission is missing from both the inventory and upstream coverage. |
+| Representativeness | Observed time period, geography, technology and sample composition against the target population. | A major production route is missing or observations are systematically biased towards abnormal operating conditions. |
+| Suitability of links | Actual provider or treatment process in the model against the one that should meet the demand. | Specifications, delivery location, service stage or treatment route do not match. |
+| Fitness of results for use | Current results against the method, precision and comparison conditions required by the declared use. | A credible alternative assumption changes the outcome of the comparison. |
+
+### How to set criteria
+
+Identify applicable external rules and project agreements first. Then develop criteria based on measurement conditions, engineering principles and intended use. Where several approaches are permissible, agree in advance on the basis for selection and the sensitivity tests. Use peer data to identify anomalies. An industry average can serve as an acceptance threshold only with evidence of comparable definitions and operating conditions.
+
+## Distinguish inventory values, datasets and links [#s2-2]
+
+**Within the same product system, assess the values developed for the system, the datasets used as inputs and the decisions linking them separately. This distinction draws on the three subjects of assessment identified by the JRC. TianGong also checks the conditions under which aggregation across observations and the final results are valid.** [(1)](#note-1)
+
+**Figure 2** Subjects of review in a supply relationship
+
+External provider → Supply relationship → Input to the process → Direct emissions and outputs
+
+| Subject | Assessment question | Common pitfalls and how to address them |
+| --- | --- | --- |
+| Inventory values | How were raw material use, electricity consumption, direct emissions and similar quantities measured or derived? Do they match the stated operating conditions? | An unknown quantity is a gap in the values. If demand is known but no provider can be found, record a separate gap in the links. |
+| Included datasets | Do data obtained externally and used directly in this model reliably describe what they claim to represent? | Check the quality of the original data and the scope of the original review first. Recheck any substantial modifications made for this use. |
+| Data links | Does the selected provider or waste treatment process meet the needs of the model? Are the shares and conversions correct? | An unsuitable choice can change the result even when upstream data are reliable. Review the actual link separately. |
+
+### Determine whether an item applies
+
+For a unit process submitted on its own with no included datasets, the claim may require assessment of inventory values alone. If the intent is to describe a complete supply chain and some demands remain unlinked, record the gaps. Lack of information does not make an item inapplicable. When aggregated content matters to the conclusion, give authorised reviewers controlled access to check the underlying data.
+
+### When to assess quality
+
+The developer sets quality objectives after defining the goal and boundary. Once gaps have been filled, proxies selected and links fixed, retain the complete basis for assessment before aggregation. After calculation, check environmental contributions, the effect of cut-offs and the robustness of the conclusions. If only aggregate values are supplied, limit the technical opinion to what can be verified.
+
+## Applicability and minimum submission requirements [#s2-3]
+
+On the review form, first determine whether a requirement applies. Then record whether it has been checked and what the evidence shows. Give the basis for any exclusion. If applicability is uncertain, mark it as pending and withhold any favourable conclusion that depends on it until the issue is resolved.
+
+| Subject | Minimum set of materials | Limits when materials are insufficient |
+| --- | --- | --- |
+| All subjects | Identifier, version, actual submission, technical description, restrictions on use, sources and accessibility, proposed declaration and applicable rules. | If the identity is unclear, list missing items only. Withhold confirmation of the data version. |
+| Individual process | Process diagram, measurement period, reference quantity, inventory, calculation basis, allocation and cut-off rationale, and evidence locations. | Withhold confirmation of the inventory per reference unit if the reference basis or key quantities are uncertain. |
+| Average or combined data | Sampling frame, screening and deduplication records, strata, numerators and denominators, sources of shares, coverage and omissions. | Retain verified sample findings and defer conclusions about the population. |
+| Model | Processes and referenced versions, relationship diagram, actual providers and shares, units and scaling, parameters, unlinked items and proxies. | Withhold confirmation of full supply chain results if the relationships cannot be traced. |
+| Results and studies | Inventory, characterization method, calculation version, records for recalculation, contribution and sensitivity analyses, text proposed for publication and study report. | List parts that cannot be recalculated separately and specify the scope of checks on the original report. |
+
+### Handling submissions
+
+Combine applicable requirements when a submission covers several types of subject. Distinguish temporary system access failures, lack of access rights, materials the developer did not submit and original records that genuinely do not exist. Have the responsible party verify the issue first. Independent parts of the review can continue.
+
+An existing verification report can save repeated examination only if the target rules allow it and the original scope, version, procedure, reviewer qualifications and limitations can be confirmed. A report summary alone cannot meet a requirement for direct inspection of the underlying model.
+
+### Scope of external declarations and internal evidence
+
+Record what the licence permits for inspection, recalculation, citation, creation of derivatives and redistribution. A public account may omit commercial details. Designated reviewers still need controlled access to the evidence. Technical acceptance, permission to use the data and approval for publication are separate decisions.
+
+> At the time of application for technical review, the report conclusion and reviewer signatures may still be pending. Assess omissions only for materials due from the responsible party at the current stage. Confirm the follow-up conclusion, final signatures and permission for public release at the respective stages.
+
+## Sources
+
+- <span id="note-1">1.</span> [JRC142199](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC142199/JRC142199_01.pdf#page=14) Sections 2.1–2.3, Figures 2 and 4–7, Table 1.

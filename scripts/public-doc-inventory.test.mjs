@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -201,7 +202,10 @@ test('Database & Methodology navigation is complete across all four locales with
     assert.ok(read(`content/docs/database/index${suffix}.mdx`).includes(`<CategoryDirectory lang="${locale}" category="database" />`));
 
     for (const slug of slugs) {
-      const source = read(`content/docs/database/${slug}${suffix}.mdx`);
+      const url = slug === 'index' ? indexUrl : `${indexUrl}${slug}/`;
+      const page = byUrl.get(url);
+      assert.ok(page, `Missing database page at ${url}`);
+      const source = read(`content/docs/${page.source}`);
       assert.match(source, /^title: ".+"$/mu, `${locale}/${slug}`);
       assert.match(source, /^description: ".+"$/mu, `${locale}/${slug}`);
       if (slug !== 'index') {
@@ -224,9 +228,48 @@ test('Database directory targets match indexable pages without category indexes 
   for (const [locale, suffix] of [['zh', ''], ['en', '.en'], ['de', '.de'], ['fr', '.fr']]) {
     const meta = JSON.parse(read(`content/docs/database/meta${suffix}.json`));
     const targets = meta.pages.filter((page) => page !== 'index' && !/^---.*---$/u.test(page));
+    const sections = JSON.parse(read(`content/docs/database/review-handbook/meta${suffix}.json`));
+    for (const section of sections.pages) {
+      if (section !== 'index' && !/^---.*---$/u.test(section)) targets.push(`review-handbook/${section}`);
+    }
     const expected = pages
       .filter((page) => page.locale === locale && page.slugs[0] === 'database' && page.indexable)
       .map((page) => page.slugs.slice(1).join('/'));
     assert.deepEqual(targets.sort(), expected.sort(), `database/meta${suffix}.json directory targets`);
   }
+});
+
+test('Review methodology keeps the original entry, ordered chapters and a single Chinese Markdown edition', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const dir = path.join(root, 'content/docs/database/review-handbook');
+  const read = (name) => fs.readFileSync(path.join(dir, name), 'utf8');
+  const chapters = [
+    'claims', 'review-scope', 'common-checks', 'quality-assessment', 'review-decisions',
+    'scheme-requirements', 'declarations', 'rating-criteria', 'evidence', 'review-worksheets',
+    'scheme-worksheets', 'review-report', 'declaration-forms', 'calibration', 'references',
+  ];
+  const downloads = new Set();
+  for (const [locale, suffix] of [['zh', ''], ['en', '.en'], ['de', '.de'], ['fr', '.fr']]) {
+    const base = `/${locale}/docs/database/review-handbook/`;
+    const hub = read(`index${suffix}.mdx`);
+    const { pages } = JSON.parse(read(`meta${suffix}.json`));
+    assert.deepEqual(pages.filter((name) => !/^---.*---$/u.test(name)), ['index', ...chapters]);
+    for (const slug of chapters) {
+      const body = read(`${slug}${suffix}.mdx`);
+      assert.ok(hub.includes(`](${base}${slug}/)`), `${base} missing ${slug}`);
+      assert.ok(body.includes(`](${base})`), `${slug} missing link to ${base}`);
+    }
+    const download = hub.match(/href="(\/assets\/docs\/[a-f0-9]{8}\/[^"]+-zh\.md)" download=/u);
+    assert.ok(download, `${base} missing Chinese Markdown edition`);
+    downloads.add(download[1]);
+  }
+  assert.equal(downloads.size, 1);
+  const [asset] = downloads;
+  const text = fs.readFileSync(path.join(root, 'public', asset), 'utf8');
+  assert.equal(asset.split('/')[3], createHash('sha256').update(text).digest('hex').slice(0, 8));
+  assert.equal(text.match(/^## 第 \d+ 章/gmu)?.length, 7);
+  assert.equal(text.match(/^## 附录 [A-G]/gmu)?.length, 7);
+  const notes = Array.from(text.matchAll(/^\[\^(\d+)\]: /gmu), (m) => m[1]);
+  assert.ok(notes.length > 0);
+  assert.deepEqual(Array.from(text.matchAll(/\[\^(\d+)\](?!:)/gu), (m) => m[1]), notes);
 });

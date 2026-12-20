@@ -1,0 +1,94 @@
+---
+title: "Anhang D. Prüfbögen nach Regelwerk"
+description: "Erfassen Sie die Einzelurteile, zusätzliche EF-Prüfungen und Berechnungen nach Fassung."
+---
+
+[Zur Übersicht der Methodik](/de/docs/database/review-handbook/) · Anhang D · Diskussionsentwurf V0.1 vom 20. Dezember 2026
+
+- [D.1　Regelwerk und Konformität je Bestimmung](/de/docs/database/review-handbook/scheme-worksheets/#sd-1)
+- [D.2　Ergänzende Prüfungen für EF-Datensätze](/de/docs/database/review-handbook/scheme-worksheets/#sd-2)
+- [D.3　Nachrechenbare Arbeitsunterlagen zur spezifischen Einstufung](/de/docs/database/review-handbook/scheme-worksheets/#sd-3)
+
+> Kopieren Sie die Tabellen vor dem Ausfüllen. Führen Sie getrennte Aufzeichnungen für jeden Auftrag, jede Aussage und jede Version.
+
+## Regelwerk und Konformität je Bestimmung [#sd-1]
+
+**Auftragsnummer** `________`　 **Erklärungsnummer** `________`　 **Gegenstand und Version** `________`
+
+Verwenden Sie für jedes Regelwerk ein eigenes Blatt. Bestimmen Sie anhand des Originals für jede Bestimmung den Geltungsbereich und sämtliche Verpflichtungen. Vermerken Sie bei Bedingungen wie „oder“, „es sei denn“ oder „nur wenn“ den gewählten Zweig. Die Erfüllung eines Zweigs ersetzt keine anderen unabhängigen Pflichtbedingungen.
+
+| Erfassung des Regelwerks | Eintrag |
+| --- | --- |
+| Regelwerksnummer und Gegenstand | Zugehörige Erklärung　　　　　Datenversion　　　　　Lieferart |
+| Offizielle Grundlage | Titel, Herausgeber, Fassung, Berichtigungen, Originalfundstelle, Geltungsbeginn und -ende |
+| Anwendbare Kombination | Grunddokument, benannte Anhänge, Kategoriedokumente, Vertrag, Übergang und Ausnahmen |
+| Zeichnungsberechtigte Stelle | Grundlage der Befugnis, erforderliche Organisation, Qualifikation und Anerkennungsumfang |
+| Vollständigkeitsprüfung | Prüfperson für alle anwendbaren Bestimmungen　　　　　Datum　　　　　Auslassungen |
+
+### Beurteilungsprotokoll je Bestimmung
+
+| Ein Blatt je Verpflichtung | Eintrag |
+| --- | --- |
+| Bestimmung und Art | Originalfundstelle　　　　　Pflicht, bedingt anwendbar, Option oder Empfehlung |
+| Auslöser und Ausschluss | Auslösender Sachverhalt, gewählter Weg, Ausnahmebeleg oder Grund für Nichtanwendbarkeit |
+| Entscheidungskriterium | Indikator, Einheit, Nenner, Schwellenwert, Toleranz, Vergleichszeichen und Grundlage |
+| Nachweise und Übernahme | Nachweisnummer, zugehöriger C-Punkt, wiederverwendbarer Umfang, zusätzliche Prüfungen |
+| Prüfergebnis | Messwert oder nachgerechneter Wert, Abweichung, Methode, Werkzeug und Version |
+| Status und Gründe | Erfüllt, nicht erfüllt, Nachweise unzureichend oder nicht geprüft. Betroffene Erklärung |
+| Unterzeichnung und erneute Prüfung | Prüfperson, Datum, Nummer der Feststellung, nachprüfende Person und Ergebnis der Nachprüfung |
+
+> Kontrollieren Sie bei der Zusammenfassung jedes leere Feld, jede ausstehende Prüfung und jede ungeklärte Anwendbarkeit. Auch bei einer Bestehensquote nahe 100 % bleibt jede nicht erfüllte anwendbare Pflichtanforderung auszuweisen.
+
+## Ergänzende Prüfungen für EF-Datensätze [#sd-2]
+
+**Auftragsnummer** `________`　 **Erklärungsnummer** `________`　 **Gegenstand und Version** `________`
+
+Diese Tabelle dient der internen Vorbereitung. Verwenden Sie die originale Berichtsvorlage in der für den Auftrag geltenden Fassung. Die Prüfpunkte folgen dem Aufbau von Anhang 4 des Berichts JRC142199. Sie ersetzen weder dessen vollständige Vorlage noch die Qualifikationsbedingungen oder die förmliche Unterzeichnung.  [(36)](#note-36)
+
+| Prüfgruppe | Benötigtes konkretes Ergebnis | Status und Nachweise |
+| --- | --- | --- |
+| Gegenstand und Regeln | Vollständiger Name, Gebiet, Kennung, Fassung, Fundstelle, Typ, Auftraggeber, maßgebliches System, Referenzpaket, einzelne Erklärungen und Quellen. | |
+| Prüfmethode | Unabhängigkeit und Kompetenz der Prüfenden, Koordination, Umfang, Stichprobenanteil, Prüfverfahren für gemeinsames Modell und Einzeldatensätze. | |
+| Qualitätseinstufung | Präzision und Repräsentativität der Sachbilanzwerte und enthaltenen Daten, Repräsentativität der Verknüpfungen. Einzelwerte, Gründe und Grundlage der Nichtanwendbarkeit. | |
+| Automatische Validierung | ILCD-Validierungswerkzeug und Konfiguration, vorgeschriebenes Werkzeug oder Begründung des Ersatzes, Fehler und Warnungen, Benennung, Format, Sonderregeln, Lücken und Beschreibungsfelder. | |
+| Ergebniskonsistenz | Vergleich deklarierter Ergebnisse mit Originalsoftware und LED. Bei der allgemeinen Prüfung sind Abweichungen über 1 % unzulässig, sofern der Vertrag nichts anderes bestimmt. | |
+| Nur bei Modellen | Vollständigkeit und Richtigkeit der Skalierungsfaktoren, Parametersyntax, erforderliche Metadaten und Verweise auf Ergebnisprozesse. Beim LCIA-Vergleich der Referenz- und Ergebnisprozesse mit der LED-Aggregation sind Abweichungen bis 0,1 % zulässig. | |
+| Methode und Daten | Spezifische EF-Anforderungen, Branchen- oder Kategorievorgaben, Zulässigkeit enthaltener Datensätze, Allokation, Kreislauffußabdruckformel und Substitutionspunkt. | |
+| Wissenschaftliche Plausibilität | Wesentliche Austausche und Wirkungsergebnisse, Lücken bei Aktivitätsniveaus und direkten Elementarflüssen, Parameterbereiche und Schutz vor Fehlanwendung, Cut-off, Qualität und Dokumentation. | |
+| Benennung und Unterzeichnung | Namen und Referenzflüsse einzeln prüfen, weitere anwendbare Punkte, Abschlussdatum, aufgabenbezogene Unterschriften und Gesamtgenehmigung. | |
+
+> Die beiden Abweichungsgrenzen beziehen sich auf unterschiedliche Vergleiche. Erfassen Sie Vergleichsgegenstände, Werte, Berechnungsbasis und Werkzeugkonfiguration. LED ist das Werkzeugkürzel des JRC-Berichts. Prüfen Sie das tatsächlich vorgeschriebene Werkzeug, Version, Konfiguration und zulässige Alternativen.
+
+## Nachrechenbare Arbeitsunterlagen zur spezifischen Einstufung [#sd-3]
+
+**Auftragsnummer** `________`　 **Erklärungsnummer** `________`　 **Gegenstand und Version** `________`
+
+Verwenden Sie je Bewertungsmethode ein eigenes Blatt. Verknüpfen Sie gemeinsame Nachweise über Nummern. Die folgenden Tabellen beziehen sich auf unterschiedliche Dokumente. Ihre Bewertungen lassen sich nicht zu einem Satz austauschbarer Werte zusammenführen.
+
+### Vierdimensionale Berechnung für Sekundärdatensätze nach dem Leitfaden von 2020
+
+| Punkt | Eintrag |
+| --- | --- |
+| Datenversion und Regeln | Referenzpaket, Methode, einschlägige Abschnitte, Bewertungsdatum und Ausnahmen |
+| Abdeckung und Nenner | Gewichteter Gesamtwert der Umweltwirkungen, ausgewählte Beiträge, Abdeckungsgrad, nicht erfasste Positionen, Cut-off und negative Beiträge |
+| Einzelheiten der Auswahl | Kennung, direkter Fluss oder Prozess, Aktivitätsniveau und verwendeter Datensatz, ursprüngliche Einstufung |
+| Gewichtung und Zusammenführung | Relative Beiträge, Begründung der Einzelwerte, Zusammenführung der beiden Zeitwerte und Gewichtung der vier Dimensionen |
+| Ergebnis und Nachprüfung | Obergrenzen der vier Einzelwerte, ungerundete Werte, Berichtswerte, Gesamtwert, Differenz bei Nachrechnung und Urteil |
+
+### Getrennte Erfassung nach den Entwicklungsregeln von JRC142199
+
+| Gegenstand und Dimension | Selbstbewertung | Prüfwert | Grundlage und Differenz | Bestätigt durch |
+| --- | --- | --- | --- | --- |
+| IV Präzision | | | | |
+| IV Repräsentativität | | | | |
+| ID Präzision | | | | |
+| ID Repräsentativität | | | | |
+| M Repräsentativität | | | | |
+
+Prüfen Sie die Anwendbarkeit jedes Punkts, Bewertungszeitpunkt, Ersatzdaten und Verknüpfungslücken, formellen Status der enthaltenen Daten, Einsehbarkeit der Blackbox und Begründungen in den Metadaten. Unterstützt das Prüfwerkzeug die nötigen Felder noch nicht, halten Sie einen regelkonformen alternativen Lieferweg fest. Bei unerfüllten Anforderungen ist keine vollständige Konformität auszuweisen.
+
+> Ergänzende Unterschriftsprotokolle sollten die Verantwortlichen für Methoden, Branchenfragen, automatische Prüfungen, Bestätigung der Einstufung und Gesamtgenehmigung erkennen lassen. Jede Erklärung bezieht sich auf denselben eindeutig identifizierten Gegenstand wie der zugehörige Bericht.
+
+## Quellen
+
+- <span id="note-36">36.</span> [JRC142199](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC142199/JRC142199_01.pdf#page=46) Anhang 4, S. 44–51.

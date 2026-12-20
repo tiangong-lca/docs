@@ -1,0 +1,93 @@
+---
+title: "Anhang A. Kriterien für Qualitätsstufen"
+description: "Bewerten Sie Präzision, Repräsentativität, Vollständigkeit, Methoden und Verknüpfungen anhand der Zielbedingungen."
+---
+
+[Zur Übersicht der Methodik](/de/docs/database/review-handbook/) · Anhang A · Diskussionsentwurf V0.1 vom 20. Dezember 2026
+
+- [A.1　Wertermittlung, Präzision und Herkunft](/de/docs/database/review-handbook/rating-criteria/#sa-1)
+- [A.2　Zeitliche, geografische und technologische Repräsentativität](/de/docs/database/review-handbook/rating-criteria/#sa-2)
+- [A.3　Vollständigkeit, Methode und Verknüpfungen](/de/docs/database/review-handbook/rating-criteria/#sa-3)
+- [A.4　Einstufungen nachprüfen und systemübergreifend verwenden](/de/docs/database/review-handbook/rating-criteria/#sa-4)
+
+## Wertermittlung, Präzision und Herkunft [#sa-1]
+
+**Legen Sie zuerst die Zielbedingungen fest und beurteilen Sie dann jede Dimension anhand der Nachweise. Die fünf Stufen dienen der allgemeinen Erprobung bei TianGong. Sie sind keine offizielle Bewertung nach EF, PACT oder anderen Systemen. Schreibt das ursprüngliche Regelwerk eine bestimmte Darstellung vor, speichern Sie das spezifische Ergebnis gesondert.**
+
+### Bewertungseinheit bestimmen
+
+Fassen Sie Werte mit gleicher Erhebungsmethode, statistischer Abgrenzung, technischen Bedingungen und Quelle zu einer Gruppe zusammen. Bewerten Sie einzelne Inputs oder Emissionen mit erheblichem Einfluss auf das Ergebnis separat. Unterschiedliche Quellen, Stichproben oder Verarbeitungsverfahren erhalten keine gemeinsame Stufe allein aufgrund der Ablage in derselben Datei. Die Tabelle trennt Präzision und Zuverlässigkeit der Nachweise, da vollständige Unterlagen allein keine hohe Präzision belegen.
+
+| Stufe | Präzision und Herleitung der Werte | Quelle und Nachprüfbarkeit |
+| --- | --- | --- |
+| Sehr gut | Messbereich, Stichprobendesign und Rechenfehler sind prüfbar. Wiederholbarkeit und Fehlerbereich erfüllen unabhängig belegt die vorgegebenen Ziele. | Originalaufzeichnungen, Verarbeitungsschritte und Versionen sind einsehbar. Unabhängige Aufzeichnungen stützen wesentliche Sachverhalte. |
+| Gut | Messung und Berechnung sind belegt. Einzelne Näherungen beeinflussen das vorgegebene Ziel nachweislich nur geringfügig. | Originalunterlagen oder gleichwertige kontrollierte Unterlagen sind zugänglich. Wesentliche Verarbeitungsschritte wurden nachgeprüft, unwesentliche Lücken sind erklärbar. |
+| Befriedigend | Indirekte Beobachtungen oder technische Berechnungen erlauben eine Abschätzung der Abweichung. Innerhalb der festgelegten Einschränkungen sind die Werte nutzbar. | Wenige Originaldetails, aber geeignete, überprüfbare Ersatznachweise reichen für den eingegrenzten Zweck aus. |
+| Schlecht | Fehler oder Schwankungen überschreiten die Toleranz des ursprünglichen Zwecks. Eine Verwendung mit geringeren Präzisionsanforderungen bleibt möglich. | Wesentliche Nachweise decken nur einen Teil der ursprünglichen Aussage ab und stützen gesondert eingegrenzte Inhalte. |
+| Sehr schlecht | Nachgewiesene schwere Methodenfehler, Dimensionsfehler oder Schätzverzerrungen schließen eine Begründung des Zielwerts aus. | Der Originaltext widerspricht nachweislich dem verwendeten Wert oder die Belege haben offensichtlich keinen Bezug zum angegebenen Gegenstand. |
+
+### Nicht bewertbare Fälle
+
+Ist nur der Quellenname ohne Fundstelle bekannt oder fehlen Schätzverfahren und alternative Grundlage, vermerken Sie „unbekannt“. Bei unbekannter Präzision der ursprünglichen Messung lässt sich die geprüfte Herkunft dennoch dokumentieren. Umgekehrt belegt eine bekannte Gerätepräzision weder den richtigen Erfassungsbereich noch eine unverzerrte Stichprobe.
+
+## Zeitliche, geografische und technologische Repräsentativität [#sa-2]
+
+Ordnen Sie jeden Punkt der abgebildeten Produktionstätigkeit zu. Erfassen Sie zunächst Ziel und Istzustand und beurteilen Sie dann, ob die Abweichung Verfahren, Mengen oder Versorgungsszenario verändern kann. Zeitabstände in Jahren und Entfernungen zwischen Verwaltungsgebieten dienen lediglich als Beobachtungsgrößen.
+
+| Stufe | Zeitliche Repräsentativität | Geografische Repräsentativität | Technologische Repräsentativität |
+| --- | --- | --- | --- |
+| Sehr gut | Zeitraum, Jahreszeiten, Betriebslasten und außergewöhnliche Betriebszustände sind in der angestrebten Zusammensetzung direkt dokumentiert. | Zielstandort der Produktion oder angestrebte Bezugsquelle direkt erfasst, relevante Energie- und Infrastrukturbedingungen stimmen überein. | Zielverfahren, Anlagen, Rohstoffe, Produktspezifikation und Betriebsbedingungen sind überprüfbar und stimmen überein. |
+| Gut | Geringer Zeitversatz bei dokumentierter Stabilität von Technologie und Betriebsstruktur, Einfluss vernachlässigbar. | Geringe regionale Unterschiede. Der Vergleich wesentlicher Lieferungen, Minderungsmaßnahmen und Emissionsunterschiede zeigt geringe Auswirkungen. | Kerntechnologie identisch, Unterschiede bei weniger wichtigen Anlagen oder Parametern haben nach Prüfung geringe Auswirkungen. |
+| Befriedigend | Benachbarte Zeiträume oder Teilzeiträume wurden anhand zuverlässiger Angaben angepasst und stützen weiter den ursprünglichen Zweck. | Nach lokalem Ersatz oder Korrektur sind die verbleibenden geografischen Unterschiede mit dem ursprünglichen Zweck vereinbar. | Ähnliches Verfahren als Ersatz, wesentliche Unterschiede korrigiert. Der ursprüngliche Zweck bleibt unter den angegebenen Bedingungen begründbar. |
+| Schlecht | Wichtige Betriebszustände fehlen. Nur ein engerer Zeitraum ist abgedeckt, der ursprüngliche Periodenmittelwert bleibt unbelegt. | Bestätigte deutliche Verzerrung der Bezugsstruktur. Nur ein Teil der Regionen oder Märkte ist beschreibbar. | Nur einzelne Verfahrenswege oder Anlagen erfasst. Eine Hochrechnung auf den angestrebten Technologiemix ist nicht möglich. |
+| Sehr schlecht | Grundlegende Veränderungen im gewählten Zeitraum entkräften nachweislich den ursprünglichen Schluss. | Herkunft oder Versorgungsmarkt weichen so stark vom Ziel ab, dass sich das zentrale Urteil ändern kann. | Wesentliche Reaktionsmechanismen, Rohstoffe oder Produktfunktionen stimmen nicht überein. Die Ersatzannahme ist unbegründet. |
+
+### Drei häufige Abgrenzungsfehler
+
+Der Erhebungszeitraum bezeichnet die Zeit, aus der die Originalaufzeichnungen stammen. Erfassen Sie Erscheinungsjahr des Berichts, Aufnahmedatum in die Datenbank und Überarbeitungsjahr des Datensatzes separat. Maßgeblich für die geografische Übereinstimmung ist der tatsächliche Ort jedes Prozesses. Der Gewinnungsort importierter Rohstoffe kann vom Ort der Endverarbeitung abweichen. Prüfen Sie die technologische Repräsentativität am tatsächlichen Produktionsweg. Dieselbe Branchenklassifikation reicht als Nachweis nicht aus.
+
+Bei fehlender Jahresangabe lassen sich die Daten nicht unmittelbar als veraltet einstufen. Ist nur der Unternehmenssitz bekannt und fehlen tatsächliche Beschaffungsaufzeichnungen, lässt sich daraus nicht auf alle Lieferorte schließen. Vermerken Sie Dimensionen ohne belastbare Zuordnung als unbekannt.
+
+## Vollständigkeit, Methode und Verknüpfungen [#sa-3]
+
+Beurteilen Sie die drei Spalten getrennt. Prüfen Sie die Vollständigkeit anhand einer unabhängig erstellten Liste der erwarteten Sachbilanzpositionen, die methodische Eignung anhand des Zielregelwerks und die Verknüpfungen anhand der tatsächlichen Liefer- und Behandlungsbeziehungen. Unterscheiden Sie bei fehlenden Elementen zuerst zwischen Mengenlücken, Datensatzlücken und fehlerhaften Verweisen.
+
+| Stufe | Vollständigkeit | Methodische Eignung und Konsistenz | Verknüpfung und Verwendungskontext |
+| --- | --- | --- | --- |
+| Sehr gut | Wesentliche Aktivitäten, Inputs, Emissionen und Verbleibswege sind hinreichend erfasst. Ausschlüsse sind eingegrenzt und unabhängig geprüft. | Methode eindeutig begründet, Grenzen, Allokation und Aggregation konsistent, zentrale Schritte unabhängig reproduziert. | Direkte Übereinstimmung mit der tatsächlichen Versorgung. Funktion, Spezifikation, Ort, Zeit und Übergabepunkt sind nachweisbar. |
+| Gut | Geringfügige Auslassungen sind begründet, kumulierte Auswirkungen im anerkannten Bereich, gleichartige Positionen geprüft. | Zulässige Näherungen ändern nachweislich weder die Erfüllung der Anforderungen noch das Urteil. | Geringfügiger Einsatz von Ersatzdaten ohne erkennbaren wesentlichen Einfluss auf die Verwendung nach Prüfung. |
+| Befriedigend | Wesentliche Aktivitäten sind erfasst. Teilweise begründete Lückenschließung ist unter den vorgegebenen Bedingungen annehmbar. | Die Methode beruht auf bestimmten zulässigen Optionen und erweist sich nach Sensitivitätsprüfung innerhalb der ursprünglichen Grenzen als tragfähig. | Ersatzdaten zur Versorgung erfordern ausdrückliche Korrekturen oder Einschränkungen. Nachweise stützen die ursprünglichen Nutzungsbedingungen. |
+| Schlecht | Wichtige Teile sind unzureichend erfasst. Ein engerer Umfang bleibt belegbar. | Methodische Abweichungen schließen die ursprüngliche Verwendung aus. Einzelne Teile sind weiterhin separat nutzbar. | Anbieter- oder Verfahrensstruktur stimmt nachweislich nicht überein. Das Ergebnis bietet nur für einen engeren Bereich Orientierung. |
+| Sehr schlecht | Wesentliche Schritte fehlen nachweislich oder werden doppelt erfasst. Das Urteil ändert sich dadurch erheblich. | Wesentliche Methodenvorgaben verletzt. Die vorliegende Berechnung lässt sich der angegebenen Methode nicht zuordnen. | Produkt, Behandlungsfunktion oder zentrale Verknüpfung sind so fehlerhaft, dass die Aussage zum System nicht haltbar ist. |
+
+### Verhältnis von Einstufung und Konformität
+
+Eine extern untersagte Vorgehensweise ist selbst bei geringem rechnerischem Einfluss für die betreffende Bestimmung als nicht erfüllt zu dokumentieren. Fehlende Pflichtunterlagen rechtfertigen keinen Eintrag „nicht anwendbar“. Ein nicht prüfbarer Punkt hebt einen an anderer Stelle belegten Fehler nicht auf. Bestimmen Sie die Gesamtstufe nach Abschnitt 4.3. Bei abweichenden externen Definitionen bewahren Sie beide Ergebnisse nebeneinander auf.
+
+> Für die Abgrenzung der Stufen gilt ein einheitlicher Grundsatz. Bleibt der ursprüngliche Zweck unter den festgelegten Bedingungen erfüllbar, kommt „befriedigend“ infrage. Erfordert die Eignung eine Änderung des ursprünglichen Zwecks, ist allenfalls eine Neubewertung für den neuen Zweck begründbar.
+
+## Einstufungen nachprüfen und systemübergreifend verwenden [#sa-4]
+
+### Streitfragen zwischen benachbarten Stufen klären
+
+| Strittige Einstufung | Vorrangig zu klären | Grundsatz |
+| --- | --- | --- |
+| Sehr gut oder gut | Ist das Ziel unmittelbar abgedeckt und sind wesentliche Grundlagen unabhängig belegt? | Primärdaten allein rechtfertigen keine Höchststufe. |
+| Gut oder befriedigend | Liegt eine geringe Abweichung vor oder hängt die Gültigkeit von einer wesentlichen Korrektur ab? | Unkorrigierten Wert, Korrekturgrundlage und verbleibende Differenz festhalten. |
+| Befriedigend oder schlecht | Bleibt der ursprünglich angegebene Verwendungszweck belegbar? | Den ursprünglichen Umfang nicht nachträglich ändern, um die Stufe zu erhalten. |
+| Schlecht oder sehr schlecht | Ist ein Teil des ursprünglichen Gegenstands abtrennbar und gültig belegbar? | Bei bestätigter grundlegender Nichtübereinstimmung rechtfertigen vollständige Unterlagen keine bessere Stufe. |
+| Niedrige Stufe oder unbekannt | Ist eine erhebliche Abweichung belegt oder fehlen Nachweise für eine Entscheidung? | Widerspruch klären, bevor eine Abweichung festgestellt wird. Fehlende Nachweise separat ausweisen. |
+
+### Derselbe Sachverhalt in unterschiedlichen Qualitätsbewertungen
+
+Der tatsächliche Erhebungszeitraum eines Prozesses kann zugleich in die zeitliche Repräsentativität bei TianGong, die EF-Zeitangaben und die Datenqualität eines betrieblichen PCF eingehen. Bewertungseinheit, zeitlicher Bezug, Gewichtung, zulässige Obergrenze und Aufzeichnungsformat können sich zwischen den Systemen unterscheiden. Bereiten Sie die Einstufungen in der folgenden Reihenfolge vor.
+
+**1)** Halten Sie Erhebungszeitraum, Gültigkeitsdauer, Originalaufzeichnungen, anwendbare Betriebszustände und Datenversion fest. Weisen Sie die Prüfgrundlagen für Änderungen der Produktionsstruktur separat aus.
+
+**2)** Bewerten Sie die allgemeinen TianGong-Dimensionen für den gewählten Zweck. Dokumentieren Sie Abweichungen zwischen Ziel und Istzustand, betroffenen Umfang, qualitative Stufe und urteilende Person.
+
+**3)** Wenden Sie die Regeln jedes Zielsystems einzeln an. Bewahren Sie Fassung des Regelwerks, Einzelalgorithmen, nicht erfasste Punkte und die im Original geforderte Genauigkeit auf. Fehlt ein zulässiger Entsprechungswert, halten Sie den Grund für die fehlende Zuordnung fest.
+
+**4)** Prüfen Sie die Einzelwerte durch unabhängige Nachrechnung oder eine weitere Prüfperson. Vergewissern Sie sich anhand der Lieferdateien, dass die Formatumwandlung die Unterschiede zwischen „nicht bewertet“, „nicht definiert“, „nicht anwendbar“ und „nicht konform“ erhalten hat.
+
+> Jedes System verwendet eigene Kriterien und Schwellenwerte. Ohne validierte Umrechnungsregel ist eine schematische Umrechnung zwischen den fünf qualitativen Stufen und einer numerischen DQR ungeeignet.
