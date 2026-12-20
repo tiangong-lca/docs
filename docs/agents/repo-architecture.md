@@ -36,8 +36,8 @@ checkPaths:
   - context7.json
   - .github/workflows/**
 lastReviewedAt: 2026-12-20
-lastReviewedCommit: 1955cb2dce098c62787da78ef21c75f648b72bc5
-lastReviewedNote: "The data review handbook uses the existing database category, four dot-locale pages and source-derived search and route inventory."
+lastReviewedCommit: cb02063345b6a070d8b0691fa346d8206114f7dc
+lastReviewedNote: "Reviewed the four-locale data review methodology on its existing route. Navigation now places the methodology before the data quality indicator reference."
 related:
   - AGENTS.md
   - .docpact/config.yaml

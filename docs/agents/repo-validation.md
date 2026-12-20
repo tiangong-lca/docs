@@ -32,8 +32,8 @@ checkPaths:
   - .github/workflows/**
   - .githooks/**
 lastReviewedAt: 2026-12-20
-lastReviewedCommit: 1955cb2dce098c62787da78ef21c75f648b72bc5
-lastReviewedNote: "Reviewed the handbook against the four-locale navigation and static output checks. Directory targets are checked against the indexable page inventory while the ordered slug check is retained."
+lastReviewedCommit: cb02063345b6a070d8b0691fa346d8206114f7dc
+lastReviewedNote: "Reviewed the ordered navigation assertion, four matching translations, source links, editorial checks and UI label validation for the methodology revision."
 related:
   - AGENTS.md
   - .docpact/config.yaml

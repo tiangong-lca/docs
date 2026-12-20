@@ -37,8 +37,8 @@ checkPaths:
   - .github/workflows/**
   - .githooks/**
 lastReviewedAt: 2026-12-20
-lastReviewedCommit: 1955cb2dce098c62787da78ef21c75f648b72bc5
-lastReviewedNote: "Reviewed the four-language data review handbook and its links to the methodology and reviewer workflows. Existing ownership, UI label and publication rules apply."
+lastReviewedCommit: cb02063345b6a070d8b0691fa346d8206114f7dc
+lastReviewedNote: "Reviewed the four-locale life cycle data review methodology. Scope, evidence and technical conclusions are separate from platform actions. Existing ownership and locale policies apply."
 related:
   - .docpact/config.yaml
   - docs/agents/repo-architecture.md
