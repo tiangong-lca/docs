@@ -37,8 +37,8 @@ checkPaths:
   - .github/workflows/**
   - .githooks/**
 lastReviewedAt: 2026-12-21
-lastReviewedCommit: 4a6953fcdbaa34e8d7c28c5504fd03a096bc1795
-lastReviewedNote: "Reviewed the methodology entry, four matching chapter sets and the Chinese discussion draft download under the existing public content policy."
+lastReviewedCommit: 9a38b933b8a2de424bb47c58c3086a417165755e
+lastReviewedNote: "Reviewed the single methodology entry and the separate field and workflow references across all four locales. The former database quality chapter follows the existing retirement policy."
 related:
   - .docpact/config.yaml
   - docs/agents/repo-architecture.md

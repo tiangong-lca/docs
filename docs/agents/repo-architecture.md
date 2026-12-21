@@ -36,8 +36,8 @@ checkPaths:
   - context7.json
   - .github/workflows/**
 lastReviewedAt: 2026-12-21
-lastReviewedCommit: 4a6953fcdbaa34e8d7c28c5504fd03a096bc1795
-lastReviewedNote: "Checked the original entry URL, nested navigation, Chinese authoring location, translated sections and edition-specific download."
+lastReviewedCommit: 9a38b933b8a2de424bb47c58c3086a417165755e
+lastReviewedNote: "Reviewed the boundaries between rating criteria, dataset fields and platform decisions, and the retirement of the overlapping chapter."
 related:
   - AGENTS.md
   - .docpact/config.yaml
@@ -106,6 +106,8 @@ page.fr.mdx
 All four variants must change together when structure, links, examples, or user-visible facts change. Locale metadata files follow the same suffix convention.
 
 The full review methodology keeps `/LANG/docs/database/review-handbook/` as its entry. `content/docs/database/review-handbook/index*.mdx` links to seven chapters, seven annexes and the references in the order set by `meta*.json`. The unsuffixed MDX pages are the Chinese source for revisions. All four indexes link to the same downloadable Chinese discussion draft. The single Markdown file under `public/assets/docs/<sha256-prefix>/` is a snapshot of that edition. Prepare a new edition from the Chinese source and use the first eight hexadecimal characters of the file's SHA-256 digest for its asset directory.
+
+Keep rating criteria, evidence requirements and scheme rules in the review methodology. The dataset-reading guide explains how to interpret TIDAS records at `database/reading-a-dataset/#quality-records`. The data review guide owns the platform workflow, including `#review-decision` and `#quality-diagnostic`. The former `database/data-quality/` chapter is retired in all four locales. The CLI data quality guide has a separate scope and URL.
 
 Authentication content is cross-page but not a second runtime. `integration/cli/**`, `integration/skills/**`, `integration/mcp-lca-remote*`, `user-guide/account-profile*`, and `openapi/tidas-package-import*` must describe the same browser OAuth, PKCE, registered-client, connected-app revoke, token-lifetime, headless, and service-identity facts. Remote LCA MCP pages additionally require client-local refresh, direct Supabase access JWT/JWKS verification, independent Edge `getClaims()`, and `auth.uid()` plus `client_id` RLS. With DCR disabled and Supabase not advertising authorization-response issuer support, every Codex locale must configure the top-level `mcp_oauth_callback_url` base and matching `mcp_oauth_callback_port` plus per-server `oauth.client_id`; Codex's deterministic callback ID must produce the byte-exact Supabase redirect registration. An unspecified ephemeral callback is not supported. The pages must not describe opaque broker tokens, encrypted server-side Supabase sessions, Redis OAuth state, or local authorization-server endpoints. `scripts/oauth-doc-contract.test.mjs` inventories those exact families and rejects both the broker architecture and LCA user API-key, demo, manual-token, or callback-omission setup. Server-side GLAD authentication remains independently owned.
 

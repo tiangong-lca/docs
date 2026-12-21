@@ -17,9 +17,9 @@ checkPaths:
   - app/**
   - components/**
   - lib/**
-lastReviewedAt: 2026-12-07
-lastReviewedCommit: 5ab0ca7a48f949fce76d6a6c72113543a33fc354
-lastReviewedNote: "Docs #288: reviewed Tier-3 reconciliation, inventory, screenshot, Algolia sync, fence parser, and locale-parity gate fixes. No new public documentation/product drift was introduced; existing backlog entries and maintenance baseline remain accurate."
+lastReviewedAt: 2026-12-21
+lastReviewedCommit: 9a38b933b8a2de424bb47c58c3086a417165755e
+lastReviewedNote: "Verified the remaining Chinese internal-review label whitespace against the platform locale. The dataset-reading guide now owns the six review types."
 related:
   - AGENTS.md
   - README.md
