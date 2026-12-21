@@ -1,6 +1,10 @@
 {
   "note": "Greenfield route contract: retired page and media paths must stay absent and return 404; this file never defines redirects or rewrites.",
   "oldPages": [
+    "/zh/docs/database/data-quality/",
+    "/en/docs/database/data-quality/",
+    "/de/docs/database/data-quality/",
+    "/fr/docs/database/data-quality/",
     "/zh/docs/integration/mcp-kb-remote/",
     "/en/docs/integration/mcp-kb-remote/",
     "/de/docs/integration/mcp-kb-remote/",

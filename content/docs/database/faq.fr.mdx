@@ -55,24 +55,13 @@ Les mix d’approvisionnement régionaux implicites filtrent de façon détermin
 
 Contrairement aux descriptions plus anciennes, **la stratégie par défaut actuelle ne donne plus la priorité aux candidats du même modèle avant l’échelle géographique**. Les parts d’approvisionnement par arête, les niveaux retenus et les compteurs de repli sont consignés dans les artefacts d’instantané et de diagnostics de décision du Worker en arrière-plan, et ne sont pas actuellement affichés sous forme de panneau interactif dans l’interface web. Pour verrouiller un fournisseur amont précis, reliez-le explicitement sur le canevas du modèle de cycle de vie. Voir [Liaison d’approvisionnement et mécanisme de marché](/fr/docs/database/supply-markets/).
 
-## Pourquoi le bouton « Approuver la revue » est-il désactivé pour un administrateur de revue ?
+## Pourquoi l’administrateur de revue ne peut-il pas approuver une tâche ?
 
-Dans **Gestion des revues**{/*ui:menu.review*/}, l’action finale **Approuver la revue**{/*ui:pages.review.ReviewProcessDetail.assigned.save*/} impose deux conditions préalables obligatoires (ainsi qu’une vérification technique de disponibilité) et reste désactivée si l’un de ces contrôles échoue :
-
-1. **Aucun relecteur assigné** : au moins un relecteur doit être assigné avant l’approbation finale ;
-2. **Aucun avis d’approbation d’un relecteur actuellement assigné** : au moins un relecteur actuellement assigné doit avoir soumis un avis d’approbation (si tous les relecteurs ont rejeté ou si aucun n’a encore approuvé, l’approbation reste désactivée ; inversement, dès qu’au moins un relecteur actuellement assigné a approuvé, les avis en attente ou de rejet d’autres relecteurs **ne désactivent pas** l’approbation finale) ;
-3. **Impossible de vérifier l’état des avis (vérification technique)** : si le frontal ne parvient temporairement pas à charger le décompte des avis des relecteurs, le bouton reste désactivé jusqu’à l’actualisation de la page et une nouvelle tentative.
-
-En outre, les relecteurs accédant à Gestion des revues pour la première fois doivent compléter et publier une fiche Contact publique valide sous **Profil d'évaluateur**{/*ui:pages.review.tabs.reviewerProfile*/} avant le déverrouillage de leurs onglets de tâches. Voir [Production des données et pipeline de publication](/fr/docs/database/production/).
+Vérifiez les affectations en cours et les avis remis. Si leur état ne se charge pas, actualisez la page et vérifiez à nouveau. Voir les conditions de [décision finale et de traitement groupé](/fr/docs/user-guide/data-review/#review-decision).
 
 ## Que signifie « Non évaluable » dans le diagnostic qualité des revues en attente ? Cela bloque-t-il la revue ?
 
-Dans **Diagnostic qualité des revues en attente**{/*ui:pages.review.qualityDiagnostic.title*/}, le résultat global **Non évaluable**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/} signifie que **la tâche de diagnostic s’est terminée normalement, mais que des données manquantes ou invalides ou des dépendances rompues ont empêché la construction complète de la matrice technosphérique conjointe**, de sorte que la section **Stabilité numérique**{/*ui:pages.review.qualityDiagnostic.section.numericalStability*/} ne s’est pas exécutée.
-
-Maintenez deux limites bien distinctes :
-
-- **Non évaluable**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/} est un résultat lié aux données issu d’une exécution achevée, tandis que **Échec**{/*ui:pages.review.qualityDiagnostic.status.failed*/} indique un incident d’exécution du Worker (démarrage, expiration de délai, signal ou erreur de transport).
-- **Ni l’un ni l’autre ne bloque ni ne modifie un état de revue** : le diagnostic porte de manière fixe la mention **À titre informatif**{/*ui:pages.review.qualityDiagnostic.informationalOnly*/} et ne désactive jamais l’assignation, l’approbation ni le rejet. Les administrateurs de revue examinent les constats sous **Complétude des données**{/*ui:pages.review.qualityDiagnostic.section.completeness*/} pour décider s’il convient de renvoyer les soumissions défectueuses en révision. Voir [Qualité des données et revue](/fr/docs/database/data-quality/).
+Non. La mention **Non évaluable**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/} indique que la matrice commune n’a pas pu être construite intégralement. La stabilité numérique n’a donc pas pu être vérifiée. Recherchez les références manquantes et les erreurs de structure. Les [résultats du diagnostic](/fr/docs/user-guide/data-review/#quality-diagnostic) permettent de distinguer ce constat d’un échec de la tâche.
 
 ## En quoi les Données commerciales diffèrent-elles des Données ouvertes, et pourquoi ne peut-on pas les glisser dans un modèle ?
 
@@ -99,7 +88,7 @@ Ce site de documentation étant généré statiquement sans interroger la base d
 1. Réussir **Vérifier les données**{/*ui:pages.button.check*/} confirme uniquement la conformité structurelle et de champ au schéma TIDAS ;
 2. Réussir le passage de **Gestion des revues**{/*ui:menu.review*/} vers **Données ouvertes**{/*ui:menu.tgdata*/} confirme l’achèvement de la revue multi-rôles de la plateforme et des contrôles de traçabilité de base, mais ne garantit pas que l’année, la géographie ou la technologie du jeu de données conviennent à l’objectif particulier de votre étude ;
 3. La vérification par relecture d’empreintes du pipeline de publication et les attestations de périmètre des gestionnaires de produits de données vérifient l’intégrité binaire des archives et le périmètre opérationnel de publication ;
-4. La certification de conformité scientifique pour des affirmations comparatives publiques, des déclarations EPD ou des publications PEF de l’UE doit toujours être menée de manière indépendante par une tierce partie qualifiée conformément à la norme ou aux PCR applicables. Voir [Qualité des données et revue](/fr/docs/database/data-quality/) et [Données générées et artefacts de publication](/fr/docs/database/generated-data/).
+4. Les comparaisons publiques, les EPD et les études PEF répondent à des règles différentes. Identifiez les [preuves requises pour la déclaration](/fr/docs/database/review-handbook/evidence/#sb-3), puis vérifiez le périmètre, les qualifications et les signatures selon la norme ou les règles de catégorie applicables. Voir [données générées et artefacts de publication](/fr/docs/database/generated-data/) pour la portée des preuves de diffusion.
 
 ## Référence technique
 
@@ -108,7 +97,6 @@ Ce site de documentation étant généré statiquement sans interroger la base d
 | `split_by_process_volume` | Stratégie par défaut d’arrière-plan pour le mix d’approvisionnement régional implicite | Configuration d’instantané du Worker et exports de diagnostics de décision |
 | `rejected_non_reference_only` | Code de diagnostic d’arrière-plan lorsque seuls des extrants coproduits non référents existent sans fournisseur de référence quantitative | Diagnostics de liaison d’approvisionnement du Worker et rapports de préparation |
 | `Partly terminated system` | Type du processus de résultat principal lorsque des échanges externes non reliés de la technosphère subsistent après l’enregistrement d’un modèle | JSON TIDAS/ILCD exporté et métadonnées du modèle |
-| `review.quality_diagnostic` | Tâche Worker manuelle et non bloquante du diagnostic qualité conjoint des revues en attente | Journaux de tâches d’arrière-plan et contrat du Worker |
 | `lcia.static_cache_bundle.v1` | Identifiant du paquet statique de 25 méthodes ÉICV (version `1.2.4`) | JSON des preuves de calcul et déclarations de citation |
 | `state_code` | Code autoritaire de partition d’exécution en base (`100` Données ouvertes, `200` métadonnées commerciales, `120` résultats archivés isolés) | Requêtes CLI et contrats d’API d’arrière-plan |
 | `common:permanentDataSetURI` | URI permanent de jeu de données généré par type d’entité (distinct d’un DOI externe) | JSON et XML TIDAS/ILCD exportés |

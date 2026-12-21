@@ -1,6 +1,6 @@
 ---
 title: "Lire un jeu de données"
-description: "Guide onglet par onglet et champ par champ pour lire un jeu de données de processus, de source ou de contact dans TianGong LCA et sur le portail public : dix types de publication, horodatages administratifs et versions précédentes, intrants et extrants, résultats publiés et liste de vérification d’adéquation."
+description: "Consultez les sources et les contacts du processus. Vérifiez la version, le périmètre, l’inventaire, les indicateurs de qualité, la portée de la revue, les résultats et la licence avant toute utilisation."
 ---
 
 L’ouverture d’un jeu de données de processus pour la première fois dans TianGong LCA ou sur le [Catalogue public TianGong LCA](https://www.tiangong.earth/fr/lca-database) expose plusieurs dizaines de champs structurés où négliger le mauvais bloc peut masquer des frontières du système décisives ou des restrictions de licence. En suivant la disposition réelle des onglets des vues détaillées des processus, des sources et des contacts, ce guide présente d’abord l’identité et les frontières, ensuite les inventaires et résultats, puis la provenance des sources et contacts liés ainsi que la licence.
@@ -34,8 +34,43 @@ Passez à **Modélisation et validation**{/*ui:pages.process.view.modellingAndVa
 
 1. **Méthode de modélisation, coupures et conseils d’utilisation** : lisez **Principes de coupure des données et d’exhaustivité**{/*ui:pages.process.view.modellingAndValidation.dataCutOffAndCompletenessPrinciples*/} et **Conseils d’utilisation du jeu de données**{/*ui:pages.process.view.modellingAndValidation.useAdviceForDataSet*/} pour vérifier les choix de coupure, le traitement des biens d’équipement, les règles de recyclage et les bases d’allocation entre coproduits.
 2. **Sources de données et représentativité** : sous **Sources de données, traitement et représentativité**{/*ui:pages.process.view.modellingAndValidation.dataSourcesTreatmentAndRepresentativeness*/}, examinez les citations des fiches **Sources**{/*ui:menu.tgdata.sources*/} liées, les années, les DOI/URL et le volume de production annuel (qui pondère le processus dans son niveau géographique lors du mix d’approvisionnement régional implicite).
-3. **Exhaustivité et validation** : vérifiez **Exhaustivité**{/*ui:pages.process.view.modellingAndValidation.completeness*/} et **Validation**{/*ui:pages.process.validation*/} pour connaître le niveau d’indépendance de la revue, les **Contacts**{/*ui:menu.tgdata.contacts*/} des relecteurs, les méthodes de vérification (telles que les bilans massique et énergétique) ainsi que les sept **Indicateurs de qualité des données**{/*ui:pages.process.modellingAndValidation.validation.review.dataQualityIndicators*/} qualitatifs (voir [Qualité des données et revue](/fr/docs/database/data-quality/)).
-4. **Déclarations de conformité** : consultez **Déclarations de conformité**{/*ui:pages.process.complianceDeclarations*/} pour les référentiels déclarés (ILCD, EF, TIDAS), en gardant à l’esprit que la conformité au schéma n’équivaut pas à une certification scientifique par tierce partie.
+3. Vérifiez la couverture de l’inventaire sous **Exhaustivité**{/*ui:pages.process.view.modellingAndValidation.completeness*/}. Consultez la rubrique **Validation**{/*ui:pages.process.validation*/} pour connaître les éléments contrôlés et les méthodes employées.
+4. Sous **Déclarations de conformité**{/*ui:pages.process.complianceDeclarations*/}, vérifiez le référentiel, sa version et la portée de chaque déclaration. Un contrôle du format seul ne permet pas de conclure à une revue indépendante.
+
+## Indicateurs de qualité et fiches de revue [#quality-records]
+
+Une même version de processus peut comporter plusieurs fiches de revue. Identifiez la portée et les responsables de chaque revue avant de lire les **Indicateurs de qualité des données**{/*ui:pages.process.modellingAndValidation.validation.review.dataQualityIndicators*/} (DQI) correspondants. Ainsi, la vérification du calcul d’un inventaire agrégé ne permet pas de savoir si les évaluateurs ont aussi consulté les registres originaux de chaque usine.
+
+### Type, portée et preuves de la revue
+
+- TIDAS distingue l’absence de revue critique, la revue critique interne dépendante, la revue critique interne indépendante, la revue critique externe indépendante, la revue critique par un tiers accrédité et le comité indépendant de revue critique. Consultez les **Contacts**{/*ui:menu.tgdata.contacts*/} pour identifier les évaluateurs et leurs organismes. Vérifiez leurs liens avec les auteurs du jeu de données au regard des [exigences d’indépendance](/fr/docs/database/review-handbook/review-decisions/#s5-2).
+- Rattachez chaque vérification aux données brutes, aux processus élémentaires, aux résultats d’inventaire ou aux résultats de l’évaluation des impacts concernés. Consultez les calculs des bilans de masse, d’énergie ou d’éléments et les sources indépendantes utilisées pour les recoupements.
+- Lisez les constats confirmés et les limites dans le résumé de la revue. Suivez la référence au rapport pour vérifier sa version, le jeu de données couvert, les signataires et la date. Si plusieurs fiches citent le même rapport, vérifiez les responsabilités et la portée de chacune.
+
+### Sept indicateurs qualitatifs
+
+Chaque entrée associe le nom d’un indicateur à une valeur. Consultez les éléments suivants pour interpréter chaque appréciation.
+
+| Indicateur | Éléments à consulter |
+| --- | --- |
+| **Représentativité technologique**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.technologicalRepresentativeness*/} | Filière technique, équipements, matières premières, spécifications du produit et conditions d’exploitation |
+| **Représentativité temporelle**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.timeRepresentativeness*/} | Période initiale de collecte, cycle d’exploitation et année de référence |
+| **Représentativité géographique**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.geographicalRepresentativeness*/} | Lieu de production, région d’approvisionnement et bouquet énergétique local |
+| **Exhaustivité**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.completeness*/} | Intrants et extrants attendus, couverture effective et omissions documentées |
+| **Précision**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.precision*/} | Mesures, échantillonnage, méthodes d’estimation et erreurs documentées |
+| **Pertinence et cohérence méthodologiques**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.methodologicalAppropriateness*/} | Règles appliquées, frontières du système, critères de coupure et bases d’affectation |
+| **Qualité globale**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.overallQuality*/} | Appréciations déterminantes pour la note globale, domaine d’emploi et limites |
+
+### Niveaux de qualité et états particuliers
+
+Les cinq niveaux qualitatifs sont **Très bonne**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.veryGood*/} (`Very good`), **Bonne**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.good*/} (`Good`), **Moyenne**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.fair*/} (`Fair`), **Faible**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.poor*/} (`Poor`) et **Très faible**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.veryPoor*/} (`Very poor`). Consultez la [justification des notes](/fr/docs/database/review-handbook/quality-assessment/#s4-2) et les [critères par dimension](/fr/docs/database/review-handbook/rating-criteria/).
+
+- **Non évaluée / inconnue**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.notEvaluatedUnknown*/} (`Not evaluated / unknown`) indique que l’évaluation reste à faire ou que les preuves sont insuffisantes. Vérifiez la raison et distinguez cet état de la note la plus basse.
+- **Non applicable**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.notApplicable*/} (`Not applicable`) signifie que la dimension ne s’applique pas à l’objet et au périmètre de la revue. Consultez la justification de l’évaluateur.
+
+En cas d’indicateur absent, recherchez la cause et conservez la lacune dans la fiche initiale. À l’export, vérifiez le [schéma TIDAS du processus](https://tidas.tiangong.earth/fr/docs/core-modules/schema/schema-content/json-schema-processes/) dans la version demandée par le destinataire. Relisez le fichier pour vérifier les noms des indicateurs, leurs valeurs et les références aux rapports.
+
+Pour la note numérique de qualité des données (DQR) selon EF 3.1, consultez la [méthode de calcul](/fr/docs/database/review-handbook/scheme-requirements/#s6-6) et les [exigences de revue et de déclaration](/fr/docs/database/review-handbook/scheme-requirements/#s6-7). Les niveaux qualitatifs ne se convertissent pas directement en DQR. Si le champ cible ne peut pas représenter les nombres d’origine, conservez les valeurs par dimension, la note globale et les bases de calcul dans le dossier de revue et signalez la limite de l’export.
 
 ## Onglet Informations administratives : applications prévues, horodatages, versions et licence
 
@@ -114,4 +149,9 @@ Lorsque vous consultez **Résultats d’ÉICV**{/*ui:pages.process.view.lciaresu
 | `meanAmount` / `resultingAmount` | Champs de quantité moyenne et de quantité résultante effective sur les échanges | JSON TIDAS exporté et API de résultats publiés |
 | `common:permanentDataSetURI` | URI permanent du jeu de données de style LCDN généré par type d’entité | JSON et XML TIDAS/ILCD exportés |
 | `referenceToPrecedingDataSetVersion` | Lien de lignée pointant vers l’UUID et la version précédents du jeu de données | JSON exporté des Sources, Contacts et Processus |
-| `dataQualityIndicators` | Tableau stockant les noms et notes des sept indicateurs qualitatifs de qualité des données | Source JSON de validation d’un processus |
+| `review` / `@type` | Fiche de revue et type de revue | Section de validation du processus exporté |
+| `common:scope` / `common:method` | Portée de la revue et méthodes appliquées à chaque volet | Fiches de revue du processus |
+| `common:dataQualityIndicators` / `common:dataQualityIndicator` | Le conteneur JSON accepte un objet indicateur ou un tableau d’objets. Chaque objet associe un nom `@name` à une valeur `@value` | Fichier JSON du processus exporté au format TIDAS |
+| `common:reviewDetails` / `common:otherReviewDetails` | Résumé de la revue et commentaires complémentaires | Fiches de revue du processus |
+| `common:referenceToNameOfReviewerAndInstitution` / `common:referenceToCompleteReviewReport` | Références respectives à la fiche de contact de l’évaluateur et à la fiche source du rapport complet | Références dans la fiche de revue du processus |
+| `ef.review-team` / `ef.review-report` | Exigences relatives à l’équipe de revue EF et au rapport | Fichier méthodologique des processus dans les éditions de `@tiangong-lca/tidas-spec` intégrant les règles EF |

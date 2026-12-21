@@ -55,24 +55,13 @@ Implicit regional supply mixes filter deterministically: first, candidates must 
 
 Unlike older descriptions, **the current default strategy no longer prioritizes same-model candidates ahead of the geography ladder**. Per-edge supply shares, selected tiers, and fallback counts are recorded in backend Worker snapshot and decision-diagnostic artifacts, and are not currently rendered as an interactive diagnostic panel in the web UI. To lock an exact upstream supplier, connect it explicitly on the life cycle model canvas. See [Supply linking and market mechanisms](/en/docs/database/supply-markets/).
 
-## Why is the "Approve Review" button disabled for a Review Admin?
+## Why can’t the review administrator approve a task?
 
-Inside **Review Management**{/*ui:menu.review*/}, final **Approve Review**{/*ui:pages.review.ReviewProcessDetail.assigned.save*/} enforces two mandatory preconditions (plus a technical availability check) and stays disabled if any check fails:
-
-1. **No reviewers assigned**: At least one reviewer must be assigned before final approval;
-2. **No approval opinion from a currently assigned reviewer**: At least one currently assigned reviewer must have submitted an approval opinion (if all reviewers have rejected or none have approved yet, approval stays disabled; conversely, once at least one currently assigned reviewer has approved, remaining pending or rejected opinions from other reviewers do **not** disable final approval);
-3. **Unable to verify opinion state (technical check)**: If the frontend temporarily cannot load reviewer opinion counts, the button stays disabled until you refresh and retry.
-
-In addition, reviewers entering Review Management for the first time must complete and publish a valid public Contact record under **Reviewer profile**{/*ui:pages.review.tabs.reviewerProfile*/} before their task tabs unlock. See [Data production and release pipeline](/en/docs/database/production/).
+Check the current assignments and submitted opinions. If the opinion status cannot be loaded, refresh the page and check again. See [final decisions and bulk actions](/en/docs/user-guide/data-review/#review-decision) for the conditions.
 
 ## What does "Not evaluable" mean in the Pending-review quality diagnostic? Does it block review?
 
-In the **Pending-review quality diagnostic**{/*ui:pages.review.qualityDiagnostic.title*/}, top-level outcome **Not evaluable**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/} means **the diagnostic job finished cleanly, but missing/invalid data or broken dependencies prevented building the complete joint technosphere matrix**, so **Numerical stability**{/*ui:pages.review.qualityDiagnostic.section.numericalStability*/} did not execute.
-
-Keep two boundaries clear:
-
-- **Not evaluable**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/} is a data-driven outcome from a completed run, whereas **Failed**{/*ui:pages.review.qualityDiagnostic.status.failed*/} indicates a Worker runtime fault (launch, timeout, signal, or transport failure).
-- **Neither blocks or modifies any review state**: The diagnostic is fixed as **Informational only**{/*ui:pages.review.qualityDiagnostic.informationalOnly*/} and never disables assignment, approval, or rejection. Review Admins inspect findings under **Data completeness**{/*ui:pages.review.qualityDiagnostic.section.completeness*/} to decide whether to return faulty submissions for revision. See [Data quality and review](/en/docs/database/data-quality/).
+No. A report marked **Not evaluable**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/} means the combined matrix could not be built in full, so numerical stability could not be checked. Inspect missing references and structural errors. See [diagnostic results](/en/docs/user-guide/data-review/#quality-diagnostic) to distinguish this finding from a failed job.
 
 ## How does Commercial Data differ from Open Data, and why can I not drag it into models?
 
@@ -99,7 +88,7 @@ Because this documentation site is built statically without querying the product
 1. Passing **Data Check**{/*ui:pages.button.check*/} confirms structural and field-level conformance with the TIDAS schema only;
 2. Passing **Review Management**{/*ui:menu.review*/} into **Open Data**{/*ui:menu.tgdata*/} confirms completion of platform multi-role review and baseline traceability checks, but does not guarantee that the dataset's year, geography, or technology fits your specific study goal;
 3. Release-pipeline hash readback and data product manager scope attestations verify archive byte integrity and operational release scope;
-4. Scientific compliance certification for public comparative assertions, EPDs, or EU PEF disclosures must always be conducted independently by a qualified third-party reviewer under the applicable standard or PCR. See [Data quality and review](/en/docs/database/data-quality/) and [Generated data and release artifacts](/en/docs/database/generated-data/).
+4. Public comparisons, EPDs and PEF studies follow different rules. [Identify the evidence required for the claim](/en/docs/database/review-handbook/evidence/#sb-3), then check the applicable standard or category rules for scope, qualifications and signatures. See [generated data and release artifacts](/en/docs/database/generated-data/) for what the release records establish.
 
 ## Technical reference
 
@@ -108,7 +97,6 @@ Because this documentation site is built statically without querying the product
 | `split_by_process_volume` | Default backend strategy for implicit regional supply mixing | Worker snapshot configuration and decision-diagnostic exports |
 | `rejected_non_reference_only` | Backend diagnostic code when only non-reference co-product outputs exist without a quantitative reference provider | Worker supply-linking diagnostics and readiness reports |
 | `Partly terminated system` | Primary result process type when unlinked external technosphere exchanges remain after saving a model | Exported TIDAS/ILCD JSON and model metadata |
-| `review.quality_diagnostic` | Manual, non-blocking joint pending-review quality diagnostic Worker job | Backend job logs and Worker contract |
 | `lcia.static_cache_bundle.v1` | Identifier of the 25-method static LCIA bundle (version `1.2.4`) | Calculation evidence JSON and citation disclosures |
 | `state_code` | Authoritative database runtime-partition code (`100` Open Data, `200` Commercial metadata, `120` isolated archived results) | CLI queries and backend API contracts |
 | `common:permanentDataSetURI` | Permanent dataset URI generated by entity type (not an external DOI) | Exported TIDAS/ILCD JSON and XML |

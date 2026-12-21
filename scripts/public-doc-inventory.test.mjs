@@ -164,7 +164,6 @@ test('Database & Methodology navigation is complete across all four locales with
     'production',
     'modeling-rules',
     'review-handbook',
-    'data-quality',
     'uncertainty',
     'modeling',
     'supply-markets',
@@ -239,6 +238,34 @@ test('Database directory targets match indexable pages without category indexes 
   }
 });
 
+test('Review methodology, record fields and platform decisions have distinct destinations', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const inventory = readPublicDocInventory(path.join(root, 'content/docs'));
+  const deny = JSON.parse(fs.readFileSync(path.join(root, 'manifests/p0b/greenfield-deny.json'), 'utf8'));
+  for (const locale of ['zh', 'en', 'de', 'fr']) {
+    const docs = `/${locale}/docs/`;
+    const source = (slug) => {
+      const page = inventory.find(({ url }) => url === docs + slug);
+      assert.ok(page?.indexable, docs + slug);
+      return fs.readFileSync(path.join(root, 'content/docs', page.source), 'utf8');
+    };
+    const retired = docs + 'database/data-quality/';
+    assert.ok(deny.oldPages.includes(retired));
+    assert.ok(!inventory.some(({ url }) => url === retired));
+    const entry = source('database/review-handbook/');
+    const fields = source('database/reading-a-dataset/');
+    const guide = source('user-guide/data-review/');
+    assert.ok(entry.includes(docs + 'database/reading-a-dataset/#quality-records'));
+    assert.ok(entry.includes(docs + 'user-guide/data-review/#quality-diagnostic'));
+    assert.ok(fields.includes(docs + 'database/review-handbook/quality-assessment/#s4-2'));
+    assert.ok(guide.includes(docs + 'database/review-handbook/review-decisions/#s5-3'));
+    assert.match(fields, /^## .+ \[#quality-records\]$/mu);
+    assert.match(guide, /^## .+ \[#quality-diagnostic\]$/mu);
+    assert.match(guide, /^### .+ \[#review-decision\]$/mu);
+    assert.ok(source('integration/cli/data-quality/'));
+  }
+});
+
 test('Review methodology keeps the original entry, ordered chapters and a single Chinese Markdown edition', () => {
   const root = path.resolve(import.meta.dirname, '..');
   const dir = path.join(root, 'content/docs/database/review-handbook');
@@ -269,6 +296,8 @@ test('Review methodology keeps the original entry, ordered chapters and a single
   assert.equal(asset.split('/')[3], createHash('sha256').update(text).digest('hex').slice(0, 8));
   assert.equal(text.match(/^## 第 \d+ 章/gmu)?.length, 7);
   assert.equal(text.match(/^## 附录 [A-G]/gmu)?.length, 7);
+  assert.ok(!text.includes('/docs/database/data-quality/'));
+  assert.ok(text.includes('/docs/database/reading-a-dataset/#quality-records'));
   const notes = Array.from(text.matchAll(/^\[\^(\d+)\]: /gmu), (m) => m[1]);
   assert.ok(notes.length > 0);
   assert.deepEqual(Array.from(text.matchAll(/\[\^(\d+)\](?!:)/gu), (m) => m[1]), notes);

@@ -124,7 +124,7 @@ Fixez la version 2.0 du guide des données d’empreinte environnementale de l�
 
 ### Reconstituer le calcul des notes avant agrégation
 
-**1)** Classez les flux élémentaires directs de premier plan et les sous-processus selon le score environnemental unique prescrit. Repérez les éléments les plus pertinents couvrant au moins 80 % en cumul. Appliquez la normalisation et la pondération prévues par le référentiel. La contribution aux émissions de carbone, la part en masse et le nombre de relevés ne peuvent servir de dénominateur de remplacement.
+**1)** Normalisez et pondérez les 16 catégories d’impact EF. Classez les flux élémentaires directs de premier plan et les sous-processus par contribution décroissante au score unique. Retenez les éléments les plus pertinents couvrant au moins 80 % du score total du jeu de données. Les émissions de carbone, les fractions massiques et le nombre d’enregistrements ne peuvent servir de dénominateur.
 
 **2)** Pour les flux élémentaires directs de premier plan, évaluez à partir de leur quantité et de leur identité la représentativité technologique TeR, géographique GR et temporelle TiR et la précision P. Pour un processus associant un niveau d’activité à un jeu de données secondaires, évaluez TeR et GR sur ce jeu, P sur le niveau d’activité et TiR par la moyenne arithmétique des deux notes temporelles.
 
@@ -132,11 +132,13 @@ Fixez la version 2.0 du guide des données d’empreinte environnementale de l�
 
 **Équation (10)**　Rₖ ＝ Σᵢ∈S(cᵢ × rᵢₖ) ÷ Σᵢ∈S cᵢ
 
-**4)** Calculez la note globale à partir des quatre notes agrégées selon l’équation (11). Présentez-la avec la précision prescrite par le guide et conservez la valeur non arrondie pour le contrôle. Vérifiez le plafond de 3,0 pour chacune des quatre dimensions. Une moyenne favorable ne compense aucun dépassement individuel.
+**4)** Calculez la note globale selon l’équation (11). Vérifiez que chacune des quatre notes pondérées est inférieure ou égale à 3,0. Avec les notes 4,0, 1,0, 1,0 et 1,0, la moyenne non arrondie vaut 1,75, mais la première note dépasse le plafond. Justifiez les notes par écrit, présentez les quatre notes et le total avec une décimale et conservez les valeurs non arrondies dans le dossier de travail.
 
 **Équation (11)**　DQR ＝ (TeR ＋ GR ＋ TiR ＋ P) ÷ 4
 
 ### Vérifier l’applicabilité
+
+Dans la partie validation EF, indiquez « Not applicable » pour la pertinence méthodologique et l’exhaustivité. Ces deux aspects restent à vérifier. Conservez les relevés de qualité initiaux. Cette convention est propre à ces indicateurs EF et ne détermine ni les niveaux généraux ni les champs de déclaration de la section 6.7.
 
 Contrôlez séparément la conformité des données externes, les règles de couverture et l’algorithme de notation. En cas de contribution négative, de franchissement d’un seuil par arrondi ou de données de base insuffisantes sans traitement explicite, consignez le point litigieux et demandez une interprétation du référentiel. Ne substituez pas de votre propre initiative l’équation (8) ou l’imputation de la valeur la plus défavorable d’un autre référentiel aux dispositions de cette section.
 
@@ -144,9 +146,17 @@ Contrôlez séparément la conformité des données externes, les règles de cou
 
 ## Revue et déclaration selon EF 3.1 [#s6-7]
 
-### Vérifier la procédure avant de créer les lignes de déclaration
+### Vérifier les qualifications individuelles et la composition de l’équipe
 
-Vérifiez l’expérience de revue, la pratique de l’ACV, l’élaboration d’inventaires et les connaissances sectorielles selon les tableaux 3 et 4 du guide de 2020. Constituez l’équipe indépendante du type prescrit, avec au moins deux personnes dont au moins une personne externe indépendante. Validez conjointement un rapport par jeu de données et un DQR commun, vérifiez les exigences applicables point par point, associez le rapport signé et contrôlez la publication sur le nœud, la visibilité de l’enregistrement et les conditions de licence.  [(16)](#note-16)
+Vérifiez les références de chaque personne selon le tableau 3 du chapitre 8 du guide de 2020. Précisez qui satisfait à chaque exigence. Les membres peuvent se répartir les compétences. Il faut plus de deux ans de pratique de l’audit ou de la revue environnementale, plus de deux revues en qualité d’évaluateur, plus de deux ans de pratique de l’ACV, plus de quatre travaux documentés de développement ou de modélisation d’ICV et plus de deux ans d’expérience dans chacun des grands secteurs NACE concernés.
+
+Le tableau 4 admet deux configurations. Le type 1 réunit au moins trois évaluateurs indépendants, le type 2 en réunit deux. Dans les deux cas, au moins un évaluateur indépendant doit être externe. Consignez la vérification de l’indépendance et des conflits d’intérêts de chaque membre.
+
+### Confirmer le rapport et les déclarations
+
+À l’aide du modèle du tableau 5 du guide, vérifiez les méthodes et règles de catégorie, l’affectation, la formule d’empreinte circulaire, les coupures, les résultats d’impact, la nomenclature, la documentation, la validation ILCD et le DQR. Faites corriger et revérifiez tout écart à une exigence applicable. Réexaminez les parties modifiées lorsque l’inventaire, le DQR, les résultats d’impact ou un autre élément essentiel change.
+
+L’équipe convient d’un rapport unique et d’un seul DQR par jeu de données et les approuve par signature. Joignez le rapport complet à la rubrique de validation du jeu sur le nœud. Vérifiez sa visibilité dans le registre EF et les conditions de licence. Plusieurs fiches peuvent renvoyer au même rapport. En l’absence du rapport signé, elles ne suffisent pas à prouver que la revue EF est achevée. [(16)](#note-16)
 
 **Tableau 5** – Combinaison des champs de déclaration d’un jeu de données de processus EF ordinaire
 
@@ -165,7 +175,7 @@ Selon le cas, choisissez une des sources méthodologiques correspondantes recomm
 
 ### Exception pour les sous-ensembles de données auxiliaires
 
-Pour les données auxiliaires non principales réservées à un modèle parent donné, utilisez la déclaration propre aux données auxiliaires et celle du jeu de référence correspondant selon la page 5 de l’addendum. Consignez le lien avec le jeu principal et les restrictions d’usage. L’autorisation de publier le jeu principal ne permet pas de déduire que tous ses composants sont utilisables séparément.
+Vérifiez que le sous-processus auxiliaire est réservé au jeu central dans le modèle partiellement désagrégé au niveau 1 et ne peut pas être utilisé seul. Si les conditions de la section 5.4.2 du guide sont réunies, il peut être dispensé d’une revue et d’un DQR distincts. Consignez le nom et l’identifiant unique du jeu central ainsi que la restriction d’usage. Inscrivez les deux déclarations relatives au sous-jeu auxiliaire et au paquet de référence prévues à la page 5 de l’addendum EF 3.1. Examinez les autres processus en amont selon leurs propres exigences.
 
 ## Règles de qualité des données pour EF 4.0 [#s6-8]
 
@@ -307,9 +317,9 @@ En présence de certifications, programmes sectoriels ou textes réglementaires 
 - <span id="note-11">11.</span> [ISO 14026:2017](https://www.iso.org/standard/67401.html) Principes, exigences et lignes directrices sur la communication des informations d’empreinte.
 - <span id="note-12">12.</span> [TIDAS](https://tidas.tiangong.earth/) Vérifier les définitions des processus, des modèles et des objets référencés dans la version utilisée.
 - <span id="note-13">13.</span> [ILCD v1.1](https://eplca.jrc.ec.europa.eu/uploads/ILCD-Data-Network-Compliance-Entry-level-Version1.1-Jan2012.pdf#page=16) Section 4, tableau 7, p. 16 et 17.
-- <span id="note-14">14.</span> [TianGong LCA](/fr/docs/database/data-quality/) Sept indicateurs qualitatifs et consignes de revue.
-- <span id="note-15">15.</span> [Guide des données EF v2.0](https://eplca.jrc.ec.europa.eu/permalink/Guide_EF_DATA.pdf) Section 5.2.17, tableau 2 et note 25, p. 25 à 27 de l’édition imprimée.
-- <span id="note-16">16.</span> [Guide des données EF v2.0](https://eplca.jrc.ec.europa.eu/permalink/Guide_EF_DATA.pdf) Sections 7 et 8, tableaux 3 à 5.
+- <span id="note-14">14.</span> [TianGong LCA](/fr/docs/database/reading-a-dataset/#quality-records) Sept indicateurs qualitatifs et leurs valeurs, périmètre de la revue et références aux rapports.
+- <span id="note-15">15.</span> [Guide des données EF v2.0](https://eplca.jrc.ec.europa.eu/permalink/Guide_EF_DATA.pdf#page=25) Section 5.2.17, tableau 2 et note 25, p. 25 à 27 de l’édition imprimée.
+- <span id="note-16">16.</span> [Guide des données EF v2.0](https://eplca.jrc.ec.europa.eu/permalink/Guide_EF_DATA.pdf#page=38) Section 5.4.2, chapitres 7 et 8, tableaux 3 à 5 et note 37. Sous-processus auxiliaires, p. 28 et 29. Qualifications et rapport, p. 38 à 42.
 - <span id="note-17">17.</span> [Addendum EF 3.1](https://eplca.jrc.ec.europa.eu/permalink/EF_Data_Guide_EF3.1_addendum.pdf#page=4) Tableau 1, p. 4, et tableau des déclarations pour les sous-jeux de données auxiliaires, p. 5.
 - <span id="note-18">18.</span> [JRC142199](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC142199/JRC142199_01.pdf#page=7) Résumé, chapitre 1 et sections 2.1 à 2.3.
 - <span id="note-19">19.</span> [Commission européenne, données EF](https://green-forum.ec.europa.eu/green-business/environmental-footprint-methods/data-ef-methods_en) Sections 2 et 5 sur les versions des données et les exigences de développement.

@@ -3,24 +3,22 @@ title: "Data Review"
 description: "Explains the TianGong LCA data review workflow, pre-submission validation, Review Admin and Review Member workspace tabs, manual quality diagnostics, and status troubleshooting."
 ---
 
-Data review in TianGong LCA coordinates distinct workspaces and responsibilities across authors, review members, and review admins. This page is organized as **pre-submit steps → roles → review workspace → FAQ**.
+Authors check and submit datasets. Review members verify the evidence and record their opinions. Review admins decide each task and can run the [pending-review quality diagnostic](/en/docs/user-guide/data-review/#quality-diagnostic) to check whether pending processes can be calculated together.
 
 ## Before submission
 
-Before sending data into review from **My Data**{/*ui:menu.mydata*/}, complete two steps first:
+In **My Data**{/*ui:menu.mydata*/}, open the version you plan to submit.
 
-1. Run **Data Check**{/*ui:pages.button.check*/}
-2. Click **Submit for Review**{/*ui:pages.button.review*/}
+1. Run **Data Check**{/*ui:pages.button.check*/}. Check the applicable required fields, reference IDs and versions, classification and allocation.
+2. Save any revisions and click **Submit for Review**{/*ui:pages.button.review*/}.
 
 ![Data Check button](/assets/docs/f46e9b3a/data-check-en.png)
 
-If the platform finds blocking issues during submission, it opens a problem list. Fix those issues first, then submit again.
+If a list of issues appears, correct the blocking issues, save your changes and resubmit.
 
 ![Submission validation prompt](/assets/docs/1468e8be/data-problem-en.png)
 
-For process datasets, **Submit for Review**{/*ui:pages.button.review*/} invokes the review submission directly and does not enqueue or wait on a submission-time numerical stability gate in Task Center. If the system rejects the submission, fix the issues shown on the page, save again, and resubmit.
-
-To inspect completeness and joint-matrix numerical stability across all currently pending processes, a review admin can manually click **Run quality diagnostic**{/*ui:pages.review.qualityDiagnostic.run*/} from the **Unassigned Task**{/*ui:pages.review.tabs.unassigned*/} or **Review Tasks in Progress**{/*ui:pages.review.tabs.inProgress*/} tab to open **Pending-review quality diagnostic**{/*ui:pages.review.qualityDiagnostic.title*/}. This diagnostic is informational only: it does not modify review status and does not block assignment, approval, or rejection.
+After submission, the version enters the unassigned queue and editing is temporarily locked. Submitting a process neither starts a numerical stability check nor requires you to wait for one.
 
 ## Who does what
 
@@ -28,20 +26,18 @@ To inspect completeness and joint-matrix numerical stability across all currentl
 | --- | --- | --- |
 | Author | Model data, self-check, submit for review, revise after feedback | **My Data**{/*ui:menu.mydata*/} |
 | Review Member | Maintain reviewer contact profile, review assigned tasks, and submit review opinions | Avatar menu → **Review Management**{/*ui:pages.review.title*/} |
-| Review Admin | Assign work, track progress, run pending-review quality diagnostics, manage review members, approve or reject the full review | Avatar menu → **Review Management**{/*ui:pages.review.title*/} |
+| Review Admin | Assign work, track progress, run pending-review quality diagnostics, manage review members, approve or reject each task separately | Avatar menu → **Review Management**{/*ui:pages.review.title*/} |
 | Team Admin | Coordinate with authors and help track project progress | My Team, [notification center](/en/docs/user-guide/notifications/) |
 
 > Review roles and team roles are separate permission systems. A user may hold both, only one, or neither.
 
 ## How to open the review workspace
 
-Users with a review role can open **Review Management**{/*ui:pages.review.title*/} from the avatar menu in the top-right corner.
-
-This workspace is role-gated and does not stay visible in the left navigation for all users.
+With a review role, open **Review Management**{/*ui:menu.review*/} from the avatar menu at the top right. The menu entry depends on your account role.
 
 ![Review workspace tabs example](/assets/docs/7dac7373/review-workspace-member-tabs-en.png)
 
-The marked area `1` highlights the left-side workspace tab bar. The visible tab set depends on the account's review role, and review members must complete their reviewer profile before task tabs are unlocked.
+The marked area shows the tabs available to the current role.
 
 ## Review admin workspace
 
@@ -52,38 +48,29 @@ When a review admin opens **Review Management**{/*ui:pages.review.title*/}, four
 - **Completed Review Tasks**{/*ui:pages.review.tabs.completed*/}
 - **Member Management**{/*ui:pages.review.tabs.members*/}
 
-In the task tabs, use the keyword search box above the table to find tasks in the current queue.
+Use the keyword search above the task table. The root review of a submitted dataset and reviews of referenced datasets have separate rows. Expand a process or lifecycle model root review to see the linked reviews on the active tab. Several root reviews can share a review of the same referenced version.
 
 ### Unassigned Task
 
-**Unassigned Task**{/*ui:pages.review.tabs.unassigned*/} is where newly submitted reviews are assigned to review members.
-
-Typical actions include:
-
-- Selecting multiple tasks in bulk
-- Clicking **Assign for review**{/*ui:pages.review.selectReviewer.button*/} to assign review members
-- Setting a review deadline
-- Rejecting the review at the whole-task level
-- Manually clicking **Run quality diagnostic**{/*ui:pages.review.qualityDiagnostic.run*/} to open **Pending-review quality diagnostic**{/*ui:pages.review.qualityDiagnostic.title*/}
-
-Use this tab first whenever a new submission still needs reviewer assignment.
+In **Unassigned Task**{/*ui:pages.review.tabs.unassigned*/}, select one or more tasks, click **Assign for review**{/*ui:pages.review.selectReviewer.button*/}, choose one or more members and set a deadline. An admin may also reject a task before assignment and give a reason.
 
 ### Review Tasks in Progress
 
-**Review Tasks in Progress**{/*ui:pages.review.tabs.inProgress*/} is used to monitor assigned tasks that are still active.
+Under **Review Tasks in Progress**{/*ui:pages.review.tabs.inProgress*/}, open **Review Progress**{/*ui:pages.review.progress.button*/} to check each member’s status. You can add members while the task is open. You can revoke an assignment only while that member’s opinion is pending.
 
-Review admins can:
+### Final decisions and batch actions [#review-decision]
 
-- Check review progress for each task
-- Open **Review Progress**{/*ui:pages.review.progress.button*/} to inspect per-reviewer status
-- Add more reviewers to unfinished work
-- Revoke reviewers who are still pending
-- Approve or reject the whole review
-- Manually click **Run quality diagnostic**{/*ui:pages.review.qualityDiagnostic.run*/} to open **Pending-review quality diagnostic**{/*ui:pages.review.qualityDiagnostic.title*/}
+Final approval requires an approval from at least one currently assigned member. The admin can decide while other opinions are pending. If the system cannot read the opinions, approval remains disabled. Refresh and try again. Give a reason when rejecting a task.
+
+Approval releases only the version targeted by that task to **Open Data**{/*ui:menu.tgdata*/}. Approving a root review leaves pending reviews of its references unchanged.
+
+- **Unassigned Task**{/*ui:pages.review.tabs.unassigned*/} offers **Batch reject**{/*ui:pages.review.batch.reject*/}. Under **Review Tasks in Progress**{/*ui:pages.review.tabs.inProgress*/} you can use **Batch approve**{/*ui:pages.review.batch.approve*/} or **Batch reject**{/*ui:pages.review.batch.reject*/}.
+- Before confirming, check the automatically selected references, eligible items and reasons for skipping other items. Provide a common reason for batch rejection.
+- The platform rechecks each item separately. Successful decisions stand. Failed and ineligible items remain selected for follow-up.
 
 ### Completed Review Tasks (admin view)
 
-**Completed Review Tasks**{/*ui:pages.review.tabs.completed*/} stores finalized reviews, including both approved tasks and tasks rejected by a review admin. For rejected tasks, rejection details remain accessible to trace required revisions or follow-up actions.
+**Completed Review Tasks**{/*ui:pages.review.tabs.completed*/} lists both approved and rejected tasks. Where a rejection is recorded, open **Rejection reasons**{/*ui:pages.review.rejection.drawer.title*/} to check the reason and time. In the process list, open **Review Logs**{/*ui:pages.reviewDetail.title*/} for a specific version to trace submission, assignment and revocation, saved drafts, submitted opinions and the final decision.
 
 ### Member Management
 
@@ -95,6 +82,33 @@ Review admins can:
 - Demoting a review admin back to review member
 - Inspecting each member's pending and reviewed counts
 
+## Pending-review quality diagnostic [#quality-diagnostic]
+
+Only review admins can open **Pending-review quality diagnostic**{/*ui:pages.review.qualityDiagnostic.title*/}. Choose **Run quality diagnostic**{/*ui:pages.review.qualityDiagnostic.run*/} on the **Unassigned Task**{/*ui:pages.review.tabs.unassigned*/} or **Review Tasks in Progress**{/*ui:pages.review.tabs.inProgress*/} tab. The dialog first retrieves the latest run. Refreshing updates the display. To check the current data, start a diagnostic manually in the dialog.
+
+Each report is marked **Informational only**{/*ui:pages.review.qualityDiagnostic.informationalOnly*/}. Submission, assignment and final decisions do not trigger the diagnostic. Authors do not receive the report. Findings, inconclusive results and failed runs leave review status and the assignment, approval and rejection controls unchanged. The report offers no waiver of approval requirements.
+
+### Scope of the checks
+
+The run includes all unassigned and in-progress root and reference reviews at the time it starts, regardless of list filters or selected rows. The system removes duplicates by data table, ID and version. All pending processes serve as starting points for one joint calculation. Only processes under review and open processes can supply inputs. Reserved release states and isolated archived result processes are excluded. Dependencies are resolved at the exact versions referenced.
+
+- **Data completeness**{/*ui:pages.review.qualityDiagnostic.section.completeness*/} checks provider closure, reference quantity normalisation, allocation validity and whether the process network covers the required dependencies.
+- **Numerical stability**{/*ui:pages.review.qualityDiagnostic.section.numericalStability*/} checks the technosphere matrix `M = I − A` for singularity risk, performs sparse factorisation, validates the matrix and tests a bounded number of unit-demand solves. The diagnostic does not check life cycle impact assessment (LCIA) characterisation factor coverage.
+
+### Reading the results
+
+Check the run time and the number of pending processes before reading the outcome and the two sections.
+
+| Display | Meaning | Next step |
+| --- | --- | --- |
+| **Failed**{/*ui:pages.review.qualityDiagnostic.status.failed*/} | The run stopped without producing a report. | Check the runtime error and whether the referenced versions are available before deciding to rerun. A failed run alone cannot identify a faulty record. |
+| **Not evaluable**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/} | A report exists. Missing dependencies or invalid structures prevented assembly of the full matrix, so numerical stability was not tested. | Check the versions of referenced flows and processes, quantitative references and allocation records. |
+| **Findings detected**{/*ui:pages.review.qualityDiagnostic.outcome.findings*/} | The matrix was built. At least one section has findings. | Expand the details, identify affected processes and versions and check the source evidence. |
+| **Clear**{/*ui:pages.review.qualityDiagnostic.outcome.clear*/} with pending processes | The checks performed found no issues. | Continue reviewing the inventory and evidence for each task. |
+| **Clear**{/*ui:pages.review.qualityDiagnostic.outcome.clear*/} with no pending processes | No matrix was built. Both sections show **Not applicable**{/*ui:pages.review.qualityDiagnostic.sectionStatus.notApplicable*/}. | Review other dataset types separately. |
+
+**Info**{/*ui:pages.review.qualityDiagnostic.findingLevel.info*/}, **Warning**{/*ui:pages.review.qualityDiagnostic.findingLevel.warning*/} and **Error**{/*ui:pages.review.qualityDiagnostic.findingLevel.error*/} indicate severity. The most serious matrix findings appear as **Error**{/*ui:pages.review.qualityDiagnostic.findingLevel.error*/}. The admin still uses the evidence for the version in question to decide whether to return it for revision.
+
 ## Review member workspace
 
 When a review member opens **Review Management**{/*ui:pages.review.title*/}, four tabs are shown:
@@ -104,50 +118,42 @@ When a review member opens **Review Management**{/*ui:pages.review.title*/}, fou
 - **Completed Review Tasks**{/*ui:pages.review.tabs.completed*/}
 - **Reviewer profile**{/*ui:pages.review.tabs.reviewerProfile*/}
 
-Until the reviewer completes and publishes their profile under **Reviewer profile**{/*ui:pages.review.tabs.reviewerProfile*/}, the first three task tabs remain disabled and the workspace opens on **Reviewer profile**{/*ui:pages.review.tabs.reviewerProfile*/} by default. Once enabled, use the keyword search box above each task table to locate tasks in the current queue.
+Once your profile is ready, use the keyword search above each task list.
 
 ### Reviewer profile
 
-**Reviewer profile**{/*ui:pages.review.tabs.reviewerProfile*/} manages the reviewer contact dataset associated with the account. A review member must complete and publish this contact profile before the three task tabs become accessible.
+If you have no valid linked contact, the workspace opens on **Reviewer profile**{/*ui:pages.review.tabs.reviewerProfile*/}. Publish a valid contact dataset and link it to your account to enable the three task tabs. Published contact versions are read-only. To update a profile, use **Create Version**{/*ui:pages.button.createVersion*/}, publish the new version and link it if needed.
 
 ### Pending Review Tasks
 
-**Pending Review Tasks**{/*ui:pages.review.tabs.pending*/} is the main working area for review members. It lists active tasks assigned to the logged-in reviewer that do not yet have a submitted opinion.
+Under **Pending Review Tasks**{/*ui:pages.review.tabs.pending*/}, open a task assigned to you that still awaits your opinion. For a process or lifecycle model root review, check inventory values, sources, naming and classification, time and geographic scope and the evidence for the quality indicators.
 
-When reviewing a process or lifecycle model, check the evidence using the [review methodology](/en/docs/database/review-handbook/). Apply the [criteria for review findings](/en/docs/database/review-handbook/review-decisions/#s5-3) to decide which conclusions the evidence supports before choosing an action.
+Use the [review methodology](/en/docs/database/review-handbook/) and [criteria for review findings](/en/docs/database/review-handbook/review-decisions/#s5-3) to decide which conclusions the evidence supports before choosing an action.
 
 - Choose **Temporary Save**{/*ui:pages.button.temporarySave*/} to keep a draft while checking the evidence.
 - Choose **Submit Review**{/*ui:pages.review.button.submitReview*/} to record a recommendation to approve.
 - Choose **Reject Review**{/*ui:pages.review.ReviewProcessDetail.assigned.reject*/} and give a reason to recommend returning the data for revision. The Review Admin makes the final decision.
 
-If the confirmation dialog lists linked references, check each selection and deselect any item you have not reviewed.
+If the confirmation dialog lists linked references, check each preselected version and deselect any you have not examined. The platform submits each opinion separately.
 
-The review interface varies by object type:
-
-- Process review is form- and field-oriented
-- Model review combines graph views with a right-side information panel
+For a process root review, check the form fields. For a model root review, use the graph and the information panel on the right. Other dataset types and reference reviews use direct approval or rejection. A batch action by a member also records only that member’s opinions.
 
 ### Submitted Opinions
 
-**Submitted Opinions**{/*ui:pages.review.tabs.submitted*/} lists tasks for which the current reviewer has already submitted comments while awaiting the review admin's final whole-review decision.
+**Submitted Opinions**{/*ui:pages.review.tabs.submitted*/} lists tasks awaiting a final decision after you have submitted an opinion. If you edit an opinion on a process or model root review before that decision and click **Temporary Save**{/*ui:pages.button.temporarySave*/}, the opinion returns to pending. Submit it again.
 
 ### Completed Review Tasks (reviewer view)
 
 **Completed Review Tasks**{/*ui:pages.review.tabs.completed*/} shows finalized review tasks (both approved and rejected).
 
-If a task appears here as rejected, it reflects the review admin's decision to reject the whole review rather than merely an individual reviewer's negative comment.
+A rejection here means the review admin returned the version covered by this task. Check individual opinions and decisions on referenced datasets separately.
 
 ## What authors should know
 
-Even without a review role, authors should follow the core review stages:
+Check **Data Notifications**{/*ui:notification.tabs.data*/} in the [notification center](/en/docs/user-guide/notifications/) for the final decision on your dataset. Assignment does not trigger a notification.
 
-1. Finish modeling and run **Data Check**{/*ui:pages.button.check*/} in **My Data**{/*ui:menu.mydata*/}
-2. Click **Submit for Review**{/*ui:pages.button.review*/}
-3. Wait for a review admin to assign reviewers
-4. Revise according to review feedback
-5. Resubmit if necessary
-
-Monitor the **Data Notifications**{/*ui:notification.tabs.data*/} tab in the top-right [notification center](/en/docs/user-guide/notifications/) so review feedback is not missed.
+- After rejection, read the reason in the notification, revise the returned draft, check it and resubmit.
+- After approval, the version is read-only. To correct it, use **Create Version**{/*ui:pages.button.createVersion*/} and submit the revision for review. See [versions, changes and status](/en/docs/database/versions-citation/).
 
 ## Status filters
 
@@ -181,7 +187,10 @@ Continue with [Permissions & Data Spaces](/en/docs/user-guide/permissions-and-da
 
 ## Technical reference
 
-| Identifier | Plain meaning | Where you can encounter it |
+| Identifier | Plain meaning | Where a user can encounter it |
 | --- | --- | --- |
 | `review-admin` | Role identifier for Review Admin accounts with permissions to assign tasks, run quality diagnostics, manage review members, and approve or reject reviews | Role API payloads, access-control configuration, and review audit logs |
 | `review-member` | Role identifier for Review Member accounts with permissions to maintain a reviewer profile, open assigned tasks, and submit review opinions | Role API payloads, access-control configuration, and review audit logs |
+| `review.quality_diagnostic` | Joint diagnostic job started manually by a review admin | Diagnostic job records |
+| `review.quality_diagnostic.report.v1` | Report version. `informationalOnly = true`, `affectsReviewState = false` and an empty list of job blockers, `blocker_codes = []` | Reports and job data from the diagnostic API |
+| `workflowBlocking = false` | A finding does not block review, even at level `error` | Finding details in diagnostic report JSON |

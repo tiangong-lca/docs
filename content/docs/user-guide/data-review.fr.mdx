@@ -3,24 +3,22 @@ title: "Revue de données"
 description: "Présente le processus de revue de données dans TianGong LCA, les vérifications avant soumission, les onglets des administrateurs et évaluateurs, le diagnostic qualité manuel et les filtres d'état."
 ---
 
-La revue de données dans TianGong LCA répartit des espaces de travail et des responsabilités distincts entre les auteurs, les évaluateurs et les administrateurs de revue. Cette page est organisée en **étapes avant soumission → rôles → espace de revue → FAQ**.
+L’auteur vérifie et soumet les données. Les évaluateurs examinent les preuves et formulent un avis. L’administrateur de revue statue sur chaque tâche. Il peut aussi lancer le [diagnostic qualité des revues en attente](/fr/docs/user-guide/data-review/#quality-diagnostic) pour vérifier si les processus peuvent être calculés ensemble.
 
 ## Avant la soumission
 
-Avant d'envoyer des données en revue depuis **Mes données**{/*ui:menu.mydata*/}, terminez d'abord deux étapes :
+Ouvrez la version à soumettre dans **Mes données**{/*ui:menu.mydata*/}.
 
-1. Cliquez sur **Vérifier les données**{/*ui:pages.button.check*/}
-2. Cliquez sur **Soumettre pour revue**{/*ui:pages.button.review*/}
+1. Cliquez sur **Vérifier les données**{/*ui:pages.button.check*/}. Vérifiez les champs obligatoires applicables, les identifiants et versions des références, la classification et l’allocation.
+2. Enregistrez les modifications et cliquez sur **Soumettre pour revue**{/*ui:pages.button.review*/}.
 
 ![Bouton Vérifier les données](/assets/docs/88ad945c/data-check-fr.png)
 
-Si la plateforme détecte des problèmes bloquants lors de la soumission, elle ouvre une liste de problèmes. Corrigez-les d'abord, puis soumettez à nouveau.
+Si une liste de problèmes apparaît, corrigez les anomalies bloquantes, enregistrez et soumettez à nouveau.
 
 ![Invite de validation de la soumission](/assets/docs/8945d3d9/data-problem-fr.png)
 
-Pour les jeux de données de processus, **Soumettre pour revue**{/*ui:pages.button.review*/} lance directement la soumission de revue sans déclencher de contrôle de stabilité numérique dans le centre des tâches. Si le système rejette la soumission, corrigez les problèmes affichés sur la page, enregistrez à nouveau et soumettez de nouveau.
-
-Pour examiner la complétude et la stabilité numérique de la matrice conjointe de tous les processus en attente de revue, un administrateur de revue peut cliquer manuellement sur **Lancer le diagnostic qualité**{/*ui:pages.review.qualityDiagnostic.run*/} depuis l'onglet **Tâches non attribuées**{/*ui:pages.review.tabs.unassigned*/} ou **Tâches de revue en cours**{/*ui:pages.review.tabs.inProgress*/} afin d'ouvrir le **Diagnostic qualité des revues en attente**{/*ui:pages.review.qualityDiagnostic.title*/}. Ce diagnostic est purement informatif : il ne modifie pas l'état de revue et ne bloque ni l'attribution, ni l'approbation, ni le rejet.
+La version soumise attend son attribution. Les modifications sont temporairement verrouillées. La soumission d’un processus ne lance aucun contrôle de stabilité numérique et n’exige pas d’en attendre le résultat.
 
 ## Qui fait quoi
 
@@ -28,20 +26,18 @@ Pour examiner la complétude et la stabilité numérique de la matrice conjointe
 | --- | --- | --- |
 | Auteur | Modéliser les données, auto-contrôle, soumettre pour revue, réviser après retour | **Mes données**{/*ui:menu.mydata*/} |
 | Évaluateur | Maintenir le profil d'évaluateur, examiner les tâches attribuées et soumettre des commentaires | Menu du profil → **Gestion des revues**{/*ui:pages.review.title*/} |
-| Administrateur de revue | Attribuer les tâches, suivre l'avancement, lancer le diagnostic qualité, gérer les évaluateurs, approuver ou rejeter la revue complète | Menu du profil → **Gestion des revues**{/*ui:pages.review.title*/} |
+| Administrateur de revue | Attribuer les tâches, suivre l'avancement, lancer le diagnostic qualité, gérer les évaluateurs, approuver ou rejeter chaque tâche séparément | Menu du profil → **Gestion des revues**{/*ui:pages.review.title*/} |
 | Administrateur d'équipe | Coordonner avec les auteurs et suivre l'avancement du projet | Mon équipe, [centre de notifications](/fr/docs/user-guide/notifications/) |
 
 > Les rôles de revue et les rôles d'équipe sont des systèmes d'autorisation distincts. Une personne peut cumuler les deux, n'en détenir qu'un seul ou aucun.
 
 ## Comment ouvrir l'espace de revue
 
-Les utilisateurs dotés d'un rôle de revue peuvent ouvrir **Gestion des revues**{/*ui:pages.review.title*/} depuis le menu du profil en haut à droite.
-
-Cet espace est conditionné au rôle et ne reste pas visible dans la navigation gauche pour tous les utilisateurs.
+Si vous avez un rôle de revue, ouvrez **Gestion des revues**{/*ui:menu.review*/} depuis le menu du profil en haut à droite. Cette entrée dépend du rôle de votre compte.
 
 ![Onglets de l'espace de revue](/assets/docs/81436e24/review-workspace-member-tabs-fr.png)
 
-La zone marquée `1` montre la barre d'onglets à gauche de l'espace de revue. L'ensemble d'onglets visible dépend du rôle de revue du compte ; les évaluateurs doivent compléter leur profil avant que les onglets de tâches ne soient déverrouillés.
+La zone indiquée montre les onglets accessibles selon votre rôle.
 
 ## Espace de l'administrateur de revue
 
@@ -52,38 +48,29 @@ Quand un administrateur de revue ouvre **Gestion des revues**{/*ui:pages.review.
 - **Tâches de revue terminées**{/*ui:pages.review.tabs.completed*/}
 - **Gestion des membres**{/*ui:pages.review.tabs.members*/}
 
-Dans les onglets de tâches, utilisez le champ de recherche par mot-clé au-dessus du tableau pour retrouver des tâches dans la file courante.
+Utilisez la recherche par mot-clé au-dessus du tableau. La revue principale du jeu soumis et les revues des références ont chacune leur ligne. Développez la revue principale d’un processus ou d’un modèle de cycle de vie pour voir les références liées dans l’onglet actif. Plusieurs revues principales peuvent partager une même revue de la version référencée.
 
 ### Tâches non attribuées
 
-**Tâches non attribuées**{/*ui:pages.review.tabs.unassigned*/} permet d'attribuer les revues nouvellement soumises aux évaluateurs.
-
-Actions typiques :
-
-- Sélectionner plusieurs tâches en bloc
-- Cliquer sur **Attribuer pour revue**{/*ui:pages.review.selectReviewer.button*/} pour choisir les évaluateurs
-- Définir une date limite de revue
-- Rejeter la revue au niveau de la tâche entière
-- Cliquer manuellement sur **Lancer le diagnostic qualité**{/*ui:pages.review.qualityDiagnostic.run*/} pour ouvrir le **Diagnostic qualité des revues en attente**{/*ui:pages.review.qualityDiagnostic.title*/}
-
-Utilisez d'abord cet onglet chaque fois qu'une nouvelle soumission attend l'attribution d'évaluateurs.
+Dans **Tâches non attribuées**{/*ui:pages.review.tabs.unassigned*/}, sélectionnez une ou plusieurs tâches, cliquez sur **Attribuer pour revue**{/*ui:pages.review.selectReviewer.button*/}, choisissez un ou plusieurs évaluateurs et fixez une échéance. Vous pouvez aussi rejeter une tâche avant son attribution en indiquant le motif.
 
 ### Tâches de revue en cours
 
-**Tâches de revue en cours**{/*ui:pages.review.tabs.inProgress*/} sert à suivre les tâches déjà attribuées et toujours actives.
+Dans **Tâches de revue en cours**{/*ui:pages.review.tabs.inProgress*/}, ouvrez **Avancement de la revue**{/*ui:pages.review.progress.button*/} pour vérifier la situation de chaque évaluateur. Vous pouvez ajouter des évaluateurs tant que la tâche reste ouverte. Vous pouvez retirer une attribution uniquement si l’avis de cet évaluateur reste en attente.
 
-Les administrateurs de revue peuvent y :
+### Décision finale et actions groupées [#review-decision]
 
-- Vérifier l'avancement de chaque tâche
-- Ouvrir **Avancement de la revue**{/*ui:pages.review.progress.button*/} pour consulter le détail par évaluateur
-- Ajouter des évaluateurs sur les tâches inachevées
-- Retirer des évaluateurs encore en attente
-- Approuver ou rejeter la revue entière
-- Cliquer manuellement sur **Lancer le diagnostic qualité**{/*ui:pages.review.qualityDiagnostic.run*/} pour ouvrir le **Diagnostic qualité des revues en attente**{/*ui:pages.review.qualityDiagnostic.title*/}
+L’approbation finale exige l’avis favorable d’au moins un évaluateur actuellement affecté à la tâche. L’administrateur peut statuer même si d’autres avis restent en attente. Si les avis sont inaccessibles, l’approbation reste désactivée. Actualisez la page et réessayez. Motivez tout rejet.
+
+Seule la version visée par la tâche approuvée rejoint les **Données ouvertes**{/*ui:menu.tgdata*/}. L’approbation de la revue principale laisse inchangées les revues de références en attente.
+
+- Dans **Tâches non attribuées**{/*ui:pages.review.tabs.unassigned*/}, vous pouvez choisir **Rejeter la sélection**{/*ui:pages.review.batch.reject*/}. Dans **Tâches de revue en cours**{/*ui:pages.review.tabs.inProgress*/}, vous pouvez choisir **Approuver la sélection**{/*ui:pages.review.batch.approve*/} ou **Rejeter la sélection**{/*ui:pages.review.batch.reject*/}.
+- Avant de confirmer, vérifiez les références sélectionnées automatiquement, les éléments admissibles et les motifs d’exclusion. Saisissez un motif commun pour un rejet groupé.
+- La plateforme revérifie chaque élément. Les décisions déjà appliquées restent en vigueur. Les éléments en échec ou non admissibles restent sélectionnés pour vérification.
 
 ### Tâches de revue terminées (vue administrateur)
 
-**Tâches de revue terminées**{/*ui:pages.review.tabs.completed*/} regroupe les revues clôturées, qu'elles aient été approuvées ou rejetées par l'administrateur de revue. Pour les tâches rejetées, les détails du rejet restent consultables afin de suivre les révisions attendues.
+**Tâches de revue terminées**{/*ui:pages.review.tabs.completed*/} regroupe les tâches approuvées et rejetées. En cas de rejet, ouvrez **Motifs de rejet**{/*ui:pages.review.rejection.drawer.title*/} pour consulter la justification et l’heure. Dans la liste des processus, ouvrez le **Journal des revues**{/*ui:pages.reviewDetail.title*/} de la version afin de retracer la soumission, les attributions et retraits, les brouillons, les avis soumis et la décision finale.
 
 ### Gestion des membres
 
@@ -95,6 +82,33 @@ Les administrateurs de revue peuvent y :
 - Rétrograder un administrateur de revue en évaluateur
 - Consulter les compteurs de revues en attente et terminées de chaque membre
 
+## Diagnostic qualité des revues en attente [#quality-diagnostic]
+
+Seul l’administrateur de revue peut ouvrir le **Diagnostic qualité des revues en attente**{/*ui:pages.review.qualityDiagnostic.title*/}. Choisissez **Lancer le diagnostic qualité**{/*ui:pages.review.qualityDiagnostic.run*/} dans l’onglet **Tâches non attribuées**{/*ui:pages.review.tabs.unassigned*/} ou **Tâches de revue en cours**{/*ui:pages.review.tabs.inProgress*/}. La fenêtre affiche d’abord la dernière exécution. Une actualisation relit simplement les données disponibles. Pour vérifier la situation actuelle, démarrez manuellement un diagnostic dans la fenêtre.
+
+Le rapport porte la mention **À titre informatif**{/*ui:pages.review.qualityDiagnostic.informationalOnly*/}. La soumission, l’attribution et la décision finale ne déclenchent pas le diagnostic. L’auteur ne reçoit pas le rapport. Les constats, les résultats non évaluables et les échecs d’exécution ne modifient pas l’état de la revue et ne bloquent ni l’attribution, ni l’approbation, ni le rejet. Le rapport n’accorde aucune dérogation aux conditions d’approbation.
+
+### Périmètre des contrôles
+
+Le diagnostic porte sur toutes les revues principales et de références non attribuées ou en cours au démarrage, quels que soient les filtres et les lignes cochées. La plateforme dédoublonne les données par table, identifiant et version. Tous les processus en attente servent de points de départ au même calcul. Seuls les processus en revue et les processus ouverts peuvent fournir des intrants. Les états réservés à la publication et les processus de résultat archivés séparément sont exclus. Les dépendances sont résolues selon la version exacte de chaque référence.
+
+- **Complétude des données**{/*ui:pages.review.qualityDiagnostic.section.completeness*/} vérifie la couverture des fournisseurs, la normalisation des quantités de référence, la validité des allocations et la présence des dépendances requises dans le réseau.
+- **Stabilité numérique**{/*ui:pages.review.qualityDiagnostic.section.numericalStability*/} vérifie le risque de singularité de la matrice technosphérique `M = I − A`, sa factorisation creuse et sa validité. Le diagnostic teste aussi un nombre limité de résolutions pour une demande unitaire. Il ne vérifie pas la couverture des facteurs de caractérisation de l’évaluation de l’impact du cycle de vie (ÉICV).
+
+### Lecture des résultats
+
+Vérifiez l’heure de l’exécution et le nombre de processus en attente avant de lire le résultat et les deux sections.
+
+| Affichage | Signification | Suite à donner |
+| --- | --- | --- |
+| **Échec**{/*ui:pages.review.qualityDiagnostic.status.failed*/} | L’exécution s’est interrompue sans produire de rapport. | Vérifiez l’erreur et la disponibilité des versions référencées avant de relancer. Cet échec seul ne permet pas d’identifier un jeu défectueux. |
+| **Non évaluable**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/} | Un rapport existe. Des dépendances manquantes ou des structures invalides ont empêché la construction complète de la matrice. La stabilité numérique n’a pas été testée. | Vérifiez les versions des flux et processus référencés, les références quantitatives et les allocations. |
+| **Constats détectés**{/*ui:pages.review.qualityDiagnostic.outcome.findings*/} | La matrice a été construite. Au moins une section comporte des constats. | Développez les détails, identifiez les processus et versions concernés et vérifiez les pièces d’origine. |
+| **Conforme**{/*ui:pages.review.qualityDiagnostic.outcome.clear*/} avec des processus en attente | Les contrôles exécutés n’ont détecté aucune anomalie. | Poursuivez la revue de l’inventaire et des preuves pour chaque tâche. |
+| **Conforme**{/*ui:pages.review.qualityDiagnostic.outcome.clear*/} sans processus en attente | Aucune matrice n’a été construite. Les deux sections affichent **Non applicable**{/*ui:pages.review.qualityDiagnostic.sectionStatus.notApplicable*/}. | Examinez les autres types de données séparément. |
+
+**Information**{/*ui:pages.review.qualityDiagnostic.findingLevel.info*/}, **Avertissement**{/*ui:pages.review.qualityDiagnostic.findingLevel.warning*/} et **Erreur**{/*ui:pages.review.qualityDiagnostic.findingLevel.error*/} indiquent la gravité des constats. Les problèmes matriciels les plus graves sont classés **Erreur**{/*ui:pages.review.qualityDiagnostic.findingLevel.error*/}. L’administrateur s’appuie toujours sur les preuves propres à la version pour décider d’un éventuel retour pour correction.
+
 ## Espace de l'évaluateur
 
 Quand un évaluateur ouvre **Gestion des revues**{/*ui:pages.review.title*/}, quatre onglets sont affichés :
@@ -104,50 +118,42 @@ Quand un évaluateur ouvre **Gestion des revues**{/*ui:pages.review.title*/}, qu
 - **Tâches de revue terminées**{/*ui:pages.review.tabs.completed*/}
 - **Profil d'évaluateur**{/*ui:pages.review.tabs.reviewerProfile*/}
 
-Tant que l'évaluateur n'a pas complété et publié son profil de contact dans **Profil d'évaluateur**{/*ui:pages.review.tabs.reviewerProfile*/}, les trois premiers onglets de tâches restent désactivés et l'espace s'ouvre par défaut sur **Profil d'évaluateur**{/*ui:pages.review.tabs.reviewerProfile*/}. Une fois les onglets activés, utilisez le champ de recherche par mot-clé au-dessus du tableau pour retrouver une tâche dans la file courante.
+Une fois le profil activé, utilisez la recherche par mot-clé au-dessus de chaque liste de tâches.
 
 ### Profil d'évaluateur
 
-**Profil d'évaluateur**{/*ui:pages.review.tabs.reviewerProfile*/} gère le jeu de données de contact associé au compte évaluateur. L'évaluateur doit créer ou mettre à jour puis publier ce profil de contact pour débloquer les trois onglets de tâches.
+Si aucun contact valide n’est associé à votre compte, l’espace s’ouvre sur **Profil d'évaluateur**{/*ui:pages.review.tabs.reviewerProfile*/}. Publiez un jeu de données de contact valide et associez-le à votre compte pour activer les trois onglets de tâches. Les versions publiées du contact sont en lecture seule. Pour une mise à jour, choisissez **Créer une version**{/*ui:pages.button.createVersion*/}, publiez la nouvelle version et associez-la au besoin.
 
 ### Tâches de revue en attente
 
-**Tâches de revue en attente**{/*ui:pages.review.tabs.pending*/} est la zone de travail principale des évaluateurs. Elle liste les tâches attribuées à l'évaluateur connecté pour lesquelles aucun avis n'a encore été soumis.
+**Tâches de revue en attente**{/*ui:pages.review.tabs.pending*/} présente les tâches qui vous sont attribuées et attendent votre avis. Pour la revue principale d’un processus ou d’un modèle de cycle de vie, vérifiez les valeurs d’inventaire, les sources, la nomenclature et la classification, le périmètre temporel et géographique et les justificatifs des indicateurs de qualité.
 
-Pour un processus ou un modèle de cycle de vie, vérifiez les preuves selon la [méthodologie de revue](/fr/docs/database/review-handbook/). Appliquez les [critères de formulation d’un avis](/fr/docs/database/review-handbook/review-decisions/#s5-3) pour établir les conclusions étayées avant de choisir une action.
+Appuyez-vous sur la [méthodologie de revue](/fr/docs/database/review-handbook/) et les [critères de formulation d’un avis](/fr/docs/database/review-handbook/review-decisions/#s5-3) pour établir les conclusions étayées avant de choisir une action.
 
 - Choisissez **Enregistrer temporairement**{/*ui:pages.button.temporarySave*/} pour conserver le brouillon pendant vos vérifications.
 - Choisissez **Soumettre la revue**{/*ui:pages.review.button.submitReview*/} pour enregistrer un avis favorable.
 - Choisissez **Rejeter la revue**{/*ui:pages.review.ReviewProcessDetail.assigned.reject*/} et indiquez le motif pour recommander un retour à l’auteur. La décision finale revient à l’administrateur de la revue.
 
-Si la fenêtre de confirmation affiche des références liées, vérifiez chaque sélection et décochez les éléments que vous n’avez pas examinés.
+Si la fenêtre de confirmation affiche des références liées, contrôlez chaque version présélectionnée et décochez les éléments non vérifiés. Chaque avis est transmis séparément.
 
-L'interface de revue varie selon le type d'objet :
-
-- La revue de processus est orientée formulaire et champs
-- La revue de modèle combine des vues graphe avec un panneau d'information latéral
+Pour un processus, examinez les champs du formulaire. Pour un modèle, consultez aussi le graphe et le panneau d’information à droite. Les autres types de données et les revues de références permettent une approbation ou un rejet direct. Une action groupée d’un évaluateur enregistre uniquement ses propres avis.
 
 ### Avis soumis
 
-**Avis soumis**{/*ui:pages.review.tabs.submitted*/} affiche les tâches pour lesquelles l'évaluateur courant a déjà soumis son avis en attendant la décision finale de l'administrateur de revue.
+**Avis soumis**{/*ui:pages.review.tabs.submitted*/} présente les tâches qui attendent une décision finale après votre avis. Si vous modifiez l’avis d’une revue principale de processus ou de modèle et choisissez **Enregistrer temporairement**{/*ui:pages.button.temporarySave*/} avant la décision, l’avis revient à l’état en attente. Soumettez-le à nouveau.
 
 ### Tâches de revue terminées (vue évaluateur)
 
 **Tâches de revue terminées**{/*ui:pages.review.tabs.completed*/} affiche les tâches de revue clôturées (approuvées et rejetées).
 
-Si une tâche y apparaît comme rejetée, cela indique que l'administrateur de revue a rejeté la revue dans son ensemble, et non simplement qu'un évaluateur a formulé un commentaire négatif.
+Un rejet affiché ici signifie que l’administrateur de revue a renvoyé la version concernée par cette tâche. Consultez séparément les avis individuels et les décisions relatives aux jeux de données référencés.
 
 ## Ce que les auteurs doivent savoir
 
-Même sans rôle de revue, les auteurs doivent connaître les étapes clés de la revue :
+Consultez **Notifications de données**{/*ui:notification.tabs.data*/} dans le [centre de notifications](/fr/docs/user-guide/notifications/) pour connaître la décision finale concernant vos données. L’attribution ne déclenche aucune notification.
 
-1. Terminer la modélisation et exécuter **Vérifier les données**{/*ui:pages.button.check*/} dans **Mes données**{/*ui:menu.mydata*/}
-2. Cliquer sur **Soumettre pour revue**{/*ui:pages.button.review*/}
-3. Attendre qu'un administrateur de revue attribue des évaluateurs
-4. Réviser les données selon les commentaires reçus
-5. Soumettre à nouveau si nécessaire
-
-Surveillez aussi l'onglet **Notifications de données**{/*ui:notification.tabs.data*/} du [centre de notifications](/fr/docs/user-guide/notifications/) en haut à droite afin de ne manquer aucun retour de revue.
+- En cas de rejet, lisez le motif dans la notification, corrigez le brouillon retourné, vérifiez-le et soumettez-le à nouveau.
+- Après approbation, la version est en lecture seule. Pour la corriger, choisissez **Créer une version**{/*ui:pages.button.createVersion*/} et soumettez la révision à une nouvelle revue. Voir [versions, changements et états du cycle de vie](/fr/docs/database/versions-citation/).
 
 ## Filtres d'état
 
@@ -181,7 +187,10 @@ Poursuivez avec [Autorisations et espaces de données](/fr/docs/user-guide/permi
 
 ## Référence technique
 
-| Identifiant | Signification | Où l’utilisateur peut le rencontrer |
+| Identifiant | Signification simple | Où l’utilisateur peut le rencontrer |
 | --- | --- | --- |
 | `review-admin` | Identifiant de rôle des administrateurs de revue autorisés à attribuer les tâches, lancer le diagnostic qualité, gérer les évaluateurs et approuver ou rejeter les revues | Réponses API de rôle, configuration des autorisations et journaux d’audit de revue |
 | `review-member` | Identifiant de rôle des évaluateurs autorisés à gérer leur profil de contact, ouvrir les tâches attribuées et soumettre leurs avis | Réponses API de rôle, configuration des autorisations et journaux d’audit de revue |
+| `review.quality_diagnostic` | Tâche de diagnostic conjoint lancée manuellement par l’administrateur de revue | Historique des tâches de diagnostic |
+| `review.quality_diagnostic.report.v1` | Version du rapport. `informationalOnly = true`, `affectsReviewState = false` et liste vide des motifs de blocage `blocker_codes = []` | Rapports et données de tâche de l’API de diagnostic |
+| `workflowBlocking = false` | Un constat, même de niveau `error`, ne bloque pas la revue | Détails des constats dans le rapport JSON |

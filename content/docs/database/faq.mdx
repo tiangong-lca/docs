@@ -55,24 +55,13 @@ TianGong LCA 在架构上不预建覆盖全库的独立 `market` 过程数据集
 
 与旧版说明不同，**当前默认策略不再在地理层级之前优先筛选同模型候选**。同时，逐边供应权重、选中层级与回退次数目前记录在后台 Worker 的快照与决策诊断工件中，未在平台网页端展示为交互式诊断面板。若需完全锁定特定上游供应商，请直接在生命周期模型画布中显式连线。详见[供应连接与市场机制](/zh/docs/database/supply-markets/)。
 
-## 为什么审核管理员界面里的“通过审核”按钮被禁用了？
+## 为什么审核管理员无法通过一项任务？
 
-在 **审核管理**{/*ui:menu.review*/} 中，平台对终审 **通过审核**{/*ui:pages.review.ReviewProcessDetail.assigned.save*/} 强制校验两项前置条件（并附带一项意见状态可用性技术检查），任一未满足都会禁用通过操作：
-
-1. **尚未分配审核员**：终审通过前至少需要分配一名审核员；
-2. **尚无当前分配审核员的通过意见**：至少一名当前分配的审核员必须已提交通过意见（若所有审核员均已驳回或尚无人提交通过意见，终审按钮保持禁用；反之，只要已有至少一名当前分配的审核员提交了通过意见，其他审核员尚未提交或已驳回的意见**不会**禁用终审通过）；
-3. **无法核实意见状态（技术检查）**：若前端暂时无法加载审核员意见计数，终审按钮将保持禁用，刷新页面后即可重试。
-
-另外，普通审核员首次进入审核管理时，必须先在 **审核员资料**{/*ui:pages.review.tabs.reviewerProfile*/} 发布并绑定有效的公开联系人资料，任务标签页才会解锁。详见[数据生产与发布流水线](/zh/docs/database/production/)。
+先核对当前分配名单和已提交的意见。如果暂时读不到意见状态，请刷新后复查。具体条件见[终审与批量操作](/zh/docs/user-guide/data-review/#review-decision)。
 
 ## 待审核数据质量诊断里显示“无法评估”是什么意思？会卡住审核吗？
 
-在 **待审核数据质量诊断**{/*ui:pages.review.qualityDiagnostic.title*/} 中，顶层结论 **无法评估**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/} 表示**本次诊断任务本身成功执行完毕，但因待审核过程存在数据或依赖缺失、或结构非法，导致联合技术矩阵未能完整构建**，因此后续的 **数值稳定性**{/*ui:pages.review.qualityDiagnostic.section.numericalStability*/} 检查没有运行。
-
-需要区分两件事：
-
-- **无法评估**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/} 是由数据内容或缺失依赖导致的诊断结论；而 **运行失败**{/*ui:pages.review.qualityDiagnostic.status.failed*/} 则是后台进程启动、超时、信号或传输故障导致的运行态异常；
-- **两者均不会卡住或修改任何审核状态**：该报告固定标注 **仅供参考**{/*ui:pages.review.qualityDiagnostic.informationalOnly*/}，不会禁用分配、通过或驳回操作。审核管理员应依据报告中的 **数据完整性**{/*ui:pages.review.qualityDiagnostic.section.completeness*/} 发现详情判断是否需要驳回相关提交。详见[数据质量与评审](/zh/docs/database/data-quality/)。
+不会。报告显示 **无法评估**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/} 时，联合矩阵未能完整构建，无法继续检查数值稳定性。先查缺失引用和结构问题，再按[诊断结果说明](/zh/docs/user-guide/data-review/#quality-diagnostic)区分报告结论与任务运行故障。
 
 ## 商业数据与开放数据有什么区别？为什么商业数据不能直接拖进模型计算？
 
@@ -99,7 +88,7 @@ TianGong 目前**不会为单条过程或流数据集自动铸造 DOI**；每条
 1. 点击 **数据校验**{/*ui:pages.button.check*/} 通过，只证明数据结构与字段格式符合 TIDAS Schema 规则；
 2. 通过 **审核管理**{/*ui:menu.review*/} 进入 **开放数据**{/*ui:menu.tgdata*/}，证明该版本完成了平台多角色审核与基本溯源检查，但仍不保证其年份、地区与工艺路线满足特定研究的代表性要求；
 3. 发行流水线的哈希回读和数据产品经理范围声明，证明的是归档字节完整与运营发布范围；
-4. 面向公开对比声明、EPD 环保产品声明或欧盟 PEF 披露的科学合规认证，始终必须由具备资质的独立第三方评审机构按适用标准或 PCR 另行开展。详见[数据质量与评审](/zh/docs/database/data-quality/)与[生成数据与发布制品](/zh/docs/database/generated-data/)。
+4. 公开比较、EPD 和 PEF 研究各有适用的规则。先按[目标声明查证据与评审要求](/zh/docs/database/review-handbook/evidence/#sb-3)，再核对相应标准或品类规则规定的核查范围、人员资格和签署程序。[生成数据与发布制品](/zh/docs/database/generated-data/)说明发行记录可以证明哪些事实。
 
 ## 技术参考
 
@@ -108,7 +97,6 @@ TianGong 目前**不会为单条过程或流数据集自动铸造 DOI**；每条
 | `split_by_process_volume` | 后台默认的隐式区域供应组合策略 | Worker 快照配置与决策诊断导出 |
 | `rejected_non_reference_only` | 后台诊断码：仅存在非参考副产品候选，无过程将其设为定量参考 | Worker 供应链接诊断与就绪报告 |
 | `Partly terminated system` | 模型保存后边界仍存在未闭合技术圈交换的主结果过程类型 | 导出 TIDAS/ILCD JSON 与模型元数据 |
-| `review.quality_diagnostic` | 审核管理员手动触发的非阻断联合待审核质量诊断任务类型 | 后台任务记录与 Worker 契约 |
 | `lcia.static_cache_bundle.v1` | 25 项静态 LCIA 方法包标识（版本 `1.2.4`） | 计算证据 JSON 与引用口径 |
 | `state_code` | 数据库运行态分区编码（`100` 开放数据、`200` 商业元信息、`120` 隔离归档结果） | CLI 查询与后台接口契约 |
 | `common:permanentDataSetURI` | 按对象类型生成的永久数据集标识地址（非外部 DOI） | 导出 TIDAS/ILCD JSON 与 XML |

@@ -53,8 +53,8 @@ Remaining upstream `platform` `zh-CN` i18n label issues preventing `{/*ui:...*/}
    - Key `pages.flow.view.modellingAndValidation.typeOfDataSet.elementaryFlow` currently ships as `'基础流'`, whereas controlled terminology (`docs/agents/terminology.json`) standardizes on `'基本流'` and forbids `'基础流'`.
    - Affected docs: `content/docs/database/naming-classification.{mdx,en,de,fr}.mdx` (currently uses controlled prose `'基本流'` without `{/*ui:...*/}` binding until `platform` aligns `zh-CN`).
 2. **`zh-CN` independent internal review label trailing whitespace (`platform/src/locales/zh-CN/pages_process.ts`)**:
-   - Key `pages.process.view.modellingAndValidation.validation.review.type.independentInternalReview` currently ships with a trailing space (`'独立内部审查 '`), which violates Markdown emphasis formatting (`MD037`) when bound in bold.
-   - Affected docs: `content/docs/database/data-quality.{mdx,en,de,fr}.mdx` (lists all six TIDAS review types in plain prose until `platform` trims the trailing whitespace).
+   - Key `pages.process.view.modellingAndValidation.Validation.Review.independentInternalReview` currently ships with a trailing space (`'独立内部审查 '`), which violates Markdown emphasis formatting (`MD037`) when bound in bold.
+   - Affected docs: `content/docs/database/reading-a-dataset*.mdx` (lists all six TIDAS review types in plain prose until `platform` trims the trailing whitespace).
 
 ## Current maintenance baseline
 

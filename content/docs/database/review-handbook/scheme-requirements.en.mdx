@@ -124,7 +124,7 @@ Fix the EU Environmental Footprint (EF) data guide v2.0, EF 3.1 addendum, refere
 
 ### Reconstruct the assessment before aggregation
 
-**1)** Rank direct foreground elementary flows and subprocesses by the prescribed environmental single score. Identify the most relevant items covering at least 80% cumulatively. Use the scheme’s normalisation and weighting methods. Carbon emission contributions, mass shares and record counts cannot replace this denominator.
+**1)** Normalise and weight the 16 EF impact categories. Rank direct foreground elementary flows and subprocesses by their contribution to the single score. Select the most relevant items covering at least 80% of the dataset’s total score. Carbon emissions, mass shares and record counts cannot substitute for that denominator.
 
 **2)** For direct foreground elementary flows, assess technological representativeness TeR, geographical representativeness GR, temporal representativeness TiR and precision P from the quantities and identities of the flows. For processes combining an activity level with a secondary dataset, assess TeR and GR from the secondary dataset and P from the activity level. TiR is the arithmetic mean of their two temporal scores.
 
@@ -132,11 +132,13 @@ Fix the EU Environmental Footprint (EF) data guide v2.0, EF 3.1 addendum, refere
 
 **Equation (10)**　Rₖ ＝ Σᵢ∈S（cᵢ × rᵢₖ）÷ Σᵢ∈S cᵢ
 
-**4)** Combine the four aggregated component values into the overall rating using equation (11). Report at the precision specified in the guide and retain unrounded values for review. Check each component separately against the upper limit of 3.0. A better average cannot offset an individual value above the limit.
+**4)** Calculate the overall rating using Equation (11). Check that each of the four weighted criteria is at most 3.0. For scores of 4.0, 1.0, 1.0 and 1.0, the unrounded mean is 1.75, yet the first criterion exceeds the limit. Explain the scores in writing, report each criterion and the overall rating to one decimal place and retain unrounded values in the working papers.
 
 **Equation (11)**　DQR ＝（TeR ＋ GR ＋ TiR ＋ P）÷ 4
 
 ### Check applicability
+
+In the EF validation section, mark methodological appropriateness and completeness as “Not applicable”. Reviewers must still check both. Preserve the original quality records. This convention applies only to these EF indicators and does not determine general grades or the declaration fields in Section 6.7.
 
 Check the compliance status of external inputs, coverage rules and rating algorithm separately. Where negative contributions, rounding across a threshold or insufficient underlying data arise and the rules give no clear instructions, record the issue and obtain an interpretation. Avoid substituting equation (8) or another scheme’s worst-case rule for the procedure in this section without authorisation.
 
@@ -144,9 +146,17 @@ Check the compliance status of external inputs, coverage rules and rating algori
 
 ## EF 3.1 review and declarations [#s6-7]
 
-### Check the procedure before generating declaration rows
+### Check individual qualifications and team composition
 
-Verify review experience, LCA experience, inventory development and sector knowledge under Tables 3 and 4 of the 2020 guide. Use the prescribed type of independent team, with at least two people including at least one independent external member. Jointly confirm one report and an agreed DQR for each dataset, check applicable requirements individually, link the signed report and check node publication, registry visibility and licence conditions. [(16)](#note-16)
+Use Table 3 in Chapter 8 of the 2020 guide to verify each person’s record and name the reviewer meeting each requirement. Different members may cover different competencies. Requirements include over two years of environmental audit or review practice, more than two reviews as a reviewer, over two years of LCA practice, more than four documented LCI development or modelling assignments, and over two years of relevant experience for each NACE main sector covered.
+
+Table 4 permits two arrangements. Type 1 requires at least three independent reviewers and Type 2 requires two. Both require at least one external independent reviewer. Document independence and conflicts of interest for each member.
+
+### Confirm the report and declarations
+
+Use the template in Table 5 of the guide to check methods and category rules, allocation, the circular footprint formula, cut-offs, impact results, nomenclature, documentation, ILCD validation and DQR. Correct and recheck any failed applicable requirement. Review the affected parts again after a change to core content such as the inventory, DQR or impact results.
+
+The team agrees on and signs off a single report and DQR per dataset. Attach the full report in the dataset’s validation section on the node. Check its visibility in the EF registry and the applicable licence terms. Several review records may reference the same report. Records alone cannot establish completion of the EF review without the signed report. [(16)](#note-16)
 
 **Table 5** Declaration field combinations for ordinary EF process datasets
 
@@ -165,7 +175,7 @@ Select one applicable method source from the European Commission Recommendation.
 
 ### Exception for supporting subdatasets
 
-For non-primary supporting data used only within a designated parent model, follow page 5 of the addendum for the dedicated supporting data declaration and the corresponding reference package declaration. Record the relationship to the main dataset and restrictions on use. Approval to publish the main dataset cannot establish that all components may be used independently.
+Confirm that the supporting subprocess is tied exclusively to its central dataset in a partially disaggregated model at level 1 and cannot be used independently. Under Section 5.4.2 of the guide it can then be exempt from separate review and DQR. Record the central dataset’s name and unique identifier and the use restriction. Enter the two declarations for the supporting subdataset and its reference package as specified on page 5 of the EF 3.1 addendum. Check other upstream processes under their own requirements.
 
 ## Data quality rules for EF 4.0 development [#s6-8]
 
@@ -307,9 +317,9 @@ Where specific certification, industry programme or regulatory requirements appl
 - <span id="note-11">11.</span> [ISO 14026:2017](https://www.iso.org/standard/67401.html) Principles, requirements and guidelines for communication of footprint information.
 - <span id="note-12">12.</span> [TIDAS](https://tidas.tiangong.earth/) Check the definitions for processes, models and referenced objects in the version used.
 - <span id="note-13">13.</span> [ILCD v1.1](https://eplca.jrc.ec.europa.eu/uploads/ILCD-Data-Network-Compliance-Entry-level-Version1.1-Jan2012.pdf#page=16) Section 4, Table 7, pp. 16–17.
-- <span id="note-14">14.</span> [TianGong LCA](/en/docs/database/data-quality/) Seven qualitative indicators and review guidance.
-- <span id="note-15">15.</span> [EF Data Guide v2.0](https://eplca.jrc.ec.europa.eu/permalink/Guide_EF_DATA.pdf) Section 5.2.17, Table 2 and footnote 25, printed pp. 25–27.
-- <span id="note-16">16.</span> [EF Data Guide v2.0](https://eplca.jrc.ec.europa.eu/permalink/Guide_EF_DATA.pdf) Sections 7 and 8, Tables 3–5.
+- <span id="note-14">14.</span> [TianGong LCA](/en/docs/database/reading-a-dataset/#quality-records) Seven qualitative indicators and their options, review scope and report references.
+- <span id="note-15">15.</span> [EF Data Guide v2.0](https://eplca.jrc.ec.europa.eu/permalink/Guide_EF_DATA.pdf#page=25) Section 5.2.17, Table 2 and footnote 25, printed pp. 25–27.
+- <span id="note-16">16.</span> [EF Data Guide v2.0](https://eplca.jrc.ec.europa.eu/permalink/Guide_EF_DATA.pdf#page=38) Section 5.4.2, Chapters 7–8, Tables 3–5 and footnote 37. Supporting subprocesses, pp. 28–29. Team qualifications and report, pp. 38–42.
 - <span id="note-17">17.</span> [EF 3.1 addendum](https://eplca.jrc.ec.europa.eu/permalink/EF_Data_Guide_EF3.1_addendum.pdf#page=4) Table 1 on p. 4 and the declarations table for supporting subdatasets on p. 5.
 - <span id="note-18">18.</span> [JRC142199](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC142199/JRC142199_01.pdf#page=7) Abstract, Chapter 1 and Sections 2.1–2.3.
 - <span id="note-19">19.</span> [European Commission, EF data](https://green-forum.ec.europa.eu/green-business/environmental-footprint-methods/data-ef-methods_en) Sections 2 and 5 on data versions and development requirements.

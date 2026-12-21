@@ -3,24 +3,22 @@ title: "Datenprüfung"
 description: "Erläutert den Datenprüfprozess in TianGong LCA, Prüfungen vor der Einreichung, Reiter für Prüfadministratoren und Prüfer, manuelle Qualitätsdiagnosen sowie Statusfilter."
 ---
 
-Die Datenprüfung in TianGong LCA verteilt getrennte Arbeitsbereiche und Verantwortlichkeiten auf Autoren, Prüfer und Prüfadministratoren. Diese Seite ist gegliedert in **Schritte vor der Einreichung → Rollen → Prüf-Arbeitsbereich → FAQ**.
+Autoren prüfen und übermitteln ihre Daten. Prüfer sichten die Nachweise und geben eine Stellungnahme ab. Prüfadministratoren entscheiden über jede Aufgabe. Mit der [Qualitätsdiagnose für ausstehende Prüfungen](/de/docs/user-guide/data-review/#quality-diagnostic) können sie außerdem prüfen, ob sich die Prozesse gemeinsam berechnen lassen.
 
 ## Vor der Einreichung
 
-Bevor Sie Daten aus **Meine Daten**{/*ui:menu.mydata*/} zur Prüfung einreichen, schließen Sie zuerst zwei Schritte ab:
+Öffnen Sie unter **Meine Daten**{/*ui:menu.mydata*/} die Version, die Sie einreichen möchten.
 
-1. Führen Sie **Daten prüfen**{/*ui:pages.button.check*/} aus
-2. Klicken Sie auf **Zur Prüfung einreichen**{/*ui:pages.button.review*/}
+1. Wählen Sie **Daten prüfen**{/*ui:pages.button.check*/}. Prüfen Sie die jeweiligen Pflichtfelder, Kennungen und Versionen der Referenzen, Klassifizierung und Allokation.
+2. Speichern Sie die Änderungen und klicken Sie auf **Zur Prüfung einreichen**{/*ui:pages.button.review*/}.
 
 ![Schaltfläche Daten prüfen](/assets/docs/58c38a3c/data-check-de.png)
 
-Findet die Plattform bei der Einreichung blockierende Probleme, öffnet sie eine Problemliste. Beheben Sie diese Probleme zuerst und reichen Sie erneut ein.
+Erscheint eine Problemliste, beheben Sie die blockierenden Fehler. Speichern Sie die Änderungen und reichen Sie die Daten erneut ein.
 
 ![Validierungshinweis bei der Einreichung](/assets/docs/d8da9eac/data-problem-de.png)
 
-Bei Prozessdatensätzen startet **Zur Prüfung einreichen**{/*ui:pages.button.review*/} die Prüfeinreichung direkt, ohne eine automatische numerische Stabilitätsprüfung im Aufgabenzentrum auszulösen. Lehnt das System die Einreichung ab, beheben Sie die auf der Seite angezeigten Probleme, speichern Sie erneut und reichen Sie wieder ein. Eine gesonderte Aufgabe zur numerischen Stabilitätsprüfung im Aufgabenzentrum muss nicht abgewartet werden.
-
-Um die Vollständigkeit und die numerische Stabilität der Gesamtmatrix aller ausstehenden Prozessprüfungen zu prüfen, können Prüfadministratoren in den Reitern **Nicht zugewiesene Aufgaben**{/*ui:pages.review.tabs.unassigned*/} oder **Prüfaufgaben in Bearbeitung**{/*ui:pages.review.tabs.inProgress*/} manuell auf **Qualitätsdiagnose ausführen**{/*ui:pages.review.qualityDiagnostic.run*/} klicken und die **Qualitätsdiagnose für ausstehende Prüfungen**{/*ui:pages.review.qualityDiagnostic.title*/} öffnen. Diese Diagnose ist rein informativ: Sie ändert keinen Prüfstatus und blockiert weder Zuweisung noch Genehmigung oder Ablehnung.
+Nach der Einreichung wartet die Version auf Zuweisung und ist vorübergehend für die Bearbeitung gesperrt. Beim Einreichen eines Prozesses wird keine numerische Stabilitätsprüfung gestartet oder abgewartet.
 
 ## Wer macht was
 
@@ -28,20 +26,18 @@ Um die Vollständigkeit und die numerische Stabilität der Gesamtmatrix aller au
 | --- | --- | --- |
 | Autor | Datensätze modellieren, Selbstprüfung, zur Prüfung einreichen, nach Rückmeldung überarbeiten | **Meine Daten**{/*ui:menu.mydata*/} |
 | Prüfer | Prüfprofil pflegen, zugewiesene Aufgaben prüfen und Prüfkommentare einreichen | Profilmenü → **Prüfverwaltung**{/*ui:pages.review.title*/} |
-| Prüfadministrator | Aufgaben zuweisen, Fortschritt verfolgen, Qualitätsdiagnose ausführen, Prüfer verwalten, gesamte Prüfung genehmigen oder ablehnen | Profilmenü → **Prüfverwaltung**{/*ui:pages.review.title*/} |
+| Prüfadministrator | Aufgaben zuweisen, Fortschritt verfolgen, Qualitätsdiagnose ausführen, Prüfer verwalten, jede Aufgabe einzeln genehmigen oder ablehnen | Profilmenü → **Prüfverwaltung**{/*ui:pages.review.title*/} |
 | Team-Administrator | Mit Autoren koordinieren und den Projektfortschritt begleiten | Mein Team, [Benachrichtigungszentrum](/de/docs/user-guide/notifications/) |
 
 > Prüfrollen und Teamrollen sind getrennte Berechtigungssysteme. Eine Person kann beide, nur eine oder keine davon besitzen.
 
 ## So öffnen Sie den Prüf-Arbeitsbereich
 
-Nutzer mit Prüfrolle können die **Prüfverwaltung**{/*ui:pages.review.title*/} über das Profilmenü oben rechts öffnen.
-
-Dieser Arbeitsbereich ist rollengesteuert und bleibt nicht für alle Nutzer in der linken Navigation sichtbar.
+Mit einer Prüfrolle können Sie die **Prüfverwaltung**{/*ui:menu.review*/} über das Profilmenü oben rechts öffnen. Der Eintrag ist rollenabhängig.
 
 ![Reiter des Prüf-Arbeitsbereichs](/assets/docs/74df66b6/review-workspace-member-tabs-de.png)
 
-Der markierte Bereich `1` zeigt die linke Reiterleiste des Prüf-Arbeitsbereichs. Welche Reiter angezeigt werden, hängt von der Prüfrolle des Kontos ab; Prüfer müssen vor dem Zugriff auf die Aufgabenreiter zunächst ihr Prüfprofil einrichten.
+Der markierte Bereich zeigt die Reiter für Ihre Rolle.
 
 ## Arbeitsbereich des Prüfadministrators
 
@@ -52,38 +48,29 @@ Der markierte Bereich `1` zeigt die linke Reiterleiste des Prüf-Arbeitsbereichs
 - **Abgeschlossene Prüfaufgaben**{/*ui:pages.review.tabs.completed*/}
 - **Mitgliederverwaltung**{/*ui:pages.review.tabs.members*/}
 
-In den Aufgabenreitern können Sie mit dem Stichwortsuchfeld oberhalb der Tabelle nach Aufgaben in der aktuellen Warteschlange suchen.
+Nutzen Sie die Stichwortsuche über der Tabelle. Die Prüfung des eingereichten Datensatzes und die Prüfungen seiner Referenzen haben eigene Zeilen. Klappen Sie die Hauptprüfung eines Prozesses oder Lebenszyklusmodells auf, um die zugehörigen Referenzprüfungen im aktiven Reiter zu sehen. Mehrere Hauptprüfungen können dieselbe Prüfung einer referenzierten Version nutzen.
 
 ### Nicht zugewiesene Aufgaben
 
-Unter **Nicht zugewiesene Aufgaben**{/*ui:pages.review.tabs.unassigned*/} werden neu eingereichte Prüfungen den Prüfern zugewiesen.
-
-Typische Aktionen:
-
-- Mehrere Aufgaben gesammelt auswählen
-- Auf **Prüfende zuweisen**{/*ui:pages.review.selectReviewer.button*/} klicken, um Prüfer zuzuweisen
-- Eine Prüffrist festlegen
-- Die Prüfung auf Gesamtaufgabenebene ablehnen
-- Manuell auf **Qualitätsdiagnose ausführen**{/*ui:pages.review.qualityDiagnostic.run*/} klicken, um die **Qualitätsdiagnose für ausstehende Prüfungen**{/*ui:pages.review.qualityDiagnostic.title*/} zu öffnen
-
-Nutzen Sie diesen Reiter zuerst, sobald eine neue Einreichung noch der Prüferzuweisung bedarf.
+Wählen Sie unter **Nicht zugewiesene Aufgaben**{/*ui:pages.review.tabs.unassigned*/} eine oder mehrere Aufgaben aus. Klicken Sie auf **Prüfende zuweisen**{/*ui:pages.review.selectReviewer.button*/}, wählen Sie einen oder mehrere Prüfer und legen Sie eine Frist fest. Sie können eine Aufgabe schon vor der Zuweisung mit Begründung ablehnen.
 
 ### Prüfaufgaben in Bearbeitung
 
-**Prüfaufgaben in Bearbeitung**{/*ui:pages.review.tabs.inProgress*/} dient der Überwachung bereits zugewiesener, noch laufender Prüfungen.
+Öffnen Sie unter **Prüfaufgaben in Bearbeitung**{/*ui:pages.review.tabs.inProgress*/} den **Prüfungsfortschritt**{/*ui:pages.review.progress.button*/}, um den Stand je Prüfer einzusehen. Sie können weitere Prüfer zu einer offenen Aufgabe hinzufügen. Eine Zuweisung können Sie nur zurücknehmen, solange die Stellungnahme noch aussteht.
 
-Prüfadministratoren können hier:
+### Endgültige Entscheidung und Sammelaktionen [#review-decision]
 
-- Den Prüfstatus einzelner Aufgaben kontrollieren
-- **Prüfungsfortschritt**{/*ui:pages.review.progress.button*/} öffnen, um die Rückmeldungen je Prüfer einzusehen
-- Für unbearbeitete Aufgaben weitere Prüfer hinzufügen
-- Noch ausstehende Prüfer abberufen
-- Die gesamte Prüfung genehmigen oder ablehnen
-- Manuell auf **Qualitätsdiagnose ausführen**{/*ui:pages.review.qualityDiagnostic.run*/} klicken, um die **Qualitätsdiagnose für ausstehende Prüfungen**{/*ui:pages.review.qualityDiagnostic.title*/} zu öffnen
+Für die endgültige Genehmigung muss mindestens ein aktuell zugewiesener Prüfer zugestimmt haben. Andere Stellungnahmen können noch ausstehen. Lassen sich die Stellungnahmen nicht abrufen, bleibt die Genehmigung gesperrt. Aktualisieren Sie die Ansicht und versuchen Sie es erneut. Begründen Sie eine Ablehnung.
+
+Die Genehmigung gibt nur die Version der jeweiligen Aufgabe im **Open-Data-Katalog**{/*ui:menu.tgdata*/} frei. Offene Referenzprüfungen bleiben bei Genehmigung der Hauptprüfung unverändert.
+
+- Im Reiter **Nicht zugewiesene Aufgaben**{/*ui:pages.review.tabs.unassigned*/} steht **Auswahl ablehnen**{/*ui:pages.review.batch.reject*/} zur Verfügung. Unter **Prüfaufgaben in Bearbeitung**{/*ui:pages.review.tabs.inProgress*/} können Sie **Auswahl genehmigen**{/*ui:pages.review.batch.approve*/} oder **Auswahl ablehnen**{/*ui:pages.review.batch.reject*/} wählen.
+- Kontrollieren Sie vor der Bestätigung automatisch ausgewählte Referenzen, ausführbare Einträge und Gründe für das Überspringen einzelner Einträge. Geben Sie bei einer Sammelablehnung eine gemeinsame Begründung an.
+- Die Plattform prüft jeden Eintrag erneut. Erfolgreiche Entscheidungen bleiben gültig. Fehlgeschlagene oder nicht zulässige Einträge bleiben zur Nachprüfung ausgewählt.
 
 ### Abgeschlossene Prüfaufgaben (Administratoransicht)
 
-**Abgeschlossene Prüfaufgaben**{/*ui:pages.review.tabs.completed*/} bündelt abgeschlossene Prüfvorgänge — sowohl genehmigte als auch auf Ebene des Prüfadministrators abgelehnte Aufgaben. Bei abgelehnten Aufgaben bleiben die Ablehnungsdetails zur Nachverfolgung von Überarbeitungen abrufbar.
+Unter **Abgeschlossene Prüfaufgaben**{/*ui:pages.review.tabs.completed*/} finden Sie genehmigte und abgelehnte Aufgaben. Liegt eine Ablehnung vor, öffnen Sie **Ablehnungsgründe**{/*ui:pages.review.rejection.drawer.title*/}, um Begründung und Zeitpunkt einzusehen. Das **Prüfprotokoll**{/*ui:pages.reviewDetail.title*/} der jeweiligen Version in der Prozessliste zeigt Einreichung, Zuweisung und Rücknahme, gespeicherte Entwürfe, abgegebene Stellungnahmen und die endgültige Entscheidung.
 
 ### Mitgliederverwaltung
 
@@ -95,6 +82,33 @@ In der **Mitgliederverwaltung**{/*ui:pages.review.tabs.members*/} wird das Prüf
 - Einen Prüfadministrator zurück zum Prüfer herabstufen
 - Offene und abgeschlossene Prüfungen je Mitglied einsehen
 
+## Qualitätsdiagnose für ausstehende Prüfungen [#quality-diagnostic]
+
+Nur Prüfadministratoren können die **Qualitätsdiagnose für ausstehende Prüfungen**{/*ui:pages.review.qualityDiagnostic.title*/} öffnen. Wählen Sie unter **Nicht zugewiesene Aufgaben**{/*ui:pages.review.tabs.unassigned*/} oder **Prüfaufgaben in Bearbeitung**{/*ui:pages.review.tabs.inProgress*/} die Aktion **Qualitätsdiagnose ausführen**{/*ui:pages.review.qualityDiagnostic.run*/}. Das Fenster lädt zunächst den letzten Lauf. Eine Aktualisierung liest lediglich den Stand neu ein. Für eine Prüfung der aktuellen Daten starten Sie die Diagnose manuell im Fenster.
+
+Der Bericht trägt den Hinweis **Nur zur Information**{/*ui:pages.review.qualityDiagnostic.informationalOnly*/}. Einreichung, Zuweisung und Entscheidung lösen keine Diagnose aus. Einreichende erhalten den Bericht nicht. Feststellungen, nicht auswertbare Ergebnisse und fehlgeschlagene Läufe ändern weder den Prüfstatus noch die Möglichkeit, Aufgaben zuzuweisen, zu genehmigen oder abzulehnen. Der Bericht erlaubt keine Ausnahme von den Genehmigungsvoraussetzungen.
+
+### Prüfumfang
+
+Die Diagnose umfasst alle zu Beginn des Laufs nicht zugewiesenen oder laufenden Haupt- und Referenzprüfungen, unabhängig von Filtern und ausgewählten Zeilen. Die Kombination aus Datentabelle, Kennung und Version zählt nur einmal. Alle ausstehenden Prozesse sind Ausgangspunkte einer gemeinsamen Berechnung. Als Lieferanten kommen ausschließlich Prozesse in Prüfung und offene Prozesse infrage. Reservierte Freigabestatus und isoliert archivierte Ergebnisprozesse sind ausgeschlossen. Referenzen werden anhand der angegebenen Version aufgelöst.
+
+- **Datenvollständigkeit**{/*ui:pages.review.qualityDiagnostic.section.completeness*/} umfasst geschlossene Lieferbeziehungen, die Normierung auf die Bezugsmenge, die Gültigkeit der Allokation und die Abdeckung erforderlicher Abhängigkeiten im Prozessnetz.
+- **Numerische Stabilität**{/*ui:pages.review.qualityDiagnostic.section.numericalStability*/} umfasst das Singularitätsrisiko der Technosphärenmatrix `M = I − A`, die Faktorisierung der dünnbesetzten Matrix, ihre Validierung und eine begrenzte Anzahl von Testrechnungen mit Einheitsnachfrage. Die Diagnose prüft die Abdeckung mit Charakterisierungsfaktoren der Wirkungsabschätzung (LCIA) nicht.
+
+### Ergebnisse lesen
+
+Prüfen Sie zuerst den Zeitpunkt des Laufs und die Zahl der ausstehenden Prozesse, dann das Ergebnis und beide Abschnitte.
+
+| Anzeige | Bedeutung | Nächster Schritt |
+| --- | --- | --- |
+| **Fehlgeschlagen**{/*ui:pages.review.qualityDiagnostic.status.failed*/} | Der Lauf endete ohne Bericht. | Prüfen Sie vor einem neuen Lauf den Ausführungsfehler und die Verfügbarkeit der referenzierten Versionen. Aus dem Abbruch allein lässt sich kein fehlerhafter Datensatz bestimmen. |
+| **Nicht auswertbar**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/} | Ein Bericht liegt vor. Fehlende Abhängigkeiten oder ungültige Strukturen verhinderten den vollständigen Matrixaufbau. Die numerische Stabilität wurde nicht geprüft. | Prüfen Sie Versionen referenzierter Flüsse und Prozesse, quantitative Bezüge und Allokationen. |
+| **Feststellungen erkannt**{/*ui:pages.review.qualityDiagnostic.outcome.findings*/} | Die Matrix wurde aufgebaut. Mindestens ein Abschnitt enthält Feststellungen. | Öffnen Sie die Details, ermitteln Sie betroffene Prozesse und Versionen und prüfen Sie die Originalbelege. |
+| **Unauffällig**{/*ui:pages.review.qualityDiagnostic.outcome.clear*/} bei ausstehenden Prozessen | Die durchgeführten Prüfungen ergaben keine Auffälligkeiten. | Prüfen Sie die Sachbilanz und Belege jeder Aufgabe weiter. |
+| **Unauffällig**{/*ui:pages.review.qualityDiagnostic.outcome.clear*/} ohne ausstehende Prozesse | Es wurde keine Matrix aufgebaut. Beide Abschnitte zeigen **Nicht anwendbar**{/*ui:pages.review.qualityDiagnostic.sectionStatus.notApplicable*/}. | Prüfen Sie andere Datensatztypen gesondert. |
+
+**Info**{/*ui:pages.review.qualityDiagnostic.findingLevel.info*/}, **Warnung**{/*ui:pages.review.qualityDiagnostic.findingLevel.warning*/} und **Fehler**{/*ui:pages.review.qualityDiagnostic.findingLevel.error*/} bezeichnen den Schweregrad. Die schwerwiegendsten Matrixbefunde erscheinen als **Fehler**{/*ui:pages.review.qualityDiagnostic.findingLevel.error*/}. Der Prüfadministrator beurteilt anhand der Nachweise zur jeweiligen Version, ob eine Überarbeitung erforderlich ist.
+
 ## Arbeitsbereich des Prüfers
 
 Öffnet ein Prüfer die **Prüfverwaltung**{/*ui:pages.review.title*/}, stehen vier Reiter zur Verfügung:
@@ -104,50 +118,42 @@ In der **Mitgliederverwaltung**{/*ui:pages.review.tabs.members*/} wird das Prüf
 - **Abgeschlossene Prüfaufgaben**{/*ui:pages.review.tabs.completed*/}
 - **Prüfprofil**{/*ui:pages.review.tabs.reviewerProfile*/}
 
-Solange der Prüfer sein Kontaktprofil unter **Prüfprofil**{/*ui:pages.review.tabs.reviewerProfile*/} nicht vollständig eingerichtet und veröffentlicht hat, bleiben die ersten drei Aufgabenreiter deaktiviert und die Ansicht öffnet standardmäßig auf **Prüfprofil**{/*ui:pages.review.tabs.reviewerProfile*/}. Nach der Freischaltung können Sie in den Aufgabenreitern über das Stichwortsuchfeld oberhalb der Tabelle nach Aufgaben suchen.
+Nach der Freischaltung können Sie die Stichwortsuche über jeder Aufgabenliste nutzen.
 
 ### Prüfprofil
 
-Unter **Prüfprofil**{/*ui:pages.review.tabs.reviewerProfile*/} pflegt der Prüfer den mit seinem Konto verknüpften Kontaktdatensatz. Erst wenn dieses Prüfprofil erstellt oder aktualisiert und veröffentlicht wurde, werden die drei Aufgabenreiter freigeschaltet.
+Ist noch kein gültiger Kontakt verknüpft, öffnet sich **Prüfprofil**{/*ui:pages.review.tabs.reviewerProfile*/}. Veröffentlichen Sie einen gültigen Kontaktdatensatz und verknüpfen Sie ihn mit Ihrem Konto, um die drei Aufgabenreiter freizuschalten. Veröffentlichte Kontaktversionen sind schreibgeschützt. Wählen Sie für Änderungen **Neue Version erstellen**{/*ui:pages.button.createVersion*/}, veröffentlichen Sie die neue Version und verknüpfen Sie sie bei Bedarf.
 
 ### Ausstehende Prüfaufgaben
 
-**Ausstehende Prüfaufgaben**{/*ui:pages.review.tabs.pending*/} ist der zentrale Arbeitsbereich für Prüfer. Dort stehen die aktuell zugewiesenen Aufgaben, für die noch keine Stellungnahme eingereicht wurde.
+Unter **Ausstehende Prüfaufgaben**{/*ui:pages.review.tabs.pending*/} finden Sie die Ihnen zugewiesenen Aufgaben, für die Ihre Stellungnahme noch aussteht. Prüfen Sie bei der Hauptprüfung eines Prozesses oder Lebenszyklusmodells Sachbilanzwerte, Quellen, Benennung und Klassifizierung, zeitlichen und geografischen Bezug sowie die Nachweise für die Qualitätsindikatoren.
 
-Prüfen Sie bei einem Prozess oder Lebenszyklusmodell zunächst die Nachweise anhand der [Prüfmethodik](/de/docs/database/review-handbook/). Stellen Sie anhand der [Kriterien für Prüffeststellungen](/de/docs/database/review-handbook/review-decisions/#s5-3) fest, welche Schlussfolgerungen belegt sind. Wählen Sie dann die passende Aktion.
+Bestimmen Sie anhand der [Prüfmethodik](/de/docs/database/review-handbook/) und der [Kriterien für Prüffeststellungen](/de/docs/database/review-handbook/review-decisions/#s5-3), welche Schlussfolgerungen die Nachweise stützen. Wählen Sie dann die passende Aktion.
 
 - Mit **Zwischenstand speichern**{/*ui:pages.button.temporarySave*/} sichern Sie den Entwurf, während Sie offene Fragen klären.
 - Mit **Prüfkommentare einreichen**{/*ui:pages.review.button.submitReview*/} empfehlen Sie die Freigabe.
 - Mit **Prüfung ablehnen**{/*ui:pages.review.ReviewProcessDetail.assigned.reject*/} empfehlen Sie die Rückgabe zur Überarbeitung. Geben Sie den Grund an. Die Prüfadministration entscheidet abschließend.
 
-Prüfen Sie im Bestätigungsdialog auch die Auswahl der verknüpften Referenzen. Entfernen Sie das Häkchen bei jedem Eintrag, den Sie nicht geprüft haben.
+Sind im Bestätigungsfenster Referenzen ausgewählt, prüfen Sie jede Version und entfernen Sie das Häkchen bei ungeprüften Einträgen. Die Plattform übermittelt jede Stellungnahme einzeln.
 
-Die Prüfoberfläche unterscheidet sich nach Objekttyp:
-
-- Die Prozessprüfung ist formular- und feldorientiert
-- Die Modellprüfung kombiniert Graphansichten mit einem rechten Informationsbereich
+Prüfen Sie bei Prozessen die Formularfelder und bei Modellen auch den Graphen und die Informationen rechts. Bei anderen Datensatztypen und Referenzprüfungen wählen Sie direkt Genehmigung oder Ablehnung. Auch Sammelaktionen von Prüfern erfassen nur deren eigene Stellungnahmen.
 
 ### Eingereichte Stellungnahmen
 
-**Eingereichte Stellungnahmen**{/*ui:pages.review.tabs.submitted*/} listet Aufgaben auf, zu denen der aktuelle Prüfer bereits Kommentare eingereicht hat, während die abschließende Entscheidung des Prüfadministrators noch aussteht.
+Unter **Eingereichte Stellungnahmen**{/*ui:pages.review.tabs.submitted*/} stehen Aufgaben, für die Ihre Stellungnahme vorliegt und die Entscheidung noch aussteht. Bearbeiten Sie Ihre Stellungnahme zu einer Prozess- oder Modellhauptprüfung vor der Entscheidung und wählen **Zwischenstand speichern**{/*ui:pages.button.temporarySave*/}, wird die Stellungnahme wieder als ausstehend geführt. Reichen Sie sie erneut ein.
 
 ### Abgeschlossene Prüfaufgaben (Prüferansicht)
 
 **Abgeschlossene Prüfaufgaben**{/*ui:pages.review.tabs.completed*/} zeigt beendete Prüfvorgänge (genehmigt und abgelehnt).
 
-Wird eine Aufgabe hier als abgelehnt geführt, bedeutet dies, dass der Prüfadministrator den gesamten Prüfvorgang abgelehnt hat — nicht nur, dass ein einzelner Prüfer einen negativen Kommentar verfasst hat.
+Eine Ablehnung an dieser Stelle bedeutet, dass der Prüfadministrator die zugehörige Datenversion zurückgegeben hat. Prüfen Sie einzelne Stellungnahmen und Entscheidungen zu referenzierten Datensätzen gesondert.
 
 ## Was Autoren wissen sollten
 
-Auch ohne Prüfrolle sollten Autoren den Ablauf der Datenprüfung kennen:
+Im [Benachrichtigungszentrum](/de/docs/user-guide/notifications/) finden Sie unter **Datenbenachrichtigungen**{/*ui:notification.tabs.data*/} die endgültige Entscheidung zu Ihrem Datensatz. Die Zuweisung löst keine Benachrichtigung aus.
 
-1. Modellierung und **Daten prüfen**{/*ui:pages.button.check*/} in **Meine Daten**{/*ui:menu.mydata*/} abschließen
-2. Auf **Zur Prüfung einreichen**{/*ui:pages.button.review*/} klicken
-3. Auf die Prüferzuweisung durch einen Prüfadministrator warten
-4. Datensatz gemäß Prüffeedback überarbeiten
-5. Bei Bedarf erneut einreichen
-
-Beobachten Sie außerdem den Reiter **Datenbenachrichtigungen**{/*ui:notification.tabs.data*/} im [Benachrichtigungszentrum](/de/docs/user-guide/notifications/) oben rechts, damit Prüffeedback nicht übersehen wird.
+- Lesen Sie bei Ablehnung die Begründung in der Benachrichtigung, überarbeiten und prüfen Sie den zurückgegebenen Entwurf und reichen Sie ihn erneut ein.
+- Nach der Genehmigung ist die Version schreibgeschützt. Wählen Sie für Korrekturen **Neue Version erstellen**{/*ui:pages.button.createVersion*/} und reichen Sie diese Fassung erneut ein. Siehe [Versionen, Änderungen und Lebenszyklusstatus](/de/docs/database/versions-citation/).
 
 ## Statusfilter
 
@@ -181,7 +187,10 @@ Fahren Sie fort mit [Berechtigungen und Datenräume](/de/docs/user-guide/permiss
 
 ## Technische Referenz
 
-| Bezeichner | Bedeutung | Wo der Bezeichner auftritt |
+| Bezeichner | Verständliche Bedeutung | Wo Nutzende ihm begegnen können |
 | --- | --- | --- |
 | `review-admin` | Rollenkennung für Prüfadministratoren mit Berechtigung zum Zuweisen von Aufgaben, Ausführen der Qualitätsdiagnose, Verwalten von Prüfern sowie Genehmigen oder Ablehnen von Prüfungen | Rollen-API-Antworten, Zugriffssteuerung und Prüfverwaltungs-Auditprotokolle |
 | `review-member` | Rollenkennung für Prüfer mit Berechtigung zur Pflege des Prüfprofils, Bearbeitung zugewiesener Aufgaben und Einreichung von Prüfkommentaren | Rollen-API-Antworten, Zugriffssteuerung und Prüfverwaltungs-Auditprotokolle |
+| `review.quality_diagnostic` | Manuell vom Prüfadministrator gestartete gemeinsame Diagnose | Diagnoseaufträge |
+| `review.quality_diagnostic.report.v1` | Berichtsversion. `informationalOnly = true`, `affectsReviewState = false` und leere Liste blockierender Gründe `blocker_codes = []` | Berichte und Auftragsdaten der Diagnose-API |
+| `workflowBlocking = false` | Auch ein Befund der Stufe `error` blockiert die Prüfung nicht | Befunddetails im JSON-Diagnosebericht |

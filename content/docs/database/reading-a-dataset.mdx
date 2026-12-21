@@ -1,6 +1,6 @@
 ---
 title: "如何阅读一条数据集"
-description: "逐标签页、逐字段讲解如何在 TianGong LCA 平台与公开门户中完整读懂一条过程、来源与联系人数据集，涵盖十类出版类型、时间戳与前序版本等管理字段、投入产出与已发布结果核查及适用性清单。"
+description: "对照过程、来源和联系人记录，核实数据集的版本、边界、清单、质量指标、评审范围、结果和许可，判断能否用于本次研究。"
 ---
 
 初次在 TianGong LCA 平台或[天工 LCA 公开数据目录](https://www.tiangong.earth/zh-CN/lca-database)打开一条过程（Process）数据集时，面对几十个结构化字段，读者最容易遗漏决定研究有效性的关键边界。本页以过程、来源与联系人详情页的真实界面结构为线索，按“先看身份与边界 → 再看清单与结果 → 最后核对关联来源、联系人与许可”的顺序，逐项拆解每个标签页该看什么、怎么判断数据是否适用。
@@ -34,8 +34,43 @@ description: "逐标签页、逐字段讲解如何在 TianGong LCA 平台与公�
 
 1. **建模方法、截断与使用建议**：重点阅读 **数据切断和完整性原则**{/*ui:pages.process.view.modellingAndValidation.dataCutOffAndCompletenessPrinciples*/} 与 **数据集使用建议**{/*ui:pages.process.view.modellingAndValidation.useAdviceForDataSet*/}，核查作者声明的系统边界截断、资本货物取舍、回收分摊口径及多产品分配依据。
 2. **数据来源与代表性**：在 **数据来源、处理和代表性**{/*ui:pages.process.view.modellingAndValidation.dataSourcesTreatmentAndRepresentativeness*/} 中检查关联的 **来源**{/*ui:menu.tgdata.sources*/} 题录、年份、DOI/URL 与年产量字段（若该过程参与后台隐式区域供应组合，年产量将决定其在同地理层级中的权重）。
-3. **完整性与验证审查**：核查 **完整性**{/*ui:pages.process.view.modellingAndValidation.completeness*/} 与 **验证审查**{/*ui:pages.process.validation*/} 区块——确认审核独立性级别、审核者 **联系人**{/*ui:menu.tgdata.contacts*/}、核查方法（如质量/能量平衡）以及七项定性数据质量指标（**数据质量指标**{/*ui:pages.process.modellingAndValidation.validation.review.dataQualityIndicators*/}，评级定义见[数据质量与评审](/zh/docs/database/data-quality/)）。
-4. **合规声明**：查看 **合规性声明**{/*ui:pages.process.complianceDeclarations*/}，留意该数据集声明遵循的体系（如 ILCD、EF 或 TIDAS），同时记住格式合规声明不自动等同于第三方科学认证。
+3. 在 **完整性**{/*ui:pages.process.view.modellingAndValidation.completeness*/} 中查看清单覆盖范围。再到 **验证审查**{/*ui:pages.process.validation*/} 核对实际查过的内容和方法。
+4. 在 **合规性声明**{/*ui:pages.process.complianceDeclarations*/} 中核对每项声明指向的体系、版本与适用范围。仅凭格式检查结果无法确认数据已经过独立评审。
+
+## 质量指标与评审记录 [#quality-records]
+
+同一版过程可以有多条评审记录。先确认每条记录的核查范围和评审人，再读取该条记录下的 **数据质量指标**{/*ui:pages.process.modellingAndValidation.validation.review.dataQualityIndicators*/}（DQI）。例如，汇总清单的计算经过复核，仍需另查评审人是否核对过各工厂的原始台账。
+
+### 评审类型、范围与证据
+
+- TIDAS 区分未审查、依赖性内部审查、独立内部审查、独立外部审查、经认可的第三方审查和独立审查小组。对照 **联系人**{/*ui:menu.tgdata.contacts*/} 查清评审人、所属机构及其与编制方的关系，按[独立性要求](/zh/docs/database/review-handbook/review-decisions/#s5-2)核实申报的类型。
+- 将原始记录、单元过程、清单结果或影响评价结果分别与实际核查方法对应。例如，复核物料、能量或元素平衡时，查看计算依据。做交叉核对时，查看所用的独立来源。
+- 从评审说明中找出已确认的事项和限制。沿报告引用核对报告版本、受评数据、签署人和日期。多条记录共用一份报告时，逐条核实报告覆盖的分工与范围。
+
+### 七项定性指标
+
+每条指标记录由名称和值组成。下表列出读到某项评级时需要对照的资料。
+
+| 指标 | 对照资料 |
+| --- | --- |
+| **技术代表性**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.technologicalRepresentativeness*/} | 工艺路线、设备、原料、产品规格与运行条件 |
+| **时间代表性**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.timeRepresentativeness*/} | 原始数据采集期、运行周期与参考年份 |
+| **地理代表性**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.geographicalRepresentativeness*/} | 生产地点、供应地区及当地能源结构 |
+| **完整性**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.completeness*/} | 预期投入产出清单、实际覆盖和遗漏说明 |
+| **精度**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.precision*/} | 计量、取样、估算方法与误差记录 |
+| **方法适用性和一致性**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.methodologicalAppropriateness*/} | 采用的规则、系统边界、截断及分配依据 |
+| **总体质量**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.overallQuality*/} | 决定总体档位的分项、适用范围与限制 |
+
+### 评级与特殊状态
+
+五个定性档位为 **非常好**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.veryGood*/}（`Very good`）、**好**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.good*/}（`Good`）、**一般**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.fair*/}（`Fair`）、**差**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.poor*/}（`Poor`）、**非常差**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.veryPoor*/}（`Very poor`）。确定档位的依据见[如何形成评级](/zh/docs/database/review-handbook/quality-assessment/#s4-2)和[各维度分档判据](/zh/docs/database/review-handbook/rating-criteria/)。
+
+- **未评估 / 未知**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.notEvaluatedUnknown*/}（`Not evaluated / unknown`）表示尚未评估或依据不足。查明原因，避免将它计为最低档。
+- **不适用**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.notApplicable*/}（`Not applicable`）表示该维度对本次评价对象和范围不适用。查看评审人说明的理由。
+
+若记录中没有某项指标，先核实缺项原因，保留原记录的空缺。导出时按接收方指定的版本核对 [TIDAS 过程数据结构](https://tidas.tiangong.earth/zh/docs/core-modules/schema/schema-content/json-schema-processes/)，再读回指标名称、取值和报告引用。
+
+EF 3.1 的数值评级（DQR）另见[专项计算](/zh/docs/database/review-handbook/scheme-requirements/#s6-6)和[评审与声明要求](/zh/docs/database/review-handbook/scheme-requirements/#s6-7)。定性选项不能直接换算成 DQR。目标字段无法表达原数值时，在评审文档中保留分项值、总值和计算依据，注明导出限制。
 
 ## 管理信息标签页：预期应用、时间戳、版本与许可
 
@@ -114,4 +149,9 @@ description: "逐标签页、逐字段讲解如何在 TianGong LCA 平台与公�
 | `meanAmount` / `resultingAmount` | 交换记录中的平均数量与有效结果数量字段 | 导出 TIDAS JSON 与发布结果读取接口 |
 | `common:permanentDataSetURI` | 按对象类型生成的 LCDN 风格永久数据集标识地址 | 导出 TIDAS/ILCD JSON 与 XML 文件 |
 | `referenceToPrecedingDataSetVersion` | 指向同数据集上一修订版 UUID 与版本号的血缘字段 | 来源、联系人及过程导出 JSON |
-| `dataQualityIndicators` | 存储七项定性数据质量指标名称与评级的数组字段 | 过程验证区块 JSON 源码 |
+| `review` / `@type` | 一条评审记录及其审查类型 | 过程导出文件的验证部分 |
+| `common:scope` / `common:method` | 核查范围及该范围内实际采用的方法 | 过程评审记录 |
+| `common:dataQualityIndicators` / `common:dataQualityIndicator` | 前者为指标容器，后者在 JSON 中可为单个对象或数组。每项包含名称 `@name` 和值 `@value` | 导出的 TIDAS 过程 JSON |
+| `common:reviewDetails` / `common:otherReviewDetails` | 评审摘要与补充意见 | 过程评审记录 |
+| `common:referenceToNameOfReviewerAndInstitution` / `common:referenceToCompleteReviewReport` | 分别指向评审人的联系人记录和完整报告的来源记录 | 过程评审记录中的引用 |
+| `ef.review-team` / `ef.review-report` | EF 评审团队和评审报告的要求条目 | 含 EF 规则的 `@tiangong-lca/tidas-spec` 过程方法文件 |
