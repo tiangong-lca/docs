@@ -22,7 +22,20 @@ jobs:
   validate:
     name: Validate (required check)
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{
+        (
+          github.repository == 'tiangong-lca/docs' &&
+          github.repository_id == '841491862' &&
+          github.repository_owner_id == '327771381' &&
+          github.actor != 'dependabot[bot]' &&
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.event.pull_request.user.login != 'dependabot[bot]' &&
+          contains(format(',{0},', vars.CI_LOCAL_PLATFORMS), ',linux-x64,')
+        ) && fromJSON(format('["self-hosted","tg-docs-linux-x64","tg-run-{0}-{1}"]', github.run_id, github.run_attempt))
+        || 'ubuntu-latest'
+      }}
     permissions:
       contents: read
 
@@ -66,7 +79,7 @@ jobs:
         with:
           version: 11.24.0
           runtime: node@24.19.0
-          cache: true
+          cache: ${{ runner.environment == 'github-hosted' }}
           install: false
 
       - name: Install dependencies (frozen lockfile)
