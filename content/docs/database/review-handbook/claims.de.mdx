@@ -1,0 +1,74 @@
+---
+title: "Aussagen und Geltungsbereich"
+description: "Unterscheiden Sie Tatsachenprüfung, Datensatzkonformität, Studienverifizierung und Zertifizierung. Legen Sie Verantwortung und Reichweite fest."
+---
+
+[Zur Übersicht der Methodik](/de/docs/database/review-handbook/) · Kapitel 1 · Diskussionsentwurf V0.1 vom 20. Dezember 2026
+
+- [1.1　Prüfgegenstand und Verwendungszweck](/de/docs/database/review-handbook/claims/#s1-1)
+- [1.2　Die beabsichtigte Zusage vorab festhalten](/de/docs/database/review-handbook/claims/#s1-2)
+- [1.3　Von der Erklärung zu den Originalunterlagen](/de/docs/database/review-handbook/claims/#s1-3)
+
+## Prüfgegenstand und Verwendungszweck [#s1-1]
+
+**Prüfgegenstand ist eine Datenversion mit festgelegtem Inhalt. Beurteilt wird jeweils eine Aussage zu dieser Version, die sich bestätigen oder widerlegen lässt. Für einen Wert, einen Datensatz und eine Studie sind unterschiedliche Nachweise erforderlich.**
+
+Die Ökobilanz (LCA) verknüpft Prozesse wie Herstellung, Transport, Nutzung und Abfallbehandlung, um Ressourcenverbrauch und Emissionen eines Produktsystems zu bilanzieren und potenzielle Umweltwirkungen abzuschätzen. Diese Methodik gilt für die Erstellung, Prüfung, Referenzierung, Veröffentlichung und Aktualisierung von Prozessen und Lebenszyklusmodellen. Sie hilft auch zu bestimmen, welche zusätzlichen Arbeiten eine Produktstudie erfordert.
+
+| Gegenstand | Prüfbare Aspekte | Zusätzliche Nachweise für weitergehende Aussagen |
+| --- | --- | --- |
+| Werte und Austausche | Gemessene oder geschätzte Mengen, Einheiten, Zeiträume, Zuordnung und Quellen. Ein Austausch ist ein einzelner Input oder Output von Stoffen, Energie oder Dienstleistungen. | Auch bei einem belegten Einzelwert ist zu prüfen, ob im selben Arbeitsschritt wesentliche Angaben fehlen oder doppelt erfasst sind. |
+| Einheitsprozess | Beschreiben die Inputs, Outputs und Emissionen für den festgelegten quantitativen Bezug das angegebene Verfahren? | Um von einer Produktionslinie auf die Branche zu schließen, sind die Zusammensetzung der Grundgesamtheit und die Grundlage der Hochrechnung zu belegen. |
+| Aggregierte Daten oder Mittelwerte | Gibt es doppelt erfasste Stichprobeneinheiten, sind die statistischen Abgrenzungen vergleichbar und bilden die Gewichte die angegebene Grundgesamtheit ab? | Stichproben-, Produktions- und Versorgungsmittelwerte haben jeweils eigene Bezugsgrößen im Nenner. |
+| Lebenszyklusmodell | Tatsächliche Prozessverknüpfungen, Mengenskalierung, Anbieterauswahl, Grenzen und Behandlung gemeinsamer Lasten. | Die Rechenergebnisse hängen auch von den tatsächlich verwendeten Versionen und Bewertungsmethoden ab. |
+| Sachbilanz- und Wirkungsergebnisse | Lassen sich die aggregierten Ressourcenverbräuche und Emissionen sowie deren Umrechnung in Umweltwirkungen für die festgelegten Grenzen und Bezugsgrößen reproduzieren? | Für Vergleiche, Zertifizierungen oder öffentliche Aussagen sind zusätzlich Untersuchungsrahmen, anwendbare Regeln und Verfahren zu prüfen. |
+
+### Grenzen der Übertragbarkeit
+
+Gültige Einzelurteile können für die betreffenden Teile bestehen bleiben. Schlüsse auf eine größere Grundgesamtheit, neue Lieferbeziehungen, eine andere Methode der Wirkungsabschätzung oder externe Vergleiche erfordern Belege für die zusätzlichen Schlussfolgerungen. Daten derselben Datenbank können sich in unterschiedlichen Prüfphasen befinden. Geben Sie bei einem Urteil über eine Charge für jeden Punkt an, welche Gegenstände erfasst sind.
+
+Diese Methodik beschreibt die fachliche Prüfung für die TianGong-Datenbank. Normkonformität, unabhängige Verifizierung, Zertifizierung, Projektregistrierung sowie die Aufnahme durch Behörden oder Datenbanken werden in den jeweils vorgesehenen Verfahren bestätigt. Aus diesem Dokument ergibt sich keine dieser Bestätigungen.
+
+## Die beabsichtigte Zusage vorab festhalten [#s1-2]
+
+### Bestandteile der Erklärung
+
+Vor Prüfbeginn nennt die Stelle, die die Erklärung abgeben will, ihren Namen, Datenbezeichnung und eindeutige Kennung, Version und Einreichungscharge, den abgebildeten zeitlichen, räumlichen und technologischen Bereich, Funktion oder Bezugsmenge, Zweck, angestrebtes Regelwerk samt Fassung, vorgesehenen Wortlaut, Nutzungsbeschränkungen und Empfänger. Kennzeichnen Sie unbelegte Formulierungen als Entwurf und lassen Sie sie aus externen Lieferunterlagen heraus.
+
+| Vorgesehene Aussage | Mindestens zu belegen | Unzulässige Schlussfolgerung |
+| --- | --- | --- |
+| Ein Sachverhalt wurde nachgeprüft. | Quellbelege, Zuordnung, Menge und Nachrechnung. Kennzeichnen Sie Messung, Ableitung oder Übernahme aus einer anderen Quelle. | Sämtliche ursprünglichen Messgeräte wurden vor Ort in Augenschein genommen oder die ganze Sachbilanz ist korrekt. |
+| Eine Datei hat die angegebene Validierung bestanden. | Dateiversion, Format oder Referenzpaket, Prüfwerkzeug und Konfiguration, Bericht und Ausnahmen. | Die Werte entsprechen den Tatsachen, das Modell ist sachgerecht oder eine unabhängige Prüfung liegt vor. |
+| Eine Prüfung im genannten Umfang ist abgeschlossen. | Genauer Umfang, Prüfende und Methode, Prüftiefe, Berichtsdatum und Urteil. | Das Ergebnis ist zwangsläufig positiv oder gilt auch für andere Versionen. |
+| Bestimmte Bestimmungen sind erfüllt. | Genaue Bestimmungen und Anwendungsgegenstände, Nachweise zu jedem Punkt und Zulässigkeit der Aussage nach dem Regelwerk. | Alle Anforderungen des Dokuments sind erfüllt oder auch die Prüfung nach einem anderen Regelwerk ist bestanden. |
+| Der Datensatz entspricht einer bestimmten Fassung eines Regelwerks. | Anwendbarkeit des Regelwerks, Erfüllung aller einschlägigen Pflichtanforderungen sowie der Vorgaben für Verfahren, Unterlagen, Unterzeichnung und Erklärungsbefugnis. | Jede darauf aufbauende Studie ist konform oder es liegt eine Anerkennung oder Zertifizierung vor. |
+| Eine Studie wurde verifiziert oder ein Produkt zertifiziert. | Version der Studie, ausgestellter Nachweis, Qualifikation der ausstellenden Stelle, Geltungsbereich, Gültigkeit und Bedingungen für die Zeichennutzung. | Alle Eingangsdaten der Studie haben denselben Status. |
+
+### Wortlaut entsprechend der Verantwortung
+
+Bei „berechnet nach einem Regelwerk“ sind die tatsächlich angewandten Bestimmungen zu nennen. „Konform mit einem Regelwerk“ umfasst alle für diesen Gegenstand geltenden Anforderungen. Bei „von einer Stelle validiert“ ist darüber hinaus die von dieser Stelle ausgestellte Stellungnahme nachzuweisen. Die Erklärung sollte sich bis zu den zugehörigen Nachweisen zurückverfolgen lassen. Ein Methodenverweis, ein übereinstimmendes Datenformat oder eine bestandene Prüfung laut Plattformanzeige allein rechtfertigen keine Erweiterung des Erklärungsumfangs.
+
+## Von der Erklärung zu den Originalunterlagen [#s1-3]
+
+**Bestimmen Sie zuerst, welche Änderungen des Sachverhalts das erwartete Urteil widerlegen würden. Planen Sie dann Messungen, Stichprobendesign und Datenaufbewahrung. Werden neue Anforderungen erst nach der Aggregation des Modells gestellt, lassen sich die ursprünglichen Einzelnachweise oft nicht mehr rekonstruieren.**
+
+### Jeden Punkt eindeutig zuordnen
+
+| Rückverfolgung | Zu klärende Fragen | Aufzeichnungen |
+| --- | --- | --- |
+| Erklärung | Wem soll was mitgeteilt werden? Gilt die Verantwortung einem Prozess, mehreren Mittelwerten, einem Modell oder einer Produktstudie? | Vorgesehener Wortlaut, Umfang, unterzeichnende Person und Zweck. |
+| Regelwerk | Welche Dokumente gelten für diesen Gegenstand? Welche Fassung, Ergänzungen, Berichtigungen, Kategorieregeln und Referenzpakete sind anwendbar? | Liste der anwendbaren Dokumente, Beleg der Gültigkeit und Rangfolge. |
+| Bestimmungen | Welche Punkte sind verbindlich, bedingt anwendbar oder empfohlen? Wann greifen sie? Wer darf sie bestätigen? | Eine Zeile pro Verpflichtung mit Fundstelle, Auslöser, Ausnahmen und zuständiger Person. |
+| Kriterien | Welche beiden Größen oder Aufzeichnungen werden verglichen? Nach welcher Methode wird entschieden? Sind Abweichungen zulässig? | Sollzustand, Berechnungsformel, Begründung der Toleranz und Vorgehen bei Nichterfüllung. |
+| Nachweise | Welche Unterlagen, Messungen und Rechnungen können die Aussage belegen oder widerlegen? Sind die Originalquellen auffindbar? | Nachweisverzeichnis, Beschaffungsweg, Zugangsbedingungen und Lücken. |
+| Datenerstellung | Welche nicht aggregierten Daten und Modellierungsentscheidungen sind aufzubewahren? Welche Unterlagen sind nur am Produktionsstandort erhältlich? | Erhebungsplan, Datenpaket, Modellvarianten und Qualitätsziele. |
+
+### Vier mögliche Beziehungen zwischen Regelwerken
+
+Bei identischen Anforderungen und gleichermaßen ausreichenden Nachweisen kann ein Prüfprotokoll gemeinsam genutzt werden. Gelten für denselben Gegenstand unterschiedliche Kriterien, bewahren Sie die Messergebnisse auf und bewerten Sie sie erneut anhand der jeweiligen Schwellenwerte. Bei widersprüchlichen Vorgaben zu Allokation, Grenzen, Energie- oder Recyclingmodellierung leiten Sie aus gemeinsamen Arbeitsunterlagen getrennte Modelle ab, die Sie einzeln berechnen, prüfen und nummerieren. Vorgaben zu benannten Dritten, Registrierung oder Genehmigung werden im jeweiligen Verfahren erfüllt.
+
+Ob sich die Prüfung einer Anforderung übernehmen lässt, hängt von Gegenstand, Fassung, Methode, Abdeckung der Nachweise und Unabhängigkeit ab. Ein strengerer Schwellenwert in einem System belegt keine vollständige Abdeckung der Anforderungen eines anderen Systems.
+
+### Übersehene Verpflichtungen vermeiden
+
+Benennen Sie für jedes Regelwerk eine Person zur Prüfung des Volltexts. Gehen Sie anhand des Inhaltsverzeichnisses und der normativen Verweisungen des Originals Abschnitt für Abschnitt durch und dokumentieren Sie Ausschlüsse, alternative Vorgehensweisen und deren Begründung. Fehlt der erforderliche Originaltext, lässt sich die Erfüllung einer Anforderung anhand bibliografischer Angaben oder allgemeiner Erfahrung allein nicht feststellen.

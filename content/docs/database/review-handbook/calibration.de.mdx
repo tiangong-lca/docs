@@ -1,0 +1,96 @@
+---
+title: "Anhang G. Übungen zur Kalibrierung"
+description: "Prüfen Sie anhand simulierter Daten, ob Einzelurteile, Gesamtergebnis und Aussagen zusammenpassen."
+---
+
+[Zur Übersicht der Methodik](/de/docs/database/review-handbook/) · Anhang G · Diskussionsentwurf V0.1 vom 20. Dezember 2026
+
+- [G.1　Welche Verwendungen dieselben Daten stützen](/de/docs/database/review-handbook/calibration/#sg-1)
+- [G.2　Warum ähnliche Einstufungen zu unterschiedlichen Urteilen führen](/de/docs/database/review-handbook/calibration/#sg-2)
+- [G.3　Gegenproben zu externen Erklärungen](/de/docs/database/review-handbook/calibration/#sg-3)
+- [G.4　Ein Nachweis für zwei Erklärungen](/de/docs/database/review-handbook/calibration/#sg-4)
+
+## Welche Verwendungen dieselben Daten stützen [#sg-1]
+
+**Alle Zahlen dieses Anhangs dienen als Lehrbeispiele. Die Urteile dienen der Kalibrierung und belegen keine Konformität realer Unternehmen, Branchen, Produkte oder Datenbanken.**
+
+### Ausgangslage der Prüfung
+
+Zwei Verfahrenswege liefern im selben Zeitraum 4 000 t bzw. 6 000 t spezifikationsgerechter Produkte. Produktspezifikationen, Übergabepunkt und Grenzen stimmen überein. Die Produktionsmengen überschneiden sich nicht. Der Stromverbrauch beträgt für Weg A 1 800 000 kWh und für Weg B 1 200 000 kWh. Die beiden Unterzähler im ursprünglichen Betriebsbuch sind jeweils einer Produktionslinie eindeutig zugeordnet. Prüfen Sie zunächst Stromverbrauch und Produktion je Linie und berechnen Sie dann das Stichprobenmittel.
+
+| Vorgesehene Aussage | Nachprüfung | Bestätigbares Urteil |
+| --- | --- | --- |
+| Spezifischer Stromverbrauch von Weg A | 1 800 000 ÷ 4 000 ＝ 450 kWh/t. Unterzähler, Zeitraum und Nenner prüfen. | Der spezifische Stromverbrauch dieses Verfahrenswegs ist für den von den Nachweisen erfassten Zeitraum belegt. |
+| Kombinierter spezifischer Stromverbrauch beider Linien | Linie B verbraucht 200 kWh/t. Die Produktionsgewichtung ergibt 450 × 40 % ＋ 200 × 60 % ＝ 300 kWh/t. | Auch der gesamte Stromverbrauch geteilt durch die Gesamtproduktion desselben Zeitraums ergibt 300 kWh/t. Die Nachrechnung der kombinierten Stichprobe stimmt überein. |
+| Landesweiter spezifischer Stromverbrauch | Es liegen nur Aufzeichnungen zweier Linien vor. Selbst wenn die Anteile der beiden Verfahrenswege exakt der landesweiten Verteilung entsprechen, fehlen Nachweise für die Repräsentativität innerhalb der Schichten. | Der Landesmittelwert ist nicht bestätigbar. Bei Beschränkung auf die Stichprobe beider Linien den Umfang neu festlegen. |
+| CO₂-Fußabdruck des Produkts | Tatsächlicher Strommix, weitere Verfahrensschritte, direkte Emissionen und vollständige Berechnung fehlen. | Der geprüfte spezifische Stromverbrauch ist zitierbar. Der CO₂-Fußabdruck des Produkts bleibt unbestätigt. |
+
+### Nur einen Nachweis verändern
+
+Entfallen die beiden Unterzähler und bleiben nur der Hauptzähler mit 3 000 000 kWh ausschließlich für beide Linien und die Produktionsmengen je Linie, lässt sich der kombinierte Wert weiterhin direkt mit 300 kWh/t nachrechnen. Für A und B lässt sich der gemessene spezifische Verbrauch jeweils nicht mehr einzeln bestätigen. Eine Aufschlüsselung nach Produktionsmengen ergibt lediglich entsprechend zu erläuternde anteilige Werte.
+
+Der Test prüft, ob sich gezielt die Urteile zurücknehmen lassen, deren Nachweise entfallen sind, während unabhängig belegte Urteile bestehen bleiben. Das allgemeine fachliche Urteil in diesem Beispiel stellt keine umfassende Bewertung nach einem externen Regelwerk dar.
+
+## Warum ähnliche Einstufungen zu unterschiedlichen Urteilen führen [#sg-2]
+
+### Rechnerische Abdeckung und Qualitätsbewertung trennen
+
+Angenommen, die Bewertung folgt dem Weg für Sekundärdatensätze aus Abschnitt 6.6. Vier überschneidungsfreie Positionen tragen 60 %, 25 %, 10 % und 5 % zum gewichteten Gesamtwert der Umweltwirkungen bei. Die ersten beiden ergeben zusammen 85 %. Die vierdimensionalen Eingabewerte in der Tabelle sind Beispielwerte. Es wird angenommen, dass sie nach den jeweiligen Tabellen dieser Fassung bestimmt und die Zeitwerte bereits wie vorgesehen zusammengeführt wurden.
+
+| Position | Gewicht in der Auswahl | TeR | GR | TiR | P |
+| --- | --- | --- | --- | --- | --- |
+| Position A | 60 ÷ 85 | 1 | 2 | 1,5 | 2 |
+| Position B | 25 ÷ 85 | 2 | 3 | 2,5 | 3 |
+| Aggregierte Einzelwerte | Zwischenwerte nicht runden | 1,294 | 2,294 | 1,794 | 2,294 |
+
+Mit den ungerundeten Einzelmittelwerten ergibt sich eine Gesamt-DQR von etwa 1,919, auf eine Dezimalstelle gerundet 1,9. Das Beispiel veranschaulicht nur den Nenner der Beiträge und die Zusammenführung der Bewertungen. Damit ist noch nicht bestätigt, dass alle einschlägigen Bestimmungen und Anforderungen an Verfahren, Personal und Erklärung erfüllt sind.
+
+Bei einem anderen Datensatz betragen die vier aggregierten Einzelwerte 4, 1, 1 und 1. Das ungerundete Mittel beträgt 1,75. Trotz des niedrigeren Mittels überschreitet der erste Wert die entsprechende Einzelobergrenze von 3,0. Diese Anforderung ist nicht erfüllt.
+
+### Nach Regelwechsel neu beurteilen
+
+Beim Wechsel zu Abschnitt 6.8 ist die Beurteilung für Sachbilanzwerte, übernommene Datensätze und Verknüpfungen neu aufzubauen. Die vier Werte der älteren Fassung allein erlauben keine Ableitung der neuen Einzelwerte. Auch sieben qualitative Bewertungen allein ergeben diese Zahlenwerte nicht. Prüfen Sie bei einer freiwilligen Bewertung nach dem ursprünglichen dreidimensionalen PACT-Algorithmus zusätzlich für jede Dimension den Gegenstand, die Emissionsbeiträge und die Anwendbarkeit zum Zeitpunkt der Verwendung.
+
+### Fehlschlüsse zur Abdeckung vermeiden
+
+Angenommen, in derselben Wirkungskategorie gibt es 12 unbewertete Bestandteile mit je 4 % positivem Beitrag. Alle übrigen sind bewertet und es gibt keine negativen Beiträge. Bezogen auf die positiven Beiträge bleiben 48 % unbewertet und 52 % sind abgedeckt. Eine Einzelprüfung nur auf Überschreitung von 5 % würde die kumulierte Lücke übersehen. Die 5 % sind hier ein simuliertes Auswahlkriterium und keine Bestehensgrenze von EF oder TianGong.
+
+## Gegenproben zu externen Erklärungen [#sg-3]
+
+Verändern Sie vor Einführung eines neuen Regelwerks die Eingaben einzeln und prüfen Sie, ob sich nur die jeweils betroffenen Urteile ändern. Protokollieren Sie zuerst die tatsächliche Behandlung und vergleichen Sie sie dann mit der Tabelle. Achten Sie besonders darauf, dass die Möglichkeit einer Eingabe im Format noch keinen Nachweis für den Wert liefert.
+
+| Gezielt geänderte Bedingung | Erwartete Änderung | Was bestehen bleiben kann |
+| --- | --- | --- |
+| Nur bestandene Dateivalidierung eintragen und Prüfbericht entfernen | Erklärungen aussetzen, die eine unabhängige Prüfung und einen Bericht voraussetzen. | Die Tatsache, dass die bestimmte Dateiversion die Validierung bestanden hat. |
+| Gesamtstatus der Referenzpaketzeile auf vollständig konform setzen | Nach Abschnitt 6.7 mit der Zielfassung abgleichen, diese Exportausgabe ablehnen und Quelle sowie Einzelangaben prüfen. | Unabhängig bestätigte Benennungsprüfung. |
+| Gesamtstatus konform, anwendbarer Qualitätspunkt nicht konform | Logischen Widerspruch benennen. Die vollständige Erklärung ist nicht ausstellbar. | Ursprüngliche Einzelangaben und Grund für das Scheitern. |
+| Drei Weiterleitungen derselben Tabelle zur Gegenprüfung verwenden | Als eine Quelle zusammenfassen und Unabhängigkeit der Nachweise neu beurteilen. | Der vom Originalbeleg gestützte Umfang. |
+| Modellspezifischen Teilprozess zur eigenständigen Nutzung umwidmen | Für die neue Verwendung die eigenständige Bewertung und Prüfung der Einschränkungen ergänzen. | Bisheriges Urteil innerhalb des ursprünglichen Modells. |
+| Versorgungsmix wechseln, betrieblichen Stromverbrauch und übrige Beiträge konstant halten | Tatsächliche Verknüpfung prüfen. Bei 2 kWh je Einheit und Änderung des Stromfaktors von 0,50 auf 0,40 kg CO₂e/kWh sinkt das Ergebnis um 0,20 kg CO₂e. | Prüfurteil zum ursprünglichen Stromverbrauch. Das ursprüngliche Ergebnis bleibt als alte Version erhalten. |
+| Qualifikationsnachweis für die unabhängige externe Prüfung entfernen | Erklärungen aussetzen, die diese externe Qualifikation erfordern. Bei Bedarf die Prüfung neu organisieren. | Abgeschlossene und weiterhin nachprüfbare interne Kontrollen. |
+| Nur allgemeine Prüfung bestanden, Veröffentlichungserlaubnis erloschen | Betroffene Veröffentlichungen oder Weitergaben aussetzen und Genehmigungsumfang prüfen. | Interne technische Aufzeichnungen im erlaubten Umfang. |
+
+### Ergebnisse der Erprobung abnehmen
+
+Bestätigen Sie, dass die erwarteten Änderungen tatsächlich eingetreten sind und unbetroffene Punkte unverändert blieben. Bewahren Sie Unterlagen zur Reproduktion von Abweichungen auf. Wiederholen Sie den Test nach Korrektur der betreffenden Bestimmung oder Umsetzung mit anderen vergleichbaren Unterlagen. Die Tabelle nennt erwartete Ergebnisse. Sie belegt kein Bestehen der Tests durch ein bestimmtes System.
+
+## Ein Nachweis für zwei Erklärungen [#sg-4]
+
+### Auftrag und Nachweise
+
+Das Lehrbeispiel betrifft eine Prozessaufzeichnung in Version A. Der Auftraggeber möchte die Übereinstimmung der Elementarflussnamen mit einem bestimmten Referenzpaket und zugleich die vollständige Konformität eines EF-Datensatzes erklären. Angenommen, alle Elementarflüsse wurden einzeln mit einer eindeutig bestimmten Referenzpaketversion verglichen und der Validierungsbericht weist keine Unterschiede aus. Eine Branchenfachperson hat die wesentlichen Inputs geprüft. Es fehlen jedoch ein vollständiger Bericht eines qualifizierten Prüfteams, die zugehörige Modellprüfung und die spezifische Qualitätsbewertung.
+
+| Prüfpunkt | Vorliegende Nachweise | Übereinstimmung der Benennung | Vollständige EF-Konformität |
+| --- | --- | --- | --- |
+| Referenzpaket und Flussliste | Werkzeug, Version, Gegenstand und Vergleichsergebnisse für sämtliche Flüsse sind eindeutig. | Die aufgeführte technische Prüfung ist bestanden. | Nur die Benennung ist belegt. |
+| Prozess und Modell | Teilnachweise zum Verfahren und Branchenstellungnahme. | Das Urteil zur Benennung wird nicht erweitert. | Weitere anwendbare Anforderungen bleiben zu bestätigen. |
+| Prüfverfahren | Lediglich Teilaufzeichnungen der Branchenfachperson. | Im Rahmen der Befugnis kann über die erfolgte Kontrolle berichtet werden. | Das vorgeschriebene vollständige Prüfverfahren ist nicht erfüllt. |
+| Vorgesehener externer Wortlaut | Offenlegung der Prüfhandlungen als zulässig angenommen. | Vergleichsgegenstand, Version und Ergebnis können genannt werden. | Keine Konformitätserklärung für den gesamten Datensatz erzeugen. |
+
+### Zitierbare fachliche Erläuterung
+
+„Die Benennungen sämtlicher Elementarflüsse der Prozessaufzeichnung in Version A wurden mit dem genannten Referenzpaket verglichen. Die geprüften Elementarflussnamen stimmen mit diesem Referenzpaket überein. Das vollständige Modell, die spezifische Qualitätsbewertung und das EF-Prüfverfahren lagen außerhalb des Prüfumfangs.“
+
+### Warum eine formelle EF-Erklärungszeile noch nicht ausgegeben werden kann
+
+Eine Beschreibung der Teilprüfung und die formellen Erklärungsfelder eines vollständigen EF-Datensatzes begründen unterschiedliche Verantwortlichkeiten. Verlangt das Zielformat einen vollständigen Satz von Erklärungen, erfüllen Sie zuerst sämtliche Bedingungen und geben Sie die Erklärungen dann nach Tabelle 5 aus. Eine einzelne Zeile zur Benennungsprüfung ersetzt im vollständigen EF-Erklärungspaket die übrigen fehlenden Zeilen nicht. Dieses Beispiel belegt auch keine Aufnahme, Registrierung oder Anerkennung durch Dritte.

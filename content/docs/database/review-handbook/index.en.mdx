@@ -1,0 +1,97 @@
+---
+title: "Methodology for life cycle data quality assessment, review and declarations of conformity"
+description: "Start with the intended claim and identify the evidence, checks and signatures it needs. Seven chapters and seven annexes cover common requirements, individual schemes and review forms."
+---
+
+Discussion draft v0.1, 20 December 2026
+
+> This method is for discussion and pilot reviews. Its use does not confer certification, approval or recognition by any external body.
+
+[Report contents](/en/docs/database/review-handbook/#contents) · <a href="/assets/docs/7df6a289/life-cycle-data-review-methodology-v0.1-zh.md" download="life-cycle-data-review-methodology-v0.1-zh.md">Download the complete Chinese version (Markdown)</a>
+
+## Start with the proposed declaration [#s0-1]
+
+**A declaration of conformity identifies the party responsible for a specific version of the data, the rules that apply, what that party confirms and the conditions under which its confirmation is valid. The review starts by turning each of these elements into a question that can be checked.**
+
+The same life cycle data can serve process improvement, supply chain accounting and database publication. These uses may differ in their requirements for sample coverage, production boundaries, background data and independent review. Under this methodology, reviewers verify each fact once and record separate judgements under each set of rules. A judgement can carry over directly only if the subject, criteria, depth of evidence and signature requirements are the same.
+
+**Figure 1** Planning a review by working back from the intended declaration
+
+Intended declaration → Rules and versions → Applicable provisions → Criteria and evidence → Data collection and modeling
+
+Fact checking → Quality assessment → Rule-specific checks → Signature and approval → Declaration and updates
+
+> The top row shows how to identify the work needed before collecting data. The bottom row shows how to verify facts, reach a judgement and issue the declaration before delivery. Where a requirement cannot be met, retain the facts that can be confirmed and identify the declaration affected by the gap.
+
+### Three related outputs of a review
+
+| Output | What to record | Who is responsible |
+| --- | --- | --- |
+| Data quality assessment | The representativeness of values, referenced data, model links and their combination, with the basis and limitations for each finding. | The developer provides supporting evidence. Reviewers exercise independent judgement. |
+| Data review report | Criteria applied, coverage of checks, verification of calculations, findings, corrective actions and final technical opinion. | Review team members sign for their respective work. The team lead consolidates the findings. |
+| Declaration of conformity | Applicable rules and editions, subject, scope of conformity, necessary conditions, report and validity status. | The party authorised to make the declaration approves it and accepts responsibility. |
+
+### How to use this methodology
+
+- To **prepare a submission**, start with the [intended claim](/en/docs/database/review-handbook/evidence/#sb-3) to identify the evidence needed. Use Chapters 1–3 to establish the subject, boundaries and common requirements.
+- To **reach an opinion**, assess each dimension using [Chapter 4](/en/docs/database/review-handbook/quality-assessment/) and [Annex A](/en/docs/database/review-handbook/rating-criteria/). Apply [Chapter 5](/en/docs/database/review-handbook/review-decisions/#s5-3) to determine what the evidence supports. Use Annex G to calibrate judgements.
+- Before **issuing a declaration**, check the applicable rules in [Chapter 6](/en/docs/database/review-handbook/scheme-requirements/) and the conditions for issue and updates in [Chapter 7](/en/docs/database/review-handbook/declarations/). Annexes C–F provide the forms.
+
+## Report contents [#contents]
+
+| Chapter | Focus |
+| --- | --- |
+| [Chapter 1　Claims and their scope](/en/docs/database/review-handbook/claims/) | Distinguish a verified fact from dataset conformity, study verification and certification. Identify who takes responsibility and how far the claim extends. |
+| [Chapter 2　Review design](/en/docs/database/review-handbook/review-scope/) | Define the product, reference quantity, population and intended use. Select the checks and minimum evidence for the submitted material. |
+| [Chapter 3　Common review requirements](/en/docs/database/review-handbook/common-checks/) | Check sources, measurements, balances, sampling, actual providers and results. Record which findings can be reused. |
+| [Chapter 4　Data quality assessment](/en/docs/database/review-handbook/quality-assessment/) | Assess inventory values, included datasets and model links separately. Explain overall quality, representativeness and gaps in coverage. |
+| [Chapter 5　Reviewer judgement and responsibilities](/en/docs/database/review-handbook/review-decisions/) | Check reviewer competence and independence. Distinguish nonconformity, insufficient evidence and unchecked items, then decide how to follow up. |
+| [Chapter 6　Requirements by scheme](/en/docs/database/review-handbook/scheme-requirements/) | Check the applicable editions and additional requirements of Chinese guidance, LCA and product carbon footprint standards, ILCD, EF, PEF, PACT and BAFU. |
+| [Chapter 7　Declarations of conformity and updates](/en/docs/database/review-handbook/declarations/) | Check the conditions for issue, accountability, disclosure and traceability. Decide when a change calls for reassessment, suspension or withdrawal. |
+
+| Annexes and forms | Focus |
+| --- | --- |
+| [Annex A. Quality rating criteria](/en/docs/database/review-handbook/rating-criteria/) | Rate precision, representativeness, completeness, methods and links against the intended conditions. |
+| [Annex B. Review materials](/en/docs/database/review-handbook/evidence/) | Match each claim and object to the evidence package, common checks and additional requirements. |
+| [Annex C. Review and evidence worksheets](/en/docs/database/review-handbook/review-worksheets/) | Record the assignment, evidence, sampling, twelve common checks and quality profile. |
+| [Annex D. Scheme-specific worksheets](/en/docs/database/review-handbook/scheme-worksheets/) | Record decisions by provision, additional EF checks and rating calculations for each edition. |
+| [Annex E. Review report and signatures](/en/docs/database/review-handbook/review-report/) | Record technical findings, responses, follow-up, qualifications and sign-off responsibilities. |
+| [Annex F. Declarations and release controls](/en/docs/database/review-handbook/declaration-forms/) | Record scope, authority to issue, release approval and subsequent changes. |
+| [Annex G. Decision and calibration exercises](/en/docs/database/review-handbook/calibration/) | Use simulated data to test the consistency of ratings, overall findings and claims. |
+| [References](/en/docs/database/review-handbook/references/) | Find the source documents, editions and provisions behind the methodology. |
+
+## Terms, conventions and scope [#s0-2]
+
+### Four concepts to distinguish
+
+| Term | Meaning in this methodology | Typical records |
+| --- | --- | --- |
+| Quality control | Activities to prevent, detect and correct errors during development. | Records of instrument calibration, source data checks, conversions and checks by two people. |
+| Quality assessment | Description of quality characteristics, discrepancies and limits on use against a given reference. | Individual ratings, quantitative indicators, coverage and limitations. |
+| Review | Examination of evidence by competent reviewers within an agreed scope and set of rules, leading to a technical judgement with clear limits of responsibility. | Review scope, methods, findings, technical opinions and action taken. |
+| Declaration of conformity | A statement by an authorised party accepting responsibility for a specified subject meeting the listed requirements. | Subject, version, basis, supporting evidence, conditions of use and status. |
+
+### Key abbreviations
+
+| Abbreviation | Meaning |
+| --- | --- |
+| LCA, LCI, LCIA | Life cycle assessment, life cycle inventory, life cycle impact assessment. |
+| DQI, DQR | Data quality indicator, data quality rating. If a database uses the same abbreviations, follow its own definitions. |
+| PCF, PDS | Product carbon footprint, primary data share. Specify the boundary and calculation method for each. |
+| PCR, PEFCR | Product Category Rules, Product Environmental Footprint Category Rules. |
+| EF, PEF, OEF | EU Environmental Footprint, Product Environmental Footprint, Organisation Environmental Footprint. |
+| ILCD, TIDAS | International Reference Life Cycle Data System, TianGong life cycle data specification. Record the specific format and reference package for each. |
+
+### Status of this methodology
+
+Chapters 1 to 5 and Chapter 7 describe TianGong’s general working methods. Chapter 6 sets out checks for specific rules. The cited documents and their amendments in force determine the applicable requirements. The annexes provide criteria for trial assessments and record templates. Projects that adopt this methodology need to state the scope of adoption, the items yet to be adopted and any other applicable requirements.
+
+## Related guidance
+
+- [Data modeling rules](/en/docs/database/modeling-rules/)
+- [Supply linking and market mechanisms](/en/docs/database/supply-markets/)
+- [Quality indicators and review records](/en/docs/database/reading-a-dataset/#quality-records)
+- [Uncertainty](/en/docs/database/uncertainty/)
+- [Versions, changes, and status](/en/docs/database/versions-citation/)
+- [Data Review](/en/docs/user-guide/data-review/)
+- [Pending-review quality diagnostic](/en/docs/user-guide/data-review/#quality-diagnostic)

@@ -1,0 +1,110 @@
+---
+title: "Declarations of conformity and updates"
+description: "Check the conditions for issue, accountability, disclosure and traceability. Decide when a change calls for reassessment, suspension or withdrawal."
+---
+
+[Methodology contents](/en/docs/database/review-handbook/) · Chapter 7 · Discussion draft v0.1, 20 December 2026
+
+- [7.1　When a declaration of conformity can be issued](/en/docs/database/review-handbook/declarations/#s7-1)
+- [7.2　Signatures, disclosure and traceability](/en/docs/database/review-handbook/declarations/#s7-2)
+- [7.3　Reassessment, suspension and withdrawal after changes](/en/docs/database/review-handbook/declarations/#s7-3)
+- [7.4　Validate and improve the methodology](/en/docs/database/review-handbook/declarations/#s7-4)
+
+## When a declaration of conformity can be issued [#s7-1]
+
+For a defined subject and a specified set of rules, first reach a technical judgement and then check procedures and authority to issue the declaration. The prospective issuer takes responsibility for external wording. A supplier’s first-party declaration may cite third-party findings. This leaves the issuer and nature of the responsibility unchanged. [(30)](#note-30) [(31)](#note-31)
+
+**Table 7** Six checks before issuance
+
+| Check | Conditions for issuance | If unmet |
+| --- | --- | --- |
+| Unambiguous subject | The report, deliverables, reviewed model, calculation results and proposed declaration refer to the same version and scope. | Check the actual content or fix the version again. |
+| Applicable rules | Rule versions, governing scheme, applicable categories, options, reference package and procedures have been confirmed. | Defer the relevant declaration. |
+| Technical requirements | Sufficient evidence supports all applicable mandatory items. Permitted equivalent or exceptional paths have a clear basis and have been verified. | Obtain evidence, correct the issue or identify nonconformity. |
+| Review procedure | Requirements for qualifications, independence, sampling, review scope, follow-up checks and signatures have been fulfilled. | Add qualified personnel or repeat the review under the rules. |
+| Authority for external issuance | The issuer has authority to issue the declaration. Necessary external confirmations, permissions for use and disclosure and supporting documents are valid. | Retain only the internal conclusion or mark authorisation as pending. |
+| Consistent deliverables | The wording, machine-readable fields, attachments, dates, restrictions and status seen by the audience agree with the signed report. | Correct and recheck the output. Defer publication. |
+
+### Combined declarations
+
+If one deliverable is to declare conformity with both sets of rules A and B, complete the six checks separately for each. List both only when both are satisfied and joint presentation is permitted. If only A passes and a separate declaration for A is permitted, also verify that the contract, intended use and labelling rules do not require simultaneous conformity with both.
+
+> Where a full declaration is unnecessary, an account of completed fact checks may identify matters still unassessed. Follow restrictions on external use where specific rules prohibit partial statements.
+
+### Scope of a failed declaration
+
+If publication is blocked only by incomplete authorisation, retain the verified technical judgement. If a critical modeling provision is unmet, withhold any deliverable carrying the corresponding conformity claim, even where publication rights exist.
+
+## Signatures, disclosure and traceability [#s7-2]
+
+### A verifiable basis for each declaration
+
+Include a unique number, issuer’s name and address, clear identification of the subject and version, governing documents with precise versions and options, statement of conformity, scope, validity and restrictions, place and date of issue, and the authorised person’s name, position and signature or equivalent verifiable confirmation. Maintain traceability between supporting material and the declaration. [(32)](#note-32) [(33)](#note-33)
+
+| Delivery level | Minimum content | Access conditions |
+| --- | --- | --- |
+| External declaration | Identifiable subject and scope, rules, issuer, conclusion, restrictions, means of checking status and contact channel. | The audience can see restrictions and changes. |
+| Review report | Technical conclusion, coverage, component quality assessments, rule-specific provisions, exceptions, corrective actions, assignments and signatures. | Provide to authorised readers under the target rules. |
+| Controlled working papers | Original evidence, model and computation records, reconciliations, review evidence, issues and responses. | Manage under licensing, confidentiality and retention requirements. |
+
+### Handle machine-readable declarations
+
+Retain the status of each item internally. At export, select permissible schemes and component values under the target rules. Check that sources, versions, documentation, method, nomenclature, review, quality and overall status are compatible. Keep records pending where evidence is missing. If the external format has no pending field, stop generating that declaration. A pending status cannot be converted to a pass or to the rule-defined “Not defined” status.
+
+Where target rules require confirmation by a scheme owner or specific body, obtain it first and record the source. Platform approval permissions apply only within that workflow. Preset declarations, successful automated validation and a reviewer’s submission cannot replace verification of each provision claimed.
+
+### Relationships between declarations
+
+Several reports may cite the same evidence by number. Each model version has a separate declaration. Even where a combined report is permitted, list the conclusion, restrictions and issuer for each set of rules separately. If permission does not cover public access to supporting evidence, restrict its use to the authorised scope.
+
+> Number reports, declarations and certificates separately. When citing them externally, identify whether the source is a data provider’s declaration, a commissioned party’s verification opinion or a programme body’s decision. Reserve wording such as “officially recognised” and “certified” for cases with a formal decision by the relevant body.
+
+## Reassessment, suspension and withdrawal after changes [#s7-3]
+
+Link data, models, results, review reports and declarations by version. Before reusing an opinion, check whether the original inputs, boundary, use and rules remain unchanged. Preserve the historical conditions of the original conclusion and judge the applicability of the new version separately.
+
+| Change | What to recheck | Treatment of existing conclusions |
+| --- | --- | --- |
+| Spelling or layout correction | Confirm that identity, units, values, references, language and scope are unchanged. | Record the comparison and follow the target rules on renewed signatures. |
+| Change in source, value or share | Recheck original evidence, quality and allocation. Trace models and results that use the value. | Review the affected parts again. Retain reasons for reusing unaffected judgements. |
+| New or replacement provider | Compare actual links and weights before and after the change. Where a new candidate was added but not selected, retain evidence of no effect. | Recalculate and check changed results. Original plant measurements may remain valid. |
+| Change in method, reference package or rules | Check the new version’s effective date, transition period, characterization differences, applicable provisions and procedures. | Conformity with an earlier version does not automatically extend to a new one. |
+| Material error or loss of necessary authorisation | Identify the first affected version, recipients, related declarations and extent of the effect. | Suspend, correct, reissue or withdraw as applicable and notify affected users. |
+
+### Validity and retention
+
+Schedule review dates based on target rules, licences, technological change and evidence updates. Record the collection period, reference year, validity period, review date and issue date separately. On expiry or a review trigger, first check whether the original basis still supports the declaration. Follow any specific time limits or downgrading procedures in the rules. [(34)](#note-34)
+
+### Corrections and objections
+
+On receiving an objection, record the subject, version, issue, evidence provided and uses affected. Assign a competent person free of conflicts to recheck it. Communicate the outcome and reasons. Retain the original declaration, change date, replacement version and notified parties in the correction record. Preserve historical differences when updating the text.
+
+## Validate and improve the methodology [#s7-4]
+
+### How to test the review methodology itself
+
+Assess agreement between opinions, accuracy of evidence and ability to identify material issues separately. Two reviewers can agree and still miss the same problem. Select problems established by original records or independent recalculation as calibration materials. Withhold suggested answers before the review.
+
+| Measure | How to calculate or check it | Limits on interpretation |
+| --- | --- | --- |
+| Agreement on individual findings | Number of identical conclusions divided by the number of items both reviewers should assess using the same claims, criteria and materials. | Report disagreements on applicability and unperformed checks separately. Keep difficult items in the comparison. |
+| Missed material issues | Number and proportion of known material issues incorrectly judged as meeting requirements. | Use test cases with independently established answers and report sample size. |
+| Unsupported negative findings | Among demonstrably conforming items, the number wrongly rejected or subject to irrelevant requests for further material. | Check for confusion between rules, evidence access rights and review scope. |
+| Reproducibility of evidence checks | A person outside the original review reconstructs the checks, recalculations and reasons from the records. | Finding the same value alone cannot reproduce the judgement. |
+| Response to changes | Change a key parameter or revoke authorisation and check whether affected declarations are reassessed. | Also check that unaffected subjects have not been suspended in error. |
+
+### Acceptance steps during trial use
+
+Select varied materials covering at least a unit process, combination of samples, linked model and results. Make individual judgements and draft opinions for signature independently. Then identify whether disagreements concern the subject, evidence, method, materiality or authority to sign. Revise the relevant criteria, examples, forms or training and repeat validation with materials excluded from the discussion.
+
+When testing reuse across schemes, prioritise cases where the same data lead to different conclusions under different rules. If an unqualified declaration of conformity can still be generated after removing necessary evidence, or an update still points to the old model, the review procedure needs correction.
+
+> The general grades, record forms and procedures proposed in this report remain under discussion. Annex G supports internal consistency testing. It establishes neither completed validation across industries nor recognition by an external scheme.
+
+## Sources
+
+- <span id="note-30">30.</span> [ISO/IEC 17050-1:2004](https://www.iso.org/standard/29373.html) Clauses 5, 6 and 10.
+- <span id="note-31">31.</span> [ISO/CASCO](https://committee.iso.org/attestations-of-conformity.html) Distinction between supplier’s declaration and third-party attestation.
+- <span id="note-32">32.</span> [ISO/IEC 17050-1:2004](https://www.iso.org/standard/29373.html) Clauses 6.1, 6.2 and 10.
+- <span id="note-33">33.</span> [ISO/IEC 17050-2:2004](https://www.iso.org/standard/35516.html) Clauses 4 and 5.
+- <span id="note-34">34.</span> [ISO/IEC 17050-1:2004](https://www.iso.org/standard/29373.html) Clause 10 on continued validity, changes, suspension and withdrawal.

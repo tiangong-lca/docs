@@ -31,9 +31,9 @@ checkPaths:
   - context7.json
   - .github/workflows/**
   - .githooks/**
-lastReviewedAt: 2026-12-07
-lastReviewedCommit: 5ab0ca7a48f949fce76d6a6c72113543a33fc354
-lastReviewedNote: "Docs #288: verified Tier-3 validation hardening across reconcile-docs.yml sitemap blacklist matcher, 76-page foundry tool-guide/OAuth inventory coverage, localized screenshot replace/allowlist checks, Algolia non-empty/4-locale/timeout guards, 4-backtick fence masking across editorial and UI-label gates, and 4-locale parity plus unrecognized dot-suffix rejection in link/inventory checks. Existing canonical validation commands and proof boundaries remain unchanged."
+lastReviewedAt: 2026-12-21
+lastReviewedCommit: 9a38b933b8a2de424bb47c58c3086a417165755e
+lastReviewedNote: "Reviewed the inventory checks for field and workflow links, the four retired routes, the separate CLI guide and the Chinese Markdown edition."
 related:
   - AGENTS.md
   - .docpact/config.yaml
@@ -83,6 +83,7 @@ the separate disposition of vendored code not represented by the lockfile.
 ## Proof by change type
 
 - Public content: update all four locale variants; run lint and the complete build.
+- Review methodology editions use `scripts/public-doc-inventory.test.mjs` to check chapter order, links between rating criteria, records and workflow guidance, the shared Markdown asset, its digest and footnote references. Verify that all four retired database quality paths return 404 and that the CLI quality guide remains searchable. For a new edition compare the rendered tables, blank cells, formulas and sources with the Chinese pages. Check the download and follow an evidence-table link to the corresponding requirement in the static export.
 - Reader-first tool guides: `scripts/tool-guides.test.mjs` and `scripts/public-doc-inventory.test.mjs` cover the 19-page/four-language structure, complete JSON inputs, tool separation, published versions, duplicate URL rejection, and search inclusion. Execute published CLI OAuth/list/get/search and independent Skill installation in an isolated session; test positive/negative local CLI validation and native tidas validation/conversion/roundtrip. Record actual outputs and scope without credentials. Reader review must cover installation, client discovery, empty/error states, immediate exit checks, and the distinction between read-only, preflight, write, and readback. Preserve advanced material but remove unsupported command examples.
 - CLI first-install onboarding: the first executable `auth login` example must pin verified 0.1.8, precede custom templates, and contain no required public env assignments. Every locale retains the exact CLI loopback callback, explicit headless destination/key/mode, private sessions, and revocation limits. `scripts/oauth-doc-contract.test.mjs` rejects missing/unpinned login examples; release evidence must separately prove the real published CLI and installed Skills.
 - LCA authentication content: run `scripts/oauth-doc-contract.test.mjs`; prove CLI/MCP/account/OpenAPI locale families contain OAuth/PKCE/revoke/headless facts, every remote MCP locale contains direct Supabase access JWT/JWKS, client-local refresh, Claude Code, Codex, Edge `getClaims()`, and `auth.uid()` plus `client_id` RLS. Every Codex example must use top-level `mcp_oauth_callback_url` and `mcp_oauth_callback_port`, a per-server public `oauth.client_id`, and the MCP `oauth_resource` before `codex mcp login`; the documented base plus deterministic server callback ID must equal the registered Supabase redirect. Command-only setup with an unspecified callback is forbidden. Also prove no locale contains the retired broker architecture, LCA API-key assignment, demo, or manual bearer setup; reject the executable zh/en/de/fr forbidden-generation fixtures and six forbidden credential screenshots. Then run lint, links, and the complete build.

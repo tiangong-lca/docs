@@ -1,0 +1,335 @@
+---
+title: "Requirements by scheme"
+description: "Check the applicable editions and additional requirements of Chinese guidance, LCA and product carbon footprint standards, ILCD, EF, PEF, PACT and BAFU."
+---
+
+[Methodology contents](/en/docs/database/review-handbook/) · Chapter 6 · Discussion draft v0.1, 20 December 2026
+
+- [6.1　Select and fix the applicable rules](/en/docs/database/review-handbook/scheme-requirements/#s6-1)
+- [6.2　Product carbon footprint factor datasets in China](/en/docs/database/review-handbook/scheme-requirements/#s6-2)
+- [6.3　LCA studies, third-party reporting and public comparisons](/en/docs/database/review-handbook/scheme-requirements/#s6-3)
+- [6.4　Product carbon footprints, partial carbon footprints and category rules](/en/docs/database/review-handbook/scheme-requirements/#s6-4)
+- [6.5　Exchange formats and ILCD entry level](/en/docs/database/review-handbook/scheme-requirements/#s6-5)
+- [6.6　Quality assessment of EF 3.1 datasets](/en/docs/database/review-handbook/scheme-requirements/#s6-6)
+- [6.7　EF 3.1 review and declarations](/en/docs/database/review-handbook/scheme-requirements/#s6-7)
+- [6.8　Data quality rules for EF 4.0 development](/en/docs/database/review-handbook/scheme-requirements/#s6-8)
+- [6.9　JRC review teams, materials and acceptance](/en/docs/database/review-handbook/scheme-requirements/#s6-9)
+- [6.10　JRC rating records, gaps and validity](/en/docs/database/review-handbook/scheme-requirements/#s6-10)
+- [6.11　Product Environmental Footprint studies and transitional arrangements](/en/docs/database/review-handbook/scheme-requirements/#s6-11)
+- [6.12　Supply chain product carbon footprints and PACT](/en/docs/database/review-handbook/scheme-requirements/#s6-12)
+- [6.13　Specific databases and new rules](/en/docs/database/review-handbook/scheme-requirements/#s6-13)
+
+## Select and fix the applicable rules [#s6-1]
+
+**The common review establishes facts that can be reused. A rule-specific assessment checks the original text of the target rules to determine which requirements those facts support. Reach a separate conclusion for each set of rules. The same evidence may be cited more than once. Annex B.3 maps common declarations to general checks and additional procedures.**
+
+### List the applicable documents
+
+Record the issuing organisation, full title, version and revision number, period of applicability, official source, subject governed, cited annexes, project contract, transitional arrangements and reason for applicability. Determine whether the subject is a process, dataset, model, study, supply chain exchange or external declaration. A standards catalogue entry establishes only identity and status. Full assessment requires the applicable text.
+
+| What to substantiate | Main rule-specific basis | Checks in addition to the common review |
+| --- | --- | --- |
+| Development and review of factor datasets | Chinese guidelines on database development and specific submission requirements | Stage coverage, quantified representativeness, models and reports, and grounds for administrative decisions. |
+| LCA studies and public comparisons | GB/T 24040, GB/T 24044 or applicable ISO editions | Functional equivalence, impact coverage, reporting and critical review procedures. |
+| Product carbon footprint | GB/T 24067 or ISO 14067 and category rules | Climate change boundary, data hierarchy, factors, specific emissions, comparison and communication conditions. |
+| Data exchange and methodological conformity | Specific versions of TIDAS, ILCD and EF | File structure, reference data, rating algorithms, expert qualifications, reports and exported values. |
+| Specific database or supply chain | BAFU, PACT or other agreed rules | Independence, controlled access, model checks, exchange fields and update deadlines. |
+
+### Resolve conflicts between rules
+
+Identify how the documents apply at each level and how they reference one another. Follow any explicit order of precedence. Where independent objectives impose conflicting approaches, document the differences and prepare separate models and deliverables. If an interpretation affects the conclusion and lacks a clear basis, seek clarification from the authority responsible for the rules. Withhold any claim that the disputed requirement is met until then.
+
+The sections below select representative requirements that can change a judgement. Use them to design checklists. A public claim of full conformity still requires checking each applicable original document provision by provision, ensuring coverage of mandatory annexes, options, amendments, implementation procedures and project-specific requirements.
+
+> Tie each rule-specific finding to the version of the governing document. Results under an earlier edition, opinions on selected provisions and proxies permitted at a particular project stage cannot directly establish full conformity under a new edition.
+
+## Product carbon footprint factor datasets in China [#s6-2]
+
+For submissions under China’s Guidelines for Developing Product Carbon Footprint Factor Databases, obtain separate evidence for completion of development, assessment of quality and adoption by the managing body. [(3)](#note-3)
+
+| Review point | Specific checks | Evidence and action |
+| --- | --- | --- |
+| Original processes and model | Check the reference flow, operations covered, allocation and cut-offs. Confirm that complete unit process data and a lifecycle model support the submitted factor. | A final figure alone cannot confirm the full development process. |
+| Calculation and characterization | Reconstruct the inventory through the process links. Check greenhouse gases covered, global warming potentials and method version. | Break differences between factors down into inventory and characterization differences. |
+| Process and model checks | Combine mass, energy and elemental balances with comparisons against other data. Where necessary, corroborate with literature, experts or on-site material. | Retain the checks actually performed and main findings. |
+| Quantitative assessment of representativeness | For technology, time and geography, report observations, target population, denominator, coverage and gaps separately. The measures in Section 4.4 of this report may be used. | Provide independent support for each dimension. An overall grade alone cannot describe the differences. |
+| Scientific validity and traceability | Check quantification methods, sources, assumptions, proxies, outlier treatment and model versions. Give a qualitative rationale. | Where evidence is insufficient, identify the affected claims. |
+| Materials and administration | Cross-reference the development report, data package, review opinions and revisions. Confirm ownership and permitted uses. | Inclusion, publication and adoption require separate records from the relevant bodies. |
+
+### Conclusions the evidence can support
+
+The report should identify steps supported by evidence, dimensions with quantifiable differences and the products, regions, periods, production processes or samples represented. If the checks cover only Step 8 of the guidelines’ appendix, limit the wording to that work. The guidelines give no uniform DQR threshold for admission under this methodology or universal reviewer count for all databases.
+
+## LCA studies, third-party reporting and public comparisons [#s6-3]
+
+### Confirm the study goal and audience
+
+GB/T 24040—2008 sets out the principles and framework of life cycle assessment and GB/T 24044—2008 its detailed requirements. First determine whether the study is an inventory study or a full study including impact assessment, and whether the results will support a comparative assertion intended to be disclosed to the public. Dataset review records alone cannot establish that the study meets these conditions. [(4)](#note-4)
+
+| Proposed statement | Additional checks | Limits of the conclusion |
+| --- | --- | --- |
+| The study uses a specified method | Check the goal and scope, inventory, data validity, impact assessment, interpretation and limitations, including applicable phases and methodological choices. | An inventory study alone cannot support a comparative assertion disclosed to the public. |
+| Reporting to a third party | Check report content, completeness, readability, traceability and confidentiality arrangements against the recipient and intended use. | The third party receives the report. Receipt alone does not establish third-party verification. |
+| Comparative assertion intended for public disclosure | Check consistency of functions, reference flows, boundaries, data quality, allocation and interpretation. Check impact indicator coverage, sensitivity and uncertainty. Exclude weighted impact category results as support for a public comparative assertion. | An advantage on one indicator cannot establish overall environmental superiority. |
+| Critical review completed | Check scope, personnel, report, comments and responses under the applicable rules. Public comparative assertions follow the panel of interested parties procedure, led by an independent external expert, with at least three members. | The panel size for this specific case sets no admission requirement for ordinary datasets. |
+
+The review can establish whether methods, data, interpretation and reporting have received appropriate scrutiny. Review alone does not endorse users’ claims. For declarations based on ISO 14040 or ISO 14044, check the editions and applicable amendments separately. [(5)](#note-5) [(6)](#note-6)
+
+### Choose the applicable edition for reviewer competence
+
+ISO 14071:2024 addresses critical review processes and reviewer competencies for studies. [(7)](#note-7) Its identical adoption GB/T 48822—2026 is scheduled to take effect on 1 March 2027. Record the document actually applied and the basis for the transition. [(8)](#note-8)
+
+## Product carbon footprints, partial carbon footprints and category rules [#s6-4]
+
+Product carbon footprint (PCF) quantification addresses climate change alone. China’s GB/T 24067—2024 is a modified adoption of ISO 14067:2018. Treat these as separate documents. Check applicable provisions, references and category rules against the edition named in the declaration. [(9)](#note-9) [(10)](#note-10)
+
+### Review data quality in two steps under GB/T 24067—2024
+
+First analyse temporal, geographical and technological coverage and precision. Then assess those four aspects together with completeness, representativeness, consistency, reproducibility, sources and uncertainty. Check site-specific data for processes under the organisation’s control, the availability of primary data and the rationale for selecting secondary data. Retain evidence for each of the ten aspects. A single overall score cannot replace it.
+
+| Specific issue | Additional checks | Supported wording |
+| --- | --- | --- |
+| Full or partial scope | Functional unit or declared unit, stages included, use and end-of-life scenarios and reasons for exclusions. | A declared unit applies only to a partial product carbon footprint. Retain “partial” to avoid implying full life cycle coverage. |
+| Quantification method | Specify greenhouse gases, emissions and removals, characterization basis and applicable rules for electricity, land use, biogenic carbon and other relevant items. | Aggregate only after checking the components. Keep results from different characterization versions for the same inventory separate. |
+| Category rules | Check product classification, version, validity period, geography and additional requirements. Verify specified data, allocation, mandatory scenarios and report content. | General quantification findings do not automatically extend to a particular category. |
+| Comparisons and declarations | Check Annex B and applicable communication and declaration rules separately. Comparisons based on a declared unit are limited to business-to-business use under the prescribed conditions. | Confirm the quantification report, critical review, verification opinion and use of marks separately. |
+
+Chapter 9 of GB/T 24067 addresses relevant declarations under GB/T 24025, ISO 14026 and related documents. Check the specific programme separately where applicable. Completing carbon footprint quantification cannot establish that a product has received a label, third-party certification or a particular designation after offsetting. [(11)](#note-11)
+
+> For electricity, verify consumption and metering scope, supply arrangements and regional or contractual correspondence. Check the period and coverage of attribute certificates and safeguards against double claims. Only evidence accepted by the target rules supports the corresponding wording. An individual transaction record cannot establish zero emissions over the full life cycle.
+
+## Exchange formats and ILCD entry level [#s6-5]
+
+### Distinguish three delivery commitments
+
+Readability under a specified data structure, conformity with a reference package’s nomenclature and compliance with a data network’s entry-level requirements call for different checks. Record specification versions, validation settings and the files examined. Format validation alone cannot establish either of the other commitments. [(12)](#note-12)
+
+| Interface | What to verify | Limits on conclusions |
+| --- | --- | --- |
+| TIDAS data package | Fix the specification version by data type. Check identifiers, versions and references for processes, models, flows, flow properties, unit groups, sources, contacts and impact methods. | Record changes in values, units, directions, languages and precision between the original and imported data. |
+| Qualitative quality and declaration fields | Check options, required values, referenced items and relationships. Compare component findings with the overall conclusion for each scheme. Check duplicate rows, contradictions and the basis for default values. | A valid format cannot substantiate a declaration. Discard unsupported prefilled positive values. |
+| Conversion to the target format | Check field mapping, units, classification, elementary flow compartments, reference package, enumerations and attachments. Retain the conversion report and details that cannot be represented. | Withhold a full declaration in the target format if key evidence is lost and no permitted supplementary record is available. |
+
+### ILCD Data Network entry level
+
+Under Table 7 in Chapter 4 of version 1.1 (2012), check process data for minimum documentation, ILCD format and nomenclature, process-based LCA methodology, modeling framework, explanation of allocation or substitution and review competence. Although no quality compliance grade is specified, the data still require a description against quality criteria and an account of technological, geographical and temporal representativeness. [(13)](#note-13)
+
+The table distinguishes qualified independent external review from independent internal review. The external path requires recording the review in the dataset and specifies no separate report. The internal path also requires a separate independent review report. Whether a unit process needs separate review also depends on the quality claim. Check additional EF conditions before making a subsequent claim of EF compliance.
+
+> Record TIDAS qualitative indicators, exchange file structure validation and rule-specific declarations separately. Export to the target format and read the file back once. Verify item by item that ratings, references, the original report, issuer and restrictions have been retained in full. [(14)](#note-14)
+
+## Quality assessment of EF 3.1 datasets [#s6-6]
+
+Fix the EU Environmental Footprint (EF) data guide v2.0, EF 3.1 addendum, reference package, validation configuration, project agreements and applicable category rules. The algorithm below applies only to the secondary dataset path in Section 5.2.17 of the guide. For historical pilot data, company-specific data and study assessments, identify the applicable path first. [(15)](#note-15)
+
+### Reconstruct the assessment before aggregation
+
+**1)** Normalise and weight the 16 EF impact categories. Rank direct foreground elementary flows and subprocesses by their contribution to the single score. Select the most relevant items covering at least 80% of the dataset’s total score. Carbon emissions, mass shares and record counts cannot substitute for that denominator.
+
+**2)** For direct foreground elementary flows, assess technological representativeness TeR, geographical representativeness GR, temporal representativeness TiR and precision P from the quantities and identities of the flows. For processes combining an activity level with a secondary dataset, assess TeR and GR from the secondary dataset and P from the activity level. TiR is the arithmetic mean of their two temporal scores.
+
+**3)** Calculate each selected item’s relative share of the environmental contribution of the selected set. Let S denote that set, cᵢ the contribution of item i and rᵢₖ its score on dimension k. Aggregate by dimension using equation (10). Retain the selection results, uncovered share, original scores and intermediate precision.
+
+**Equation (10)**　Rₖ ＝ Σᵢ∈S（cᵢ × rᵢₖ）÷ Σᵢ∈S cᵢ
+
+**4)** Calculate the overall rating using Equation (11). Check that each of the four weighted criteria is at most 3.0. For scores of 4.0, 1.0, 1.0 and 1.0, the unrounded mean is 1.75, yet the first criterion exceeds the limit. Explain the scores in writing, report each criterion and the overall rating to one decimal place and retain unrounded values in the working papers.
+
+**Equation (11)**　DQR ＝（TeR ＋ GR ＋ TiR ＋ P）÷ 4
+
+### Check applicability
+
+In the EF validation section, mark methodological appropriateness and completeness as “Not applicable”. Reviewers must still check both. Preserve the original quality records. This convention applies only to these EF indicators and does not determine general grades or the declaration fields in Section 6.7.
+
+Check the compliance status of external inputs, coverage rules and rating algorithm separately. Where negative contributions, rounding across a threshold or insufficient underlying data arise and the rules give no clear instructions, record the issue and obtain an interpretation. Avoid substituting equation (8) or another scheme’s worst-case rule for the procedure in this section without authorisation.
+
+> The review output should include the guide used, original results, contribution ranking, basis for each score, coverage, four component values, overall value and reviewer confirmation. Check personnel, reports and declarations separately under Section 6.7.
+
+## EF 3.1 review and declarations [#s6-7]
+
+### Check individual qualifications and team composition
+
+Use Table 3 in Chapter 8 of the 2020 guide to verify each person’s record and name the reviewer meeting each requirement. Different members may cover different competencies. Requirements include over two years of environmental audit or review practice, more than two reviews as a reviewer, over two years of LCA practice, more than four documented LCI development or modelling assignments, and over two years of relevant experience for each NACE main sector covered.
+
+Table 4 permits two arrangements. Type 1 requires at least three independent reviewers and Type 2 requires two. Both require at least one external independent reviewer. Document independence and conflicts of interest for each member.
+
+### Confirm the report and declarations
+
+Use the template in Table 5 of the guide to check methods and category rules, allocation, the circular footprint formula, cut-offs, impact results, nomenclature, documentation, ILCD validation and DQR. Correct and recheck any failed applicable requirement. Review the affected parts again after a change to core content such as the inventory, DQR or impact results.
+
+The team agrees on and signs off a single report and DQR per dataset. Attach the full report in the dataset’s validation section on the node. Check its visibility in the EF registry and the applicable licence terms. Several review records may reference the same report. Records alone cannot establish completion of the EF review without the signed report. [(16)](#note-16)
+
+**Table 5** Declaration field combinations for ordinary EF process datasets
+
+| Basis | Overall | Nomenclature | Method | Review | Documentation | Quality |
+| --- | --- | --- | --- | --- | --- | --- |
+| Applicable EF method | Fully compliant | Fully compliant | Fully compliant | Fully compliant | Fully compliant | Fully compliant |
+| Applicable category rules | Fully compliant | Fully compliant | Fully compliant | Fully compliant | Fully compliant | Fully compliant |
+| ILCD entry level | Fully compliant | Fully compliant | Fully compliant | Fully compliant | Fully compliant | Not defined |
+| ISO 14040 | Fully compliant | Not defined | Fully compliant | Fully compliant | Not defined | Not defined |
+| ISO 14044 | Fully compliant | Not defined | Fully compliant | Not defined | Fully compliant | Not defined |
+| EF 3.1 reference package | Not defined | Fully compliant | Not defined | Not defined | Not defined | Not defined |
+
+> “Fully compliant” denotes conformity and “Not defined” indicates that the field is undefined. Table 5 adapts the field combinations in the EF 3.1 addendum. It illustrates export only after all relevant requirements have been met. [(17)](#note-17)
+
+Select one applicable method source from the European Commission Recommendation. Remove the category rule row when no category rules apply, leaving five rows. Include six rows when category rules apply. Check source identifiers, versions and source files supplied with the package. Keep unrelated schemes out of this set of declarations. The reference package row establishes nomenclature compliance alone. It cannot determine compliance of the entire dataset.
+
+### Exception for supporting subdatasets
+
+Confirm that the supporting subprocess is tied exclusively to its central dataset in a partially disaggregated model at level 1 and cannot be used independently. Under Section 5.4.2 of the guide it can then be exempt from separate review and DQR. Record the central dataset’s name and unique identifier and the use restriction. Enter the two declarations for the supporting subdataset and its reference package as specified on page 5 of the EF 3.1 addendum. Check other upstream processes under their own requirements.
+
+## Data quality rules for EF 4.0 development [#s6-8]
+
+The European Commission Joint Research Centre’s JRC142199 addresses EF 4.0 data development. When applying it, identify the commissioning document and version of the rules governing the work. The Commission’s information page still lists the EF 4.0 database as under development. The report cannot automatically supersede EF 3.1 rules specified for existing projects or revise the rules for studies. [(18)](#note-18) [(19)](#note-19)
+
+### Check prerequisites before assessing three types of subject
+
+First check completeness, methodological appropriateness and consistency with EF. These checks do not contribute bonus points to an average. After filling gaps with proxies and before any aggregation, reviewers exercise expert judgement across the entire system. Use contribution analysis to identify priorities. The earlier 80% algorithm for secondary datasets is outside this report’s scoring procedure.
+
+**Table 6** Rating dimensions and evidence by subject
+
+| Subject | Precision P | Representativeness R | Main evidence |
+| --- | --- | --- | --- |
+| Inventory values (IV) | Assess | Assess | Activity levels, measurements of direct elementary flows, samples and basis for estimation. |
+| Included datasets (ID) | Assess | Assess | Quality of the external data themselves and eligibility to use existing ratings. |
+| Modelling of data connections (M) | Not applicable | Assess | Product, technology, geography and time matches and gaps in linking. |
+
+There are usually five judgements. Record the value and basis of each separately. Select applicable scores in half-point increments from 1.0 to 4.0. A score of 5.0 indicates an unacceptable result. The scale excludes 4.5. There is no need to aggregate the scores into a single DQR. For unit processes with neither included datasets nor associated links, ID and M may be marked as inapplicable under the relevant conditions. Even when a component score is satisfactory, check all applicable compliance requirements. [(20)](#note-20)
+
+For ILCD entry-level inputs, do not carry over self-reported ratings directly. Check eligibility under Section 2.3.2.1. Neither precision nor representativeness can score better than 3.0. Assign 5 and reject the input if it conflicts with EF modeling concepts or the source data lack representativeness. Only when developing EF core datasets and meeting the prerequisites may all inputs be ILCD entry-level data. Other cases require EF core data.
+
+## JRC review teams, materials and acceptance [#s6-9]
+
+### Team qualifications and responsibilities
+
+Check each participating reviewer’s experience against Tables 3 and 4 and Chapter 3 of JRC142199. The team includes at least one independent external reviewer or independent external team and at least one independent internal reviewer. The independent reviewers collectively meet requirements A to H. External independence also concerns employers and relevant interests. Apply the restrictions on relationships over a period of at least one year as specified in the source. [(21)](#note-21)
+
+| Item | Summary of minimum conditions | Review focus |
+| --- | --- | --- |
+| A, B | At least 2 years of experience in environmental verification or auditing, including at least 1 year of current continuous experience and participation in at least 2 reviews or audits. | Start dates, continuity and records of formal roles. |
+| C, D | At least 4 full-time equivalent years in LCA, including at least 2 years of current continuous experience, and experience with the EF framework. | Actual hours and evidence of EF work. |
+| E, F | Participation in modeling or developing at least 4 inventory datasets and checking or reviewing at least 2 inventory datasets. | Individual tasks performed and evidence for each dataset. |
+| G, H | At least 2 years in the relevant NACE division and at least 1 year in the group. | Use the original table and footnotes to determine sector eligibility and credit for research, development and study. |
+
+An independent external reviewer meeting A to D coordinates the review. At least one reviewer meeting A to F checks each report item. The sections on specific EF requirements, DQR and documentation also require checks by at least one external sector reviewer meeting G and H. Verify assignments item by item under Section 3.3.
+
+### Submission, recalculation and signatures
+
+The developer provides the full inventory before aggregation, sources, model, contribution analysis, normalisation and weighting results, flow diagram, included datasets, reasons for ratings and applicable circular footprint parameters. Restricted black-box data may be examined under confidentiality agreements. Reviewers take responsibility for the final ratings. Review the model together with its linked result processes.
+
+Prepare one report per dataset. Team members sign for their respective responsibilities and the coordinator signs for the whole report. All applicable compliance items in Annex 4 need to be met. Address negative findings before reassessment. Link the report to the dataset as required and review affected parts again after changes to core content. Annex D lists specific checks for the report. [(22)](#note-22)
+
+## JRC rating records, gaps and validity [#s6-10]
+
+### Base grades on verifiable conditions
+
+When assessing inventory values under Annex 1 of JRC142199, consider measurement methods, samples and the calculation basis under precision, and technological, geographical and temporal deviations under representativeness. Repeated measurements can improve precision while leaving the bias from covering only abnormal operating conditions intact.
+
+The assessment of links in Table 6 of Annex 2 considers technological, geographical and temporal matches and gaps together. The highest grade requires a match on the relevant conditions and gaps within the specified limits. If the applicable maximum cut-off is 3%, the table note’s example limits the corresponding gap for the highest grade to one quarter of that amount, or 0.75%. This example sets no default cut-off for other projects. [(23)](#note-23)
+
+### Check dates and changes
+
+| Record | What to check | Common misinterpretation |
+| --- | --- | --- |
+| Data collection period | Actual year or range of years when the original data were collected. | Year of publication or data entry. |
+| Reference year | Account for the importance of different information across the system. The reference year cannot be later than the last year of the declared collection period. | Reference package update date. |
+| Validity period | Use the appropriate 5-, 7- or 10-year period based on the rate of technological change and other conditions. Retain the expert rationale. | One fixed expiry date applied to all technologies. |
+
+Reassess at expiry under Figure 8 of the original report. If experts confirm continued validity, extend it as prescribed. Otherwise revise the data or adjust the representativeness of inventory values and links under the expiry rules. The source describes a reduction of one grade for each two years beyond expiry. Use the applied edition for cut-off dates and details. Changing only the reference year to make older data appear more recent is inappropriate.
+
+### Check the output
+
+Check extension fields, component values, written rationale and report against Section 2.4 and the target delivery specification. Preserve decimal places and subject identifiers. Where general qualitative fields cannot represent the information, check whether the prescribed extensions or supplementary files are accepted. [(24)](#note-24)
+
+## Product Environmental Footprint studies and transitional arrangements [#s6-11]
+
+### Assess studies separately from the datasets they use
+
+An EU Product Environmental Footprint (PEF) study covers a specific product system and report. First identify the applicable Product Environmental Footprint Category Rules (PEFCR), period of applicability, required company-specific data, scope of control, designated secondary data and permissible alternatives. For Organisation Environmental Footprint (OEF) studies, consult the corresponding annex and sector rules. [(25)](#note-25)
+
+Under the usual procedure, identify the most relevant processes according to the study method and reassess the required components for their actual use. Section 4.6.5.8 of Annex I weights the technological, temporal, geographical and precision components of the relevant processes separately by their relative environmental contributions to the single overall score. The original database DQR cannot directly replace study-level assessment.
+
+### Determine applicability when secondary data are scarce
+
+If availability of EF-compliant data is limited, consult the European Commission’s 2026 transitional guidance and project provisions. Establish whether an official, valid PEFCR or corresponding sector rule exists. Follow the relevant path to confirm the order of alternatives, records of data availability, explanations for substitutions and permitted exceptions. [(26)](#note-26)
+
+Where no official rules apply, give EF secondary data priority. If usable data are missing, look for ILCD entry-level alternatives in the order specified by the guidance, preferably from a single process-based database. If no applicable data remain, handle and disclose exclusions as prescribed.
+
+Where official rules apply, check their designated data requirements. For missing data, first check alternatives specified by the Technical Secretariat, then the user’s selection and validation. Describe the implications of using non-EF data for comparability under the applicable path.
+
+Where transitional conditions are met, a study-level exception may still apply when non-EF data contribute more than 10% of the single overall score. Check separately the requirements for waiving the study DQR calculation or recalculating it voluntarily and the exemption from delivering aggregated datasets. These exceptions confer no EF status on input datasets.
+
+### Study verification opinion
+
+Record the commissioning party and verifier, report version used, model and underlying evidence, actual coverage of document and site checks, findings and closure status. Under Section 8.5.1 of Annex I, distinguish cases where conformity can be demonstrated, nonconformity can be demonstrated or further information is needed. Follow Chapter 8 for inadequate responses and the final validation statement.
+
+> The specific report should identify the versions actually used in the study and authorised for distribution. “Uses the EF method”, “uses EF characterization factors” and “the database contains EF data” alone cannot establish that the study passed verification.
+
+## Supply chain product carbon footprints and PACT [#s6-12]
+
+This section distinguishes product carbon footprint calculation, exchange fields and verification statements. When using version 3 of the PACT Methodology, record the actual revision, supplementary sector rules, version of the technical exchange specification and verification scope. Assess each separately. Check version 3 product scope, data sources and calculation model against the original methodology. [(27)](#note-27)
+
+### Check whether the indicators are required
+
+On 10 December 2026, PACT, Catena-X and TfS issued a joint statement. Calculation and reporting of primary data share (PDS) and data quality rating (DQR) are temporarily optional until a harmonised method has been developed and successfully tested. Omission of these two indicators alone does not affect conformity with the three organisations’ respective methods. Other requirements remain applicable. List explicit contractual requirements separately as contract criteria. [(28)](#note-28)
+
+### Retain the original method when calculating indicators voluntarily
+
+Primary data share measures the contribution of primary data to the footprint. Counting data rows cannot establish that share. Check the nature of activity levels and emission factors separately. When assessing technological, geographical and temporal representativeness under the original version 3 algorithm, check the actual mapping scenario and weight each dimension by the absolute contribution of each component. Observe the rule excluding biogenic carbon dioxide uptake and retain separate figures for emissions and removals. Net amounts alone cannot establish absolute contributions.
+
+Where this algorithm is explicitly adopted, substitute 0% for unknown upstream PDS and the worst value of 5 for unknown upstream quality indicators. Record source status and reasons separately. Leave upstream expert records unchanged. Reassess the need for recalculation once new rules take effect.
+
+### State the subject and depth of verification
+
+Under the short-term arrangements in Chapter 5, verification focuses on the cradle-to-gate PCF calculation model and involves an independent third party and limited assurance. Check the applicable phase, provisions for small businesses, equivalence of existing verification and update conditions. Exchanging a result, verifying a calculation model and individually validating a product value are separate claims. Identify the subject, organisations or products covered, period and supporting evidence in the report. Short-term verification statements are valid for a maximum of three years. Changes to the method or system implementation require earlier review. Check change triggers separately against Figure 22 and the actual programme.
+
+## Specific databases and new rules [#s6-13]
+
+### External review under Switzerland’s BAFU requirements
+
+If a project specifies the Swiss Federal Office for the Environment (BAFU) data quality requirements for inventory data v2.1, check the target data and technical report, arrangements for independent external review, modeling rules and corrective action process. DQR in the document name stands for data quality requirements. It denotes no numerical quality rating system. [(29)](#note-29)
+
+The review checks documentation completeness, consistency with modeling rules, plausibility of selected exchange quantities, adequacy of inputs and outputs and mathematical correctness of selected calculations. Reviewers may recommend admission unchanged, admission after minor revisions or renewed review after major revisions. Record the recommendation and the database acceptance decision separately. Where artificial intelligence is used, add the tool and version, purpose, quality control, effect on individual inventories and identifiers of relevant data points.
+
+### Minimum steps for adding a new target scheme
+
+| Step | What to check | Evidence for acceptance |
+| --- | --- | --- |
+| Fix the subject | Identify the rule-setting organisation, subject type, purpose, region, period of applicability, edition, transition and replacement documents. | The choice of edition can be explained. |
+| Break down requirements | Record individual provisions from the scope, main text, normative annexes, references and programme procedures. Identify mandatory items, options and exceptions. | Each item has a source, allowing a reverse check for omissions. |
+| Check shared evidence | Compare each item against C01 to C12 for definitions, scope, precision, currency and review independence. | Mark items for reuse, further collection, recalculation or renewed signature. |
+| Test boundary cases | Run trial assessments for conformity, explicit breach, missing evidence and inapplicability. Test incorrect versions and parties in particular. | Missing evidence prevents a positive declaration. |
+| Approve use | Have a person familiar with the target rules check the provisions. Record open interpretations, applicable dates and scope of approval. | Affected declarations can be located after rule changes. |
+
+Where specific certification, industry programme or regulatory requirements apply, confirm the designated body, templates, sampling procedures and approver first. Technical material can provide evidence for these procedures. Approval rests with the organising body.
+
+> Before extending the assessment to another method, identify changes to the subject, inputs, model, issuer or external wording. Reuse the original conclusion only after verifying all effects.
+
+## Sources
+
+- <span id="note-3">3.</span> [China’s guidance on factor databases](https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202512/W020251212360102941658.pdf#page=8) Items (2)–(7) and Annex, steps 1–9, especially step 8.
+- <span id="note-4">4.</span> [GB/T 24044—2008](https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D772D3D3A7E05397BE0A0AB82A) Clauses 4.1, 4.2.2, 4.2.3.6–4.2.3.8, 4.4.5, 5 and 6.
+- <span id="note-5">5.</span> [GB/T 24040—2008](https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7FF37D3A7E05397BE0A0AB82A) Clause 7.
+- <span id="note-6">6.</span> [ISO 14044:2006](https://www.iso.org/standard/38498.html) Check the international edition used and its amendments.
+- <span id="note-7">7.</span> [ISO 14071:2024](https://www.iso.org/standard/86264.html) Scope and topics covered in Clauses 4 and 5.
+- <span id="note-8">8.</span> [GB/T 48822—2026](https://std.samr.gov.cn/gb/search/gbDetailed?id=61B74BF6F3203800E06397BE0A0A8F4E) Published on 30 November 2026. Check the effective date in the official catalogue.
+- <span id="note-9">9.</span> [GB/T 24067—2024](https://std.samr.gov.cn/gb/search/gbDetailedCNF?id=208E903AB60379F3E06397BE0A0AB2B9) Clauses 6.3.4, 6.3.6, 6.4, 7–9 and Annex B.
+- <span id="note-10">10.</span> [ISO 14067:2018](https://www.iso.org/standard/71206.html) Scope and contents. For data quality in the international edition see 6.3.5.
+- <span id="note-11">11.</span> [ISO 14026:2017](https://www.iso.org/standard/67401.html) Principles, requirements and guidelines for communication of footprint information.
+- <span id="note-12">12.</span> [TIDAS](https://tidas.tiangong.earth/) Check the definitions for processes, models and referenced objects in the version used.
+- <span id="note-13">13.</span> [ILCD v1.1](https://eplca.jrc.ec.europa.eu/uploads/ILCD-Data-Network-Compliance-Entry-level-Version1.1-Jan2012.pdf#page=16) Section 4, Table 7, pp. 16–17.
+- <span id="note-14">14.</span> [TianGong LCA](/en/docs/database/reading-a-dataset/#quality-records) Seven qualitative indicators and their options, review scope and report references.
+- <span id="note-15">15.</span> [EF Data Guide v2.0](https://eplca.jrc.ec.europa.eu/permalink/Guide_EF_DATA.pdf#page=25) Section 5.2.17, Table 2 and footnote 25, printed pp. 25–27.
+- <span id="note-16">16.</span> [EF Data Guide v2.0](https://eplca.jrc.ec.europa.eu/permalink/Guide_EF_DATA.pdf#page=38) Section 5.4.2, Chapters 7–8, Tables 3–5 and footnote 37. Supporting subprocesses, pp. 28–29. Team qualifications and report, pp. 38–42.
+- <span id="note-17">17.</span> [EF 3.1 addendum](https://eplca.jrc.ec.europa.eu/permalink/EF_Data_Guide_EF3.1_addendum.pdf#page=4) Table 1 on p. 4 and the declarations table for supporting subdatasets on p. 5.
+- <span id="note-18">18.</span> [JRC142199](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC142199/JRC142199_01.pdf#page=7) Abstract, Chapter 1 and Sections 2.1–2.3.
+- <span id="note-19">19.</span> [European Commission, EF data](https://green-forum.ec.europa.eu/green-business/environmental-footprint-methods/data-ef-methods_en) Sections 2 and 5 on data versions and development requirements.
+- <span id="note-20">20.</span> [JRC142199](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC142199/JRC142199_01.pdf#page=21) Tables 1 and 2, Sections 2.3.4 and 2.3.5 and Annexes 1 and 2.
+- <span id="note-21">21.</span> [JRC142199](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC142199/JRC142199_01.pdf#page=27) Sections 3.1–3.3, Tables 3–4, printed pp. 25–28.
+- <span id="note-22">22.</span> [JRC142199](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC142199/JRC142199_01.pdf#page=45) Annexes 3 and 4, printed pp. 43–51.
+- <span id="note-23">23.</span> [JRC142199](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC142199/JRC142199_01.pdf#page=38) Section 2.3, Table 5 in Annex 1, Table 6 in Annex 2 and footnote 8.
+- <span id="note-24">24.</span> [JRC142199](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC142199/JRC142199_01.pdf#page=22) Sections 2.4–2.5 and Figure 8, printed pp. 20–24.
+- <span id="note-25">25.</span> [(EU) 2021/2279](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng) Annex I, Sections 4.6 and 8. For organisations see also Annex III.
+- <span id="note-26">26.</span> [EF transitional guidance](https://publications.europa.eu/resource/cellar/8fe38f0b-4829-11f1-8095-01aa75ed71a1.0001.01/DOC_1#page=6) Sections 2.1 and 2.2, pp. 6–10.
+- <span id="note-27">27.</span> [PACT v3.0](https://docs.carbon-transparency.org/tr/methodology/3.0/pact-methodology-v3.0.pdf#page=65) Sections 4 and 5. See Annex F for revision 3.0.1.
+- <span id="note-28">28.</span> [Joint PACT, Catena-X and TfS statement](https://www.carbon-transparency.org/news/pds-dqr-joint-statement) “For companies, this means”, 10 December 2026.
+- <span id="note-29">29.</span> [BAFU v2.1](https://www.bafu.admin.ch/dam/en/sd-web/t4ePrWF0xz9r/BAFU20XY%20LCI%20Data%20Quality%20Requirements%20DQRv2.1%20.pdf#page=59) Sections 4.6.7, 9.4, 9.6 and 9.8.

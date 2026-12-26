@@ -1,0 +1,109 @@
+---
+title: "Bewertung der Datenqualität"
+description: "Bewerten Sie Sachbilanzwerte, einbezogene Datensätze und Modellverknüpfungen getrennt. Erläutern Sie Gesamturteil, Repräsentativität und Lücken."
+---
+
+[Zur Übersicht der Methodik](/de/docs/database/review-handbook/) · Kapitel 4 · Diskussionsentwurf V0.1 vom 20. Dezember 2026
+
+- [4.1　Gegenstände, Dimensionen und Voraussetzungen der Bewertung](/de/docs/database/review-handbook/quality-assessment/#s4-1)
+- [4.2　Eine Einstufung begründen](/de/docs/database/review-handbook/quality-assessment/#s4-2)
+- [4.3　Gesamturteil, Abdeckung und Weitergabe](/de/docs/database/review-handbook/quality-assessment/#s4-3)
+- [4.4　Repräsentativität und Qualitätsziele quantifizieren](/de/docs/database/review-handbook/quality-assessment/#s4-4)
+
+## Gegenstände, Dimensionen und Voraussetzungen der Bewertung [#s4-1]
+
+**Die Qualitätsbewertung zeigt, in welcher Hinsicht Daten zuverlässig sind, wo Abweichungen liegen und welche Verwendungen die Daten weiterhin zulassen. Die Konformitätsprüfung klärt, ob bestimmte Anforderungen erfüllt sind. Beide Informationen fließen in das Prüfurteil ein und werden getrennt dokumentiert.**
+
+Klären Sie vor jeder Berechnung einer Einstufung, ob der Gegenstand eindeutig bestimmt ist, wesentliche Inhalte abgedeckt sind, die anwendbaren Methoden übereinstimmen und die Nachweise eine Beurteilung erlauben. Bei erheblichen Lücken können unabhängig prüfbare Werte weiterhin bewertet werden. Geben Sie den betroffenen Umfang ausdrücklich an. Gute Bewertungen in anderen Dimensionen gleichen die Lücke nicht aus.
+
+**Tabelle 3** Getrennte Beurteilungen auf den Ebenen der allgemeinen TianGong-Bewertung
+
+| Ebene | Gesondert bewertete Aspekte | Darstellung |
+| --- | --- | --- |
+| Sachbilanzwerte | Präzision der Messung und Ableitung, Abdeckung von Zeit, Raum, Technologie und Betriebszuständen. | Status der wesentlichen Datengruppen mit Einzelabweichungen und Quellen. |
+| Übernommene Datensätze | Qualität und Vollständigkeit bezogen auf die ursprüngliche Erklärung, ursprüngliche Prüfung und Geltungsbereich. | Ursprünglichen Wert, Skala und Version erhalten. Aktualisierte oder geänderte Teile gesondert bewerten. |
+| Datenverknüpfungen | Übereinstimmung von Auswahl und Bedarf hinsichtlich Funktion, Technologie, Gebiet, Zeit und Phase sowie unverknüpfte Menge. | Eignung der Verknüpfung und Liste der Ausnahmen angeben. Zahlenumrechnungen separat prüfen. |
+| Kombination und Hochrechnung | Belastbarkeit der Grundlagen für Stichprobenstruktur, Schichtung, Verzerrungen und Gewichtung. | Abgedeckte Grundgesamtheit und nicht erfasste Teile angeben. |
+| Ergebnisse und Verwendung | Grad der Reproduzierbarkeit, Sensitivität gegenüber wesentlichen Annahmen und mögliche Entscheidungsbereiche. | Werte, Fehler oder Intervalle, Robustheit und Einschränkungen. |
+
+### Allgemeines Qualitätsprofil und regelwerkspezifische Einstufung
+
+Die allgemeinen Schlussfolgerungen dieser Methodik werden als Qualitätsprofil dargestellt. Darin stehen Beurteilungen, Begründungen und Einschränkungen der einzelnen Dimensionen nebeneinander. Bei Anwendung einer externen Methode werden deren Ergebnisse separat berechnet und aufbewahrt. Insbesondere für die Einstufung von Sachbilanzwerten, enthaltenen Datensätzen und Verknüpfungen bei der Entwicklung von EF-Datensätzen der EU gelten spezifische Bewertungsgegenstände und Regeln.  [(2)](#note-2)
+
+Die allgemeinen Stufen dieses Kapitels und des Anhangs A sind ein Vorschlag von TianGong zur Erprobung. Ihre einheitliche Anwendung ist noch anhand von Branchenstichproben zu validieren. Ohne Anerkennung durch das jeweilige System ersetzen sie dessen spezifische Punktbewertung nicht.
+
+Prüfen Sie für die [Eignung zum vorgesehenen Zweck](https://prism.tiangong.earth/en/docs/book/data-applicability/), auf welche Nutzung sich die ursprüngliche Bewertung bezog. Messwerte eines Werks können dessen Jahresstromverbrauch genau wiedergeben. Soll das Werk für vergleichbare Betriebe der gesamten Provinz stehen, prüfen Sie Stichprobenabdeckung, Technologiemix und Produktionsgewichte. Die Bewertung der Messgenauigkeit kann bestehen bleiben. Die Repräsentativität für die Provinz ist neu zu beurteilen.
+
+## Eine Einstufung begründen [#s4-2]
+
+### Zuerst die erforderliche Qualität festlegen
+
+Formulieren Sie die Zielbedingungen der Erklärung als überprüfbare Merkmale. Nennen Sie für die zeitliche Dimension den Zielzeitraum und die abzudeckenden Betriebszyklen, für die geografische Dimension Produktionsort, Bezugsquellen oder Absatzmarkt. Geben Sie für die Technologie Verfahrensweg, Rohstoffe, Anlagengeneration, Betriebszustände und Lieferspezifikationen an. Nennen und begründen Sie für die Präzision die zulässige Unsicherheit wesentlicher Parameter.
+
+### Nach tatsächlicher Abdeckung und Abweichung einstufen
+
+Vergleichen Sie Ziel und Istzustand anhand von Anhang A. Prüfen Sie zunächst, ob eine Einstufung möglich ist, dann Ausmaß und Folgen der Abweichung. Halten Sie je Punkt Beobachtungen, Richtung der Abweichung, vorgenommene Korrekturen, Restfehler und Begründung der Einstufung fest. Bei Uneinigkeit zwischen zwei benachbarten Stufen prüfen Sie die ausschlaggebenden Nachweise erneut. Bilden Sie kein arithmetisches Mittel aus den Urteilen der beiden Prüfenden.
+
+**Tabelle 4** Allgemeine TianGong-Einstufung zur Erprobung
+
+| Allgemeiner Status | Empfohlenes Kriterium | Bedeutung für die Prüfung |
+| --- | --- | --- |
+| Sehr gut | Zielbedingungen direkt erfüllt, wesentliche Nachweise vollständig, unabhängige Gegenprüfung erfolgt und erhebliche Abweichungen ausgeschlossen. | Geprüften Umfang und Zeitraum bestätigen. |
+| Gut | Geringe Unterschiede ändern nachweislich weder die Aussage noch den vorgesehenen Verwendungszweck. | Unterschiede dokumentieren und begründen, warum das Urteil bestehen bleibt. |
+| Befriedigend | Wesentliche Ersatzannahmen oder Korrekturen liegen vor. Nach Prüfung bleiben die ursprüngliche Aussage und ihre genannten Bedingungen belegt. | Prüfen, ob Einschränkungen mit den Daten weitergegeben werden können. |
+| Schlecht | Bekannte Abweichungen schließen die ursprüngliche Verwendung aus. Nur eine engere oder explorative Nutzung ist begründbar. | Ursprüngliche Verwendung getrennt beurteilen. Keine uneingeschränkte Empfehlung aussprechen. |
+| Sehr schlecht | Ausreichende Nachweise belegen einen schwerwiegenden Zielkonflikt, der die angegebene Verwendung ausschließt. | Konflikt und neu zu erstellende Teile benennen. |
+| Nicht bewertet oder unbekannt | Prüfung steht aus oder Nachweise reichen zur Einstufung nicht aus. Gründe intern getrennt festhalten. | Auswirkung auf das Urteil erläutern. Die niedrigste Stufe nicht als vermeintliches Prüfergebnis einsetzen. |
+| Nicht anwendbar | Für diesen Gegenstand und Umfang besteht kein bewertbarer Zusammenhang mit der Dimension. | Grund angeben und bei der Nachprüfung bestätigen lassen. |
+
+> Halten Sie für die sieben qualitativen TIDAS-Indikatoren im [Prüfnachweis](/de/docs/database/reading-a-dataset/#quality-records) jeweils Gegenstand, Belege und Grenzen fest. Berechnen Sie die Werte für EF 3.1 gesondert nach [Abschnitt 6.6](/de/docs/database/review-handbook/scheme-requirements/#s6-6). Eine direkte Umrechnung der fünf Stufen in EF-Werte ist nicht möglich.
+
+## Gesamturteil, Abdeckung und Weitergabe [#s4-3]
+
+### Vom Einzelurteil zur Gesamtstellungnahme
+
+Ordnen Sie jeder wesentlichen Aussage die Qualitätsdimensionen zu, von denen sie abhängt. Beurteilen Sie jede Dimension zunächst gruppenweise nach Anhang A und bewahren Sie die Unterschiede zwischen den Gruppen. Falls eine qualitative Gesamtstufe erforderlich ist, gilt die Vereinbarung dieses Berichts zur Erprobung. Wählen Sie für denselben Zweck unter den hinreichend geprüften wesentlichen Punkten die niedrigste belegbare Stufe, die diese Verwendung beeinflusst. Benennen Sie die ausschlaggebenden Punkte und führen Sie weniger wichtige Schwächen getrennt auf. Die Gesamtstufe ersetzt kein fachliches Urteil.
+
+Fehlt für einen wesentlichen Punkt ein Nachweis oder eine Prüfung, vergeben Sie keine Gesamtstufe und halten Sie den Grund für den unbekannten Status fest. Nachgewiesene wesentliche Fehler werden weiterhin gesondert als Nichterfüllung ausgewiesen. Kann eine scheinbar geringe Abweichung die Eignungsbeurteilung ändern, prüfen Sie diese vorrangig, bevor Sie über die Beibehaltung der Gesamtstufe entscheiden.
+
+### Nenner des Abdeckungsgrads angeben
+
+Lässt sich ein Ergebnis in überschneidungsfreie Beiträge cᵢ zerlegen, bezeichne S die Teilmenge, für die eine bestimmte Bewertung abgeschlossen ist. Geben Sie mit Gleichung (8) an, in welchem Umfang die bekannten Beiträge dieser Wirkungskategorie bewertet sind. Der Zähler summiert nur die absoluten Beiträge bewerteter Positionen, der Nenner alle bekannten Positionen. Diese diagnostische Größe der Methodik ersetzt keinen regelwerkspezifischen Abdeckungsgrad.
+
+**Gleichung （8）**　Abdeckung der bekannten absoluten Beiträge ＝ Σᵢ∈S |cᵢ| ÷ Σᵢ |cᵢ| × 100%
+
+Weisen Sie positive Beiträge, Entnahmen und Gutschriften gesondert aus und erläutern Sie etwaige Lücken, die noch nicht in die Berechnung eingeflossen sind. Vermerken Sie bei einem Nenner von null oder fehlender Aufschlüsselung „nicht berechenbar“. Die Addition kumulierter Werte eines übergeordneten Knotens und seiner Unterknoten führt zu Doppelzählungen. Vereinbaren Sie eine überschneidungsfreie Aufteilung auf einer Ebene oder verwenden Sie direkte, um Doppelzählungen bereinigte Beiträge.
+
+### Übernahme früherer Bewertungen
+
+Originalnachweise, Verarbeitungsprotokolle und Prüfergebnisse unveränderter Teile lassen sich im Rahmen der Zugriffsrechte weiterverwenden. Dokumentieren Sie die Qualität übernommener Daten im ursprünglichen Einsatz getrennt von ihrer Eignung für das neue Modell. Bewerten Sie nach Änderungen der Stichprobenzusammensetzung die Grundgesamtheit erneut, nach Anbieterwechseln die Verknüpfungen und nach Änderungen der Methode oder der Charakterisierungsfaktoren die betroffenen Ergebnisse.
+
+Wird nach einer bestimmten Regel der ungünstigste Wert eingesetzt, halten Sie drei Angaben fest. Vermerken Sie, dass der ursprüngliche Punkt nicht bewertet wurde, aufgrund welcher Regel Sie einen Wert eingesetzt haben und welcher Wert in die Berechnung einging. Der eingesetzte Wert ist kein empirischer Befund zu den Ursprungsdaten.
+
+### Grenzen der Übertragung von Qualitätsaussagen
+
+Verweisen mehrere Branchenmodelle auf denselben Rohstoff, kann dessen Ursprungsquelle einmal geprüft werden. Ermitteln Sie die Reichweite der Auswirkungen für jede tatsächliche Verknüpfung neu. Aus der Anzahl der Verweise ergibt sich kein Mengenbeitrag des Rohstoffs in einem Modell.
+
+## Repräsentativität und Qualitätsziele quantifizieren [#s4-4]
+
+Wählen Sie zunächst eine Größe, die die Abweichung beschreibt. Geben Sie mindestens Definition, Nenner, Berechnungsumfang, Nachweise, Auswahlgrund und nicht erfasste Teile an. Die Tabelle nennt mögliche allgemeine Größen. Dokumentieren Sie projektspezifische Berechnungen gesondert nach den jeweiligen Vorgaben.
+
+| Dimension | Nachrechenbare Beobachtungsgröße | Zusätzliche Erläuterungen zur Beurteilung |
+| --- | --- | --- |
+| Zeit | Messgestützte Betriebsdauer im Zielzeitraum geteilt durch die abzudeckende Betriebsdauer. Zeitabstand in Jahren und Anteile der Jahreszeiten separat ausweisen. | Gehören Stillstandszeiten zum Zielumfang? Gab es im Zeitraum technische Änderungen? |
+| Geografie | Anteil der Beschaffungsmenge mit belegter, zielgerechter Herkunft an der gesamten Beschaffung desselben Produkts. Versorgung nach Herkunftsort aufschlüsseln. | Unterschiede in Energie- und Rohstoffversorgung innerhalb desselben Gebiets sowie tatsächliche überregionale Lieferanteile. |
+| Technologie | Je Verfahrensweg Zielanteil, Stichprobenanteil und Differenz ausweisen. Gleichung (9) kann die gesamte Strukturabweichung beschreiben. | Betriebszustände, Rohstoffe und Größen innerhalb der Schichten prüfen. Derselbe Verfahrensweg belegt keine identische Anlagentechnik. |
+| Präzision | Für Wiederholungsmessungen unter gleichen Bedingungen Stichprobenumfang, Mittelwert, Standardabweichung und Messbereich ausweisen. Messgenauigkeit oder Rechenfehler belegen. | Bei Stichprobenmitteln nahe null oder gemischten Vorzeichen keinen relativen Variationskoeffizienten verwenden. |
+| Vollständigkeit | Anhand der erwarteten Sachbilanz abgedeckte, ersetzte, ausgeschlossene und ungeprüfte Positionen ausweisen. Kumulierte Lücken nach Stoffen, Energie und Wirkungsbeiträgen angeben. | Unbekannte Positionen nicht mit null ansetzen. Mengenanteile sagen allein zu wenig über mögliche Folgen aus. |
+
+### Abweichung der Technologiestruktur
+
+Für zwei Anteilsverteilungen mit identischer, überschneidungsfreier und vollständiger Klassifikation bezeichnen pⱼ und qⱼ den Anteil der Kategorie j in der Stichprobe bzw. in der Zielgesamtheit. Beide Verteilungen summieren sich jeweils zu 1. Gleichung (9) gibt den umzuverteilenden Anteil im Bereich von 0 bis 1 an.
+
+**Gleichung （9）**　Strukturabweichung ＝ ½ × Σ |pⱼ − qⱼ|
+
+Identische Anteile belegen nur, dass die Zusammensetzung in den beobachteten Kategorien übereinstimmt. Ist die Zielstruktur unbekannt, eine Stichprobenkategorie nicht zuzuordnen oder die statistische Abgrenzung unterschiedlich, weisen Sie zunächst die ungeklärten Teile aus und stellen Sie den Vergleich zurück. Der Indikator ist keine Veröffentlichungsschwelle und ersetzt keine Beurteilung des tatsächlichen Verfahrens.
+
+## Quellen
+
+- <span id="note-2">2.</span> [JRC142199](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC142199/JRC142199_01.pdf#page=10) Abschnitte 2.1, 2.2 und 2.3.4.

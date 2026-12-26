@@ -28,9 +28,9 @@ checkPaths:
   - context7.json
   - crowdin.yml
   - .github/workflows/**
-lastReviewedAt: 2026-12-07
-lastReviewedCommit: 5ab0ca7a48f949fce76d6a6c72113543a33fc354
-lastReviewedNote: "Docs #288: reviewed Tier-3 reconciliation, search-sync, screenshot, inventory, editorial/UI-label, and link gate fixes. Contributor commands, build environment contract, and publication/reconciliation boundaries remain unchanged."
+lastReviewedAt: 2026-12-21
+lastReviewedCommit: 9a38b933b8a2de424bb47c58c3086a417165755e
+lastReviewedNote: "Checked that the four-locale consolidation and negative route assertions use the existing local commands, static build and publication workflow."
 related:
   - AGENTS.md
   - .docpact/config.yaml

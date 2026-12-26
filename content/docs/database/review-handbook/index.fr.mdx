@@ -1,0 +1,97 @@
+---
+title: "Méthodologie d’évaluation de la qualité, de revue et de déclaration de conformité des données de cycle de vie"
+description: "Partez de la déclaration envisagée pour déterminer les preuves, les contrôles et les signatures nécessaires. Sept chapitres et sept annexes présentent les critères et les fiches de revue."
+---
+
+Projet de discussion v0.1 du 20 décembre 2026
+
+> Cette méthode est proposée pour discussion et mise à l’essai. Son emploi ne vaut ni certification, ni approbation, ni reconnaissance par un organisme externe.
+
+[Sommaire](/fr/docs/database/review-handbook/#contents) · <a href="/assets/docs/7df6a289/life-cycle-data-review-methodology-v0.1-zh.md" download="life-cycle-data-review-methodology-v0.1-zh.md">Télécharger la version chinoise intégrale (Markdown)</a>
+
+## Partir de la déclaration envisagée [#s0-1]
+
+**Une déclaration de conformité précise qui prend la responsabilité de quelle version des données, selon quelles règles, sur quels points et à quelles conditions. Pour préparer la revue, traduisez chacun de ces éléments en une question vérifiable.**
+
+Les mêmes données de cycle de vie peuvent servir à améliorer un procédé, à établir un bilan sur la chaîne d’approvisionnement et à être publiées dans une base de données. Ces usages peuvent différer par leurs exigences de couverture de l’échantillon, de périmètre de production, de données d’arrière-plan et de revue indépendante. La méthode propose de vérifier chaque fait une seule fois et de consigner séparément les appréciations propres à chaque référentiel. Vous ne pouvez reprendre directement une appréciation que si l’objet, les critères, le niveau de preuve et les conditions de signature sont identiques.
+
+**Figure 1** – Déduire les travaux de revue de la déclaration visée
+
+Déclaration visée → Référentiel et version → Clauses applicables → Critères et preuves → Collecte et modélisation
+
+Vérification des faits → Évaluation de la qualité → Contrôles spécifiques → Signature et approbation → Déclaration et mise à jour
+
+> La première ligne indique comment déterminer les travaux à prévoir avant la collecte. La seconde décrit les vérifications, les appréciations et l’émission de la déclaration avant livraison. Si une exigence ne peut être satisfaite, conservez les faits établis et précisez quelle déclaration est affectée par la lacune.
+
+### Trois résultats complémentaires de la revue
+
+| Résultat | Éléments à consigner | Responsabilité |
+| --- | --- | --- |
+| Évaluation de la qualité des données | Valeurs, données de sources externes, liaisons du modèle et représentativité de l’ensemble. Justifiez chaque appréciation et précisez ses limites. | L’équipe qui prépare les données fournit les justificatifs. L’évaluateur se prononce en toute indépendance. |
+| Rapport de revue des données | Critères retenus, étendue des vérifications, contrôle des calculs, constats, corrections et avis technique final. | Les membres de l’équipe de revue signent selon les travaux effectués. Le responsable en fait la synthèse. |
+| Déclaration de conformité | Référentiel, édition, objet, portée de la conformité, conditions requises, rapport et état de validité. | L’entité habilitée à faire la déclaration l’approuve et en assume la responsabilité. |
+
+### Guide de lecture
+
+- Pour **préparer une soumission**, repérez les preuves nécessaires à la [déclaration envisagée](/fr/docs/database/review-handbook/evidence/#sb-3). Vérifiez l’objet, les limites et les exigences communes à l’aide des chapitres 1 à 3.
+- Pour **formuler un avis**, évaluez chaque dimension selon le [chapitre 4](/fr/docs/database/review-handbook/quality-assessment/) et l’[annexe A](/fr/docs/database/review-handbook/rating-criteria/). Déterminez les conclusions étayées selon le [chapitre 5](/fr/docs/database/review-handbook/review-decisions/#s5-3). Utilisez l’annexe G pour harmoniser les appréciations.
+- Avant d’**émettre une déclaration**, vérifiez les règles applicables au [chapitre 6](/fr/docs/database/review-handbook/scheme-requirements/) et les conditions de signature et de mise à jour au [chapitre 7](/fr/docs/database/review-handbook/declarations/). Les annexes C à F fournissent les formulaires.
+
+## Sommaire [#contents]
+
+| Chapitre | Objet |
+| --- | --- |
+| [Chapitre 1　Déclarations et périmètre](/fr/docs/database/review-handbook/claims/) | Distinguez un fait vérifié, la conformité d’un jeu de données, la vérification d’une étude et la certification. Délimitez la portée et la responsabilité de chaque affirmation. |
+| [Chapitre 2　Conception de la revue](/fr/docs/database/review-handbook/review-scope/) | Définissez le produit, la quantité de référence, la population et l’usage visé. Choisissez les contrôles et les preuves nécessaires. |
+| [Chapitre 3　Exigences communes de revue](/fr/docs/database/review-handbook/common-checks/) | Contrôlez les sources, les mesures, les bilans, les échantillons, les fournisseurs retenus et les résultats. Précisez les constats réutilisables. |
+| [Chapitre 4　Évaluation de la qualité des données](/fr/docs/database/review-handbook/quality-assessment/) | Évaluez séparément les valeurs d’inventaire, les jeux de données intégrés et leurs liens. Justifiez l’appréciation globale, la représentativité et les lacunes. |
+| [Chapitre 5　Jugement et responsabilité des évaluateurs](/fr/docs/database/review-handbook/review-decisions/) | Vérifiez les compétences et l’indépendance. Distinguez non-conformité, preuves insuffisantes et points non examinés, puis déterminez le suivi. |
+| [Chapitre 6　Évaluation par référentiel](/fr/docs/database/review-handbook/scheme-requirements/) | Vérifiez le champ, les versions et les exigences propres aux guides chinois, aux normes d’ACV et d’empreinte carbone, à ILCD, EF, PEF, PACT et BAFU. |
+| [Chapitre 7　Déclarations de conformité et mises à jour](/fr/docs/database/review-handbook/declarations/) | Vérifiez les conditions de signature, la responsabilité, la communication et la traçabilité. Déterminez quand réévaluer, suspendre ou retirer une déclaration. |
+
+| Annexes et formulaires | Objet |
+| --- | --- |
+| [Annexe A. Critères de classement](/fr/docs/database/review-handbook/rating-criteria/) | Évaluez la précision, la représentativité, l’exhaustivité, les méthodes et les liens au regard des conditions visées. |
+| [Annexe B. Dossier à soumettre](/fr/docs/database/review-handbook/evidence/) | Associez à chaque affirmation les justificatifs, contrôles communs et exigences propres au référentiel. |
+| [Annexe C. Fiches de mission et de preuves](/fr/docs/database/review-handbook/review-worksheets/) | Consignez la mission, les preuves, l’échantillonnage, les douze contrôles communs et le profil de qualité. |
+| [Annexe D. Fiches par référentiel](/fr/docs/database/review-handbook/scheme-worksheets/) | Consignez les conclusions par exigence, les contrôles EF et les calculs de notation par version. |
+| [Annexe E. Rapport de revue et signatures](/fr/docs/database/review-handbook/review-report/) | Consignez les constats, les réponses, le réexamen, les qualifications et les responsabilités de signature. |
+| [Annexe F. Déclarations et publication](/fr/docs/database/review-handbook/declaration-forms/) | Consignez la portée, le pouvoir de signature, l’autorisation de publication et les changements ultérieurs. |
+| [Annexe G. Exercices de décision et d’étalonnage](/fr/docs/database/review-handbook/calibration/) | Testez la cohérence entre notes, conclusions et portée des déclarations sur des données simulées. |
+| [Documents de référence](/fr/docs/database/review-handbook/references/) | Retrouvez les textes, éditions et dispositions utilisés dans la méthodologie. |
+
+## Termes, conventions et portée de la méthode [#s0-2]
+
+### Quatre notions à distinguer
+
+| Terme | Sens dans cette méthode | Exemples de pièces et de mentions |
+| --- | --- | --- |
+| Contrôle de la qualité | Activités de prévention, de détection et de correction des erreurs pendant la préparation des données. | Relevés d’étalonnage, contrôles des données d’origine, conversions et vérifications par deux personnes. |
+| Évaluation de la qualité | Description des caractéristiques de qualité, des écarts et des restrictions d’usage par rapport à une référence donnée. | Notes par critère, indicateurs quantitatifs, couverture et limites. |
+| Revue | Vérification des preuves par des personnes compétentes selon le périmètre et les règles convenus. Elle aboutit à un avis technique dont la portée et les responsabilités sont définies. | Périmètre, méthodes, constats, avis techniques et suites données. |
+| Déclaration de conformité | Énoncé par lequel une entité habilitée assume la responsabilité de la conformité d’un objet défini aux exigences énumérées. | Objet, version, fondement, justificatifs, conditions d’application et état de validité. |
+
+### Principaux sigles
+
+| Sigle | Signification |
+| --- | --- |
+| ACV, ICV, ÉICV | Analyse du cycle de vie, inventaire du cycle de vie, évaluation de l’impact du cycle de vie. |
+| DQI, DQR | Indicateur de qualité des données, note de qualité des données. Pour les sigles propres à une base, reportez-vous aux définitions de sa documentation. |
+| PCF, PDS | Empreinte carbone d’un produit, part de données primaires. Précisez dans les deux cas le périmètre et la méthode de calcul. |
+| PCR, PEFCR | Règles de catégorie de produit, règles de définition des catégories de produits de l’empreinte environnementale de produit. |
+| EF, PEF, OEF | Empreinte environnementale de l’Union européenne, empreinte environnementale de produit, empreinte environnementale d’organisation. |
+| ILCD, TIDAS | Système international de données de cycle de vie, spécification TianGong des données de cycle de vie. Consignez séparément les formats et jeux de référence utilisés. |
+
+### Portée de la méthode
+
+Les chapitres 1 à 5 et le chapitre 7 proposent la méthode générale de TianGong. Le chapitre 6 décrit les vérifications spécifiques. Les exigences applicables sont celles des documents cités et de leurs modifications en vigueur. Les annexes proposent des critères pour les essais de revue et des modèles de fiches. Si votre projet adopte cette méthode, précisez son champ d’application, les points qui ne sont pas encore appliqués et les autres exigences applicables.
+
+## Ressources associées
+
+- [Règles de modélisation des données](/fr/docs/database/modeling-rules/)
+- [Liaison d’approvisionnement et mécanisme de marché](/fr/docs/database/supply-markets/)
+- [Indicateurs de qualité et fiches de revue](/fr/docs/database/reading-a-dataset/#quality-records)
+- [Incertitude](/fr/docs/database/uncertainty/)
+- [Versions, changements et états du cycle de vie](/fr/docs/database/versions-citation/)
+- [Revue de données](/fr/docs/user-guide/data-review/)
+- [Diagnostic de qualité des données en attente de revue](/fr/docs/user-guide/data-review/#quality-diagnostic)

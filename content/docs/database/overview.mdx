@@ -101,8 +101,8 @@ TianGong LCA 依据开源的 [TIDAS 数据规范](https://tidas.tiangong.earth/)
 
 TianGong 在数据结构与流程上提供了明确的质量记录机制，同时对尚未在托管环境中普遍启用的能力保持清晰边界：
 
-- **七项定性数据质量指标（DQI）**：过程审核记录支持填写技术代表性、时间代表性、地理代表性、完整性、精度、方法适用性和一致性、总体质量七个维度，采用五级定性评定（外加“未评估/未知”与“不适用”），详见[数据质量与评审](/zh/docs/database/data-quality/)。
-- **结构化审核与人工诊断**：公开入库需经过平台多角色审核；审核管理员还可以手动触发面向全部待审核过程与开放过程联合矩阵的信息性诊断（检查完整性与数值稳定性），该诊断仅作参考且不自动锁死或修改审核状态。
+- 过程的[质量指标与评审记录](/zh/docs/database/reading-a-dataset/#quality-records)保存七项定性指标和评审范围。查阅时，先核对数据代表的工艺、时期和地区，再判断能否用于当前研究。
+- 公开入库需要经过平台审核。管理员可使用[待审核数据质量诊断](/zh/docs/user-guide/data-review/#quality-diagnostic)排查待审过程的依赖关系和数值问题，诊断结果仅供参考。
 - **不确定性字段已存储但托管计算为确定性点估计**：过程交换、流属性和参数支持记录分布类型（未定义、对数正态、正态、三角形、均匀）、95% 相对标准偏差及上下限；但当前托管平台的模型保存、过程 LCIA 与后台批量计算均为确定性点值计算，不自动执行全库蒙特卡洛不确定性传播或谱系矩阵方差叠加（详见[不确定性](/zh/docs/database/uncertainty/)）。
 
 ## 按阅读目标与角色选择后续专题
@@ -110,7 +110,7 @@ TianGong 在数据结构与流程上提供了明确的质量记录机制，同�
 | 读者角色或当前任务 | 推荐阅读路径 | 重点关注内容 |
 | --- | --- | --- |
 | **LCA 建模者与科研人员** | [内容与覆盖](/zh/docs/database/content-coverage/) → [平台建模与计算约定](/zh/docs/database/modeling/) → [供应连接与市场机制](/zh/docs/database/supply-markets/) → [端到端示例](/zh/docs/database/worked-example/) | 显式连线与隐式区域供应组合的区别、分配公式、单主结果保存与手算核对 |
-| **PCF / EPD 编写与第三方审核员** | [如何阅读一条数据集](/zh/docs/database/reading-a-dataset/) → [数据质量与评审](/zh/docs/database/data-quality/) → [LCIA 方法实施](/zh/docs/database/lcia-methods/) → [许可与引用](/zh/docs/database/licensing-citation/) | 溯源核查、DQI 与认证边界、25 项非区域化方法与未表征流证据、双署名引用模板 |
+| **PCF / EPD 编写与第三方审核员** | [如何阅读一条数据集](/zh/docs/database/reading-a-dataset/) → [数据评审与符合性声明](/zh/docs/database/review-handbook/) → [LCIA 方法实施](/zh/docs/database/lcia-methods/) → [许可与引用](/zh/docs/database/licensing-citation/) | 溯源核查、DQI 与认证边界、25 项非区域化方法与未表征流证据、双署名引用模板 |
 | **数据编制者、审核员与数据产品经理** | [数据生产与发布流水线](/zh/docs/database/production/) → [命名、分类与地理编码](/zh/docs/database/naming-classification/) → [数据建模规则](/zh/docs/database/modeling-rules/) → [生成数据与发布制品](/zh/docs/database/generated-data/) | 四段式命名、EF 过程规则、审核角色矩阵、计算包构建与不可变候选包回读 |
 | **软件工程师与跨库迁移人员** | [基本流与表征因子映射](/zh/docs/database/flow-mapping/) → [版本、变更与状态](/zh/docs/database/versions-citation/) → [跨库比较与格式互通](/zh/docs/database/comparison/) → [核心术语与概念对照](/zh/docs/database/glossary/) | 精确五元组匹配、格式转换七类损失清单、状态码区分与 CLI/OpenAPI 互通入口 |
 
@@ -122,5 +122,4 @@ TianGong 在数据结构与流程上提供了明确的质量记录机制，同�
 | `lcia.static_cache_bundle.v1` | 前端与后台共享的 25 项静态 LCIA 方法包清单架构版本（当前包版本 `1.2.4`） | 计算包证据文件与平台清单文件 |
 | `lca.calculation_evidence.v2` | 后台计算引擎输出的标准化 LCIA 覆盖率与方法溯源证据结构 | 数据处理工作区导出的审计文件 |
 | `public_plus_owner_draft` | 包含全部开放数据与当前登录用户本人草稿的计算准入范围标识 | 后台分析接口契约与高级任务日志 |
-| `review.quality_diagnostic` | 审核管理员手动触发的联合待审核矩阵信息性诊断任务类型 | 审核管理后台任务记录与 Worker 契约 |
 | `filesSha256` / `filesContentSha256` | TIDAS 规范发布清单中对打包文件原始字节与换行规范化字节计算的两类聚合摘要 | `@tiangong-lca/tidas-spec` 清单与一致性校验报告 |

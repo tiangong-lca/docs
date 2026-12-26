@@ -1,0 +1,96 @@
+---
+title: "Annex G. Decision and calibration exercises"
+description: "Use simulated data to test the consistency of ratings, overall findings and claims."
+---
+
+[Methodology contents](/en/docs/database/review-handbook/) · Annex G · Discussion draft v0.1, 20 December 2026
+
+- [G.1　Which uses can the same data support?](/en/docs/database/review-handbook/calibration/#sg-1)
+- [G.2　Why similar ratings can lead to different conclusions](/en/docs/database/review-handbook/calibration/#sg-2)
+- [G.3　Test external declarations by changing inputs](/en/docs/database/review-handbook/calibration/#sg-3)
+- [G.4　Two declarations based on the same evidence](/en/docs/database/review-handbook/calibration/#sg-4)
+
+## Which uses can the same data support? [#sg-1]
+
+**All figures in this annex are hypothetical teaching examples. The conclusions serve to calibrate judgements. They provide no evidence of conformity for any actual company, industry, product or database.**
+
+### Submission conditions
+
+Two production routes have conforming outputs of 4 000 t and 6 000 t respectively for the same period, with identical product specifications, delivery points and boundaries and no overlap in output. Route A consumes 1 800 000 kWh and route B consumes 1 200 000 kWh. The two submeters in the original records correspond to the two production lines individually. Check electricity consumption and output separately before calculating the sample average.
+
+| Proposed claim | Reviewer’s check | Supported conclusion |
+| --- | --- | --- |
+| Electricity consumption per unit on route A | 1 800 000 ÷ 4 000 ＝ 450 kWh/t. Check the submeter, period and denominator. | The evidence supports this route’s electricity consumption per unit for the period covered. |
+| Combined electricity consumption per unit for both lines | Line B uses 200 kWh/t. The production-weighted value is 450 × 40% ＋ 200 × 60% ＝ 300 kWh/t. | Total electricity divided by total output for the same period also gives 300 kWh/t, confirming the recalculated sample average. |
+| National electricity consumption per unit | Only two lines have records. Even if the route shares exactly match national shares, there is no evidence of representativeness within strata. | The national average cannot be confirmed. If the claim changes to the two-line sample, define the revised scope separately. |
+| Product carbon footprint | The actual electricity supply mix, other operations, direct emissions and complete calculation are missing. | The verified electricity consumption per unit may be cited. The product footprint cannot be confirmed. |
+
+### Change just one piece of evidence
+
+Remove the two submeters and retain only the main meter reading of 3 000 000 kWh covering the two lines with no other loads, along with the output of each line. The combined value can still be recalculated directly as 300 kWh/t. Measured consumption per unit can no longer be confirmed separately for either line A or line B. Values split by output can be treated only as apportioned values with an explanation.
+
+The test checks whether reviewers can withdraw only conclusions that have lost their evidential basis while retaining those still supported independently. The general technical judgement in this example cannot establish full conformity with external rules.
+
+## Why similar ratings can lead to different conclusions [#sg-2]
+
+### Separate calculation of coverage from quality assessment
+
+Suppose the assessment follows the secondary dataset path in Section 6.6. Four non-overlapping items contribute 60%, 25%, 10% and 5% respectively to the environmental single score. The first two together account for 85%. The four-dimensional inputs below are illustrative values assumed to have been established under the corresponding tables for that edition, with the required temporal scores already combined.
+
+| Item | Selected item weight | TeR | GR | TiR | P |
+| --- | --- | --- | --- | --- | --- |
+| Item A | 60 ÷ 85 | 1 | 2 | 1.5 | 2 |
+| Item B | 25 ÷ 85 | 2 | 3 | 2.5 | 3 |
+| Component totals | Retain intermediate precision | 1.294 | 2.294 | 1.794 | 2.294 |
+
+Using the unrounded component means gives an overall DQR of approximately 1.919, or 1.9 to one decimal place. This example illustrates only the denominator for contributions and the combination of scores. It cannot establish that all applicable provisions, procedures, personnel and declarations satisfy the rules.
+
+Another dataset has four component values of 4, 1, 1 and 1, with an unrounded mean of 1.75. Despite the lower mean, the first component exceeds its individual upper limit of 3.0. The requirement is unmet.
+
+### Reassess when the rules change
+
+When switching to Section 6.8, reconstruct the judgements for inventory values, included datasets and links. The four scores from an earlier edition cannot establish the new component results. Seven qualitative assessments alone likewise cannot generate those numerical values. A voluntary assessment using PACT’s original three-dimensional algorithm also requires fresh checks of the subject of each dimension, emission contributions and applicability at the time of use.
+
+### Avoid misleading impressions of coverage
+
+Suppose one impact category has 12 unrated components, each contributing a positive 4%. All others have ratings and there are no negative contributions. By positive contribution, 48% is uncovered and 52% covered. Checking only whether individual items exceed 5% would miss the cumulative gap. The 5% figure is a simulated screening criterion with no standing as an EF or TianGong acceptance threshold.
+
+## Test external declarations by changing inputs [#sg-3]
+
+Before adopting new rules, change inputs one at a time and confirm that only the relevant conclusions change. Testers first record the actual action taken and then compare it with the table below. A format may allow entry of a value even when evidence for that value is missing.
+
+| Deliberate change | Expected change | What can be retained |
+| --- | --- | --- |
+| Retain only the file validation pass and remove the review report | Suspend declarations requiring independent review and a report. | The fact that a specific file version passed validation. |
+| Set overall status in the reference package row to “Fully compliant” | Compare with the target edition under Section 6.7, reject this export and check the source and individual fields. | Independently verified nomenclature checks. |
+| Set overall status to compliant and an applicable quality item to noncompliant | Identify the logical conflict and withhold the full declaration. | Original component results and reasons for failure. |
+| Use three forwarded copies of the same table as a cross-check | Consolidate them into one source and reassess evidence independence. | The scope supported by the original document. |
+| Change a dedicated subprocess supporting a model to independent use | Complete a separate assessment and check restrictions for the new use. | Existing judgement on its use within the original model. |
+| Change the supply mix while plant electricity consumption and other contributions remain unchanged | Check actual links. At 2 kWh per unit, changing the electricity factor from 0.50 to 0.40 kg CO₂e/kWh reduces the result by 0.20 kg CO₂e. | The original finding on electricity use. Retain the original result under the previous version. |
+| Remove proof of independent external reviewer qualifications | Suspend declarations requiring those qualifications and arrange a new review if necessary. | Completed internal checks that remain verifiable. |
+| Retain only general review approval while public disclosure authorisation expires | Suspend affected publication or distribution and check the scope of authorisation. | Internal technical records within the limits of permission. |
+
+### Assess trial results
+
+Confirm that expected changes occurred and unaffected items remained intact. Retain materials for reproducing discrepancies, correct the relevant provisions or implementation and retest with another set of similar materials. The table gives expected outcomes. It provides no evidence that a particular system has passed these tests.
+
+## Two declarations based on the same evidence [#sg-4]
+
+### Assignment and evidence
+
+The teaching example uses version A of a process record. The commissioning party proposes to state that its elementary flow nomenclature matches a specified reference package and to declare full EF dataset compliance. Assume that all elementary flows have been checked individually against an identified version of the reference package and the validation report shows no discrepancies. An industry reviewer has verified the main inputs. A complete report from a qualified review team, relevant model checks and a specific quality assessment are still missing.
+
+| Review item | Available evidence | Nomenclature match | Full EF compliance |
+| --- | --- | --- | --- |
+| Reference package and flow list | The tool, version, subject and comparison results for all flows are clear. | The listed technical checks are satisfied. | Only the nomenclature component is supported. |
+| Process and model | Partial process evidence and industry opinion. | Leave the nomenclature conclusion within its original scope. | Other applicable requirements still need confirmation. |
+| Review procedure | Only partial records from industry personnel. | The checks performed may be reported within the authorised scope. | The required full review procedure is incomplete. |
+| Proposed external statement | Assume disclosure of the checks is permitted. | Identify the items compared, versions and results. | Withhold a declaration of compliance for the whole dataset. |
+
+### Technical statement suitable for citation
+
+“All elementary flow names in version A of the process record were compared with the listed reference package. The names checked match that package. The checks did not cover the full model, specific quality assessment or EF review procedure.”
+
+### Why formal EF declaration rows cannot be exported directly
+
+An account of partial checks and the formal declaration fields in a complete EF dataset carry different responsibilities. If the target export requires a full set of declarations, meet all conditions first and then export under Table 5. A single nomenclature check row cannot replace the remaining rows in a complete EF declaration package. This example also establishes no admission, registration or third-party recognition.

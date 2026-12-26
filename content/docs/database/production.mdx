@@ -1,9 +1,9 @@
 ---
 title: "数据生产与发布流水线"
-description: "系统说明 TianGong LCA 从原始资料采集、四类建库途径、数据校验与多角色审核规则、数据处理工作区结果集状态与按需导出上限，到正式发行控制面不可变候选包回读验证的端到端流水线。"
+description: "从采集、建库、校验到审核入库，说明各阶段的交付物与责任，以及结果集完整性、导出限制和发行包回读验证。"
 ---
 
-一条生命周期数据集从文献或工厂台账进入 TianGong LCA 开放库，再到被求解引擎纳入计算并生成正式发布归档，需要经过清晰的阶段边界与角色分离。本页说明端到端七阶段生产流水线、四种建库入库途径、平台多角色审核界面与决议条件、数据处理工作区的完整性状态与导出约束，以及正式发布控制面的候选包与回读原则。
+一条过程数据通过审核后，使用者可以查到获准入库的版本。要把它用于数据库发行，还需确定计算范围、验证结果集并回读发行包。下表列出各阶段的责任和产出。
 
 ## 七阶段端到端生产流水线
 
@@ -30,25 +30,11 @@ TianGong 将日常个人编制、公开审核入库与面向全库的批量计�
 | **命令行批量操作（CLI）** | 脚本化检索、批量校验、自动化流水线与发布前检查 | 官方 [@tiangong-lca/cli 指南](/zh/docs/integration/cli/) | 基于标准浏览器 OAuth 登录或显式无头凭证，便于 CI/CD 集成与可复现脚本 |
 | **AI 辅助生产（Data Foundry）** | 批量文献解析、按既定 PCR 生成单元过程草案、校验修复与审前整理 | [Data Foundry 托管任务指南](/zh/docs/integration/skills/foundry/) | 受限于已发布工具链与 PCR 规则，产出仍需经过完整校验与人工审核 |
 
-## 多角色审核工作流、界面分区与决议条件
+## 审核入库的范围
 
-数据从草稿进入 **开放数据**{/*ui:menu.tgdata*/} 的过程采用清晰的责任分离，在 **审核管理**{/*ui:menu.review*/} 中按角色呈现不同标签页，并强制执行可追溯的审批前置条件：
+审核针对具体对象和版本。提交时保留引用清单，分别核对主数据与引用数据的审核结果。已开放版本只读，修订后以新版本送审。涉及研究或对外声明时，按[评审方法学](/zh/docs/database/review-handbook/)另行确定证据和签署要求。
 
-### 审核管理员与审核员的界面标签页分工
-
-| 平台角色 | **审核管理**{/*ui:menu.review*/} 实际显示的四个标签页 | 核心职责与前置条件 |
-| --- | --- | --- |
-| **审核管理员** | **待分配任务**{/*ui:pages.review.tabs.unassigned*/}、**审核中任务**{/*ui:pages.review.tabs.inProgress*/}、**已完成任务**{/*ui:pages.review.tabs.completed*/}、**成员管理**{/*ui:pages.review.tabs.members*/} | 负责为根审核及关联引用审核 **分配审核**{/*ui:pages.review.selectReviewer.button*/}、按需运行 **待审核数据质量诊断**{/*ui:pages.review.qualityDiagnostic.title*/}、管理审核成员，并依据审核员意见执行终审 **通过审核**{/*ui:pages.review.ReviewProcessDetail.assigned.save*/} 或 **驳回审核**{/*ui:pages.review.ReviewProcessDetail.assigned.reject*/} |
-| **审核员** | **待审核任务**{/*ui:pages.review.tabs.pending*/}、**已提交意见**{/*ui:pages.review.tabs.submitted*/}、**已完成任务**{/*ui:pages.review.tabs.completed*/}、**审核员资料**{/*ui:pages.review.tabs.reviewerProfile*/} | 必须先在 **审核员资料**{/*ui:pages.review.tabs.reviewerProfile*/} 中完善并发布审核员对应的公开联系人资料，前三个任务标签页才会解锁；已进入开放数据的审核员资料不可原地编辑，须通过新增版本更新并选择是否绑定新版本 |
-
-### 审批前置条件、批量操作与日志追溯
-
-1. **提交前自检与非阻塞提交**：点击 **数据校验**{/*ui:pages.button.check*/} 后按当前 TIDAS 规则检查必填项、引用 ID 与精确版本、分类与分配闭合；点击 **提交审核**{/*ui:pages.button.review*/} 后记录直接进入待审队列。生产环境已移除旧版提交时阻塞式数值门禁，提交过程不再排队等待全库矩阵门禁。
-2. **终审通过的两项强制前置条件**：审核管理员执行终审 **通过审核**{/*ui:pages.review.ReviewProcessDetail.assigned.save*/} 时，系统强制校验两项条件，任一不满足都会禁用通过按钮：① 至少已分配一名审核员；② 至少有一名当前分配的审核员提交了通过意见（只要存在一名当前分配审核员的通过意见即可终审，其余审核员尚未提交的待审意见不再阻断终审）。若界面暂时无法读取审核意见状态，按钮也会保持禁用，需刷新后重试。此外，已提交意见的审核员不能被撤销分配。
-3. **批量审批与跳过范围隔离**：在 **批量通过**{/*ui:pages.review.batch.approve*/} 或 **批量驳回**{/*ui:pages.review.batch.reject*/} 时，系统先展开所选根审核及其关联引用审核，明确列出“可执行项”和“跳过/不可执行项”（例如已完成、无审核员、无当前通过意见或意见状态已变化的条目），只对可执行项应用操作并在驳回时统一附带驳回理由。
-4. **驳回原因与审核日志**：被驳回的数据集退回编制者草稿区，编制者可在 **驳回原因**{/*ui:pages.review.rejection.drawer.title*/} 抽屉查看来自审核管理员或审核员的驳回理由与提交时间；**审核日志**{/*ui:pages.reviewDetail.title*/} 完整记录提交审核、临时分配审核员、分配审核员、撤销分配、暂存评审数据、提交评审数据、审核员驳回处理、驳回审核与通过审核等全部时间序操作。
-5. **人工联合质量诊断（非阻断）**：审核管理员可在 **待分配任务**{/*ui:pages.review.tabs.unassigned*/} 或 **审核中任务**{/*ui:pages.review.tabs.inProgress*/} 中按需触发 **待审核数据质量诊断**{/*ui:pages.review.qualityDiagnostic.title*/}，检查全部待审核过程与开放过程联合矩阵的数据完整性与数值稳定性；该报告固定标注 **仅供参考**{/*ui:pages.review.qualityDiagnostic.informationalOnly*/}，无论结果如何都不修改或禁用任何分配、通过或驳回操作（详见[数据质量与评审](/zh/docs/database/data-quality/)）。
-6. **开放发布后只读锁定**：审核通过的数据进入 **开放数据**{/*ui:menu.tgdata*/} 后变为只读版本；如需修正错误或更新年份，须基于该版本点击 **新增版本**{/*ui:pages.button.createVersion*/} 创建新修订版重新走审核流程（详见[版本、变更与状态](/zh/docs/database/versions-citation/)）。
+[数据审核指南](/zh/docs/user-guide/data-review/)介绍任务分配和意见提交。管理员可查阅[诊断结果](/zh/docs/user-guide/data-review/#quality-diagnostic)定位问题，再按[终审与批量操作](/zh/docs/user-guide/data-review/#review-decision)逐项确认处置范围。
 
 ## 数据处理工作区：结果集状态与按需导出规则
 
@@ -107,7 +93,6 @@ TianGong 将日常个人编制、公开审核入库与面向全库的批量计�
 | 标识符 | 通俗含义 | 用户可能在何处看到 |
 | --- | --- | --- |
 | `data_product_manager` | 具备访问 **数据处理**{/*ui:menu.dataProcessing*/} 工作区与签署发布声明权限的专门角色标识 | 平台角色配置、CLI 发布指南与权限契约 |
-| `review.quality_diagnostic` | 审核管理员手动发起的非阻断联合待审核矩阵质量诊断任务类型 | 后台任务日志与 Worker 契约 |
 | `review_submit_gate` | 已从生产提交审核流程移除的旧版阻塞门禁（仅保留为离线测试夹具） | 历史文档或 Worker 兼容说明 |
 | `tiangong.calculation-bundle.v2` | Worker 生成的私有计算包架构版本，包含 LCI、25 项 LCIA 与覆盖率证据 | 数据处理工作区导出的清单 JSON |
 | `publicationAuthorized=false` | 发行候选包在未获得正式发布审批前固定的未授权状态标志 | 发行控制面候选包清单与回读日志 |

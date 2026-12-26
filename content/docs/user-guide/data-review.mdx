@@ -3,24 +3,22 @@ title: "数据审核"
 description: "说明天工 LCA 平台的数据审核流程、提交前检查、审核管理员与审核成员工作区标签、待审核数据质量诊断及常见状态排查。"
 ---
 
-天工 LCA 平台的数据审核工作流涵盖提交者、审核成员与审核管理员三类参与方的不同工作区与职责。本页按**提交前准备 → 角色分工 → 审核工作区 → 常见问题**展开说明。
+提交者自检并提交数据，审核成员核实证据并提出意见，审核管理员逐项作出最终决定。管理员还可运行[待审核数据质量诊断](/zh/docs/user-guide/data-review/#quality-diagnostic)，检查多条过程能否一起计算。
 
 ## 提交前准备
 
-在**我的数据**{/*ui:menu.mydata*/}中准备提交审核前，请先完成两步：
+在**我的数据**{/*ui:menu.mydata*/}中打开准备送审的版本。
 
-1. 运行**数据校验**{/*ui:pages.button.check*/}
-2. 点击**提交审核**{/*ui:pages.button.review*/}
+1. 运行**数据校验**{/*ui:pages.button.check*/}，核对适用的必填项、引用标识与版本、分类和分配。
+2. 保存修订，点击**提交审核**{/*ui:pages.button.review*/}。
 
 ![数据校验自检按钮](/assets/docs/43eda8c2/data-check-zh.png)
 
-如果系统在提交时发现阻塞项，会弹出问题列表。请先修复这些问题，再重新提交。
+提交时若出现问题列表，先修复阻塞项，保存后重新提交。
 
 ![提交时的提示框](/assets/docs/e86110b2/data-problem-zh.png)
 
-对于过程数据，点击**提交审核**{/*ui:pages.button.review*/}会直接提交审核，不再在任务中心触发或等待提交时数值稳定性门禁任务。如果系统拒绝提交，请根据页面提示修复数据并重新保存后再次提交。
-
-如需检查当前全部待审核过程的完整性与联合矩阵数值稳定性，审核管理员可在审核工作区的**待分配任务**{/*ui:pages.review.tabs.unassigned*/}或**审核中任务**{/*ui:pages.review.tabs.inProgress*/}标签中手动点击**运行质量诊断**{/*ui:pages.review.qualityDiagnostic.run*/}，打开**待审核数据质量诊断**{/*ui:pages.review.qualityDiagnostic.title*/}。该诊断仅提供参考信息，不会修改审核状态，也不会阻断分配、通过或驳回操作。
+提交成功后，送审版本进入待分配队列，暂时不能编辑。提交过程数据时，无需启动或等待数值稳定性诊断。
 
 ## 谁负责什么
 
@@ -28,20 +26,18 @@ description: "说明天工 LCA 平台的数据审核流程、提交前检查、�
 | --- | --- | --- |
 | 提交者 | 建模、自检、提交审核、根据反馈修订 | **我的数据**{/*ui:menu.mydata*/} |
 | 审核成员 | 维护审核员联系人资料，处理分配给自己的待审任务并提交审核意见 | 头像菜单 → **审核管理**{/*ui:pages.review.title*/} |
-| 审核管理员 | 分配任务、跟踪进度、运行待审核质量诊断、维护审核成员、做整单通过或驳回决策 | 头像菜单 → **审核管理**{/*ui:pages.review.title*/} |
+| 审核管理员 | 分配任务、跟踪进度、运行待审核质量诊断、维护审核成员、对各项任务分别作出通过或驳回决定 | 头像菜单 → **审核管理**{/*ui:pages.review.title*/} |
 | 团队管理员 | 跟踪协作进度，协助协调提交者与审核人员 | 我的团队、[通知中心](/zh/docs/user-guide/notifications/) |
 
 > 审核角色和团队角色属于两套独立权限。同一用户可同时具备团队管理员与审核成员身份，也可能仅具备其中一种权限。
 
 ## 审核工作区从哪里进入
 
-拥有审核角色的用户可通过右上角头像菜单进入**审核管理**{/*ui:pages.review.title*/}。
-
-该工作区不会长期显示在左侧导航中，而是按账号审核角色在头像菜单中显隐。
+具备审核权限的用户可从右上角头像菜单进入**审核管理**{/*ui:menu.review*/}。入口随账号角色显示。
 
 ![审核工作区标签示例](/assets/docs/9b1e56f1/review-workspace-member-tabs-zh.png)
 
-图中 `1` 标出了审核工作区左侧的标签栏区域。不同审核角色进入后看到的标签集合不同；审核成员在首次处理任务前，需先完成审核员资料设置。
+图中标记的区域显示当前角色可用的标签。
 
 ## 审核管理员工作区
 
@@ -52,38 +48,29 @@ description: "说明天工 LCA 平台的数据审核流程、提交前检查、�
 - **已完成任务**{/*ui:pages.review.tabs.completed*/}
 - **成员管理**{/*ui:pages.review.tabs.members*/}
 
-在任务列表标签中，可使用表格上方的关键词搜索框检索当前队列的任务。
+可用任务表上方的关键词搜索框查找数据。提交对象的根审核和被引用数据的引用审核各占一行。展开过程或生命周期模型的根审核，还可查看当前标签下的关联引用。同一份数据的同一版本可能被多个根审核共用。
 
 ### 待分配任务
 
-**待分配任务**{/*ui:pages.review.tabs.unassigned*/}用于将新提交的审核任务分配给审核成员。
-
-常见操作包括：
-
-- 批量勾选任务
-- 点击**分配审核**{/*ui:pages.review.selectReviewer.button*/}指定审核成员
-- 设置审核截止时间
-- 将任务整体驳回
-- 手动点击**运行质量诊断**{/*ui:pages.review.qualityDiagnostic.run*/}查看**待审核数据质量诊断**{/*ui:pages.review.qualityDiagnostic.title*/}
-
-新提交任务需要指派审核成员时，通常在此标签开始处理。
+在**待分配任务**{/*ui:pages.review.tabs.unassigned*/}中勾选一项或多项任务，点击**分配审核**{/*ui:pages.review.selectReviewer.button*/}，选择一名或多名审核成员并设置截止时间。审核管理员也可在分配前驳回任务并填写理由。
 
 ### 审核中任务
 
-**审核中任务**{/*ui:pages.review.tabs.inProgress*/}用于跟踪已分配且尚未结束的审核任务。
+在**审核中任务**{/*ui:pages.review.tabs.inProgress*/}中打开**审核进度**{/*ui:pages.review.progress.button*/}，查看每位成员的处理状态。任务结束前可追加审核成员。成员提交意见后，管理员不能再撤销对该成员的分配。
 
-审核管理员可在此执行以下操作：
+### 终审与批量操作 [#review-decision]
 
-- 查看每个任务的审核进展
-- 打开**审核进度**{/*ui:pages.review.progress.button*/}查看各位审核成员的明细状态
-- 为尚未完成的任务追加审核成员
-- 撤销仍处于待处理状态的审核成员
-- 对整单执行通过或驳回决策
-- 手动点击**运行质量诊断**{/*ui:pages.review.qualityDiagnostic.run*/}查看**待审核数据质量诊断**{/*ui:pages.review.qualityDiagnostic.title*/}
+终审通过前，至少要有一名仍负责该任务的审核成员提交通过意见。其他成员仍待处理时，管理员也可作出决定。若无法读取意见状态，通过操作会暂时禁用，请刷新后重试。退回修订时填写原因。
+
+终审通过后，只有该任务对应的版本转入**开放数据**{/*ui:menu.tgdata*/}。根审核通过后，仍在等待审核的引用数据保留原状态。
+
+- 在**待分配任务**{/*ui:pages.review.tabs.unassigned*/}中可**批量驳回**{/*ui:pages.review.batch.reject*/}。在**审核中任务**{/*ui:pages.review.tabs.inProgress*/}中可**批量通过**{/*ui:pages.review.batch.approve*/}或**批量驳回**{/*ui:pages.review.batch.reject*/}。
+- 确认前核对自动选中的关联引用、可执行项和跳过原因。批量驳回时填写共用理由。
+- 平台逐项复核并执行。若仅部分成功，已完成项保留结果，失败项和不符合条件的项目保留勾选，供复查。
 
 ### 已完成任务（管理员视角）
 
-**已完成任务**{/*ui:pages.review.tabs.completed*/}集中保存已结束审核流程的任务记录，包括整单通过和整单驳回的记录。对于被驳回的任务，管理员可在此查阅驳回详情，便于追踪修订原因或后续跟进。
+**已完成任务**{/*ui:pages.review.tabs.completed*/}列出终审通过和驳回的任务。有退回记录时，打开**驳回原因**{/*ui:pages.review.rejection.drawer.title*/}查看理由和时间。要追溯过程版本的提交、分配与撤销、暂存和提交意见、最终决定，可在过程列表打开该版本的**审核日志**{/*ui:pages.reviewDetail.title*/}。
 
 ### 成员管理
 
@@ -95,6 +82,33 @@ description: "说明天工 LCA 平台的数据审核流程、提交前检查、�
 - 将审核管理员调整回审核成员
 - 查看每位审核成员当前的待审数量与已审数量
 
+## 待审核数据质量诊断 [#quality-diagnostic]
+
+仅审核管理员可在**待分配任务**{/*ui:pages.review.tabs.unassigned*/}或**审核中任务**{/*ui:pages.review.tabs.inProgress*/}中点击**运行质量诊断**{/*ui:pages.review.qualityDiagnostic.run*/}，打开**待审核数据质量诊断**{/*ui:pages.review.qualityDiagnostic.title*/}。窗口先读取最近一次运行记录。刷新只更新显示。要检查当前数据，请在窗口内手动启动一次诊断。
+
+报告标注为**仅供参考**{/*ui:pages.review.qualityDiagnostic.informationalOnly*/}。提交、分配和终审都不会自动触发诊断。提交者不会收到报告。诊断发现、无法评估或运行失败均不会改变审核状态，也不会禁用分配、通过或驳回操作。报告不提供豁免审批条件的操作。
+
+### 检查范围
+
+诊断覆盖运行开始时全部待分配和审核中的根审核与引用审核，不受列表筛选和勾选范围影响。系统按数据表、标识和版本去重，将所有待审核过程一起作为计算起点。供应过程仅从审核中过程与开放过程中选取，排除预留发布状态和隔离归档的结果过程。依赖按引用指定的版本解析。
+
+- **数据完整性**{/*ui:pages.review.qualityDiagnostic.section.completeness*/}检查供应关系是否闭合、参考量换算和分配是否有效、过程网络是否覆盖计算所需的依赖。
+- **数值稳定性**{/*ui:pages.review.qualityDiagnostic.section.numericalStability*/}检查技术矩阵 `M = I − A` 的奇异风险、稀疏分解、矩阵验证和有限次单位需求求解。诊断不检验生命周期影响评价（LCIA）表征因子是否齐全。
+
+### 如何解读结果
+
+先核对运行时间和待审核过程数量，再查看报告结论及两个分项。
+
+| 显示 | 含义 | 下一步 |
+| --- | --- | --- |
+| **运行失败**{/*ui:pages.review.qualityDiagnostic.status.failed*/} | 运行中断，没有生成报告。 | 核对运行错误和引用版本能否解析，查明原因后再决定是否重跑。单凭中断无法定位出错的数据。 |
+| **无法评估**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/} | 已生成报告。因依赖缺失或结构无效，联合矩阵未能完整构建，数值稳定性未执行。 | 先查流和过程的引用版本、定量参考及分配记录。 |
+| **发现问题**{/*ui:pages.review.qualityDiagnostic.outcome.findings*/} | 联合矩阵已构建，至少一个分项发现问题。 | 展开详情，定位受影响的过程和版本，再核对原始证据。 |
+| **正常**{/*ui:pages.review.qualityDiagnostic.outcome.clear*/}，有待审核过程 | 已执行的检查未发现问题。 | 继续核实每项任务的清单和依据。 |
+| **正常**{/*ui:pages.review.qualityDiagnostic.outcome.clear*/}，待审核过程为零 | 未构建矩阵，两个分项均为**不适用**{/*ui:pages.review.qualityDiagnostic.sectionStatus.notApplicable*/}。 | 其他类型的数据仍需单独审核。 |
+
+**信息**{/*ui:pages.review.qualityDiagnostic.findingLevel.info*/}、**警告**{/*ui:pages.review.qualityDiagnostic.findingLevel.warning*/}和**错误**{/*ui:pages.review.qualityDiagnostic.findingLevel.error*/}表示发现的严重程度。矩阵检查中最严重的问题显示为**错误**{/*ui:pages.review.qualityDiagnostic.findingLevel.error*/}。管理员仍需根据该版本的证据判断是否退回修订。
+
 ## 审核成员工作区
 
 审核成员进入**审核管理**{/*ui:pages.review.title*/}后，会看到四个标签：
@@ -104,49 +118,42 @@ description: "说明天工 LCA 平台的数据审核流程、提交前检查、�
 - **已完成任务**{/*ui:pages.review.tabs.completed*/}
 - **审核员资料**{/*ui:pages.review.tabs.reviewerProfile*/}
 
-在审核成员完成并发布**审核员资料**{/*ui:pages.review.tabs.reviewerProfile*/}之前，前三个任务标签处于禁用状态，系统会默认打开**审核员资料**{/*ui:pages.review.tabs.reviewerProfile*/}标签。资料就绪后，可在任务列表标签上方使用关键词搜索框检索当前队列的任务。
+资料就绪后，可在各任务列表上方按关键词检索。
 
 ### 审核员资料
 
-**审核员资料**{/*ui:pages.review.tabs.reviewerProfile*/}用于维护当前审核成员绑定的联系人数据集。审核成员须先在此创建或更新并发布审核员联系人资料，前三个任务标签才会启用。
+若尚未绑定有效的联系人，工作区默认打开**审核员资料**{/*ui:pages.review.tabs.reviewerProfile*/}。先发布有效的联系人数据并绑定到当前账号，前三个任务标签才会启用。已开放的联系人版本为只读。更新时使用**新增版本**{/*ui:pages.button.createVersion*/}，发布后按需绑定新版本。
 
 ### 待审核任务
 
-**待审核任务**{/*ui:pages.review.tabs.pending*/}是审核成员的主要工作台，列出已分配给当前用户且尚未提交意见的任务。
+**待审核任务**{/*ui:pages.review.tabs.pending*/}列出已分配给自己的待审任务。审核过程或生命周期模型的根任务时，核对清单数值、来源、命名与分类、时间和地理范围，以及质量指标的填写依据。
 
-常见动作包括：
+按[评审方法学](/zh/docs/database/review-handbook/)核实证据，依据[审核意见的判据](/zh/docs/database/review-handbook/review-decisions/#s5-3)确定支持的结论，再选择相应操作。
 
-- 打开任务详情
-- 填写审核意见
-- 点击**暂存**{/*ui:pages.button.temporarySave*/}保存当前审核草稿进度
-- 点击**提交审核意见**{/*ui:pages.review.button.submitReview*/}正式提交审核意见
+- 还在核实材料时，点击**暂存**{/*ui:pages.button.temporarySave*/}保留草稿。
+- 同意通过时，点击**提交审核意见**{/*ui:pages.review.button.submitReview*/}。此操作会记录通过意见。
+- 建议退回时，点击**驳回审核**{/*ui:pages.review.ReviewProcessDetail.assigned.reject*/}并填写理由。审核管理员作最终决定。
 
-不同对象类型的审核界面略有差异：
+如确认窗口列出关联引用，逐项检查默认选中的版本，取消未核实的项目。平台分别提交每项意见。
 
-- 过程审核以表单与字段检查为主
-- 模型审核通常会结合图形视图与右侧信息面板
+过程根审核以表单字段为主，模型根审核可结合图形与右侧信息面板核查。其他数据类型及引用审核直接选择通过或驳回。成员批量操作也只提交个人意见。
 
 ### 已提交意见
 
-**已提交意见**{/*ui:pages.review.tabs.submitted*/}列出当前审核成员已经提交意见、但审核管理员尚未做出最终整单结论的任务，便于回看已提交的意见内容。
+**已提交意见**{/*ui:pages.review.tabs.submitted*/}列出已提交个人意见、仍待终审的任务。终审前若重新编辑过程或模型根任务的意见并点击**暂存**{/*ui:pages.button.temporarySave*/}，该意见会回到待处理状态，需再次提交。
 
 ### 已完成任务（成员视角）
 
 **已完成任务**{/*ui:pages.review.tabs.completed*/}显示审核流程已经结束的任务记录（包括已通过与已驳回）。
 
-如果某条任务在此显示为已驳回，表示审核管理员对整单流程做出了驳回决定，而不只是某位审核成员提交了否定意见。
+这里的驳回状态表示审核管理员已退回该任务对应的数据版本。审核成员提交的个人意见和关联引用的审核结果需分别查看。
 
 ## 提交者需要知道什么
 
-即使提交者本身不具备审核角色，也应了解审核工作流的基本阶段：
+在[通知中心](/zh/docs/user-guide/notifications/)的**数据通知**{/*ui:notification.tabs.data*/}查看本人数据的终审结果。分配任务时不发送通知。
 
-1. 在**我的数据**{/*ui:menu.mydata*/}完成建模并运行**数据校验**{/*ui:pages.button.check*/}
-2. 点击**提交审核**{/*ui:pages.button.review*/}
-3. 等待审核管理员分配审核成员
-4. 根据审核意见修改数据
-5. 必要时重新提交审核
-
-建议同时关注右上角[通知中心](/zh/docs/user-guide/notifications/)中的**数据通知**{/*ui:notification.tabs.data*/}，以便及时查看审核反馈。
+- 驳回后，在通知中查看原因，修改退回的草稿，自检并重新提交。
+- 通过后，该版本为只读。需要更正时，使用**新增版本**{/*ui:pages.button.createVersion*/}建立修订版并重新送审。详见[版本、变更与状态](/zh/docs/database/versions-citation/)。
 
 ## 审核状态筛选
 
@@ -180,7 +187,10 @@ description: "说明天工 LCA 平台的数据审核流程、提交前检查、�
 
 ## 技术参考
 
-| 标识符 | 含义说明 | 用户可见位置 |
+| 标识符 | 通俗含义 | 用户可能在何处看到 |
 | --- | --- | --- |
 | `review-admin` | 审核管理员角色标识，拥有分配审核、运行质量诊断、维护审核成员与整单通过/驳回权限 | 角色接口返回值、权限配置与审核管理审计日志 |
 | `review-member` | 审核成员角色标识，拥有维护审核员资料、查看分配任务与提交审核意见权限 | 角色接口返回值、权限配置与审核管理审计日志 |
+| `review.quality_diagnostic` | 审核管理员手动发起的联合诊断任务 | 诊断任务记录 |
+| `review.quality_diagnostic.report.v1` | 报告版本。`informationalOnly = true`、`affectsReviewState = false`，任务阻塞项 `blocker_codes = []` | 诊断接口的报告及任务数据 |
+| `workflowBlocking = false` | 单条发现不会阻断审核，包括 `error` 级别 | 诊断报告 JSON 的发现详情 |

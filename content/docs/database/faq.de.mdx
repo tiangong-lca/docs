@@ -55,24 +55,13 @@ Implizite regionale Versorgungsmixe filtern streng deterministisch: Zunächst m�
 
 Anders als in älteren Beschreibungen **bevorzugt die aktuelle Standardstrategie Kandidaten desselben Modells nicht mehr vor der Geografieleiter**. Kantenbezogene Versorgungsanteile, gewählte Ebenen und Rückfallzähler werden in den Snapshot- und Entscheidungsdiagnose-Artefakten des Backend-Workers protokolliert, derzeit jedoch nicht als interaktives Diagnosepanel in der Web-Oberfläche dargestellt. Um einen bestimmten vorgelagerten Anbieter verbindlich festzulegen, verknüpfen Sie ihn explizit auf der Zeichenfläche des Lebenszyklusmodells. Siehe [Versorgungsverknüpfung & Marktmechanismus](/de/docs/database/supply-markets/).
 
-## Warum ist die Schaltfläche „Prüfung genehmigen“ für die Prüfungsadministration deaktiviert?
+## Warum kann die Prüfungsadministration eine Aufgabe nicht freigeben?
 
-In der **Prüfverwaltung**{/*ui:menu.review*/} erzwingt die abschließende Freigabe über **Prüfung genehmigen**{/*ui:pages.review.ReviewProcessDetail.assigned.save*/} zwei verbindliche Voraussetzungen (zuzüglich einer technischen Verfügbarkeitsprüfung) und bleibt deaktiviert, sobald eine Prüfung nicht erfüllt ist:
-
-1. **Keine Prüfenden zugewiesen**: Vor der abschließenden Genehmigung muss mindestens eine prüfende Person zugewiesen sein;
-2. **Kein zustimmendes Votum einer aktuell zugewiesenen prüfenden Person**: Mindestens eine aktuell zugewiesene prüfende Person muss eine zustimmende Stellungnahme abgegeben haben (haben alle Prüfenden abgelehnt oder liegt noch keine Zustimmung vor, bleibt die Genehmigung deaktiviert; sobald umgekehrt mindestens eine aktuell zugewiesene prüfende Person zugestimmt hat, sperren verbleibende ausstehende oder ablehnende Stellungnahmen anderer Prüfender die abschließende Genehmigung **nicht**);
-3. **Votenstatus nicht verifizierbar (technische Prüfung)**: Kann das Frontend die Anzahl der Prüfstellungnahmen vorübergehend nicht laden, bleibt die Schaltfläche deaktiviert, bis die Ansicht neu geladen und erneut geprüft wird.
-
-Darüber hinaus müssen Prüfende beim ersten Betreten der Prüfverwaltung zunächst unter **Prüfprofil**{/*ui:pages.review.tabs.reviewerProfile*/} einen gültigen öffentlichen Kontaktdatensatz vervollständigen und veröffentlichen, bevor ihre Aufgaben-Registerkarten freigeschaltet werden. Siehe [Datenproduktion & Release-Pipeline](/de/docs/database/production/).
+Prüfen Sie die aktuellen Zuweisungen und die eingereichten Stellungnahmen. Lässt sich der Status nicht laden, aktualisieren Sie die Seite und prüfen Sie ihn erneut. Die Bedingungen stehen unter [Abschlussentscheidung und Sammelaktionen](/de/docs/user-guide/data-review/#review-decision).
 
 ## Was bedeutet „Nicht auswertbar“ in der Qualitätsdiagnose für ausstehende Prüfungen? Blockiert es die Prüfung?
 
-In der **Qualitätsdiagnose für ausstehende Prüfungen**{/*ui:pages.review.qualityDiagnostic.title*/} bedeutet das Gesamtergebnis **Nicht auswertbar**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/}, dass **der Diagnoseauftrag selbst sauber abgeschlossen wurde, fehlende oder ungültige Daten bzw. gebrochene Abhängigkeiten jedoch den Aufbau der vollständigen gemeinsamen Technosphärenmatrix verhindert haben**, weshalb **Numerische Stabilität**{/*ui:pages.review.qualityDiagnostic.section.numericalStability*/} nicht ausgeführt wurde.
-
-Halten Sie zwei Abgrenzungen klar auseinander:
-
-- **Nicht auswertbar**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/} ist ein datenbedingtes Ergebnis eines abgeschlossenen Laufs, während **Fehlgeschlagen**{/*ui:pages.review.qualityDiagnostic.status.failed*/} auf einen Laufzeitfehler des Workers (Startfehler, Zeitüberschreitung, Signal- oder Übertragungsfehler) hinweist;
-- **keines von beiden blockiert oder verändert einen Prüfstatus**: Die Diagnose ist fest als **Nur zur Information**{/*ui:pages.review.qualityDiagnostic.informationalOnly*/} gekennzeichnet und sperrt weder Zuweisung noch Genehmigung oder Ablehnung. Die Prüfungsadministration sichtet die Befunde unter **Datenvollständigkeit**{/*ui:pages.review.qualityDiagnostic.section.completeness*/}, um zu entscheiden, ob fehlerhafte Einreichungen zur Überarbeitung zurückgegeben werden. Siehe [Datenqualität & Prüfung](/de/docs/database/data-quality/).
+Nein. Bei **Nicht auswertbar**{/*ui:pages.review.qualityDiagnostic.outcome.not_evaluable*/} ließ sich die gemeinsame Matrix nicht vollständig aufbauen. Daher konnte die numerische Stabilität nicht geprüft werden. Prüfen Sie fehlende Referenzen und Strukturfehler. Unter [Diagnoseergebnisse](/de/docs/user-guide/data-review/#quality-diagnostic) erfahren Sie, wie Sie diesen Befund von einem fehlgeschlagenen Auftrag unterscheiden.
 
 ## Worin unterscheiden sich Kommerzielle Daten von Offenen Daten, und warum lassen sie sich nicht in Modelle ziehen?
 
@@ -99,7 +88,7 @@ Da diese Dokumentationswebsite statisch ohne Abfrage der Produktionsdatenbank er
 1. Das Bestehen von **Daten prüfen**{/*ui:pages.button.check*/} bestätigt ausschließlich die strukturelle und feldbezogene Konformität mit dem TIDAS-Schema;
 2. die Freigabe über **Prüfverwaltung**{/*ui:menu.review*/} in den **Open-Data-Katalog**{/*ui:menu.tgdata*/} belegt den Abschluss der mehrstufigen Plattformprüfung und grundlegender Herkunftskontrollen, garantiert aber nicht, dass Jahr, Geografie oder Technologie zum Ziel Ihrer konkreten Studie passen;
 3. Hash-Rückleseprüfungen der Release-Pipeline und Umfangserklärungen des Datenproduktmanagers verifizieren die Byte-Integrität des Archivs und den betrieblichen Release-Umfang;
-4. eine wissenschaftliche Konformitätszertifizierung für öffentliche vergleichende Aussagen, EPDs oder EU-PEF-Berichte muss stets unabhängig durch qualifizierte Dritte gemäß der jeweils geltenden Norm oder PCR erfolgen. Siehe [Datenqualität & Prüfung](/de/docs/database/data-quality/) und [Generierte Daten & Release-Artefakte](/de/docs/database/generated-data/).
+4. Für öffentliche Vergleiche, EPDs und PEF-Studien gelten unterschiedliche Regeln. Ermitteln Sie die [Nachweise für die jeweilige Aussage](/de/docs/database/review-handbook/evidence/#sb-3) und prüfen Sie Umfang, Qualifikation und Unterschriften nach der einschlägigen Norm oder Produktkategorieregel. Welche Aussagen die Freigabeunterlagen belegen, erläutert [Generierte Daten und Release-Artefakte](/de/docs/database/generated-data/).
 
 ## Technische Referenz
 
@@ -108,7 +97,6 @@ Da diese Dokumentationswebsite statisch ohne Abfrage der Produktionsdatenbank er
 | `split_by_process_volume` | Standardstrategie des Backends für implizite regionale Versorgungsmixe | Worker-Snapshot-Konfiguration und Exporte der Entscheidungsdiagnose |
 | `rejected_non_reference_only` | Diagnosecode des Backends, wenn lediglich Nicht-Referenz-Kopplungsprodukte ohne Anbieter mit quantitativem Bezug vorliegen | Worker-Verknüpfungsdiagnosen und Bereitschaftsberichte |
 | `Partly terminated system` | Typ des Hauptergebnisprozesses, wenn nach dem Speichern eines Modells unverknüpfte externe Technosphärenaustausche verbleiben | Exportiertes TIDAS-/ILCD-JSON und Modellmetadaten |
-| `review.quality_diagnostic` | Manueller, nicht blockierender Worker-Auftrag für die gemeinsame Qualitätsdiagnose ausstehender Prüfungen | Backend-Auftragsprotokolle und Worker-Vertrag |
 | `lcia.static_cache_bundle.v1` | Kennung des statischen 25-Methoden-LCIA-Pakets (Version `1.2.4`) | Berechnungsnachweis-JSON und Offenlegungen in Zitaten |
 | `state_code` | Maßgeblicher Datenbank-Laufzeitcode (`100` Offene Daten, `200` kommerzielle Metadaten, `120` isolierte archivierte Ergebnisse) | CLI-Abfragen und Backend-API-Verträge |
 | `common:permanentDataSetURI` | Je Objekttyp erzeugte permanente Datensatz-URI (keine externe DOI) | Exportiertes TIDAS-/ILCD-JSON und XML |

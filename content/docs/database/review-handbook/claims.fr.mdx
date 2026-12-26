@@ -1,0 +1,74 @@
+---
+title: "Déclarations et périmètre"
+description: "Distinguez un fait vérifié, la conformité d’un jeu de données, la vérification d’une étude et la certification. Délimitez la portée et la responsabilité de chaque affirmation."
+---
+
+[Sommaire de la méthodologie](/fr/docs/database/review-handbook/) · Chapitre 1 · Projet de discussion v0.1 du 20 décembre 2026
+
+- [1.1　Objet de la revue et usage prévu](/fr/docs/database/review-handbook/claims/#s1-1)
+- [1.2　Préciser d’abord les engagements envers les destinataires](/fr/docs/database/review-handbook/claims/#s1-2)
+- [1.3　Remonter de la déclaration aux pièces d’origine](/fr/docs/database/review-handbook/claims/#s1-3)
+
+## Objet de la revue et usage prévu [#s1-1]
+
+**La revue porte sur une version des données au contenu bien défini. Chaque affirmation que cette version permet de vérifier ou de réfuter fait l’objet d’une appréciation distincte. Les preuves à apporter diffèrent selon qu’il s’agit d’une valeur, d’un jeu de données ou d’une étude.**
+
+L’analyse du cycle de vie (ACV) relie les processus de production, de transport, d’utilisation et de traitement des déchets, entre autres, pour quantifier les ressources consommées et les émissions d’un système de produits et évaluer les impacts environnementaux potentiels. Cette méthode couvre la préparation, la revue, la réutilisation, la publication et la mise à jour des données de processus et des modèles de cycle de vie. Elle aide aussi à repérer les travaux complémentaires nécessaires pour une étude de produit.
+
+| Objet | Points à examiner | Preuves complémentaires pour étendre la conclusion |
+| --- | --- | --- |
+| Valeurs et enregistrements d’échanges | Quantité mesurée ou estimée, unité, période, activité concernée et source. Un échange est un intrant ou un extrant de matière, d’énergie ou de service. | Une fois une valeur vérifiée, recherchez les omissions et doubles comptages importants dans la même opération. |
+| Processus élémentaire | Les intrants, extrants et émissions rapportés à la référence quantitative décrivent-ils le procédé annoncé ? | Pour extrapoler d’une ligne de production à un secteur, établissez la composition de la population et justifiez l’extrapolation. |
+| Données agrégées ou moyennes | Les échantillons se recoupent-ils ? Les conventions statistiques sont-elles comparables ? Les pondérations reflètent-elles la population annoncée ? | Les moyennes de l’échantillon, de production et d’approvisionnement ont chacune leur propre dénominateur. |
+| Modèle de cycle de vie | Liaisons effectives entre processus, mise à l’échelle des quantités, choix des fournisseurs, frontières et traitement des charges communes. | Les résultats dépendent aussi des versions et de la méthode d’évaluation effectivement utilisées. |
+| Inventaire et résultats d’impact | Peut-on reproduire les totaux de consommation de ressources et d’émissions et leur conversion en impacts pour le périmètre et la référence donnés ? | Pour une comparaison, une certification ou une assertion publique, vérifiez aussi le champ de l’étude, les règles et les procédures applicables. |
+
+### Limites d’utilisation des conclusions
+
+Vous pouvez conserver les conclusions valables sur des points précis. Toute déduction supplémentaire demande des preuves correspondantes si vous extrapolez à une population plus large, ajoutez une relation d’approvisionnement, changez de méthode ÉICV ou effectuez une comparaison destinée au public. Les données d’une même base peuvent se trouver à différents stades de la revue. Détaillez les objets couverts par la conclusion sur un lot.
+
+Cette méthode propose une procédure de revue technique pour la base de données TianGong. La conformité aux normes, la vérification indépendante, la certification, l’enregistrement d’un projet et l’admission par une autorité publique ou une base de données relèvent chacun d’une procédure distincte. Le présent document ne confère aucun de ces statuts.
+
+## Préciser d’abord les engagements envers les destinataires [#s1-2]
+
+### Éléments de la déclaration
+
+Avant la revue, le futur déclarant indique son identité, le nom et l’identifiant unique des données, la version et le lot soumis, la période, la zone et les technologies représentées, la fonction ou la quantité de référence, l’objectif, le référentiel visé et son édition, le libellé prévu, les restrictions d’usage et le destinataire. Marquez les formulations non vérifiées comme provisoires et écartez-les des livrables externes.
+
+| Formulation envisagée | Éléments minimaux à établir | Ce que vous ne pouvez pas en déduire |
+| --- | --- | --- |
+| Un fait a été vérifié | Pièce d’origine, rattachement, quantité et détail du calcul de contrôle. Distinguez mesure, estimation par calcul et reprise d’une source. | Tous les instruments ont été observés sur place ou l’inventaire entier est exact. |
+| Le fichier a passé un contrôle donné | Version du fichier, format ou jeu de référence, outil et configuration de validation, rapport et exceptions. | Les valeurs sont authentiques, le modèle est pertinent ou une revue indépendante a eu lieu. |
+| La revue d’un périmètre donné est achevée | Périmètre précis, évaluateurs, méthodes, profondeur des contrôles, date et conclusions du rapport. | L’avis est nécessairement favorable ou vaut aussi pour d’autres versions. |
+| Certaines clauses sont respectées | Énumérez précisément les clauses et les objets concernés, avec une preuve par point. Vérifiez que le référentiel autorise cette formulation. | Toutes les exigences du document sont remplies ou un autre référentiel est respecté. |
+| Le jeu de données est conforme à une édition d’un référentiel | Le référentiel s’applique. Toutes les exigences obligatoires applicables sont remplies, y compris celles relatives aux procédures, aux pièces, aux signatures et à l’habilitation du déclarant. | Toute étude fondée sur ce jeu est conforme ou une accréditation ou certification a été obtenue. |
+| L’étude a été vérifiée ou le produit certifié | Vérifiez la version de l’étude, les justificatifs émis, les qualifications de l’émetteur, la portée et la durée de validité ainsi que les conditions d’usage de la marque. | Toutes les données d’entrée de l’étude bénéficient du même statut. |
+
+### Adapter le libellé aux responsabilités
+
+Pour écrire « calculé selon un référentiel », précisez les clauses effectivement appliquées. La mention « conforme à un référentiel » couvre toutes ses exigences applicables à l’objet. Pour indiquer « vérifié par un organisme », rendez l’avis effectivement émis par cet organisme consultable. L’utilisateur devrait pouvoir remonter de la déclaration aux preuves correspondantes. La seule citation d’une méthode, la conformité de format ou une validation affichée sur une plateforme ne permettent pas d’élargir la portée de la déclaration.
+
+## Remonter de la déclaration aux pièces d’origine [#s1-3]
+
+**Repérez d’abord les faits dont la variation invaliderait la conclusion attendue. Organisez ensuite les mesures, l’échantillonnage et la conservation des données. Une fois le modèle agrégé, il est souvent impossible de retrouver les justificatifs détaillés pour répondre à de nouvelles exigences.**
+
+### Établir les correspondances point par point
+
+| Étape en remontant à la source | Questions à trancher | Éléments à conserver |
+| --- | --- | --- |
+| Déclaration | Que souhaitez-vous établir et pour qui ? Sur quoi porte votre responsabilité, un processus, un groupe de moyennes, un modèle ou une étude de produit ? | Libellé initial envisagé, objets couverts, signataire et usage. |
+| Référentiel | Quels textes régissent cet objet ? Quelle édition, quels amendements, rectificatifs, règles de catégorie et jeux de référence s’appliquent ? | Liste des documents applicables, justification de leur validité et ordre de priorité. |
+| Clauses | Quels points sont obligatoires, conditionnels ou recommandés ? Dans quels cas s’appliquent-ils ? Qui peut les confirmer ? | Une ligne par obligation, avec clause, conditions d’application, exceptions et responsable. |
+| Critères | Quelles quantités ou quelles pièces comparer ? Selon quelle méthode ? Un écart est-il admis ? | État attendu, formule, justification des tolérances et suite à donner en cas d’échec. |
+| Preuves | Quels documents, mesures ou calculs peuvent étayer ou réfuter l’affirmation ? Peut-on remonter à la source ? | Liste des preuves, mode d’obtention, conditions d’accès et lacunes. |
+| Préparation | Quelles données désagrégées et quels choix de modélisation conserver ? Quelles pièces ne sont disponibles que sur le site de production ? | Plan de collecte, dossier de données, variantes du modèle et objectifs de qualité. |
+
+### Quatre types de relations entre référentiels
+
+Pour des exigences identiques et des preuves aussi solides dans les deux cas, vous pouvez réutiliser une même fiche de contrôle. Si les critères diffèrent pour un objet identique, conservez les mesures et réévaluez-les selon les seuils respectifs. Si les règles d’allocation, de délimitation du système ou de modélisation de l’énergie ou du recyclage se contredisent, dérivez plusieurs modèles d’un dossier commun. Calculez, examinez et numérotez chaque variante séparément. Les exigences relatives à un tiers désigné, à un enregistrement ou à une autorisation suivent les procédures correspondantes.
+
+La possibilité de reprendre une appréciation dépend de l’objet visé, de la version, de la méthode, de la couverture des preuves et de l’indépendance de la revue. Un seuil numérique plus strict sur un point ne suffit pas à établir qu’un référentiel couvre toutes les exigences d’un autre.
+
+### Repérer les obligations qui risquent de passer inaperçues
+
+Désignez pour chaque référentiel une personne chargée d’en examiner le texte intégral. Procédez section par section à partir du sommaire et des références normatives du texte d’origine. Consignez les exclusions, les autres voies possibles et leurs justifications. Si le texte nécessaire est inaccessible, les références bibliographiques ou l’expérience générale ne suffisent pas à confirmer le respect d’une exigence.

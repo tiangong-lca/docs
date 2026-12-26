@@ -1,6 +1,6 @@
 ---
 title: "Einen Datensatz lesen"
-description: "Anleitung nach Registerkarten und Feldern zum Lesen von Prozess-, Quellen- und Kontaktdatensätzen in TianGong LCA und im öffentlichen Portal – einschließlich aller zehn Publikationsarten, administrativer Zeitstempel und Vorgängerversionen, Austausche, veröffentlichter Ergebnisse und einer Eignungs-Checkliste."
+description: "Prüfen Sie den Prozessdatensatz anhand der Quellen und Kontakte. Gleichen Sie Version, Grenzen, Sachbilanz, Qualitätsindikatoren, Prüfumfang, Ergebnisse und Lizenz mit dem Verwendungszweck ab."
 ---
 
 Wenn Sie erstmals einen Prozessdatensatz in TianGong LCA oder im [öffentlichen TianGong-LCA-Datenkatalog](https://www.tiangong.earth/de/lca-database) öffnen, begegnen Ihnen Dutzende strukturierter Felder; wer dabei den falschen Abschnitt überspringt, übersieht leicht entscheidende Systemgrenzen oder Lizenzbeschränkungen. Entlang des tatsächlichen Registerkartenaufbaus der Detailansichten für Prozesse, Quellen und Kontakte erläutert diese Anleitung zuerst Identität und Grenzen, danach Sachbilanzen und Ergebnisse und abschließend die verknüpfte Quellen- und Kontaktherkunft sowie Lizenzbedingungen.
@@ -34,8 +34,43 @@ Wechseln Sie zur Registerkarte **Modellierung und Validierung**{/*ui:pages.proce
 
 1. **Modellierungsmethode, Cut-offs und Verwendungshinweise**: Lesen Sie **Abschneide- und Vollständigkeitsgrundsätze für Daten**{/*ui:pages.process.view.modellingAndValidation.dataCutOffAndCompletenessPrinciples*/} und **Hinweise zur Verwendung des Datensatzes**{/*ui:pages.process.view.modellingAndValidation.useAdviceForDataSet*/}, um Abschneideentscheidungen, die Behandlung von Kapitalgütern, Recyclingregeln und die Allokationsgrundlage bei Kopplungsprodukten zu prüfen.
 2. **Datenquellen und Repräsentativität**: Prüfen Sie unter **Datenquellen, Datenaufbereitung und Repräsentativität**{/*ui:pages.process.view.modellingAndValidation.dataSourcesTreatmentAndRepresentativeness*/} die verknüpften **Quelldatensätze**{/*ui:menu.tgdata.sources*/} (Quellenangaben, Jahre, DOIs/URLs) sowie das jährliche Produktionsvolumen (dieser Wert gewichtet den Prozess innerhalb seiner Geografieebene beim impliziten regionalen Versorgungsmix).
-3. **Vollständigkeit und Validierung**: Prüfen Sie **Vollständigkeit**{/*ui:pages.process.view.modellingAndValidation.completeness*/} und **Validierung**{/*ui:pages.process.validation*/} hinsichtlich Prüfunabhängigkeit, der unter **Kontakte**{/*ui:menu.tgdata.contacts*/} hinterlegten Prüfenden, der Verifikationsmethoden (z. B. Massen- und Energiebilanzen) sowie aller sieben qualitativen **Datenqualitätsindikatoren**{/*ui:pages.process.modellingAndValidation.validation.review.dataQualityIndicators*/} (siehe [Datenqualität & Prüfung](/de/docs/database/data-quality/)).
-4. **Konformitätserklärungen**: Kontrollieren Sie **Konformitätserklärungen**{/*ui:pages.process.complianceDeclarations*/} auf deklarierte Systeme (ILCD, EF, TIDAS) und beachten Sie dabei, dass Schemakonformität keine unabhängige wissenschaftliche Drittzertifizierung ersetzt.
+3. Prüfen Sie unter **Vollständigkeit**{/*ui:pages.process.view.modellingAndValidation.completeness*/}, was die Sachbilanz abdeckt. Entnehmen Sie dem Abschnitt **Validierung**{/*ui:pages.process.validation*/}, welche Bestandteile wie geprüft wurden.
+4. Prüfen Sie unter **Konformitätserklärungen**{/*ui:pages.process.complianceDeclarations*/} das Regelwerk, dessen Fassung und den Geltungsbereich jeder Erklärung. Eine Formatprüfung allein belegt keine unabhängige Prüfung.
+
+## Qualitätsindikatoren und Prüfvermerke [#quality-records]
+
+Zu einer Prozessversion können mehrere Prüfvermerke vorliegen. Klären Sie bei jedem Vermerk zunächst den Prüfumfang und die Zuständigkeit. Lesen Sie anschließend die zugehörigen **Datenqualitätsindikatoren**{/*ui:pages.process.modellingAndValidation.validation.review.dataQualityIndicators*/} (DQI). Wurde etwa die Berechnung der aggregierten Sachbilanz geprüft, bleibt offen, ob die Prüfenden auch die Originalbelege jedes Werks eingesehen haben.
+
+### Prüfart, Umfang und Nachweise
+
+- TIDAS unterscheidet zwischen keiner Prüfung, abhängiger interner Prüfung, unabhängiger interner Prüfung, unabhängiger externer Prüfung, akkreditierter Prüfung durch Dritte und einem unabhängigen Prüfungsgremium. Ermitteln Sie unter **Kontakte**{/*ui:menu.tgdata.contacts*/} die Prüfenden und ihre Institutionen. Prüfen Sie die Beziehungen zu den Erstellern anhand der [Anforderungen an die Unabhängigkeit](/de/docs/database/review-handbook/review-decisions/#s5-2).
+- Ordnen Sie jede Prüfung den betroffenen Rohdaten, Einheitsprozessen, Sachbilanz- oder Wirkungsabschätzungsergebnissen zu. Prüfen Sie die Berechnungsgrundlagen für Massen-, Energie- oder Elementbilanzen und die unabhängigen Quellen für Gegenprüfungen.
+- Lesen Sie die bestätigten Feststellungen und Einschränkungen in der Zusammenfassung. Folgen Sie dem Verweis auf den Bericht und prüfen Sie dessen Version, den erfassten Datensatz, die Unterzeichnenden und das Datum. Beziehen sich mehrere Vermerke auf denselben Bericht, prüfen Sie für jeden Vermerk Zuständigkeit und Umfang.
+
+### Sieben qualitative Indikatoren
+
+Jeder Eintrag enthält einen Indikatornamen und einen Wert. Ziehen Sie die folgenden Angaben zur Einordnung der Bewertung heran.
+
+| Indikator | Zugehörige Angaben und Unterlagen |
+| --- | --- |
+| **Technologische Repräsentativität**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.technologicalRepresentativeness*/} | Verfahrensweg, Anlagen, Rohstoffe, Produktspezifikationen und Betriebsbedingungen |
+| **Zeitliche Repräsentativität**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.timeRepresentativeness*/} | Ursprünglicher Erhebungszeitraum, Betriebszyklus und Referenzjahr |
+| **Geografische Repräsentativität**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.geographicalRepresentativeness*/} | Produktionsstandort, Versorgungsgebiet und lokaler Energiemix |
+| **Vollständigkeit**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.completeness*/} | Erwartete Inputs und Outputs, tatsächliche Abdeckung und dokumentierte Auslassungen |
+| **Präzision**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.precision*/} | Messungen, Stichproben, Schätzverfahren und dokumentierte Fehler |
+| **Methodische Eignung und Konsistenz**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.methodologicalAppropriateness*/} | Angewandte Regeln, Systemgrenzen, Abschneidekriterien und Allokationsgrundlage |
+| **Gesamtqualität**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.overallQuality*/} | Ausschlaggebende Einzelbewertungen, Verwendungsbereich und Einschränkungen |
+
+### Bewertungsstufen und Sonderfälle
+
+Die fünf qualitativen Stufen sind **Sehr gut**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.veryGood*/} (`Very good`), **Gut**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.good*/} (`Good`), **Befriedigend**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.fair*/} (`Fair`), **Schlecht**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.poor*/} (`Poor`) und **Sehr schlecht**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.veryPoor*/} (`Very poor`). Beachten Sie die [Begründung der Einstufung](/de/docs/database/review-handbook/quality-assessment/#s4-2) und die [Kriterien je Dimension](/de/docs/database/review-handbook/rating-criteria/).
+
+- **Nicht bewertet / unbekannt**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.notEvaluatedUnknown*/} (`Not evaluated / unknown`) kennzeichnet eine ausstehende Bewertung oder unzureichende Nachweise. Prüfen Sie den Grund und halten Sie diesen Status von der niedrigsten Bewertungsstufe getrennt.
+- **Nicht anwendbar**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.notApplicable*/} (`Not applicable`) bedeutet, dass die Dimension für den betrachteten Gegenstand und Prüfumfang nicht zutrifft. Prüfen Sie die Begründung im Vermerk.
+
+Fehlt ein Indikator, klären Sie die Ursache und lassen Sie die Lücke im Original bestehen. Prüfen Sie beim Export das [TIDAS-Prozessschema](https://tidas.tiangong.earth/de/docs/core-modules/schema/schema-content/json-schema-processes/) in der vom Empfänger vorgegebenen Fassung. Lesen Sie die Datei erneut ein und vergleichen Sie Indikatornamen, Werte und Berichtsverweise.
+
+Für die numerische Datenqualitätsbewertung (DQR) nach EF 3.1 gelten die [Berechnungsmethode](/de/docs/database/review-handbook/scheme-requirements/#s6-6) und die [Anforderungen an Prüfung und Erklärung](/de/docs/database/review-handbook/scheme-requirements/#s6-7). Qualitative Stufen lassen sich nicht direkt in DQR-Werte umrechnen. Kann das Zielfeld die ursprünglichen Zahlen nicht abbilden, halten Sie Einzelwerte, Gesamtwert und Berechnungsgrundlage in den Prüfunterlagen fest und beschreiben Sie die Einschränkung beim Export.
 
 ## Registerkarte Administrative Informationen: vorgesehene Anwendungen, Zeitstempel, Version und Lizenz
 
@@ -114,4 +149,9 @@ Halten Sie unter **LCIA-Ergebnisse**{/*ui:pages.process.view.lciaresults*/} (sow
 | `meanAmount` / `resultingAmount` | Felder für den Mittelwert und die effektive Ergebnismenge an Austauschen | Exportiertes TIDAS-JSON und APIs für veröffentlichte Ergebnisse |
 | `common:permanentDataSetURI` | Je Objekttyp erzeugte permanente Datensatz-URI im LCDN-Stil | Exportiertes TIDAS-/ILCD-JSON und XML |
 | `referenceToPrecedingDataSetVersion` | Abstammungsverweis auf UUID und Version der Vorgängerversion des Datensatzes | Exportiertes Quellen-, Kontakt- und Prozess-JSON |
-| `dataQualityIndicators` | Array-Feld für die Namen und Bewertungen der sieben qualitativen Datenqualitätsindikatoren | JSON-Quelltext des Prozessvalidierungsblocks |
+| `review` / `@type` | Prüfvermerk und Prüfart | Validierungsabschnitt des exportierten Prozesses |
+| `common:scope` / `common:method` | Prüfumfang und jeweils angewandte Methoden | Prüfvermerke zum Prozess |
+| `common:dataQualityIndicators` / `common:dataQualityIndicator` | Der übergeordnete Eintrag enthält in JSON ein einzelnes Indikatorobjekt oder ein Array. Jedes Objekt hat einen Namen `@name` und einen Wert `@value` | Exportierte TIDAS-Prozessdaten im JSON-Format |
+| `common:reviewDetails` / `common:otherReviewDetails` | Zusammenfassung der Prüfung und ergänzende Anmerkungen | Prüfvermerke zum Prozess |
+| `common:referenceToNameOfReviewerAndInstitution` / `common:referenceToCompleteReviewReport` | Verweise auf den Kontaktdatensatz der Prüfenden bzw. den Quelldatensatz des vollständigen Berichts | Verweise im Prüfvermerk zum Prozess |
+| `ef.review-team` / `ef.review-report` | Vorgaben für das EF-Prüfteam und den Prüfbericht | Datei zur Prozessmethodik in Fassungen von `@tiangong-lca/tidas-spec` mit EF-Regeln |

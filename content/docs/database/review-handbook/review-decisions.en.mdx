@@ -1,0 +1,127 @@
+---
+title: "Reviewer judgement and responsibilities"
+description: "Check reviewer competence and independence. Distinguish nonconformity, insufficient evidence and unchecked items, then decide how to follow up."
+---
+
+[Methodology contents](/en/docs/database/review-handbook/) · Chapter 5 · Discussion draft v0.1, 20 December 2026
+
+- [5.1　Assign review tasks](/en/docs/database/review-handbook/review-decisions/#s5-1)
+- [5.2　Independence, review plan and depth of checks](/en/docs/database/review-handbook/review-decisions/#s5-2)
+- [5.3　Basis for an individual review opinion](/en/docs/database/review-handbook/review-decisions/#s5-3)
+- [5.4　Derive the overall conclusion from individual opinions](/en/docs/database/review-handbook/review-decisions/#s5-4)
+- [5.5　Corrective action, objections and closure](/en/docs/database/review-handbook/review-decisions/#s5-5)
+
+## Assign review tasks [#s5-1]
+
+**Match qualifications to the task. Industry specialists can independently judge production processes and measurements in their field. An overall conclusion involving statistical extrapolation, model links or product comparisons also requires competence in the relevant methods.**
+
+| Role | Competence to verify before assignment | Scope of signature |
+| --- | --- | --- |
+| Industry reviewer | Can read process diagrams, measurement and production records, identify necessary inputs, emissions and equipment conditions, and independently recalculate anomalous data. | Evidence that the process reflects actual practice, operating range, balances, material identity and industry plausibility. |
+| Sampling and statistics reviewer | Can define the population and sampling frame, identify overlaps, bias, missing strata and correlations, and repeat weighting and sensitivity checks. | Population for extrapolation, estimation process and scope of representativeness. |
+| LCA methods reviewer | Can check functional units, boundaries, allocation, waste treatment, data references, inventory calculations and impact methods. | Modeling choices, calculation checks and applicable rules. |
+| Data and calculation checker | Can locate versions, repeat validation and key calculations, and explain tool coverage, checks omitted and discrepancies. | Version list, validation reports, recalculation results and limitations. |
+| Review lead | Can interpret the selected rules, confirm competence and recusals, address disagreements and check report completeness. | Overall technical opinion within the commissioned scope. |
+| Party responsible for the declaration | Can make commitments on behalf of the prospective issuer and confirm authorisations, procedures and validity of supporting evidence. | Published wording, scope and responsibility for updates and withdrawal. |
+
+### Verify competence
+
+The organiser checks experience and work samples and arranges an independent trial review of similar materials. Candidates should be able to locate evidence, recalculate independently, distinguish counterevidence from missing evidence and document the reasons for a decision in a verifiable form. Refer any unfinished part to a qualified reviewer. A professional title, training or a record of using the platform once cannot establish competence on its own.
+
+A person may hold several roles if competence, independence and target rules allow it. Self-checks can support improvements during development. They do not count as independent review. Where external rules specify years of experience, reviewer numbers, institutional qualifications or industry codes, verify each item under Chapter 6.
+
+## Independence, review plan and depth of checks [#s5-2]
+
+### Check independence first
+
+Assess the independence of individuals and their organisations separately. Disclose any involvement in developing the subject under review and any relationship with commissioning parties, funders, delivery parties or beneficiaries that might influence judgement. List recusals, role changes and residual risks. Internal staff may have had no role in preparation, while external staff may have relevant interests. Use the terms for independence defined in the applicable rules.
+
+Where specific independence requirements cannot be met, retain accurate records of self-checks or consultation. Exclude these roles from the required number of independent reviewers. Confirm access conditions for confidential material when assigning tasks.
+
+### Agree on a written review plan
+
+| Task | Agree before the review | When to extend coverage |
+| --- | --- | --- |
+| Checks on all items | Confirm the identity, key claims, necessary inputs and explicitly non-waivable provisions for each submission. | The same identifier refers to different content or the boundary or method has changed. |
+| Targeted verification | Focus on matters that strongly affect results, weaker data, major substitutions, conflicting sources and anything that could change the conclusion. | A deviation approaches a limit, a conclusion reverses or an unexplained omission emerges. |
+| Stratified checks | For repeated items from the same source or model, sample by process, version, location and degree of anomaly. Record the unsampled portion. | Extend checks for common-cause errors to the affected population. Redefine strata if a new type of error emerges. |
+| Results review | Recheck the original scenario and record versions, contributions, differences and sensitivity relevant to the intended use. | Actual supply or calculation conditions differ from the basis of the submission. |
+
+### How far can sampling support a conclusion?
+
+The sampling record should show population size, selection method, sample size, production or contribution coverage, exclusions, conditions for extending checks and final coverage. Judgemental sampling alone cannot establish a population error rate. For statistical inference, describe the sampling frame, selection probabilities, expected error and method of inference. Sampling cannot replace item-by-item inspection where the rules require it.
+
+One review of a shared model can support the common parts of several datasets. Identify the specific parameters, sources and versions of each dataset individually. A favourable finding for a representative sample does not automatically extend to the remaining items.
+
+### When can a small number of records support a wider inference?
+
+Suppose the aim is to detect errors occurring at a given frequency, each draw is independent with equal selection probabilities and individual detection is error-free. If the error proportion is p, the probability of detecting at least one error in n draws is 1 − (1 − p)ⁿ. Under these assumptions, with p at 5%, 59 draws give about a 95% chance of detecting at least one error. That probability does not mean that 95% of records in the batch conform. For finite populations sampled without replacement, stratified samples or targeted selection, use calculations appropriate to the design.
+
+## Basis for an individual review opinion [#s5-3]
+
+A verifiable opinion identifies at least the claim, applicable criteria, evidence sources, checks performed, findings and discrepancies, effects, required action and conditions for closure. Retain the checker’s name, date and material versions with the opinion.
+
+### Assess applicability before the evidence
+
+| Finding | Conditions | Conclusion the evidence supports |
+| --- | --- | --- |
+| Met | The criteria are clear, sufficient evidence supports the claim and verification results fall within permitted limits. | The requirement is met for the reviewed version, subject and boundary. Identify the evidence. |
+| Not met | Reliable counterevidence, independent recalculation or procedural records establish failure to meet a requirement. | Specify the unmet requirement, affected claims and how to check corrective action. |
+| Insufficient evidence | Key materials are incomplete or inaccessible, or conflicts remain unresolved. Neither a positive nor a negative finding is supported. | Defer judgement. List completed checks, gaps and conditions for resuming the review. |
+| Unchecked | The review did not perform the relevant verification or applicability remains uncertain. | List the reason, scope and person responsible for follow-up. An unchecked item cannot be recorded as free of issues. |
+| Not applicable | The condition does not arise for this subject, as established by the scope or rules. | State the provision, reason for exclusion and person confirming it. Exclude the item from pass-rate calculations. |
+
+### Assess the implications
+
+An individual discrepancy is critical if it could change product identity, the boundary, technology route, population extrapolation, applicable rules, key results or a user’s decision. Explain what could change. For numerical items, recalculate under two evidence-based interpretations where appropriate. For procedural requirements such as qualifications or permissions to use sources, check the rules directly. A small quantitative effect does not justify a waiver.
+
+### The same fact can support different judgements
+
+Contradictory records can establish that the consistency requirement is unmet while the evidence for the actual production value remains insufficient. If required material is still missing after a request to complete the submission, the submission obligation can be judged unmet. This alone cannot disprove the underlying production activity.
+
+> A reviewer can issue a supported opinion on a specific point at any time during the review. Verification of one correct value cannot confirm an entire dataset. One confirmed failure of a necessary condition is sufficient to reject the full claim that depends on it.
+
+## Derive the overall conclusion from individual opinions [#s5-4]
+
+### Identify the conditions underlying the original claim
+
+List all applicable requirements for a claim. Distinguish mandatory items, items mandatory once triggered, recommendations and alternative paths. Where the rules offer a choice, first establish that the selected path is available and then check all its requirements. Record the reasons for excluding other paths.
+
+**Figure 4** Sequence of technical judgements for one original claim
+
+| Check in order | Conclusion or next judgement |
+| --- | --- |
+| Is any mandatory requirement confirmed as unmet? | If so, conclude that the claim does not conform. Retain other unknowns. Otherwise, check outstanding items. |
+| Are any mandatory items or their triggers unresolved, unchecked or lacking evidence? | If so, defer judgement where the issue can be remedied. Once permissible checks are exhausted, record what could not be verified and the consequences. Assess conditions of use only once all mandatory requirements are met. |
+| With all mandatory items met, do the original rules and claim specify additional conditions of use? | If the rules allow them and the conditions have been verified, confirm validity under those conditions. If the rules do not recognise conditional findings, follow their requirements. |
+| Are all applicable mandatory items met without additional conditions of use? | Issue an opinion of conformity within the stated original scope. Retain limitations and optional improvements. Check the procedures and authority in Chapter 7 before external issuance. |
+
+### Keep the original question explicit during review
+
+If the evidence supports only a narrower area or shorter period, answer the original claim first and identify the supported part separately. If the developer agrees to narrow the scope, preserve a fixed version of the revision and recheck affected items. Pending documents, uncorrected errors and adjustment factors awaiting verification cannot serve as additional conditions of use.
+
+### Minimum content of the overall opinion
+
+State the version reviewed, rules applied, depth of checks, requirements met or unmet, permissible uses and matters still unconfirmed. Sign separately for technical judgements on individual items, the outcome of the full assignment and the final publication decision. The number of opinions cannot outweigh verified counterevidence.
+
+## Corrective action, objections and closure [#s5-5]
+
+### Check each corrective action
+
+Retain the original location and evidence for each issue. The developer may correct the issue, supply evidence, explain the original choice or raise an objection. The checker locates each change in the actual revised materials, repeats the necessary checks and assesses effects on other parameters, models, quality assessments and declarations.
+
+| Action | Evidence for closure | Records to retain |
+| --- | --- | --- |
+| Correct a value | Original and adopted values are comparable, the correction is justified and independent recalculation agrees. | Affected references, recalculations and differences in published figures. |
+| Supply additional material | New material matches the subject, version and period and answers the original question. | Material location, access rights and coverage. |
+| Retain after explanation | The original rationale applies and verification leaves the substantive conclusion unchanged. | Different interpretations and reasons for accepting one. |
+| Narrow the use | The declaration has been revised and all necessary checks within the new scope are complete. | Disposition of the original claim and separate conclusion on the new version. |
+| Unable to resolve | Record reasons confirmation was impossible, avenues tried and effects. | Unresolved issues can be archived with a negative finding or a finding that verification was impossible. They remain uncorrected. |
+
+### Resolve disagreements
+
+First compare the versions, original materials and reference conditions used by the parties. Resolve factual differences with additional evidence or independent recalculation. Refer methodological differences to the applicable provisions and permissible paths. Add a qualified reviewer if expertise is lacking. Preserve the substance of objections, the basis of the decision and the scope of signatures. Withhold a favourable conclusion while critical disagreements remain unresolved.
+
+### When to close a round
+
+Close the round once the agreed scope has been addressed, necessary evidence or reasons verification was impossible have been recorded, each finding has a disposition, the report and limitations have been checked and reviewers have signed for their responsibilities. A closed round may have a negative outcome. Keep tasks awaiting responses open. A blank form cannot establish the absence of objections.

@@ -1,9 +1,9 @@
 ---
 title: "Data production and release pipeline"
-description: "Explains TianGong LCA's end-to-end production pipeline from source collection, four authoring paths, data validation and multi-role review rules, Data Processing closure states and on-demand export limits, to immutable release candidates and independent readback verification."
+description: "Follow a dataset from collection and validation through review, calculation and release. Check responsibilities, export limits and how to verify the released package."
 ---
 
-Moving an LCA dataset from primary literature or plant records into TianGong LCA Open Data, into backend calculation bundles, and finally into an authorized public release requires clear stage boundaries and role separation. This page documents the seven-stage production pipeline, four authoring paths, multi-role review tabs and approval preconditions, Data Processing closure states and export limits, and release-control-plane candidate and readback rules.
+After approval, users can access the reviewed version of a process. Including it in a database release also requires defining the calculation scope, checking the results and reading back the release package. The table identifies who is responsible for each stage and what it produces.
 
 ## Seven-stage end-to-end production pipeline
 
@@ -30,25 +30,11 @@ All four supported authoring paths produce datasets conforming to the same TIDAS
 | **CLI batch workflows** | Scripted queries, bulk validation, automated pipelines, and pre-release checks | Official [@tiangong-lca/cli Guide](/en/docs/integration/cli/) | Standard browser OAuth or explicit headless credentials for reproducible CI/CD automation |
 | **AI-assisted production (Data Foundry)** | High-volume literature extraction, PCR-guided unit-process drafting, validation repair, and pre-review preparation | [Data Foundry Managed Workflows](/en/docs/integration/skills/foundry/) | Bound to published toolchains and PCR rules; outputs still require full validation and human review |
 
-## Multi-role review workflow, UI tabs, and approval preconditions
+## Scope of approval for inclusion in the database
 
-Admitting a draft into **Open Data**{/*ui:menu.tgdata*/} enforces clear role separation inside **Review Management**{/*ui:menu.review*/}, displaying role-specific tabs and traceable approval preconditions:
+Approval covers a specific object and version. Keep the list of references at submission and check each decision separately for the main dataset and its references. Published versions are read-only. Submit revisions as new versions. For a study or public claim, use the [review methodology](/en/docs/database/review-handbook/) to determine the evidence and signatures required.
 
-### Review Admin vs. reviewer tab structure
-
-| Platform role | Exact four tabs shown in **Review Management**{/*ui:menu.review*/} | Core responsibilities and prerequisites |
-| --- | --- | --- |
-| **Review Admin** | **Unassigned Task**{/*ui:pages.review.tabs.unassigned*/}, **Review Tasks in Progress**{/*ui:pages.review.tabs.inProgress*/}, **Completed Review Tasks**{/*ui:pages.review.tabs.completed*/}, **Member Management**{/*ui:pages.review.tabs.members*/} | Handles **Assign for review**{/*ui:pages.review.selectReviewer.button*/} across root and reference reviews, runs the manual **Pending-review quality diagnostic**{/*ui:pages.review.qualityDiagnostic.title*/}, manages review members, and executes final **Approve Review**{/*ui:pages.review.ReviewProcessDetail.assigned.save*/} or **Reject Review**{/*ui:pages.review.ReviewProcessDetail.assigned.reject*/} |
-| **Reviewer** | **Pending Review Tasks**{/*ui:pages.review.tabs.pending*/}, **Submitted Opinions**{/*ui:pages.review.tabs.submitted*/}, **Completed Review Tasks**{/*ui:pages.review.tabs.completed*/}, **Reviewer profile**{/*ui:pages.review.tabs.reviewerProfile*/} | Must complete and publish a public contact record under **Reviewer profile**{/*ui:pages.review.tabs.reviewerProfile*/} before the first three task tabs unlock; once in Open Data, a reviewer profile cannot be edited in place and must be updated via a new version with an explicit bind choice |
-
-### Approval preconditions, batch operations, and review logs
-
-1. **Pre-submission check and non-blocking submission**: Running **Data Check**{/*ui:pages.button.check*/} validates required fields, exact reference IDs and versions, classifications, and allocation closure under current TIDAS rules. Clicking **Submit for Review**{/*ui:pages.button.review*/} queues the record immediately—the legacy blocking submit-time numerical gate has been removed from production.
-2. **Two mandatory preconditions for final approval**: Final **Approve Review**{/*ui:pages.review.ReviewProcessDetail.assigned.save*/} is disabled unless both conditions hold: (1) at least one reviewer is assigned; and (2) at least one currently assigned reviewer has submitted an approving opinion (one current approving opinion permits final approval, and pending opinions from other reviewers no longer block it). If the UI cannot verify reviewer opinions due to a transient load error, the button also stays disabled until you refresh and retry. Furthermore, a reviewer who has already submitted an opinion cannot be revoked from the assignment.
-3. **Batch actions with eligible vs. skipped isolation**: Before applying **Batch approve**{/*ui:pages.review.batch.approve*/} or **Batch reject**{/*ui:pages.review.batch.reject*/}, the platform expands selected root reviews together with their linked reference reviews and separates eligible items from skipped items (for example already completed, unassigned, no current approving opinion, or changed opinion state), applying the action only to eligible entries and attaching the rejection reason uniformly on batch reject.
-4. **Rejection reasons and review logs**: Rejected records return to the author's drafts, where the **Rejection reasons**{/*ui:pages.review.rejection.drawer.title*/} drawer displays reviewer or admin comments and timestamps. **Review Logs**{/*ui:pages.reviewDetail.title*/} record the full chronological trail: submit review, temporary reviewer assignment, assign reviewers, revoke reviewer, temporary save comments, submit comments, reviewer rejection handling, reject review, and approve review.
-5. **Manual joint quality diagnostic (non-blocking)**: From **Unassigned Task**{/*ui:pages.review.tabs.unassigned*/} or **Review Tasks in Progress**{/*ui:pages.review.tabs.inProgress*/}, Review Admins can trigger the **Pending-review quality diagnostic**{/*ui:pages.review.qualityDiagnostic.title*/} to check data completeness and numerical stability of the combined pending-plus-open matrix. The report is explicitly marked **Informational only**{/*ui:pages.review.qualityDiagnostic.informationalOnly*/} and never alters review state or disables assignment, approval, or rejection (see [Data quality and review](/en/docs/database/data-quality/)).
-6. **Read-only lock upon publication**: Approved records enter **Open Data**{/*ui:menu.tgdata*/} as immutable read-only versions. Fixing errors or updating reference years requires clicking **Create Version**{/*ui:pages.button.createVersion*/} to author and review a new revision (see [Versions, changes, and status](/en/docs/database/versions-citation/)).
+The [data review guide](/en/docs/user-guide/data-review/) covers assignment and reviewer feedback. Administrators can use the [diagnostic report](/en/docs/user-guide/data-review/#quality-diagnostic) to investigate problems and check [final decisions and bulk actions](/en/docs/user-guide/data-review/#review-decision) for the scope of each action.
 
 ## Data Processing workspace: result-set closure states and on-demand exports
 
@@ -107,7 +93,6 @@ Four verifiable engineering constraints govern this pipeline:
 | Identifier | Plain meaning | Where a user can encounter it |
 | --- | --- | --- |
 | `data_product_manager` | Specialized role authorized for **Data Processing**{/*ui:menu.dataProcessing*/} operations and release scope attestations | Role configuration, CLI release guides, and permission contracts |
-| `review.quality_diagnostic` | Manual, non-blocking joint pending-review matrix quality diagnostic Worker job | Backend job logs and Worker contract |
 | `review_submit_gate` | Legacy blocking submit-time gate removed from production (retained only as an offline test fixture) | Historical docs and Worker compatibility notes |
 | `tiangong.calculation-bundle.v2` | Schema version of Worker-produced private calculation bundles (LCI, 25-method LCIA, coverage evidence) | Manifest JSON exported from Data Processing |
 | `publicationAuthorized=false` | Fixed unauthorized marker on release candidates prior to formal publication approval | Release-candidate manifests and readback logs |

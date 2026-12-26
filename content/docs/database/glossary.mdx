@@ -51,7 +51,7 @@ description: "按五大主题速查 TianGong LCA、TIDAS 与主流 LCA 数据库
 | --- | --- | --- |
 | **运行权限状态 vs. 书目出版状态** | 数据库运行态真正控制可见与计算准入（草稿、审核中、开放数据、隔离归档、商业元信息、精选示例）；JSON 内书目出版状态仅作文献描述 | [版本、变更与状态](/zh/docs/database/versions-citation/) |
 | **数据产品经理** | 拥有 **数据处理**{/*ui:menu.dataProcessing*/} 工作区操作权与发布范围声明签署权的专门角色 | [数据生产与发布流水线](/zh/docs/database/production/) |
-| **联合待审核质量诊断** | 审核管理员在 **审核管理**{/*ui:menu.review*/} 手动发起的非阻断信息性诊断，检查全部待审过程与开放过程联合矩阵的数据完整性与数值稳定性 | [数据质量与评审](/zh/docs/database/data-quality/) |
+| **联合待审核质量诊断** | 审核管理员在 **审核管理**{/*ui:menu.review*/} 手动发起的非阻断信息性诊断，检查全部待审过程与开放过程联合矩阵的数据完整性与数值稳定性 | [如何解读质量诊断](/zh/docs/user-guide/data-review/#quality-diagnostic) |
 | **求解快照** | Worker 在执行矩阵求解前按一致基线冻结的短期计算视图，不作为常规目录过程持久化 | [生成数据与发布制品](/zh/docs/database/generated-data/) |
 | **计算包（Calculation Bundle）** | 数据产品经理在数据处理工作区构建的私有包级读取模型，含全量 LCI、25 项 LCIA 与覆盖率证据 | [生成数据与发布制品](/zh/docs/database/generated-data/) |
 | **单跳聚合背景模型** | 发行物化时显式连接单元过程 `U(P)` 与直接聚合背景结果 `R(Q)`、不递归展开深层子模型的建模策略 | [生成数据与发布制品](/zh/docs/database/generated-data/) |
@@ -64,7 +64,7 @@ description: "按五大主题速查 TianGong LCA、TIDAS 与主流 LCA 数据库
 | --- | --- | --- |
 | **25 项内置静态 LCIA 方法包** | 前端与后台共享的 SHA-256 锁定方法包（版本 `1.2.4`），采用非区域化默认口径，覆盖 12 大影响领域 | [LCIA 方法实施](/zh/docs/database/lcia-methods/) |
 | **覆盖不完整（覆盖缺口）** | 基本流按五元组精确键未匹配到表征因子时的记录状态，不静默折算为 `0` 影响；明细写入计算证据文件 | [基本流与表征因子映射](/zh/docs/database/flow-mapping/) |
-| **七项定性数据质量指标（DQI）** | 技术、时间、地理代表性、完整性、精度、方法适用性和一致性、总体质量（五级定性评定，区别于欧盟 EF 数值 DQR） | [数据质量与评审](/zh/docs/database/data-quality/) |
+| **七项定性数据质量指标（DQI）** | 技术、时间、地理代表性、完整性、精度、方法适用性和一致性、总体质量（五级定性评定，区别于欧盟 EF 数值 DQR） | [质量指标与评审记录](/zh/docs/database/reading-a-dataset/#quality-records) |
 | **不确定性字段与确定性点值边界** | 数据结构支持存储五类分布、95% 相对标准偏差与六类数据派生状态；托管平台当前执行确定性点值计算，不自动传播蒙特卡洛分布 | [不确定性](/zh/docs/database/uncertainty/) |
 | **五套内置参考目录** | 平台预置的四语 UNSD CPC 3.0（4,586）、ISIC Rev. 5（830）、ILCD 分类（243）、ILCD 基本流介质（56）与 ILCD 地点（647） | [命名、分类与地理编码](/zh/docs/database/naming-classification/) |
 | **天工生态分工** | [TIDAS](https://tidas.tiangong.earth/) 负责数据规范；[LCDN](https://lcdn.tiangong.earth/) 负责 ILCD 分发；[PCR](https://pcr.tiangong.earth/) 负责产品种类规则（PCR）；[天工 LCA 知识库](https://prism.tiangong.earth/zh/docs/book/lca-database-landscape-and-history/)负责一般理论 | [跨库比较与格式互通](/zh/docs/database/comparison/) |

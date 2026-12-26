@@ -1,0 +1,94 @@
+---
+title: "Annex D. Scheme-specific worksheets"
+description: "Record decisions by provision, additional EF checks and rating calculations for each edition."
+---
+
+[Methodology contents](/en/docs/database/review-handbook/) · Annex D · Discussion draft v0.1, 20 December 2026
+
+- [D.1　Governing documents and conformity by requirement](/en/docs/database/review-handbook/scheme-worksheets/#sd-1)
+- [D.2　Additional checks for EF dataset reviews](/en/docs/database/review-handbook/scheme-worksheets/#sd-2)
+- [D.3　Reproducible working papers for rule-specific ratings](/en/docs/database/review-handbook/scheme-worksheets/#sd-3)
+
+> Copy the tables before filling them in. Keep separate records for each assignment, claim and version.
+
+## Governing documents and conformity by requirement [#sd-1]
+
+**Assignment ID** `________`　 **Claim ID** `________`　 **Subject and version** `________`
+
+Use one form per set of rules. Check the scope and all obligations against the original text provision by provision. Where conditions include “or”, “unless” or “only if”, identify the chosen path. Meeting one alternative cannot replace other independent mandatory conditions.
+
+| Rule registration | Entry |
+| --- | --- |
+| Rule ID and subject | Related claim　　　　　Data version　　　　　Delivery type |
+| Official basis | Title, issuer, version, corrections, source location, start and end dates |
+| Applicable combination | Base document, designated annexes, category documents, contract, transition and exceptions |
+| Eligible signatories | Basis for authorisation, required body, qualifications and scope of accreditation |
+| Completeness check | Person checking all applicable provisions　　　　　Date　　　　　Omissions |
+
+### Assessment record by provision
+
+| One form per obligation | Entry |
+| --- | --- |
+| Provision and type | Source location　　　　　Mandatory, conditional, optional or recommended |
+| Triggers and exclusions | Triggering facts, selected path, evidence for exemption or reason for inapplicability |
+| Decision criteria | Indicator, unit, denominator, threshold, tolerance, comparison operator and basis |
+| Evidence and reuse | Evidence ID, corresponding C item, reusable scope and additional checks needed |
+| Verification result | Measured or recalculated value, difference, method, tool and version |
+| Status and rationale | Met, not met, insufficient evidence or unchecked. Affected claims |
+| Signature and subsequent review | Checker, date, finding ID, person rechecking and conclusion |
+
+> When consolidating, check every blank, unchecked item and unresolved applicability decision. Even a pass rate close to 100% cannot justify omitting an unmet applicable mandatory item.
+
+## Additional checks for EF dataset reviews [#sd-2]
+
+**Assignment ID** `________`　 **Claim ID** `________`　 **Subject and version** `________`
+
+Use this table for internal preparation. Obtain the original report template for the edition actually applied to the assignment. The checks below follow the structure of Annex 4 to JRC142199. They cannot replace its full template, qualification conditions or formal signatures. [(36)](#note-36)
+
+| Check group | Specific results required | Status and evidence |
+| --- | --- | --- |
+| Subject and rules | Full name, geography, identifier, edition, location, type, commissioning party, governing scheme, reference package, individual declarations and sources. | |
+| Review method | Reviewer independence and competence, coordinator, scope, sampling proportion and procedures for checking shared models and individual datasets. | |
+| Quality ratings | Precision and representativeness of inventory values and included datasets, and representativeness of links. Each value, rationale and basis for inapplicability. | |
+| Automated validation | ILCD validation tool and configuration, designated tool or explanation of alternatives, errors and warnings, nomenclature, format, specific rules, omissions and descriptive fields. | |
+| Results consistency | Compare declared results, original software outputs and LED results. In general checks, deviations over 1% are unacceptable unless the specific contract provides otherwise. | |
+| Models only | Completeness and accuracy of scaling factors, parameter syntax, required metadata and result process references. The LCIA comparison of reference and result processes with LED aggregation results allows deviations up to 0.1%. | |
+| Methods and data | Specific EF requirements, sector or category requirements, eligibility of included datasets, allocation, Circular Footprint Formula and points of substitution. | |
+| Scientific plausibility | Major exchanges and impact results, gaps in activity levels and direct elementary flows, parameter ranges and protection against misuse, cut-offs, quality and documentation. | |
+| Nomenclature and signatures | Item-by-item checks of names and reference flows, other applicable matters, completion date, signatures by responsibility and overall approval. | |
+
+> The two deviation limits apply to different comparisons. Record the subjects compared, values, calculation basis and tool settings. LED follows the abbreviation in the JRC report. Check the designated tool, version, configuration and permissible alternatives.
+
+## Reproducible working papers for rule-specific ratings [#sd-3]
+
+**Assignment ID** `________`　 **Claim ID** `________`　 **Subject and version** `________`
+
+Use one form for each scoring method. Link common evidence by identifier. The two tables below apply to different documents and cannot be combined into a single set of interchangeable scores.
+
+### Four-dimensional calculation for secondary datasets under the 2020 guide
+
+| Item | Entry |
+| --- | --- |
+| Data version and rules | Reference package, method, applicable sections, assessment date and exceptions |
+| Coverage and denominator | Single overall score, selected contributions, coverage, uncovered items, cut-offs and negative contributions |
+| Selected items | Identifier, direct flow or process, activity level and dataset used, original scores |
+| Weighting and combination | Relative contribution, reasons for individual scores, combination of the two temporal scores and weighting by dimension |
+| Results and checks | Four individual limits, unrounded values, reported values, total, recalculation differences and conclusion |
+
+### Separate records under the JRC142199 development rules
+
+| Subject and dimension | Self-assessment | Reviewer value | Basis and differences | Confirmed by |
+| --- | --- | --- | --- | --- |
+| IV precision | | | | |
+| IV representativeness | | | | |
+| ID precision | | | | |
+| ID representativeness | | | | |
+| M representativeness | | | | |
+
+Check applicability, rating date, proxies and unlinked gaps, formal status of included datasets, access to black-box information and rationale in the metadata. Where verification tools lack required fields, retain a separate delivery method permitted by the rules. Withhold any claim of full conformity while requirements remain unmet.
+
+> Supplementary signature records should identify the reviewers responsible for methods, sector checks, automated checks, rating confirmation and overall approval. Each declaration identifies the same subject as its report.
+
+## Sources
+
+- <span id="note-36">36.</span> [JRC142199](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC142199/JRC142199_01.pdf#page=46) Annex 4, pp. 44–51.

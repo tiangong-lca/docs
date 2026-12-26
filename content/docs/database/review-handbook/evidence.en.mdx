@@ -1,0 +1,70 @@
+---
+title: "Annex B. Review materials"
+description: "Match each claim and object to the evidence package, common checks and additional requirements."
+---
+
+[Methodology contents](/en/docs/database/review-handbook/) · Annex B · Discussion draft v0.1, 20 December 2026
+
+- [B.1　General evidence register](/en/docs/database/review-handbook/evidence/#sb-1)
+- [B.2　Additional materials by subject](/en/docs/database/review-handbook/evidence/#sb-2)
+- [B.3　Identify evidence and specific conditions from the proposed declaration](/en/docs/database/review-handbook/evidence/#sb-3)
+
+## General evidence register [#sb-1]
+
+The developer submits materials within the applicable scope. For each item, specify the identifier, version, date, author, corresponding claim, location and access level. A developer’s summary alone cannot establish facts that require inspection of originals.
+
+| ID | Material | What to check | Main purpose |
+| --- | --- | --- | --- |
+| B01 | Data description | Identifier, version, product represented, quantitative reference, time, geography, process, boundary and intended use. | Identify the subject of review. |
+| B02 | List of rules | Exact proposed wording, full rules, edition, applicable period, category documents, chosen path and interpretation. | Confirm the basis for judgement. |
+| B03 | Process and sample | Process diagram, equipment, sampling frame, coverage period, scale, strata, anomalies and exclusions. | Assess completeness and representativeness. |
+| B04 | Source materials | Measurements, settlement records, material requisitions, transport records, archived ledgers, literature and verifiable locations. | Trace key values. |
+| B05 | Processing records | Cleaning, conversion, apportionment, estimates, adjustments, parameters and recalculation sheets. | Reconstruct values. |
+| B06 | Process inventory | Inputs, outputs, direct emissions, destinations, waste treatment, stocks and balances. | Perform substantive checks. |
+| B07 | Quality and limitations | Component assessments, proxies, omissions, known errors and restrictions on use. | Judge individual items. |
+| B08 | Existing opinions | Original verification scope, report version, signatures, reservations and open issues. | Assess conditions for reuse. |
+| B09 | Permissions and responsibility | Ownership, authorisation, controlled access, derivative use and scope of disclosure. | Define the actual scope of delivery. |
+| B10 | Development process | Division of manual and automated tasks, tool versions, manual revisions and verification records. | Verify processing reliability. |
+
+### Unacceptable substitutes
+
+A bibliographic entry cannot replace the location of original data. File validation cannot replace content checks. The cover of a verification opinion cannot replace its scope and limitations. A screenshot shows only what was visible at the time. It cannot establish that the original file is authentic or remains valid.
+
+## Additional materials by subject [#sb-2]
+
+| Subject | Additional materials | If checks are incomplete |
+| --- | --- | --- |
+| Combinations and markets | Sample and population definitions, deduplication table, actual output or supply shares, imports, exports and transfers, stratified estimates and bias. | Limit extrapolation from the sample or claims about the supply market. |
+| Lifecycle model | Link diagram, input and output definitions, actual providers and versions, multipliers, losses, parameters and all dependencies. | Withhold confirmation of model coverage and results. |
+| Inventory and impact results | Calculated inventory, impact categories, characterization factors, mappings, uncharacterized items, calculation environment, comparison output and differences. | Distinguish the verifiable inventory from unverifiable impact results. |
+| Recovery and recycling | Material destinations, stage, recycled share, substitution, quality adjustments, energy recovery and final disposal. | Withhold confirmation of benefit attribution and net results. |
+| External rules | Templates, reference packages, validators and configuration, institutional and individual qualifications, contract requirements and scope of existing verification. | Retain only verified general technical facts. |
+| Confidential or black-box data | Controlled access arrangements, inspectable content, authorised persons, verification date and scope of conclusions. | Explain evidence access limitations and affected items. |
+
+### Additional materials for EF dataset development
+
+Check the ILCD files, complete model, inventory before aggregation, flow diagram, all included datasets and sources, quality evidence, contribution analysis, normalisation and weighting results, Circular Footprint Formula and relevant parameters against applicable project documents. Where verification is possible in approved software, record the software and location. Supply a separate technical report for information the metadata cannot convey. [(35)](#note-35)
+
+### Archiving and changes
+
+List filenames, versions, dates and optional file fingerprints in the submission register. For controlled evidence, list only authorised access locations. When supplementing or revising a submission, retain the previous register and identify additions, replacements and withdrawals so the original review basis remains verifiable.
+
+## Identify evidence and specific conditions from the proposed declaration [#sb-3]
+
+Use this table to draw up the first round of tasks. C01, C02 and C12 are the common starting points for every external declaration. The table identifies other priorities without excluding any remaining applicable C items. Record each external requirement individually in D.1.
+
+| Proposed declaration | Main common evidence | Additional checks | Location |
+| --- | --- | --- | --- |
+| Specified format or nomenclature checks completed | C03, C04, C08, file and mapping records | Specification, reference package, validator, language and consistency after export and readback. | Section [6.5](/en/docs/database/review-handbook/scheme-requirements/#s6-5) |
+| Production average across two locations or multiple plants | C03–C07, C11, B03 to B07 | Population definition, regional mix, original output and selection bias. | Section [3.7](/en/docs/database/review-handbook/common-checks/#s3-7) |
+| Product carbon footprint factor development and review completed | C03–C11, B01 to B10 | Quantified representativeness, full materials for all stages, review opinions and corrective actions. Separate evidence for admission. | Section [6.2](/en/docs/database/review-handbook/scheme-requirements/#s6-2) |
+| EF 3.1 process dataset compliance | C03–C11, model before aggregation and sources | Specific four-dimensional assessment, reference package, review team, report, declarations and publication conditions. | Sections [6.6](/en/docs/database/review-handbook/scheme-requirements/#s6-6) and [6.7](/en/docs/database/review-handbook/scheme-requirements/#s6-7) |
+| Specific review completed under JRC142199 | C03–C11, complete inventory and black-box evidence | Three types of subject, applicable components, qualifications, specific recalculation, Annex 4 signatures and renewed review. | Sections [6.8](/en/docs/database/review-handbook/scheme-requirements/#s6-8)–[6.10](/en/docs/database/review-handbook/scheme-requirements/#s6-10) |
+| PCF calculation and supply chain exchange | C03–C11, modeling basis and study report | Quantification, category, verification of the specific model, actual content exchanged and restrictions on use. | Sections [6.4](/en/docs/database/review-handbook/scheme-requirements/#s6-4) and [6.12](/en/docs/database/review-handbook/scheme-requirements/#s6-12) |
+| Public product comparison | C03–C11, both systems and comparability evidence | Functional equivalence, impact coverage, sensitivity, panel of interested parties and restrictions on disclosure. | Section [6.3](/en/docs/database/review-handbook/scheme-requirements/#s6-3) |
+
+The same data may have several independent records. A scheme may reject a system model accepted by another. In that case, retain the common source facts, recalculate the models separately and generate independent applications, reports and declarations.
+
+## Sources
+
+- <span id="note-35">35.</span> [JRC142199](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC142199/JRC142199_01.pdf#page=45) Annex 3, printed p. 43.

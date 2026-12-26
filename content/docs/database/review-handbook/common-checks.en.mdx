@@ -1,0 +1,258 @@
+---
+title: "Common review requirements"
+description: "Check sources, measurements, balances, sampling, actual providers and results. Record which findings can be reused."
+---
+
+[Methodology contents](/en/docs/database/review-handbook/) · Chapter 3 · Discussion draft v0.1, 20 December 2026
+
+- [3.1　Evidence for common requirements](/en/docs/database/review-handbook/common-checks/#s3-1)
+- [3.2　Derive independent expectations from production activities](/en/docs/database/review-handbook/common-checks/#s3-2)
+- [3.3　Sources, evidence and derivation of values](/en/docs/database/review-handbook/common-checks/#s3-3)
+- [3.4　Express quantities on a common basis](/en/docs/database/review-handbook/common-checks/#s3-4)
+- [3.5　Completeness, conservation and cut-offs](/en/docs/database/review-handbook/common-checks/#s3-5)
+- [3.6　Multiple products, waste and recycling](/en/docs/database/review-handbook/common-checks/#s3-6)
+- [3.7　Samples, populations and weighting](/en/docs/database/review-handbook/common-checks/#s3-7)
+- [3.8　Included datasets and model links](/en/docs/database/review-handbook/common-checks/#s3-8)
+- [3.9　Inventory, impact results and reproducibility](/en/docs/database/review-handbook/common-checks/#s3-9)
+- [3.10　Uncertainty, sensitivity and robustness](/en/docs/database/review-handbook/common-checks/#s3-10)
+
+## Evidence for common requirements [#s3-1]
+
+**For every subject of a technical opinion under this methodology, use the table below to identify applicable items. Each identifier covers a set of verifiable questions. List additional provisions of specific rules separately and cross-reference the check records.**
+
+**Table 1** Common review items
+
+| ID | Review item | Evidence for a favourable judgement | First action if unsupported |
+| --- | --- | --- | --- |
+| C01 | Subject and version | The actual submission, subject identifier, review round, source versions and archive location uniquely identify what was reviewed. | Preserve the actual content and resolve discrepancies. |
+| C02 | Goal and boundary | The reference quantity, function, delivery point, process scope, target population and intended use are consistent. | Clarify or revise the declaration. |
+| C03 | Sources and processing | Key values can be traced from original or valid alternative evidence through conversions to the values used. | Reconstruct the links to evidence. |
+| C04 | Measurement and quantities | Numerators and denominators, periods, units, directions and statistical scope are comparable. Recalculation explains discrepancies. | Check original tables and formulas. |
+| C05 | Completeness and balances | All necessary activities, emissions and destinations are accounted for. Unexplained differences do not affect key judgements. | Investigate omissions or double counting. |
+| C06 | Choice of method | Treatment of shared burdens, cut-offs, recycling and substitution follows the selected rules and the rationale can be verified. | Rebuild using the applicable method. |
+| C07 | Representativeness and aggregation | The sampling frame, stratification, coverage, weights and assessment of bias support conclusions about the target population. | Limit extrapolation or extend the sample. |
+| C08 | Included datasets | Source identity, original use, quality and scope for reuse have been checked. | Check original materials and versions. |
+| C09 | Data links | Evidence identifies actual providers, specifications, linked quantities, supply mix and gaps. | Inspect the actual links in detail. |
+| C10 | Calculation and interpretation | The inventory and results are reproducible. Key deviations, uncharacterized items and uncertainty are explained. | Recalculate by stage and trace the cause. |
+| C11 | Quality records | Evidence supports each assessment, limitation and reason an item could not be assessed. | Return unsupported ratings for revision. |
+| C12 | Reporting and use | Review scope, signatures, authorisations, restrictions on use and change records agree with the proposed publication. | Suspend the relevant declaration or publication. |
+
+> C01 to C12 are internal references in this report. Cite external standard provisions by their own numbers. Retain the row and the reason when an item does not apply.
+
+## Derive independent expectations from production activities [#s3-2]
+
+### Draw the boundary before examining the submitted inventory
+
+Reviewers use process diagrams, equipment, material properties, metering points, operating cycles and actual destinations to establish the expected relationships between inputs and outputs. The checks include items absent from the submitted inventory. Sampling only the rows already present cannot reveal an entire missing operation.
+
+**Figure 3** Two ways to check the same boundary
+
+Process and equipment → Expected activities → Required inputs and outputs → Corresponding inventory rows
+
+Inventory row → Actual operation → Source document → Reproducible quantity
+
+> The first path checks coverage. The second checks attribution. Tracing two records back to the same source table establishes only that they were transcribed consistently. Independent cross-checking still requires a separate source.
+
+### Record how each expected activity is accounted for
+
+| Treatment | How to assess it | Evidence to retain |
+| --- | --- | --- |
+| Listed separately | Type, direction, unit and quantity match the operation where the activity occurs. | Inventory row, measurement record and conversion formula. |
+| Covered by other data | Check the boundaries of services, intermediate products or aggregated processes to confirm that the system counts the burden once. | Referenced version, location of the item and share covered. |
+| Outside the boundary | The original declaration and applicable rules justify exclusion. | Boundary diagram, provisions and delivery point. |
+| Excluded under a cut-off | Identify activities originally within scope. Test the effects of exclusions individually and cumulatively. | Order of magnitude, basis of estimate and residual risk. |
+| Unresolved | No matching record has been found or attribution remains uncertain. | Question raised, responsible party and evidence to check. |
+
+### Check the identity of the subject
+
+Materials with the same name may differ in purity, moisture content, pressure or condition at delivery. Check the flow definition, physical properties, unit and version before comparing quantities. If names, descriptions in different languages and referenced items conflict, the review can establish an inconsistency in the descriptions. Consult the original sources to determine the correct process or value.
+
+## Sources, evidence and derivation of values [#s3-3]
+
+One value may involve measurement, apportionment, conversion and extrapolation. Record the inputs, rules and outputs at each step. Describe how the value was actually derived in the declaration. A plant’s main meter reading establishes direct measurement only for the scope of that meter. A value apportioned by production volume also depends on allocation assumptions.
+
+| Derivation | Minimum records for review | Independent check |
+| --- | --- | --- |
+| Direct measurement | Measurement point, instrument or metering system, period, multiplier, unit, calibration status and treatment of missing readings and anomalies. | Compare with billed quantities, other metering points or independent physical relationships. |
+| Surveys and statistics | Population definition, sample source, coverage, sampling method, nonresponse, statistical year and aggregation rules. | Compare with independent statistics or control totals that can be reconciled across definitions. |
+| Formulas and engineering models | Formula source, variable definitions, dimensions, parameter versions, range of applicability and validation records. | Implement key calculations independently. Test extreme conditions and orders of magnitude. |
+| Literature and databases | Pages and tables, original collection period, sample and technological boundaries, or exact dataset version and original review scope. | Check the source text, values used and adjustments item by item. Bibliographic details alone cannot substantiate a value. |
+| Proxies and expert estimates | Description of the gap, options, rationale for selection, adjustments, basis of expert judgement, plausible range and conditions for replacement. | Compare with alternatives or engineering bounds. Test the sensitivity of the conclusion. |
+
+### Is the evidence sufficient?
+
+Evidence needs to be locatable, relevant to the subject and period and detailed enough for checking. Explain material contradictions. When evidence conflicts, first check versions, statistical definitions and source independence. Then compare measurement scope and methods. Avoid settling the issue by counting documents or taking the simple average of conflicting values.
+
+### Automated extraction and artificial intelligence
+
+Record the tool, version, input sources, step where the tool was used and values affected. Distinguish direct extraction from source text, rule-based calculations, model estimates and manual corrections. Verify automated mappings and inferences that affect conclusions against the original text, production process or an independent calculation. A tool-generated explanation adds no evidential weight on its own.
+
+> Specify which steps in the evidence trail were checked. Inspection of a source document supports a statement that the document was checked. Record an on-site check only for an activity actually witnessed on site.
+
+## Express quantities on a common basis [#s3-4]
+
+### Normalisation and the denominator
+
+Let Aᵢ be the total amount of item i attributable to the target product during the period, Q the total product quantity within the same scope and q the declared reference quantity. Use equation (1) to recalculate the period average xᵢ per reference quantity. First convert Q and q to the same unit. Q should be positive.
+
+**Equation (1)**　xᵢ ＝ Aᵢ × q ÷ Q
+
+The period average may include fixed consumption. To predict consumption at another output level or under different operating conditions, verify proportionality or model fixed consumption, batch losses and variable loads separately. Check whether the denominator is conforming output, total production, net external sales volume or service volume, and how rework, stock and internal use are handled.
+
+### Check conversions between units and properties
+
+| Conversion | Physical conditions to check | Typical errors |
+| --- | --- | --- |
+| Volume and mass | Density, temperature, pressure, dry or wet basis and standard conditions for gases. | Changing only the unit symbol without converting the physical property. |
+| Pure substance and solution | Mass fraction, volume fraction and concentration basis. | Treating the entire mass of a solution as pure substance. |
+| Fuel and energy | Lower or higher heating value, condition of the fuel and numerator and denominator of efficiency. | Combining primary energy, final energy and useful energy on inconsistent bases. |
+| Transport service | Actual mass carried on each leg, distance, treatment of empty returns and vehicle type. | Treating vehicle-kilometres as tonne-kilometres or adding fuel already included in the freight service. |
+
+### Record recalculation and verification separately
+
+Obtaining the same value from the same source and formula establishes only that the calculation is reproducible. Reviewers also assess whether the source relates to the stated activity, the apportionment is reasonable and the original value is credible. Check the rules for zero, blank, unmeasured, below the detection limit and inapplicable entries according to their respective meanings. Avoid filling them all with zero.
+
+> If a conversion table contains an order-of-magnitude error, trace all relevant rows, products and models that use the table. Check the affected results after correction before closing the issue.
+
+## Completeness, conservation and cut-offs [#s3-5]
+
+### Check physical balances before allocation
+
+For the same installation, reporting period and conserved quantity, first check external inputs I, external outputs O, opening stock S₀ and closing stock S₁. Internal recirculation cancels out within the same boundary. Outputs include products, waste, emissions and other destinations supported by independent evidence.
+
+**Equation (2)**　Unexplained difference Δ ＝ I ＋ S₀ − O − S₁
+
+The total mass balance should include relevant gases and moisture. For reactions, also check balances for relevant elements. Use a consistent heating value basis for energy checks and account for external heat, work, heat dissipation and changes in stored energy. Inserting an unverified loss to force a balance invalidates that balance as evidence of reliability.
+
+Compare the observed difference with measurement tolerances, operating fluctuations and the reporting cycle. To report a relative difference, choose a physically meaningful positive reference in advance and retain the absolute difference. Avoid a near-zero net output as the denominator. If no common tolerance applies, explain the engineering basis used and the residual effect.
+
+### Check cumulative effects of cut-offs
+
+A cut-off excludes items within the boundary that the applicable rules allow the study to disregard. Record omissions, proxies, deliberate cut-offs and uncharacterized items individually. If rules set separate limits for mass, energy or environmental impact, calculate the denominator, individual limit and cumulative limit for each.
+
+| Situation | Assessment method | Implication for the conclusion |
+| --- | --- | --- |
+| Omitted quantity can be estimated | Estimate the possible contribution using a physical upper bound or conservative scenario. Specify model and data sources. | Percentages calculated only among listed items cannot establish that omissions are small. |
+| Many individually small items | Remove duplicates within a consistent scope and add the items together. Check similar items and multiple stages. | Extend the investigation or restore items to the model if the cumulative limit could be exceeded. |
+| Gap cannot be quantified | Check whether related materials, elements or records for equivalent functions can constrain its magnitude. | If a material effect cannot be ruled out, leave the issue open and withhold confirmation of completeness. |
+
+## Multiple products, waste and recycling [#s3-6]
+
+### Establish production relationships before choosing a method
+
+Identify shared operations, joint products, marketable co-products, waste after delivery and recovered materials. Confirm their functions, quality specifications, transfer of ownership and treatment routes. Where the product rules governing the review prescribe a method, check its conditions of applicability and implementation first. When several approaches are available, explain why the selected one suits the study goal.
+
+| Approach | Facts to confirm | Independent check |
+| --- | --- | --- |
+| Subdivision or separate metering | Separable inputs, equipment or services have been attributed to the direct beneficiaries. | Check submeter coverage and any unallocated shared consumption. |
+| System expansion or substitution | Evidence supports functional equivalence, the displaced product, substitution ratio, market, timing and avoided process. | Check for other deductions for the same benefit. |
+| Allocation by physical relationship | The allocation basis reflects the technical relationship between shared inputs and outputs. | Check units, operating conditions and allocation keys for different burdens. |
+| Economic or other relationship | The price period, point of sale, currency basis and representativeness are clear. The rationale is sound. | Test how price fluctuations affect the conclusion. |
+
+### Check the allocation results
+
+When apportioning a shared burden B proportionally, let aⱼ be the share for item j. Check that the denominator covers all beneficiaries, list directly attributable burdens separately and reconcile the totals using equation (3). This equation does not apply to substitution, system expansion or cases where the rules specify otherwise.
+
+**Equation (3)**　Bⱼ ＝ aⱼ × B　　　Σ aⱼ ＝ 1　　　Σ Bⱼ ＝ B
+
+After economic allocation, an individual product inventory may no longer correspond to a separate physical installation. Check the installation balance before allocation. After allocation, check that apportioned burdens sum to the shared total, direct burdens are counted once and assumptions can be traced.
+
+### Recycling
+
+Record the point at which waste becomes usable material, recovery rates, quality differences, losses, energy use, disposal and attribution of benefits. Check upstream recycled content and end-of-life recovery benefits together. Where rules prescribe different approaches, retain the pre-allocation records, parameters and results for each version separately.
+
+## Samples, populations and weighting [#s3-7]
+
+### Verify the sample before checking population inferences
+
+Group observations for the same product, specifications, period, delivery point, boundary and method into comparable sets. Map the sample to the plants, production routes, regions, sizes and operating conditions in the target population. If records exist for both a group and its plants, identify duplicate production volumes and overlapping coverage first.
+
+For average consumption per unit of product, let Qᵢ be the conforming output of non-overlapping sample unit i and xᵢ its consumption per unit. Equation (4) gives the production-weighted sample average. Giving each company equal weight describes the performance of the average company, a different measure.
+
+**Equation (4)**　Sample average ＝ Σ（Qᵢ × xᵢ）÷ Σ Qᵢ
+
+### Develop a stratified estimate for the target population
+
+Let Wₕ be the independently established share of stratum h in the target population and mₕ the estimate for that stratum. When strata are mutually exclusive and cover the entire population, use equation (5) to calculate a stratified representative value. Match the estimation method within strata to the sampling design. For strata without evidence, retain the gap or specify a proxy.
+
+**Equation (5)**　Population estimate ＝ Σ（Wₕ × mₕ）　　　Σ Wₕ ＝ 1
+
+**Table 2** Three measures to interpret separately when assessing representativeness
+
+| Question | Measure | Limits on interpretation |
+| --- | --- | --- |
+| How much was sampled? | Valid sample production after deduplication ÷ population production on the same basis. | Report this measure only when the population is known. High coverage does not rule out selection bias. |
+| How far does each stratum deviate? | Compare sample and population shares using the same classification. Report the difference in percentage points for each stratum. | Adjusting stratum weights cannot remedy sampling only efficient plants within a stratum. |
+| How much does a gap matter? | Set evidence-based bounds for missing strata. Recalculate the population estimate and reassess key conclusions. | If the conclusion could change, avoid using an unverified extrapolation to represent the population. |
+
+Assess the production average using the actual composition of local production. Assess the supply average using sources of supply at the point of consumption, accounting for transfers in, imports, deliveries elsewhere and differences in stages. The contribution of a single process to emissions cannot substitute for either set of weights.
+
+## Included datasets and model links [#s3-8]
+
+### Assess upstream quality and suitability for this use separately
+
+For external datasets, retain the original identifier, source, version, product properties, reference quantity, boundary, geography, technology, reference year, validity, original quality assessment and review report. Check what the original assessment covered before judging the actual link separately. Cite an earlier rating directly only when definitions, scales and applicable requirements match and reuse is allowed.
+
+| Review item | Specific checks | Evidence needed |
+| --- | --- | --- |
+| Product identity | Do purity, dry or wet basis, heating value, pressure, grade and delivery condition match demand? | Specifications, unit conversions and quantitative basis. |
+| Provider and market | Is the source a named supplier, a procurement mix, a statistical market or a proxy chosen to fill a gap? | Procurement records, market statistics or selection records. |
+| Actual links | Which providers did the final calculation use? Which sources meet each demand and what supports the proportions? | List of links used in the run, provider versions, shares and rationale for selection. |
+| Overlap and omissions | Are transport, treatment, upstream production and recycling already included? Check whether the same total enters at both plant and aggregate levels. | Actual disaggregated composition and boundaries of coverage. |
+| Unlinked items | Distinguish confirmed exclusions outside the boundary, permissible cut-offs, missing providers and missing original quantities. | Gap register and estimated effects. |
+
+### Check the quantities in each link
+
+After converting a given effective demand d to a common delivery point and unit, use the actual selected shares sⱼ to recalculate the quantities supplied. For simple apportionment without further conversion or loss, Σ（d × sⱼ）＝ d should hold. For transmission or distribution losses and quality adjustments, retain the quantities before and after conversion and the treatment of losses.
+
+Normalised shares establish only arithmetic consistency. Also check provider eligibility, any unjustified equal weighting when annual production volume is missing and any replacement of an explicit selection. Check internal reuse, waste treatment and substitution credits separately according to their actual functions.
+
+## Inventory, impact results and reproducibility [#s3-9]
+
+### Fix the calculation conditions
+
+To derive the life cycle inventory (LCI) from unit processes, propagate product demand to the providers actually used and aggregate resources and emissions. Life cycle impact assessment (LCIA) then combines the inventory with the relevant characterization factors. Review the two steps separately. Matching totals can conceal intermediate errors.
+
+For a product system expressible as linear equations, let A be the technology matrix. Each column records reference outputs and intermediate inputs using a consistent sign convention. Let f denote final demand, x process activity levels, B the matrix of elementary flows per unit of activity and K the characterization matrix. When production is positive and consumption negative, use equation (6) for the checks.
+
+**Equation (6)**　A x ＝ f　　　　g ＝ B x　　　　h ＝ K g
+
+> g is the system inventory and h gives the results by impact category. Equation (6) illustrates the relationships to check. For other sign conventions or nonlinear models, use the actual equations and boundary conditions.
+
+| Level | How to check | Where to investigate discrepancies |
+| --- | --- | --- |
+| Demand and activity levels | Recalculate the quantitative reference and scaling. Compare A x and f row by row. Check for loops and unmet demand. | Units, directions, shares, providers and boundaries. |
+| System inventory | Select key paths and multiply unit quantities by actual activity levels. Check elementary flow aggregation and removal of duplicates. | Omissions, double counting, signs and previously aggregated processes. |
+| Impact calculation | Check flow identity, receiving medium, region, unit, method version and list of unmatched items. | A missing match gives no basis for assuming zero impact. |
+| Declared results | Recalculate independently with versions fixed. Compare each item with the delivery tables, report and exported files. | Inputs, mapping, solving, aggregation, rounding and transcription. |
+
+List the reference value, recalculated value and absolute difference for comparison. Specify the denominator for relative differences. For zero values, near-zero net values or cancellation of positive and negative values, check the components first. Applicable external tolerances take precedence. A successful software result establishes only that the calculation ran to completion.
+
+### Trace the origin of differences
+
+First hold demand and inventory constant and change only the characterization method. Then hold the method constant and vary only providers or parameters. Record the results separately. If multiple factors change together, individual effects may not add up to the total difference. Report interactions and any unexplained portion separately.
+
+## Uncertainty, sensitivity and robustness [#s3-10]
+
+### Distinguish variability from systematic bias
+
+Repeated readings on the same instrument can agree closely despite calibration bias. A large sample can still be concentrated in a particular season or on efficient production lines. Describe precision, representativeness and the sensitivity of conclusions to assumptions separately. A quality grade alone provides no confidence interval.
+
+| Source | Possible checks | Review record |
+| --- | --- | --- |
+| Measurement and sampling | Check calibration, sample distribution, reporting period, detection limits and treatment of outliers. | Data range, sources of error and number of independent samples. |
+| Scenario choice | Test plausible alternatives for providers, technology mix, service life, load and time window. | Basis for alternatives, results affected and changes in conclusions. |
+| Model choice | Compare permissible system boundaries, allocation, recycling and cut-off options. | Assumptions that determine rankings or suitability. |
+| Correlation | Identify electricity, transport, raw materials or statistical sources shared across processes. | Avoid assuming that parameters from the same source are independent. |
+
+### Quantification requires a traceable basis for error estimates
+
+Where parameter distributions or usable covariance data are available, record distribution sources, parameter correlations, sampling plan, calculation settings, convergence checks and interpretation of intervals. For small perturbations and a locally linearisable result y, the sensitivity vector b and input covariance matrix Σ can approximate the variance.
+
+**Equation (7)**　Var（y）≈ bᵀ Σ b　　　　bᵢ ＝ ∂y ÷ ∂xᵢ
+
+Without a statistical basis, describe potential changes using justified ranges or scenarios and avoid calling them confidence intervals. If plausible variation reverses the ranking of two options, crosses a decision threshold or changes the main contributor, narrow the original categorical conclusion or obtain more evidence. External comparisons also require independent checks of comparability and the relevant procedures.
+
+### Report unresolved issues
+
+Record which important parameters could not be quantified, which proxies were used and the direction of their effect on specific results. Where a material effect cannot be ruled out, identify the particular claim that remains unconfirmed.

@@ -1,0 +1,258 @@
+---
+title: "Exigences communes de revue"
+description: "Contrôlez les sources, les mesures, les bilans, les échantillons, les fournisseurs retenus et les résultats. Précisez les constats réutilisables."
+---
+
+[Sommaire de la méthodologie](/fr/docs/database/review-handbook/) · Chapitre 3 · Projet de discussion v0.1 du 20 décembre 2026
+
+- [3.1　Associer les exigences communes aux preuves](/fr/docs/database/review-handbook/common-checks/#s3-1)
+- [3.2　Déduire l’inventaire attendu de l’activité de production](/fr/docs/database/review-handbook/common-checks/#s3-2)
+- [3.3　Sources, preuves et obtention des valeurs](/fr/docs/database/review-handbook/common-checks/#s3-3)
+- [3.4　Ramener les quantités à une référence commune](/fr/docs/database/review-handbook/common-checks/#s3-4)
+- [3.5　Exhaustivité, conservation et coupures](/fr/docs/database/review-handbook/common-checks/#s3-5)
+- [3.6　Production multiple, déchets et recyclage](/fr/docs/database/review-handbook/common-checks/#s3-6)
+- [3.7　Échantillon, population et pondération](/fr/docs/database/review-handbook/common-checks/#s3-7)
+- [3.8　Jeux de données externes et liaisons du modèle](/fr/docs/database/review-handbook/common-checks/#s3-8)
+- [3.9　Inventaire, résultats d’impact et reproductibilité](/fr/docs/database/review-handbook/common-checks/#s3-9)
+- [3.10　Incertitude, sensibilité et robustesse](/fr/docs/database/review-handbook/common-checks/#s3-10)
+
+## Associer les exigences communes aux preuves [#s3-1]
+
+**Pour chaque objet soumis à un avis technique selon cette méthode, sélectionnez les points applicables dans le tableau ci-dessous. Chaque code regroupe des questions vérifiables. Si un référentiel impose d’autres exigences, ajoutez les clauses correspondantes avec un renvoi aux fiches de contrôle.**
+
+**Tableau 1** – Points communs à examiner
+
+| Code | Point à examiner | Preuves nécessaires à un avis favorable | Première mesure en cas de preuve insuffisante |
+| --- | --- | --- | --- |
+| C01 | Objet et version | Le contenu soumis, l’identifiant de l’objet, le cycle de revue, les versions des sources et le lieu d’archivage sont identifiables sans ambiguïté. | Fixez le contenu examiné et élucidez les écarts. |
+| C02 | Objectif et frontière | Quantité de référence, fonction, point de livraison, périmètre du procédé, population cible et usage concordent. | Clarifiez ou révisez la déclaration. |
+| C03 | Sources et traitement | Les conversions permettent de retracer les valeurs déterminantes depuis les pièces d’origine ou des justificatifs de remplacement valables jusqu’aux valeurs retenues. | Rétablissez les liens avec les justificatifs. |
+| C04 | Mesures et quantités | Numérateurs, dénominateurs, périodes, unités, sens des échanges et périmètres statistiques sont comparables. Le recalcul explique les écarts. | Vérifiez les tableaux d’origine et les formules. |
+| C05 | Exhaustivité et bilans | Les activités nécessaires, les émissions et les destinations sont documentées. Les écarts inexpliqués ne modifient aucune appréciation déterminante. | Recherchez omissions et doubles comptages. |
+| C06 | Choix méthodologiques | Le traitement des charges communes, des coupures, du recyclage et des substitutions respecte les règles retenues et repose sur des motifs vérifiables. | Reconstituez le modèle selon la méthode applicable. |
+| C07 | Représentativité et agrégation | La base de sondage, la stratification, la couverture, les poids et les biais permettent de conclure pour la population cible. | Limitez l’extrapolation ou complétez l’échantillon. |
+| C08 | Jeux de données externes | L’identité de la source, l’usage initial, la qualité et les limites de réutilisation ont été vérifiés. | Vérifiez les pièces d’origine et les versions. |
+| C09 | Liaisons entre données | Les fournisseurs effectifs, les spécifications, les quantités reliées, la structure de l’approvisionnement et les lacunes sont documentés. | Détaillez les liaisons effectives. |
+| C10 | Calcul et interprétation | L’inventaire et les résultats sont reproductibles. Les écarts déterminants, les flux non caractérisés et les incertitudes sont expliqués. | Reprenez le calcul par étape et cherchez les causes. |
+| C11 | Dossier qualité | Les évaluations détaillées, les limites et les points impossibles à évaluer renvoient à des justificatifs. | Renvoyez les notes non justifiées à leur auteur. |
+| C12 | Rapport et utilisation | Le périmètre de la revue, les signatures, les autorisations, les restrictions d’usage et l’historique des modifications concordent avec le contenu à publier. | Suspendez la déclaration ou la publication concernée. |
+
+> C01 à C12 sont des codes de repérage propres au rapport. Conservez les numéros de clauses des normes externes. Même lorsqu’un point est sans objet, gardez la ligne et indiquez le motif.
+
+## Déduire l’inventaire attendu de l’activité de production [#s3-2]
+
+### Délimiter le système avant d’examiner l’inventaire soumis
+
+À partir du schéma du procédé, des équipements, des propriétés des matières, des points de mesure, des cycles de fonctionnement et de la destination réelle des flux, établissez d’abord les rapports attendus entre intrants et extrants. Examinez aussi les postes absents de l’inventaire soumis. Un sondage limité aux lignes existantes ne permet pas de repérer l’omission d’une opération entière.
+
+**Figure 3** – Deux parcours de vérification dans le même périmètre
+
+Procédé et équipements → Activités attendues → Intrants et extrants nécessaires → Lignes d’inventaire correspondantes
+
+Ligne d’inventaire → Opération effective → Pièce d’origine → Quantité que l’on peut recalculer
+
+> Le premier parcours vérifie la couverture, le second le rattachement. Si deux enregistrements proviennent du même tableau, les retrouver séparément confirme la cohérence de la transcription. Il manque encore un recoupement indépendant.
+
+### Consigner le traitement de chaque activité attendue
+
+| Traitement | Critère d’appréciation | Justificatifs à conserver |
+| --- | --- | --- |
+| Poste distinct | Le type, le sens, l’unité et la quantité correspondent à l’opération concernée. | Ligne d’inventaire, relevé de mesure et formule de conversion. |
+| Couvert par d’autres données | Vérifiez la frontière du service, du produit intermédiaire ou du processus agrégé pour confirmer que la charge est comptée une seule fois dans le système. | Version citée, emplacement du poste et part couverte. |
+| Hors frontière | La déclaration initiale et les règles applicables justifient l’exclusion. | Schéma de la frontière, clauses et point de livraison. |
+| Écarté par coupure | Identifiez les activités comprises dans le périmètre initial et testez l’effet individuel et cumulé des exclusions. | Ordre de grandeur, base de l’estimation et risque résiduel. |
+| À éclaircir | Aucun relevé correspondant n’a été trouvé ou le rattachement reste incertain. | Question soulevée, responsable et preuves à vérifier. |
+
+### Vérifier l’identité de l’objet
+
+Des matières de même nom peuvent présenter des différences de pureté, de teneur en eau, de pression ou d’état à la livraison. Vérifiez la définition du flux, ses propriétés physiques, son unité et sa version avant de comparer les quantités. Si le nom, les descriptions dans différentes langues et l’objet cité divergent, vous pouvez constater l’incohérence. Retournez à la source pour identifier le procédé ou la valeur correcte.
+
+## Sources, preuves et obtention des valeurs [#s3-3]
+
+Une même valeur peut résulter de mesures, de répartitions, de conversions et d’extrapolations successives. Documentez les entrées, règles et sorties de chaque étape. Décrivez dans la déclaration le mode d’obtention réel. Le relevé du compteur général d’une usine n’établit la mesure directe que pour le périmètre couvert par ce compteur. Une valeur déduite de ce relevé au prorata de la production dépend aussi de l’hypothèse d’allocation.
+
+| Mode d’obtention | Éléments minimaux à retrouver | Vérification indépendante |
+| --- | --- | --- |
+| Mesure directe | Point de mesure, instrument ou système de mesure, période, coefficient multiplicateur, unité, état d’étalonnage, traitement des lacunes et anomalies. | Comparez avec les quantités facturées, d’autres points de mesure ou une relation physique indépendante. |
+| Enquête et statistiques | Définition de la population, origine de l’échantillon, couverture, méthode d’échantillonnage, non-réponses, année statistique et règles d’agrégation. | Comparez avec des statistiques indépendantes ou des totaux de contrôle dont les périmètres peuvent être rapprochés. |
+| Formule ou modèle technique | Source de la formule, définition des variables, dimensions, version des paramètres, domaine de validité et traces de validation. | Reproduisez indépendamment les calculs déterminants et vérifiez les cas extrêmes et les ordres de grandeur. |
+| Publications et bases de données | Page et tableau, période de collecte initiale, échantillon et périmètre technique, ou version exacte du jeu de données et portée de la revue d’origine. | Comparez point par point le texte source, les valeurs retenues et les corrections. Une référence bibliographique seule ne justifie pas une valeur. |
+| Substitution et estimation d’expert | Lacune, options disponibles, motif du choix, correction apportée, fondement de l’avis d’expert, plage plausible et conditions de remplacement. | Comparez les variantes ou les limites techniques et testez la sensibilité des conclusions. |
+
+### Les preuves sont-elles suffisantes ?
+
+Vérifiez que les preuves sont localisables, pertinentes pour l’objet et la période et assez détaillées pour le contrôle. Assurez-vous que les contradictions importantes sont expliquées. En cas de conflit, examinez d’abord les versions, les conventions statistiques et l’indépendance des sources, puis comparez les périmètres et méthodes de mesure. Évitez de trancher à la majorité des pièces ou de faire la moyenne arithmétique de deux valeurs contradictoires.
+
+### Extraction automatisée et intelligence artificielle
+
+Consignez l’outil, sa version, les sources d’entrée, l’étape d’intervention et les valeurs concernées. Distinguez l’extraction directe du texte, le calcul selon des règles, l’estimation par un modèle et la correction humaine. Vérifiez les correspondances et déductions automatiques déterminantes à partir du texte d’origine, du procédé ou d’un calcul indépendant. L’explication produite par l’outil n’ajoute à elle seule aucun poids à la preuve.
+
+> Précisez les vérifications effectuées à chaque étape. La consultation d’une pièce d’origine permet d’attester son examen. Réservez les mentions de vérification sur site aux activités que vous avez effectivement observées sur place.
+
+## Ramener les quantités à une référence commune [#s3-4]
+
+### Calcul unitaire et dénominateur
+
+Soit Aᵢ la quantité totale du poste i attribuée au produit étudié sur la période, Q la quantité totale de produit sur le même périmètre et q la quantité de référence déclarée. Recalculez la consommation moyenne xᵢ sur la période, rapportée à la quantité de référence, selon l’équation (1). Exprimez d’abord Q et q dans la même unité, avec Q positif.
+
+**Équation (1)**　xᵢ ＝ Aᵢ × q ÷ Q
+
+La moyenne sur la période peut inclure des consommations fixes. Pour prévoir la consommation à un autre niveau de production ou dans d’autres conditions, vérifiez la proportionnalité ou modélisez séparément les consommations fixes, les pertes par lot et les charges variables. Vérifiez si le dénominateur correspond à la production conforme, à la production totale, aux ventes nettes à des tiers ou au volume de service, et comment les reprises, les stocks et l’autoconsommation ont été traités.
+
+### Vérifier les conversions d’unités et de propriétés
+
+| Conversion | Conditions physiques à vérifier | Erreurs fréquentes |
+| --- | --- | --- |
+| Volume et masse | Masse volumique, température, pression, base sèche ou humide et conditions normales pour les gaz. | Changer le symbole de l’unité sans convertir la grandeur physique. |
+| Substance pure et solution | Fraction massique, fraction volumique et base d’expression de la concentration. | Assimiler la masse totale de solution à la masse de substance pure. |
+| Combustible et énergie | Pouvoir calorifique inférieur ou supérieur, état du combustible, numérateur et dénominateur du rendement. | Confondre énergie primaire, finale et utile. |
+| Service de transport | Masse réellement transportée et kilométrage par tronçon, traitement des retours à vide et type de véhicule. | Assimiler les véhicules-kilomètres à des tonnes-kilomètres ou ajouter du carburant déjà inclus dans la prestation. |
+
+### Consigner séparément le recalcul et la vérification
+
+Retrouver la même valeur avec les mêmes sources et la même formule établit la reproductibilité du traitement. Examinez aussi si la source concerne bien l’activité annoncée, si la répartition est justifiée et si la valeur initiale est crédible. Distinguez zéro, champ vide, absence de mesure, valeur inférieure à la limite de détection et point sans objet. Vérifiez la règle de traitement de chaque cas sans tout ramener à zéro.
+
+> Si vous repérez une erreur d’ordre de grandeur dans une table de conversion partagée, recherchez toutes les lignes, tous les produits et tous les modèles qui l’utilisent. Vérifiez les résultats corrigés avant de clore le point.
+
+## Exhaustivité, conservation et coupures [#s3-5]
+
+### Vérifier les bilans physiques avant l’allocation
+
+Pour une même installation, une même période et une même grandeur conservée, vérifiez d’abord les entrées externes I, les sorties externes O, le stock initial S₀ et le stock final S₁. Les boucles internes s’annulent dans un même périmètre. Les sorties comprennent les produits, les déchets, les émissions et les autres destinations attestées par des preuves indépendantes.
+
+**Équation (2)**　Écart inexpliqué Δ ＝ I ＋ S₀ − O − S₁
+
+Incluez dans le bilan de masse global les gaz et l’eau concernés. Pour les réactions, vérifiez aussi le bilan des éléments chimiques pertinents. Dans le bilan énergétique, utilisez une convention commune de pouvoir calorifique et tenez compte des apports thermiques, du travail, de la chaleur dissipée et des variations d’énergie stockée. Évitez d’introduire une perte non établie pour fermer le bilan puis d’invoquer cette égalité pour justifier la fiabilité des valeurs.
+
+Comparez l’écart mesuré aux tolérances de mesure, aux fluctuations du régime de fonctionnement et à la période de comptabilisation. Si vous exprimez un écart relatif, choisissez au préalable une référence positive ayant un sens physique et conservez l’écart absolu. Écartez les sorties nettes proches de zéro comme dénominateur. En l’absence de tolérance commune applicable, expliquez les fondements techniques retenus et l’incidence résiduelle.
+
+### Vérifier l’effet cumulé des coupures
+
+Une coupure exclut un poste compris dans la frontière mais jugé négligeable selon les règles applicables. Recensez séparément les omissions, les données de substitution, les coupures volontaires et les postes non caractérisés. Si les règles fixent des limites distinctes de masse, d’énergie ou d’impact environnemental, calculez pour chacune le dénominateur, la limite par poste et la limite cumulée.
+
+| Situation | Méthode d’appréciation | Conséquence pour la conclusion |
+| --- | --- | --- |
+| Quantité omise estimable | Estimez la contribution possible à l’aide d’une borne physique supérieure ou d’un scénario prudent. Précisez les sources du modèle et des données. | Les pourcentages calculés sur les seuls postes recensés ne démontrent pas que l’omission est mineure. |
+| Plusieurs postes individuellement faibles | Sur un périmètre commun, dédoublonnez puis cumulez les postes. Vérifiez les postes de même nature et les différentes étapes. | En cas de dépassement cumulé possible, étendez l’enquête ou réintégrez les postes au modèle. |
+| Lacune non quantifiable | Cherchez à encadrer l’ordre de grandeur à partir de matières ou d’éléments connexes ou de relevés portant sur la même fonction. | Si vous ne pouvez exclure une incidence importante, laissez le point en suspens sans confirmer l’exhaustivité. |
+
+## Production multiple, déchets et recyclage [#s3-6]
+
+### Établir les relations de production avant de choisir la méthode
+
+Repérez les opérations communes, les produits conjoints, les coproduits commercialisables, les déchets après livraison et les matières récupérées. Vérifiez les fonctions, les spécifications de qualité, les transferts de propriété et les filières de traitement. Si les règles de produit retenues pour la revue prescrivent une méthode, vérifiez d’abord ses conditions d’application et les résultats de sa mise en œuvre. Quand plusieurs options sont admises, justifiez le choix au regard de l’objectif de l’étude.
+
+| Méthode | Faits à établir | Vérification indépendante |
+| --- | --- | --- |
+| Subdivision des opérations ou comptage séparé | Les intrants, équipements ou services dissociables ont été rattachés à leurs bénéficiaires directs. | Vérifiez le périmètre des sous-compteurs et les consommations communes non réparties. |
+| Extension du système ou substitution | Des preuves établissent l’équivalence fonctionnelle, le produit remplacé, le taux de substitution, le marché, la période et le processus évité. | Vérifiez si le même bénéfice donne lieu à une autre déduction. |
+| Allocation selon une relation physique | La base d’allocation reflète la relation technique entre intrants communs et extrants. | Vérifiez les unités, les conditions de fonctionnement et les clés d’allocation des différentes charges. |
+| Relation économique ou autre | La période des prix, le lieu de vente, la convention monétaire et la représentativité sont précisés. Le choix est justifié. | Testez l’effet des fluctuations de prix sur les conclusions. |
+
+### Vérifier les résultats de l’allocation
+
+Pour une répartition proportionnelle d’une charge commune B, notez aⱼ la part de l’objet j. Vérifiez que le dénominateur comprend tous les bénéficiaires, isolez les charges directement attribuables et effectuez le rapprochement selon l’équation (3). Écartez cette équation en cas de substitution, d’extension du système ou de disposition particulière du référentiel.
+
+**Équation (3)**　Bⱼ ＝ aⱼ × B　　　Σ aⱼ ＝ 1　　　Σ Bⱼ ＝ B
+
+Après une allocation économique, l’inventaire d’un produit ne correspond pas nécessairement à une installation physique distincte. Vérifiez le bilan de l’installation avant allocation. Après allocation, vérifiez la conservation des charges communes, l’absence de double comptage des charges directes et la traçabilité des hypothèses.
+
+### Recyclage
+
+Consignez le point où le déchet devient une matière utilisable, le taux de récupération, les différences de qualité, les pertes, la consommation d’énergie, l’élimination et l’attribution des bénéfices. Examinez conjointement la teneur en matières recyclées en amont et les bénéfices de récupération en fin de vie. Si les référentiels prescrivent des traitements différents, conservez séparément les données avant allocation, les paramètres et les résultats de chaque version.
+
+## Échantillon, population et pondération [#s3-7]
+
+### Vérifier les observations avant l’inférence à la population
+
+Regroupez les observations comparables quant au produit, aux spécifications, à la période, au point de livraison, à la frontière et à la méthode. Situez-les dans la population cible par usine, filière, région, taille et conditions de fonctionnement. Si les relevés d’un groupe côtoient ceux de ses usines, repérez d’abord les volumes de production comptés deux fois et les recoupements.
+
+Pour estimer la consommation moyenne par unité de produit, notez Qᵢ la production conforme de l’échantillon i et xᵢ sa consommation unitaire. L’équation (4) donne la moyenne pondérée par la production pour des échantillons sans recoupement. Une pondération égale entre entreprises renseigne sur une autre grandeur, la performance moyenne des entreprises.
+
+**Équation (4)**　Moyenne de l’échantillon ＝ Σ(Qᵢ × xᵢ) ÷ Σ Qᵢ
+
+### Construire une estimation stratifiée de la population cible
+
+Soit Wₕ la part de la strate h dans la population cible, établie indépendamment, et mₕ son estimation. Si les strates sont disjointes et couvrent toute la population, calculez la valeur représentative stratifiée selon l’équation (5). Adaptez l’estimation au sein de chaque strate au plan d’échantillonnage. Si une strate manque de justificatifs, signalez la lacune ou explicitez la solution de substitution.
+
+**Équation (5)**　Estimation pour la population ＝ Σ(Wₕ × mₕ)　　　Σ Wₕ ＝ 1
+
+**Tableau 2** – Trois grandeurs à distinguer dans l’évaluation de la représentativité
+
+| Question | Grandeur calculable | Limites d’interprétation |
+| --- | --- | --- |
+| Quelle part a été observée ? | Production des échantillons valides après dédoublonnage ÷ production totale de la population à périmètre identique. | Cette formule suppose une population connue. Une couverture élevée n’exclut pas un biais de sélection. |
+| De combien chaque strate s’écarte-t-elle de la cible ? | Comparez les parts de l’échantillon et de la population selon la même classification. Donnez l’écart en points de pourcentage par strate. | Corriger le poids des strates ne résout pas une sélection limitée aux usines performantes au sein des strates. |
+| Quelle est l’incidence des lacunes ? | Fixez des bornes justifiées aux strates manquantes et recalculez l’estimation globale et les principales conclusions. | Si la conclusion peut changer, évitez de représenter la population par une extrapolation non vérifiée. |
+
+Évaluez la moyenne de production selon la structure réelle de la production locale. Pour la moyenne d’approvisionnement, examinez les origines des fournitures au lieu de consommation en tenant compte des apports d’autres régions, des importations, des livraisons hors zone et des différences d’étape. La part d’un processus dans les émissions ne peut servir de pondération dans aucun des deux cas.
+
+## Jeux de données externes et liaisons du modèle [#s3-8]
+
+### Distinguer la qualité des données amont et la pertinence de leur emploi
+
+Conservez pour chaque jeu externe l’identifiant d’origine, la source, la version, les propriétés du produit, la quantité de référence, la frontière, la zone, la technologie, l’année de référence, la validité, l’évaluation initiale de la qualité et le rapport de revue. Vérifiez d’abord l’objet de l’évaluation d’origine, puis appréciez séparément le choix de la liaison effective. Ne reprenez directement une note antérieure que si les définitions, l’échelle et les exigences applicables coïncident et si cette reprise est autorisée.
+
+| Point à examiner | Contrôle détaillé | Preuves nécessaires |
+| --- | --- | --- |
+| Identité du produit | La pureté, la base sèche ou humide, le pouvoir calorifique, la pression, la teneur et l’état à la livraison correspondent-ils au besoin ? | Spécifications, conversions d’unités et référence quantitative. |
+| Fournisseur et marché | S’agit-il d’un fournisseur identifié, d’un ensemble d’achats, d’un marché statistique ou d’une donnée de substitution destinée à combler une lacune ? | Justificatifs d’achat, statistiques de marché ou trace du choix. |
+| Liaisons effectives | Quels fournisseurs le calcul final retient-il ? Quelles sources couvrent chaque besoin et sur quoi reposent les parts ? | Liste des liaisons utilisées pour le calcul, versions des fournisseurs, parts et motifs du choix. |
+| Recoupements et omissions | Le transport, le traitement, la production amont et le recyclage sont-ils déjà inclus ? Vérifiez si un volume figure à la fois dans les données d’usine et les données agrégées. | Décomposition des données effectivement utilisées et périmètre couvert. |
+| Postes sans liaison | Distinguez postes hors frontière, coupures autorisées, fournisseurs manquants et quantités d’origine inconnues. | Liste des lacunes et estimation de leur incidence. |
+
+### Vérifier les quantités associées aux liaisons
+
+Ramenez un même besoin effectif d à un point de livraison et à une unité communs. Recalculez les quantités fournies avec les parts sⱼ effectivement utilisées. Pour une répartition simple sans conversion ni perte supplémentaire, vérifiez Σ(d × sⱼ) ＝ d. En cas de pertes de transport et de distribution ou d’ajustement de qualité, conservez les quantités avant et après conversion et le traitement des pertes.
+
+La normalisation des parts établit seulement la cohérence arithmétique. Vérifiez aussi l’admissibilité des fournisseurs, les éventuelles répartitions égales injustifiées en l’absence de volume de production annuel et le remplacement éventuel d’un choix explicite. Examinez séparément le réemploi interne, le traitement des déchets et les crédits de substitution selon leur fonction effective.
+
+## Inventaire, résultats d’impact et reproductibilité [#s3-9]
+
+### Fixer les conditions de calcul
+
+Pour passer des processus élémentaires à l’inventaire du cycle de vie (ICV), propagez la demande de produit aux processus fournisseurs effectivement retenus et additionnez les ressources et les émissions. L’évaluation de l’impact du cycle de vie (ÉICV) associe ensuite les flux d’inventaire aux facteurs de caractérisation correspondants. Vérifiez les deux étapes séparément pour éviter qu’une coïncidence entre les totaux masque des erreurs intermédiaires.
+
+Pour un système de produits décrit par des équations linéaires, A désigne la matrice technologique dont chaque colonne suit la même convention de signe pour les extrants de référence et les intrants intermédiaires. Le vecteur f représente la demande finale, x les niveaux d’activité des processus, B la matrice des flux élémentaires par unité d’activité et K la matrice de caractérisation. Si la production est positive et la consommation négative, utilisez l’équation (6) pour le contrôle.
+
+**Équation (6)**　A x ＝ f　　　　g ＝ B x　　　　h ＝ K g
+
+> Le vecteur g représente l’inventaire du système et h les résultats par catégorie d’impact. L’équation (6) illustre les relations à vérifier. Pour une autre convention de signe ou un modèle non linéaire, utilisez les équations et conditions aux limites effectives.
+
+| Niveau | Méthode de vérification | Causes à rechercher en cas d’écart |
+| --- | --- | --- |
+| Demande et niveaux d’activité | Recalculez la référence quantitative et la mise à l’échelle. Comparez A x et f ligne par ligne. Vérifiez les boucles et les demandes non satisfaites. | Unités, sens, parts, fournisseurs et frontière. |
+| Inventaire du système | Sélectionnez des chemins déterminants. Multipliez les quantités unitaires par les niveaux d’activité réels et vérifiez l’agrégation et le dédoublonnage des flux élémentaires. | Omissions, doubles comptages, signes et processus déjà agrégés. |
+| Conversion en impacts | Vérifiez l’identité du flux, le milieu de rejet, la région, l’unité, la version de la méthode et la liste des flux sans correspondance. | L’absence de correspondance ne permet pas de conclure à un impact nul. |
+| Résultats déclarés | À versions constantes, refaites le calcul indépendamment et comparez chaque résultat aux tableaux livrés, au rapport et aux fichiers exportés. | Entrées, correspondances, résolution, agrégation, arrondis et transcription. |
+
+Indiquez les valeurs de référence et de contrôle, l’écart absolu et le dénominateur choisi pour l’écart relatif. En présence de zéros, de valeurs nettes proches de zéro ou de compensations entre contributions positives et négatives, examinez d’abord les composantes. Les tolérances externes applicables priment. L’obtention d’un résultat logiciel atteste seulement l’exécution du calcul correspondant.
+
+### Rechercher l’origine des écarts
+
+Maintenez d’abord la demande et l’inventaire constants et changez uniquement la méthode de caractérisation. Puis, à méthode constante, modifiez uniquement les fournisseurs ou les paramètres. Consignez séparément les résultats. Quand plusieurs facteurs changent simultanément, la somme des écarts individuels peut différer de l’écart total. Isolez les interactions et la part encore inexpliquée.
+
+## Incertitude, sensibilité et robustesse [#s3-10]
+
+### Distinguer les fluctuations des valeurs et les biais systématiques
+
+Des relevés répétés très proches sur un même instrument restent compatibles avec un biais d’étalonnage. Un vaste échantillon peut se concentrer sur une saison ou sur des lignes très performantes. Décrivez séparément la précision, la représentativité et la sensibilité des conclusions aux hypothèses. Une note de qualité ne donne pas à elle seule d’intervalle de confiance.
+
+| Source | Vérifications possibles | Éléments à consigner |
+| --- | --- | --- |
+| Mesure et échantillonnage | Vérifiez l’étalonnage, la distribution des observations, la période statistique, la limite de détection et le traitement des valeurs aberrantes. | Plage des valeurs, sources d’erreur et nombre d’échantillons indépendants. |
+| Choix du scénario | Testez d’autres fournisseurs, compositions technologiques, durées de vie, charges et périodes plausibles. | Justification des variantes, résultats touchés et évolution des conclusions. |
+| Choix du modèle | Comparez les options admises pour la frontière du système, l’allocation, le recyclage et les coupures. | Hypothèses qui déterminent le classement ou l’adéquation à l’usage. |
+| Corrélation | Repérez les sources communes d’électricité, de transport, de matières premières ou de statistiques entre processus. | Précisez les dépendances pour éviter de supposer indépendants des paramètres de même origine. |
+
+### Justifier les erreurs retenues pour quantifier l’incertitude
+
+Si vous disposez de distributions de paramètres ou de covariances exploitables, consignez l’origine des distributions, les corrélations entre paramètres, le plan d’échantillonnage, la configuration du calcul, les contrôles de convergence et le sens des intervalles. Pour de faibles perturbations et un résultat y localement linéarisable, vous pouvez estimer sa variance à partir du vecteur de sensibilité b et de la matrice de covariance des entrées Σ.
+
+**Équation (7)**　Var(y) ≈ bᵀ Σ b　　　　bᵢ ＝ ∂y ÷ ∂xᵢ
+
+En l’absence de base statistique, décrivez les variations possibles par des plages ou des scénarios justifiés sans les qualifier d’intervalles de confiance. Si des variations plausibles inversent le classement de deux options, franchissent un seuil de décision ou changent la source principale, restreignez la portée de la conclusion catégorique initiale ou complétez les preuves. Pour une comparaison destinée au public, vérifiez aussi de manière indépendante la comparabilité et les procédures correspondantes.
+
+### Signaler les points non résolus
+
+Indiquez les paramètres importants que vous ne pouvez quantifier, les données de substitution choisies, les résultats concernés et le sens de l’effet attendu. Si une incidence substantielle reste possible, nommez précisément les affirmations encore non confirmées.

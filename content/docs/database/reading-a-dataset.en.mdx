@@ -1,6 +1,6 @@
 ---
 title: "How to read a dataset"
-description: "Walks tab by tab and field by field through reading a TianGong LCA Process, Source, and Contact dataset on the platform and public Portal—covering all ten publication types, administrative timestamps and preceding versions, exchanges, published results, and a fitness checklist."
+description: "Check a process dataset against its sources and contacts. Verify its version, boundaries, inventory, quality indicators, review scope, results and licence before using it in a study."
 ---
 
 Opening a Process dataset for the first time in TianGong LCA or the [TianGong LCA Public Data Catalog](https://www.tiangong.earth/en/lca-database) reveals dozens of structured fields where skipping the wrong block can mask decisive system boundaries or licensing limits. Following the actual tab layout of Process, Source, and Contact detail views, this guide walks through identity and boundaries first, inventories and results next, and linked Source/Contact provenance and licensing last.
@@ -34,8 +34,43 @@ Switch to **Modelling and validation**{/*ui:pages.process.view.modellingAndValid
 
 1. **Modelling method, cut-offs, and use advice**: Read **Data cut-off and completeness principles**{/*ui:pages.process.view.modellingAndValidation.dataCutOffAndCompletenessPrinciples*/} and **Use advice for data set**{/*ui:pages.process.view.modellingAndValidation.useAdviceForDataSet*/} to verify cut-off choices, capital-goods treatment, recycling rules, and co-product allocation bases.
 2. **Data sources and representativeness**: Under **Data sources, treatment, and representativeness**{/*ui:pages.process.view.modellingAndValidation.dataSourcesTreatmentAndRepresentativeness*/}, inspect linked **Sources**{/*ui:menu.tgdata.sources*/} citations, years, DOIs/URLs, and annual production volume (which weights the process in its geography tier during implicit regional supply mixing).
-3. **Completeness and validation**: Inspect **Completeness**{/*ui:pages.process.view.modellingAndValidation.completeness*/} and **Validation**{/*ui:pages.process.validation*/} for review independence level, reviewer **Contacts**{/*ui:menu.tgdata.contacts*/}, verification methods (such as mass/energy balances), and the seven qualitative **Data quality indicators**{/*ui:pages.process.modellingAndValidation.validation.review.dataQualityIndicators*/} (see [Data quality and review](/en/docs/database/data-quality/)).
-4. **Compliance declarations**: Check **Compliance declarations**{/*ui:pages.process.complianceDeclarations*/} for declared systems (ILCD, EF, TIDAS), remembering that schema compliance does not equal third-party scientific certification.
+3. Check inventory coverage under **Completeness**{/*ui:pages.process.view.modellingAndValidation.completeness*/}. Use **Validation**{/*ui:pages.process.validation*/} to identify what the reviewer actually checked and how.
+4. Under **Compliance declarations**{/*ui:pages.process.complianceDeclarations*/}, identify the scheme, edition and scope of each claim. A format check alone cannot establish that an independent review took place.
+
+## Quality indicators and review records [#quality-records]
+
+One version of a process can have several review records. Check the scope and reviewer of each record before reading its **Data quality indicators**{/*ui:pages.process.modellingAndValidation.validation.review.dataQualityIndicators*/} (DQI). For example, a check of an aggregate inventory calculation gives no assurance that the reviewer also inspected the original records at each plant.
+
+### Review type, scope and evidence
+
+- TIDAS distinguishes between no review, dependent internal review, independent internal review, independent external review, accredited third party review and an independent review panel. Use **Contacts**{/*ui:menu.tgdata.contacts*/} to identify the reviewers and their institutions. Check their relationship with the dataset authors against the [independence requirements](/en/docs/database/review-handbook/review-decisions/#s5-2).
+- Match each check to its subject, such as raw records, unit processes, inventory results or impact assessment results. Look for the calculations behind mass, energy or element balances and the independent sources used for cross-checks.
+- Read the review summary for confirmed findings and limitations. Follow the report reference to check the report version, dataset covered, signatories and date. If several records cite the same report, verify the responsibilities and scope covered for each.
+
+### Seven qualitative indicators
+
+Each entry pairs an indicator name with a value. Use the following records to interpret each rating.
+
+| Indicator | Records to consult |
+| --- | --- |
+| **Technological representativeness**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.technologicalRepresentativeness*/} | Process route, equipment, feedstocks, product specifications and operating conditions |
+| **Time representativeness**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.timeRepresentativeness*/} | Original data collection period, operating cycle and reference year |
+| **Geographical representativeness**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.geographicalRepresentativeness*/} | Production location, supply region and local energy mix |
+| **Completeness**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.completeness*/} | Expected inputs and outputs, actual coverage and documented omissions |
+| **Precision**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.precision*/} | Measurements, sampling, estimation methods and error records |
+| **Methodological appropriateness and consistency**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.methodologicalAppropriateness*/} | Applicable rules, system boundaries, cut-offs and allocation basis |
+| **Overall quality**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorName.overallQuality*/} | Ratings that determined the overall grade, scope of use and limitations |
+
+### Ratings and special states
+
+The five qualitative grades are **Very good**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.veryGood*/}, **Good**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.good*/}, **Fair**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.fair*/}, **Poor**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.poor*/} and **Very poor**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.veryPoor*/}. See [how to substantiate a rating](/en/docs/database/review-handbook/quality-assessment/#s4-2) and the [criteria for each dimension](/en/docs/database/review-handbook/rating-criteria/).
+
+- **Not evaluated / unknown**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.notEvaluatedUnknown*/} indicates a pending assessment or insufficient evidence. Check the reason and keep this state distinct from the lowest grade.
+- **Not applicable**{/*ui:pages.process.modellingAndValidation.dataQualityIndicatorValue.notApplicable*/} means the dimension does not apply to the subject and scope of this assessment. Check the reviewer’s justification.
+
+If an indicator is absent, investigate why and preserve the omission in the source record. When exporting, check the [TIDAS process schema](https://tidas.tiangong.earth/en/docs/core-modules/schema/schema-content/json-schema-processes/) for the version specified by the recipient. Read the file back to verify indicator names, values and report references.
+
+For numerical EF 3.1 data quality ratings (DQR), see the [calculation method](/en/docs/database/review-handbook/scheme-requirements/#s6-6) and [review and declaration requirements](/en/docs/database/review-handbook/scheme-requirements/#s6-7). Qualitative options have no direct conversion to DQR. If the target field cannot represent the original numbers, retain the individual values, overall rating and calculation basis in the review documentation and describe the export limitation.
 
 ## Administrative information tab: intended applications, timestamps, versions, and licensing
 
@@ -114,4 +149,9 @@ When reading **LCIA Results**{/*ui:pages.process.view.lciaresults*/} (and **Rele
 | `meanAmount` / `resultingAmount` | Mean amount and effective resulting amount fields on exchanges | Exported TIDAS JSON and published-result APIs |
 | `common:permanentDataSetURI` | LCDN-style permanent dataset URI generated by entity type | Exported TIDAS/ILCD JSON and XML |
 | `referenceToPrecedingDataSetVersion` | Lineage link pointing to the dataset's previous UUID and version | Exported Source, Contact, and Process JSON |
-| `dataQualityIndicators` | Array storing the seven qualitative DQI names and ratings | Process validation JSON source |
+| `review` / `@type` | Review record and type of review | Validation section of an exported process |
+| `common:scope` / `common:method` | Scope and methods used within that scope | Process review records |
+| `common:dataQualityIndicators` / `common:dataQualityIndicator` | The container holds one indicator object or an array in JSON. Each entry has a name `@name` and a value `@value` | Exported TIDAS process JSON |
+| `common:reviewDetails` / `common:otherReviewDetails` | Review summary and additional comments | Process review records |
+| `common:referenceToNameOfReviewerAndInstitution` / `common:referenceToCompleteReviewReport` | References to the reviewer’s contact record and the source record for the full report, respectively | References within the process review record |
+| `ef.review-team` / `ef.review-report` | Requirements for the EF review team and report | Process methodology file in editions of `@tiangong-lca/tidas-spec` containing the EF rules |

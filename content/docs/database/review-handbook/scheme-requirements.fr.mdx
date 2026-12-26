@@ -1,0 +1,335 @@
+---
+title: "Évaluation par référentiel"
+description: "Vérifiez le champ, les versions et les exigences propres aux guides chinois, aux normes d’ACV et d’empreinte carbone, à ILCD, EF, PEF, PACT et BAFU."
+---
+
+[Sommaire de la méthodologie](/fr/docs/database/review-handbook/) · Chapitre 6 · Projet de discussion v0.1 du 20 décembre 2026
+
+- [6.1　Choisir et fixer les règles applicables](/fr/docs/database/review-handbook/scheme-requirements/#s6-1)
+- [6.2　Jeux de données chinois de facteurs d’empreinte carbone des produits](/fr/docs/database/review-handbook/scheme-requirements/#s6-2)
+- [6.3　Études d’ACV, rapports à des tiers et comparaisons publiques](/fr/docs/database/review-handbook/scheme-requirements/#s6-3)
+- [6.4　Empreinte carbone d’un produit, empreinte partielle et règles de catégorie](/fr/docs/database/review-handbook/scheme-requirements/#s6-4)
+- [6.5　Formats d’échange et niveau d’entrée ILCD](/fr/docs/database/review-handbook/scheme-requirements/#s6-5)
+- [6.6　Qualité des jeux de données EF 3.1](/fr/docs/database/review-handbook/scheme-requirements/#s6-6)
+- [6.7　Revue et déclaration selon EF 3.1](/fr/docs/database/review-handbook/scheme-requirements/#s6-7)
+- [6.8　Règles de qualité des données pour EF 4.0](/fr/docs/database/review-handbook/scheme-requirements/#s6-8)
+- [6.9　Équipe, dossier et acceptation selon le JRC](/fr/docs/database/review-handbook/scheme-requirements/#s6-9)
+- [6.10　Notes, lacunes et validité selon le JRC](/fr/docs/database/review-handbook/scheme-requirements/#s6-10)
+- [6.11　Études d’empreinte environnementale de produit et dispositions transitoires](/fr/docs/database/review-handbook/scheme-requirements/#s6-11)
+- [6.12　Empreinte carbone des produits dans la chaîne d’approvisionnement et PACT](/fr/docs/database/review-handbook/scheme-requirements/#s6-12)
+- [6.13　Bases particulières et nouveaux référentiels](/fr/docs/database/review-handbook/scheme-requirements/#s6-13)
+
+## Choisir et fixer les règles applicables [#s6-1]
+
+**La revue commune établit des faits réutilisables. Pour l’évaluation spécifique, consultez le texte du référentiel visé pour déterminer quelles exigences ces faits permettent d’étayer. Concluez séparément pour chaque référentiel. Vous pouvez citer plusieurs fois une même preuve. L’annexe B.3 relie les déclarations courantes aux contrôles communs et aux procédures complémentaires.**
+
+### Dresser la liste des documents applicables
+
+Consignez l’organisme émetteur, le titre complet, la version et le numéro de révision, la période d’application, la source officielle, l’objet régi, les annexes citées, le contrat du projet, les dispositions transitoires et les motifs d’application. Déterminez si l’objet est un processus, un jeu de données, un modèle, une étude, un échange dans la chaîne d’approvisionnement ou une déclaration externe. La notice d’une norme en confirme seulement l’identité et le statut. Une appréciation complète suppose l’accès au texte applicable.
+
+| Point à établir | Principales références spécifiques | Contrôles complémentaires à la revue commune |
+| --- | --- | --- |
+| Élaboration et revue de jeux de données de facteurs | Guide chinois de constitution de la base et exigences propres au dépôt | Couverture des étapes, quantification de la représentativité, modèle et rapport, fondement des décisions de gestion. |
+| Étude d’ACV et comparaison publique | GB/T 24040, 24044 ou éditions ISO applicables | Équivalence fonctionnelle, couverture des impacts, rapport et procédure de revue critique. |
+| Empreinte carbone d’un produit | GB/T 24067 ou ISO 14067 et règles de catégorie | Périmètre climatique, hiérarchie des données, facteurs, émissions particulières, conditions de comparaison et de communication. |
+| Échange de données et conformité méthodologique | Versions précises de TIDAS, ILCD et EF | Structure des fichiers, données de référence, algorithme de notation, qualifications des experts, rapport et valeurs exportées. |
+| Base de données ou chaîne d’approvisionnement particulière | BAFU, PACT ou autres règles convenues | Indépendance, accès contrôlé, vérification du modèle, champs d’échange et délais de mise à jour. |
+
+### Résoudre les conflits entre règles
+
+Distinguez d’abord le niveau d’application des textes et les renvois entre eux. Suivez l’ordre de priorité explicite des documents applicables. Si des objectifs indépendants imposent des pratiques incompatibles, documentez les divergences et préparez des modèles et des livrables distincts. En cas d’interprétation incertaine qui influe sur la conclusion, demandez des précisions au responsable du référentiel. En attendant, ne déclarez pas satisfaite l’exigence contestée.
+
+Les sections suivantes retiennent des exemples d’exigences susceptibles de changer l’appréciation afin de préparer les fiches de contrôle. Pour déclarer publiquement une conformité intégrale, vérifiez encore point par point les textes originaux applicables et recherchez les éventuels oublis d’annexes obligatoires, d’options, d’amendements, de procédures d’exécution ou de prescriptions du projet.
+
+> Rattachez les conclusions spécifiques à la version du référentiel. Un résultat antérieur, un avis sur certaines clauses ou des données de substitution admises à une étape du projet ne valent pas conclusion de conformité intégrale à une nouvelle édition.
+
+## Jeux de données chinois de facteurs d’empreinte carbone des produits [#s6-2]
+
+Lors d’un dépôt selon le guide chinois pour la constitution d’une base de facteurs d’empreinte carbone des produits, étayez séparément l’achèvement de l’élaboration, l’évaluation de la qualité et l’adoption par l’organisme gestionnaire.  [(3)](#note-3)
+
+| Point de contrôle | Vérifications spécifiques | Fondement et suites |
+| --- | --- | --- |
+| Processus d’origine et modèle | Vérifiez le flux de référence, les opérations incluses, l’allocation et les coupures. Confirmez que le facteur soumis repose sur des données complètes de processus élémentaires et un modèle de cycle de vie. | Si seul le chiffre final est disponible, ne confirmez pas l’ensemble de la démarche d’élaboration. |
+| Calcul et caractérisation | Reconstituez l’inventaire en suivant les liaisons des processus. Vérifiez les gaz à effet de serre couverts, les potentiels de réchauffement global et la version de la méthode. | Décomposez les écarts entre facteurs selon qu’ils viennent de l’inventaire ou de la caractérisation. |
+| Contrôle des processus et du modèle | Combinez les bilans de masse, d’énergie et d’éléments chimiques avec des comparaisons à d’autres données. Au besoin, recoupez avec des publications, des avis d’experts ou des pièces de terrain. | Consignez les vérifications effectuées et les principaux constats. |
+| Évaluation quantitative de la représentativité | Pour la technologie, le temps et la géographie, indiquez séparément les observations, la population cible, le dénominateur, la couverture et les lacunes. Vous pouvez retenir les grandeurs de la section 4.4 du rapport. | Justifiez chaque dimension de façon indépendante. Une classe globale seule ne décrit pas les écarts. |
+| Rigueur scientifique et traçabilité | Vérifiez la méthode de quantification, les sources, les hypothèses, les substitutions, le traitement des valeurs atypiques et la version du modèle. Formulez une justification qualitative. | Indiquez les déclarations affectées par un manque de preuves. |
+| Dossier et gestion | Établissez les renvois entre rapport d’élaboration, dossier de données, avis de revue et historique de révision. Confirmez les droits et usages permis. | L’admission, la publication et l’adoption supposent des pièces distinctes des organismes concernés. |
+
+### Conclusions possibles
+
+Indiquez dans le rapport les étapes documentées, les dimensions présentant des écarts quantifiables et les produits, zones, périodes, procédés ou échantillons représentés. Si vous avez uniquement vérifié l’étape 8 de l’annexe du guide, limitez la formulation à cette tâche. Le guide ne fixe pour cette méthode ni seuil unique d’admission fondé sur le DQR ni nombre d’évaluateurs commun à toutes les bases.
+
+## Études d’ACV, rapports à des tiers et comparaisons publiques [#s6-3]
+
+### Préciser l’objectif de l’étude et les destinataires
+
+GB/T 24040—2008 et GB/T 24044—2008 définissent respectivement les principes et le cadre de l’ACV, puis ses exigences détaillées. Vérifiez d’abord si l’étude se limite à l’inventaire ou comporte une évaluation des impacts dans le cadre d’une ACV complète, et si les résultats serviront à une assertion comparative destinée à être divulguée au public. Le dossier de revue du jeu de données ne suffit pas à établir que l’étude remplit ces conditions.  [(4)](#note-4)
+
+| Formulation envisagée | Vérifications complémentaires | Limites de la conclusion |
+| --- | --- | --- |
+| Étude réalisée selon une méthode donnée | Examinez les étapes applicables et les choix de méthode pour l’objectif et le champ de l’étude, l’inventaire, la validité des données, l’évaluation des impacts, l’interprétation et les limites. | Une étude d’inventaire seule ne peut servir à une assertion comparative destinée au public. |
+| Rapport à des tiers | Vérifiez le contenu, l’exhaustivité, la lisibilité, la traçabilité et les dispositions de confidentialité en fonction du destinataire et de l’usage. | La réception du rapport par un tiers n’établit pas qu’il a effectué une vérification. |
+| Assertion comparative destinée au public | Vérifiez la cohérence des fonctions comparées, des flux de référence, des frontières, de la qualité des données, de l’allocation et de l’interprétation. Examinez la couverture des indicateurs d’impact, la sensibilité et l’incertitude. N’étayez pas cette assertion par une pondération entre catégories d’impact. | Un avantage sur un indicateur ne suffit pas à conclure à une supériorité environnementale globale. |
+| Revue critique achevée | Vérifiez le périmètre, les personnes, le rapport, les observations et les réponses selon le référentiel. Une assertion comparative publique relève d’un comité des parties intéressées dirigé par un expert externe indépendant et comprenant au moins trois personnes. | Ne généralisez pas cet effectif particulier à l’admission courante de données dans une base. |
+
+La revue permet de préciser si les méthodes, les données, l’interprétation et le rapport ont fait l’objet d’un examen approprié. Elle ne vaut pas approbation des assertions de l’utilisateur. Pour une déclaration fondée sur ISO 14040 ou ISO 14044, vérifiez aussi l’édition et les amendements applicables.  [(5)](#note-5) [(6)](#note-6)
+
+### Choisir la version qui définit les compétences de revue
+
+ISO 14071:2024 traite des procédures de revue critique des études et des compétences des évaluateurs.  [(7)](#note-7) L’entrée en vigueur de GB/T 48822—2026, qui la reprend à l’identique, est prévue le 1er mars 2027. Consignez pour le projet le texte effectivement appliqué et les dispositions justifiant la transition.  [(8)](#note-8)
+
+## Empreinte carbone d’un produit, empreinte partielle et règles de catégorie [#s6-4]
+
+La quantification de l’empreinte carbone d’un produit (PCF) porte uniquement sur le changement climatique. La norme chinoise GB/T 24067—2024 reprend ISO 14067:2018 avec des modifications. Gérez les deux textes séparément. Vérifiez les clauses, les références et les règles de catégorie applicables selon l’édition indiquée dans la déclaration.  [(9)](#note-9) [(10)](#note-10)
+
+### Examiner la qualité des données en deux étapes selon GB/T 24067—2024
+
+Analysez d’abord les couvertures temporelle, géographique et technologique et la précision. Évaluez ensuite ces quatre aspects avec l’exhaustivité, la représentativité, la cohérence, la reproductibilité, les sources et l’incertitude. Vérifiez les données de site pour les processus que l’organisation peut contrôler, l’obtention des données primaires et les motifs de sélection des données secondaires. Conservez les justificatifs des dix points au lieu de les réduire à une note globale.
+
+| Point spécifique | Contrôles complémentaires | Formulations justifiables |
+| --- | --- | --- |
+| Périmètre complet ou partiel | Unité fonctionnelle ou déclarée, étapes incluses, scénarios d’utilisation et de fin de vie, motifs d’exclusion. | Réservez l’unité déclarée à l’empreinte carbone partielle d’un produit. Conservez la mention « partielle » pour éviter de laisser entendre que tout le cycle est couvert. |
+| Méthode de quantification | Précisez les gaz à effet de serre, les émissions et absorptions, les bases de caractérisation et les règles applicables notamment à l’électricité, à l’utilisation des terres et au carbone biogénique. | N’agrégez qu’après avoir rendu chaque composante vérifiable. Conservez séparément les différentes versions de caractérisation d’un même inventaire. |
+| Règles de catégorie | Vérifiez la classification du produit, la version, la validité, la zone et les exigences complémentaires. Contrôlez les données prescrites, l’allocation, les scénarios obligatoires et le contenu du rapport. | Une conclusion générale de quantification ne s’étend pas automatiquement à une catégorie précise. |
+| Comparaison et déclaration | Vérifiez aussi l’annexe B et les règles applicables à la communication et aux déclarations. Les comparaisons par unité déclarée sont réservées aux échanges entre entreprises sous les conditions prescrites. | Confirmez séparément le rapport de quantification, la revue critique, l’avis de vérification et l’usage de la marque. |
+
+Le chapitre 9 de GB/T 24067 traite notamment des déclarations selon GB/T 24025 ou ISO 14026. Vérifiez le programme particulier le cas échéant. La quantification de l’empreinte carbone ne suffit pas à établir l’obtention d’un label, d’une certification par un tiers ou d’une appellation particulière après compensation.  [(11)](#note-11)
+
+> Pour l’électricité, vérifiez la consommation, le périmètre de mesure, le mode de fourniture, la correspondance régionale ou contractuelle, la période et la couverture des certificats d’attributs ainsi que la prévention des doubles revendications. Seules les preuves reconnues par le référentiel visé peuvent étayer la formulation correspondante. Une transaction isolée ne prouve pas l’absence d’émissions sur tout le cycle de vie.
+
+## Formats d’échange et niveau d’entrée ILCD [#s6-5]
+
+### Distinguer trois engagements de livraison
+
+La lisibilité d’un fichier selon une structure donnée, le respect de la nomenclature d’un jeu de référence et la conformité aux exigences d’entrée d’un réseau de données appellent des contrôles distincts. Consignez la version de la spécification, la configuration de validation et la liste des fichiers examinés. La validation du format ne couvre pas à elle seule les deux autres points.  [(12)](#note-12)
+
+| Interface | Contenu de la vérification | Limites de la conclusion |
+| --- | --- | --- |
+| Paquet de données TIDAS | Fixez la version de la spécification par catégorie. Vérifiez les identifiants, versions et références des processus, modèles, flux, propriétés de flux, groupes d’unités, sources, contacts et méthodes ÉICV. | Consignez les changements éventuels de valeurs, d’unités, de sens, de langue et de précision lors de l’importation. |
+| Champs qualitatifs de qualité et de déclaration | Vérifiez les options, les valeurs requises, les objets référencés et leurs relations. Comparez les appréciations détaillées et la conclusion globale du même référentiel. Recherchez les doublons, les contradictions et les motifs des valeurs par défaut. | Un format valide ne suffit pas à établir une déclaration. Écartez les valeurs affirmatives préremplies sans preuve. |
+| Conversion au format cible | Contrôlez les correspondances de champs, les unités, la classification, les milieux des flux élémentaires, les jeux de référence, les énumérations et les pièces jointes. Conservez le rapport de conversion et les contenus non représentables. | Si des éléments déterminants sont perdus sans complément autorisé, n’émettez pas de déclaration complète dans le format cible. |
+
+### Niveau d’entrée du réseau de données ILCD
+
+Selon le tableau 7 du chapitre 4 de la version 1.1 de 2012, vérifiez pour les données de processus la documentation minimale, le format et la nomenclature ILCD, la méthode d’ACV fondée sur les processus, le cadre de modélisation, la description de l’allocation ou de la substitution et les compétences de revue. L’absence de classe prescrite pour la conformité en matière de qualité laisse subsister l’obligation de décrire les données selon les critères de qualité et d’expliquer leur représentativité technologique, géographique et temporelle.  [(13)](#note-13)
+
+Le tableau distingue les revues indépendantes externes et internes menées par des personnes qualifiées. Pour la voie externe, documentez la revue dans le jeu de données comme prévu, sans exigence supplémentaire de rapport distinct. La voie interne requiert également un rapport de revue indépendante. La nécessité d’une revue séparée d’un processus élémentaire dépend aussi des affirmations relatives à sa qualité. Pour déclarer ensuite la conformité EF, vérifiez les conditions supplémentaires propres à EF.
+
+> Consignez séparément les indicateurs qualitatifs TIDAS, la validation structurelle du fichier d’échange et les déclarations spécifiques. Après un export au format cible, relisez le fichier pour vérifier la conservation intégrale des notes, des références, du rapport d’origine, de l’entité émettrice et des restrictions.  [(14)](#note-14)
+
+## Qualité des jeux de données EF 3.1 [#s6-6]
+
+Fixez la version 2.0 du guide des données d’empreinte environnementale de l’Union européenne (EF), l’addendum EF 3.1, le jeu de référence, la configuration de validation, les conventions du projet et les règles de catégorie applicables. L’algorithme ci-dessous concerne uniquement les jeux de données secondaires visés à la section 5.2.17 du guide. Pour les anciennes données pilotes, les données propres à l’entreprise et l’évaluation d’une étude, vérifiez d’abord la procédure applicable.  [(15)](#note-15)
+
+### Reconstituer le calcul des notes avant agrégation
+
+**1)** Normalisez et pondérez les 16 catégories d’impact EF. Classez les flux élémentaires directs de premier plan et les sous-processus par contribution décroissante au score unique. Retenez les éléments les plus pertinents couvrant au moins 80 % du score total du jeu de données. Les émissions de carbone, les fractions massiques et le nombre d’enregistrements ne peuvent servir de dénominateur.
+
+**2)** Pour les flux élémentaires directs de premier plan, évaluez à partir de leur quantité et de leur identité la représentativité technologique TeR, géographique GR et temporelle TiR et la précision P. Pour un processus associant un niveau d’activité à un jeu de données secondaires, évaluez TeR et GR sur ce jeu, P sur le niveau d’activité et TiR par la moyenne arithmétique des deux notes temporelles.
+
+**3)** Calculez la part relative de chaque élément retenu dans la contribution environnementale de l’ensemble sélectionné. Notez S cet ensemble, cᵢ la contribution de l’élément i et rᵢₖ sa note pour la dimension k. Agrégez chaque dimension selon l’équation (10). Conservez la sélection, la part non couverte, les notes initiales et la précision des calculs intermédiaires.
+
+**Équation (10)**　Rₖ ＝ Σᵢ∈S(cᵢ × rᵢₖ) ÷ Σᵢ∈S cᵢ
+
+**4)** Calculez la note globale selon l’équation (11). Vérifiez que chacune des quatre notes pondérées est inférieure ou égale à 3,0. Avec les notes 4,0, 1,0, 1,0 et 1,0, la moyenne non arrondie vaut 1,75, mais la première note dépasse le plafond. Justifiez les notes par écrit, présentez les quatre notes et le total avec une décimale et conservez les valeurs non arrondies dans le dossier de travail.
+
+**Équation (11)**　DQR ＝ (TeR ＋ GR ＋ TiR ＋ P) ÷ 4
+
+### Vérifier l’applicabilité
+
+Dans la partie validation EF, indiquez « Not applicable » pour la pertinence méthodologique et l’exhaustivité. Ces deux aspects restent à vérifier. Conservez les relevés de qualité initiaux. Cette convention est propre à ces indicateurs EF et ne détermine ni les niveaux généraux ni les champs de déclaration de la section 6.7.
+
+Contrôlez séparément la conformité des données externes, les règles de couverture et l’algorithme de notation. En cas de contribution négative, de franchissement d’un seuil par arrondi ou de données de base insuffisantes sans traitement explicite, consignez le point litigieux et demandez une interprétation du référentiel. Ne substituez pas de votre propre initiative l’équation (8) ou l’imputation de la valeur la plus défavorable d’un autre référentiel aux dispositions de cette section.
+
+> Joignez au dossier de revue le guide utilisé, les résultats initiaux, le classement des contributions, le fondement de chaque note, la couverture, les quatre notes, la valeur globale et la confirmation de l’évaluateur. Vérifiez aussi les personnes, le rapport et la déclaration selon la section 6.7.
+
+## Revue et déclaration selon EF 3.1 [#s6-7]
+
+### Vérifier les qualifications individuelles et la composition de l’équipe
+
+Vérifiez les références de chaque personne selon le tableau 3 du chapitre 8 du guide de 2020. Précisez qui satisfait à chaque exigence. Les membres peuvent se répartir les compétences. Il faut plus de deux ans de pratique de l’audit ou de la revue environnementale, plus de deux revues en qualité d’évaluateur, plus de deux ans de pratique de l’ACV, plus de quatre travaux documentés de développement ou de modélisation d’ICV et plus de deux ans d’expérience dans chacun des grands secteurs NACE concernés.
+
+Le tableau 4 admet deux configurations. Le type 1 réunit au moins trois évaluateurs indépendants, le type 2 en réunit deux. Dans les deux cas, au moins un évaluateur indépendant doit être externe. Consignez la vérification de l’indépendance et des conflits d’intérêts de chaque membre.
+
+### Confirmer le rapport et les déclarations
+
+À l’aide du modèle du tableau 5 du guide, vérifiez les méthodes et règles de catégorie, l’affectation, la formule d’empreinte circulaire, les coupures, les résultats d’impact, la nomenclature, la documentation, la validation ILCD et le DQR. Faites corriger et revérifiez tout écart à une exigence applicable. Réexaminez les parties modifiées lorsque l’inventaire, le DQR, les résultats d’impact ou un autre élément essentiel change.
+
+L’équipe convient d’un rapport unique et d’un seul DQR par jeu de données et les approuve par signature. Joignez le rapport complet à la rubrique de validation du jeu sur le nœud. Vérifiez sa visibilité dans le registre EF et les conditions de licence. Plusieurs fiches peuvent renvoyer au même rapport. En l’absence du rapport signé, elles ne suffisent pas à prouver que la revue EF est achevée. [(16)](#note-16)
+
+**Tableau 5** – Combinaison des champs de déclaration d’un jeu de données de processus EF ordinaire
+
+| Référence | Ensemble | Nomenclature | Méthode | Revue | Documentation | Qualité |
+| --- | --- | --- | --- | --- | --- | --- |
+| Méthode EF applicable | Conforme | Conforme | Conforme | Conforme | Conforme | Conforme |
+| Règles de catégorie applicables | Conforme | Conforme | Conforme | Conforme | Conforme | Conforme |
+| Niveau d’entrée ILCD | Conforme | Conforme | Conforme | Conforme | Conforme | Non défini |
+| ISO 14040 | Conforme | Non défini | Conforme | Conforme | Non défini | Non défini |
+| ISO 14044 | Conforme | Non défini | Conforme | Non défini | Conforme | Non défini |
+| Jeu de référence EF 3.1 | Non défini | Conforme | Non défini | Non défini | Non défini | Non défini |
+
+> « Conforme » correspond à Fully compliant et « Non défini » à Not defined. Le tableau 5 reprend les combinaisons de champs prescrites par l’addendum EF 3.1. Il illustre uniquement l’export une fois remplies toutes les exigences des références concernées.  [(17)](#note-17)
+
+Selon le cas, choisissez une des sources méthodologiques correspondantes recommandées par la Commission européenne. En l’absence de règles de catégorie applicables, supprimez la ligne correspondante pour en garder cinq. Sinon, conservez les six lignes. Vérifiez les identifiants des sources, les versions et les fichiers sources joints au paquet. Écartez de ce groupe les référentiels sans rapport. La ligne du jeu de référence confirme uniquement la correspondance de nomenclature et ne détermine pas à elle seule la conformité du jeu de données entier.
+
+### Exception pour les sous-ensembles de données auxiliaires
+
+Vérifiez que le sous-processus auxiliaire est réservé au jeu central dans le modèle partiellement désagrégé au niveau 1 et ne peut pas être utilisé seul. Si les conditions de la section 5.4.2 du guide sont réunies, il peut être dispensé d’une revue et d’un DQR distincts. Consignez le nom et l’identifiant unique du jeu central ainsi que la restriction d’usage. Inscrivez les deux déclarations relatives au sous-jeu auxiliaire et au paquet de référence prévues à la page 5 de l’addendum EF 3.1. Examinez les autres processus en amont selon leurs propres exigences.
+
+## Règles de qualité des données pour EF 4.0 [#s6-8]
+
+Le rapport JRC142199 du Centre commun de recherche de l’Union européenne porte sur l’élaboration des données EF 4.0. Si vous l’utilisez, indiquez le mandat et la version des règles qui en fondent l’application. La page de la Commission européenne présente encore la base EF 4.0 comme en développement. Ce rapport ne remplace pas automatiquement les règles EF 3.1 prévues par un projet en cours et ne modifie pas en même temps les règles applicables aux études.  [(18)](#note-18) [(19)](#note-19)
+
+### Vérifier les préalables puis évaluer trois types d’objets
+
+Contrôlez au préalable l’exhaustivité, l’adéquation de la méthode et sa cohérence avec EF. Ces conditions ne donnent pas de points à inclure dans une moyenne. Après comblement des lacunes par substitution et avant toute agrégation, les évaluateurs portent un jugement d’expert sur l’ensemble du système. L’analyse des contributions oriente les contrôles. Écartez de cette notation l’algorithme des 80 % de la version antérieure pour les jeux de données secondaires.
+
+**Tableau 6** – Dimensions à noter et preuves nécessaires par type d’objet
+
+| Objet évalué | Précision P | Représentativité R | Principales preuves |
+| --- | --- | --- | --- |
+| Valeurs d’inventaire IV | À évaluer | À évaluer | Niveaux d’activité, mesures des flux élémentaires directs, échantillons et bases d’estimation. |
+| Jeux de données inclus ID | À évaluer | À évaluer | Qualité propre des données externes et recevabilité de leur notation d’origine. |
+| Liaisons entre données M | Sans objet | À évaluer | Correspondance des produits, des technologies, des zones et des périodes, lacunes de liaison. |
+
+Consignez séparément les notes et justifications des cinq appréciations généralement nécessaires. Les notes admises vont de 1,0 à 4,0 par demi-point. La note 5,0 indique un résultat inacceptable et 4,5 est exclu. Il est inutile de calculer un DQR global. Pour un processus élémentaire sans jeu de données inclus ni liaison correspondante, vous pouvez, sous les conditions prévues, indiquer « sans objet » pour ID et M. Même si les notes individuelles sont acceptables, contrôlez toutes les exigences de conformité applicables.  [(20)](#note-20)
+
+Pour les données d’entrée qui relèvent du niveau d’entrée ILCD, ne reprenez pas directement les notes déclarées. Vérifiez selon la section 2.3.2.1 si leur emploi est admis. Les notes de précision et de représentativité ne peuvent être meilleures que 3,0. Attribuez 5 et refusez les données en cas d’incompatibilité avec les principes de modélisation EF ou de représentativité insuffisante des données sources. Seule l’élaboration d’un jeu de données de base EF qui satisfait aux préalables permet que tous les jeux inclus soient de niveau d’entrée ILCD. Dans les autres cas, utilisez des données de base EF.
+
+## Équipe, dossier et acceptation selon le JRC [#s6-9]
+
+### Qualifications et fonctions de l’équipe
+
+Vérifiez le parcours de chaque évaluateur effectif selon les tableaux 3 et 4 et le chapitre 3 de JRC142199. Prévoyez au moins un évaluateur externe indépendant ou une équipe externe indépendante, ainsi qu’au moins un évaluateur interne indépendant. Les personnes indépendantes satisfont collectivement aux critères A à H. Pour l’indépendance externe, examinez aussi l’employeur et les liens d’intérêts en appliquant la restriction d’au moins un an prévue par le texte d’origine.  [(21)](#note-21)
+
+| Critères | Résumé des conditions minimales | Points à contrôler |
+| --- | --- | --- |
+| A, B | Au moins 2 ans de vérification ou d’audit environnemental, dont au moins 1 an d’expérience continue en cours, et participation à au moins 2 revues ou audits. | Date de départ, continuité et traces des fonctions officielles. |
+| C, D | Au moins 4 ans d’ACV en équivalent temps plein, dont au moins 2 ans d’expérience continue en cours, et expérience du cadre EF. | Temps de travail effectif et justificatifs de participation à des travaux EF. |
+| E, F | Participation à la modélisation ou à l’élaboration d’au moins 4 jeux de données d’inventaire et au contrôle ou à la revue d’au moins 2 jeux. | Détail des travaux personnels et preuves pour chaque jeu. |
+| G, H | Au moins 2 ans dans la division NACE concernée et au moins 1 an dans le groupe. | Détermination du secteur et prise en compte de la recherche, du développement et des études selon le tableau d’origine et ses notes. |
+
+La coordination revient à un évaluateur externe indépendant satisfaisant aux critères A à D. Chaque point du rapport est vérifié par au moins un évaluateur répondant aux critères A à F. Les trois volets portant sur les exigences EF spécifiques, le DQR et la documentation appellent aussi le contrôle d’au moins un évaluateur sectoriel externe répondant aux critères G et H. Vérifiez la répartition point par point selon la section 3.3.
+
+### Dossier soumis, recalcul et signatures
+
+L’équipe qui prépare les données fournit l’inventaire complet avant agrégation, les sources, le modèle, l’analyse des contributions, les résultats de normalisation et de pondération, le schéma des processus, les données incluses, les motifs des notes et les paramètres applicables de l’empreinte circulaire. Les éléments à accès restreint traités comme des boîtes noires peuvent être consultés sous accord de confidentialité. Les évaluateurs répondent des notes finales. Examinez ensemble le modèle et les processus de résultat associés.
+
+Établissez un rapport par jeu de données. Les membres signent selon leurs responsabilités et le coordinateur signe pour l’ensemble. Vérifiez la satisfaction de tous les points de conformité applicables de l’annexe 4. En cas de réponse négative, faites corriger avant de réévaluer. Associez le rapport au jeu de données comme prévu et reprenez les contrôles concernés après toute modification du contenu essentiel. L’annexe D détaille les points spécifiques à vérifier dans le rapport.  [(22)](#note-22)
+
+## Notes, lacunes et validité selon le JRC [#s6-10]
+
+### Relier les classes à des conditions vérifiables
+
+Lorsque vous évaluez les valeurs d’inventaire selon l’annexe 1 de JRC142199, examinez le mode de mesure, l’échantillon et les bases de calcul sous l’angle de la précision, et les écarts technologiques, géographiques et temporels sous celui de la représentativité. Répéter les mesures peut améliorer la précision sans éliminer le biais d’une couverture limitée à des conditions atypiques.
+
+Le tableau 6 de l’annexe 2 évalue les liaisons selon l’adéquation technologique, géographique et temporelle et les lacunes. La meilleure classe exige une concordance sur les conditions concernées et le respect des limites fixées pour les lacunes. Si la coupure maximale applicable est de 3 %, l’exemple en note du tableau limite la lacune correspondante pour la meilleure classe à un quart de ce seuil, soit 0,75 %. Ce taux de coupure ne s’applique pas par défaut à tous les projets.  [(23)](#note-23)
+
+### Vérifier les dates et les changements
+
+| Mention | Contenu à vérifier | Confusions à éviter |
+| --- | --- | --- |
+| Période de collecte | Année effective de collecte des données d’origine ou années de début et de fin. | Année de publication d’un article ou de saisie. |
+| Année de référence | Tenez compte de l’importance des diverses informations dans l’ensemble du système. Ne dépassez pas la dernière année de collecte déclarée. | Date de mise à jour du jeu de référence. |
+| Durée de validité | Choisissez la durée applicable de 5, 7 ou 10 ans en fonction notamment du rythme d’évolution technologique. Conservez les motifs de l’expert. | Date d’expiration unique pour toutes les technologies. |
+
+À l’échéance, réexaminez les données selon la figure 8 du rapport d’origine. Si l’expert confirme leur validité, prolongez-la selon les règles. Sinon, révisez les données ou ajustez la représentativité des valeurs d’inventaire et des liaisons selon les règles de dépassement. Le texte d’origine décrit une dégradation d’une classe par tranche de deux ans de dépassement. Pour les dates limites et l’application concrète, reportez-vous à la version retenue. Ne rajeunissez pas artificiellement les données en changeant uniquement l’année de référence.
+
+### Contrôler les livrables
+
+Vérifiez les champs d’extension, les notes par dimension, les justifications écrites et le rapport selon la section 2.4 et la spécification de livraison visée. Préservez le nombre de décimales et les identifiants des objets. Si les champs qualitatifs généraux ne suffisent pas, vérifiez la recevabilité des extensions ou pièces complémentaires prévues.  [(24)](#note-24)
+
+## Études d’empreinte environnementale de produit et dispositions transitoires [#s6-11]
+
+### Évaluer séparément l’étude et les jeux de données employés
+
+Une étude d’empreinte environnementale de produit (PEF) de l’Union européenne porte sur un système de produits déterminé et son rapport. Identifiez les règles de définition des catégories de produits de l’empreinte environnementale de produit (PEFCR) applicables, leur période d’application, les données propres à l’entreprise requises, son périmètre de contrôle, les données secondaires prescrites et les substitutions admises. Pour une étude d’empreinte environnementale d’organisation (OEF), consultez l’annexe et les règles sectorielles correspondantes.  [(25)](#note-25)
+
+Dans la procédure habituelle, repérez les processus les plus pertinents selon la méthode d’étude et réévaluez les dimensions requises dans les conditions d’emploi réelles. La section 4.6.5.8 de l’annexe I pondère séparément les notes de représentativité technologique, temporelle et géographique et de précision de ces processus par leur contribution environnementale relative au score unique total. Le DQR initial de la base ne remplace pas directement l’évaluation au niveau de l’étude.
+
+### Déterminer les règles applicables en cas de manque de données secondaires
+
+Si l’accès à des données conformes à EF est limité, consultez le guide transitoire de la Commission européenne de 2026 et les dispositions du projet. Vérifiez d’abord s’il existe des PEFCR ou des règles sectorielles officielles en vigueur. Suivez ensuite la procédure correspondante pour l’ordre des substitutions, les traces de disponibilité des données, la justification des remplacements et les exceptions admises.  [(26)](#note-26)
+
+Sans règles officielles applicables, privilégiez les données secondaires EF. À défaut de données utilisables, recherchez des substituts de niveau d’entrée ILCD dans l’ordre prescrit par le guide, en privilégiant une seule base fondée sur les processus. Si aucun élément ne convient, traitez et divulguez les exclusions selon les dispositions applicables.
+
+Si des règles officielles s’appliquent, vérifiez les données qu’elles prescrivent. S’il en manque, examinez d’abord les substituts désignés par le secrétariat technique, puis le choix de l’utilisateur et sa vérification. Précisez selon la procédure applicable les effets de données non EF sur la comparabilité.
+
+Si les conditions transitoires sont remplies, une dérogation au niveau de l’étude peut rester possible même lorsque les données non EF contribuent à plus de 10 % du score unique total. Vérifiez séparément les conditions de dispense de calcul du DQR de l’étude ou de recalcul volontaire et la dispense de livraison des jeux de données agrégés. Ces dispositions ne confèrent pas le statut EF aux jeux de données d’entrée.
+
+### Avis de vérification de l’étude
+
+Consignez le commanditaire et le vérificateur, la version du rapport, le modèle et les preuves sous-jacentes, la couverture effective des contrôles documentaires et sur site, les constats et leur clôture. Distinguez selon la section 8.5.1 de l’annexe I les cas de conformité établie, de non-conformité établie et de besoin d’informations complémentaires. Traitez les réponses insuffisantes et la déclaration finale de validation selon les procédures du chapitre 8.
+
+> Précisez dans le rapport spécifique les versions effectivement utilisées dans l’étude et dont la diffusion est autorisée. Les seules mentions « méthode EF appliquée », « facteurs de caractérisation EF utilisés » ou « présence de données EF dans la base » ne justifient pas l’affirmation que l’étude a passé la vérification.
+
+## Empreinte carbone des produits dans la chaîne d’approvisionnement et PACT [#s6-12]
+
+Distinguez le calcul de l’empreinte carbone du produit, les champs d’échange et la déclaration de vérification. Pour la version 3 de PACT Methodology, consignez la révision effective, les règles sectorielles complémentaires, la version de la spécification technique d’échange et le périmètre de vérification. Statuez séparément sur chaque volet. Vérifiez le champ des produits, les sources de données et le modèle de calcul selon le texte de la version 3.  [(27)](#note-27)
+
+### Vérifier d’abord si les indicateurs sont obligatoires
+
+Le 10 décembre 2026, PACT, Catena-X et TfS ont publié un communiqué conjoint. Dans l’attente de la mise au point et de l’essai concluant d’une méthode harmonisée, le calcul et la communication de la part de données primaires (PDS) et de la note de qualité des données (DQR) sont temporairement facultatifs. L’absence de ces deux indicateurs ne compromet pas en soi la conformité aux méthodes respectives des trois organisations. Les autres exigences restent applicables. Consignez séparément les critères explicitement prévus par le contrat commercial.  [(28)](#note-28)
+
+### Conserver la méthode des indicateurs d’origine en cas de calcul volontaire
+
+La part de données primaires mesure leur contribution à l’empreinte et ne se calcule pas en comptant les lignes de données. Vérifiez séparément la nature des niveaux d’activité et des facteurs d’émission. Pour évaluer les représentativités technologique, géographique et temporelle selon l’algorithme initial de la version 3, examinez les correspondances réellement utilisées et pondérez chaque composante par sa contribution absolue. Respectez la disposition excluant l’absorption de dioxyde de carbone biogénique et conservez le détail des émissions et absorptions. Un solde net seul ne permet pas de reconstituer les contributions absolues.
+
+Si cet algorithme est explicitement retenu, remplacez une PDS amont inconnue par 0 % et un indicateur de qualité amont inconnu par la valeur la plus défavorable de 5. Consignez séparément l’état de la source et le motif du choix. Préservez les observations initiales des experts amont. À l’entrée en vigueur de nouvelles règles, réexaminez la nécessité d’un recalcul.
+
+### Préciser l’objet et la profondeur de la vérification
+
+Selon les dispositions à court terme du chapitre 5, la vérification porte principalement sur le modèle de calcul de la PCF du berceau à la porte et fait intervenir un tiers indépendant avec un niveau d’assurance limité. Vérifiez la phase applicable, les dispositions pour les petites entreprises, l’équivalence des vérifications existantes et les conditions de mise à jour. Distinguez l’échange d’un résultat, la vérification du modèle et la validation individuelle de la valeur d’un produit. Indiquez dans le rapport l’objet de la vérification, les organisations ou produits couverts, la période et les justificatifs. La déclaration de vérification à court terme vaut au plus trois ans. Réexaminez-la plus tôt si la méthode ou sa mise en œuvre dans le système change. Vérifiez aussi les changements déclencheurs selon la figure 22 et le dispositif effectif.
+
+## Bases particulières et nouveaux référentiels [#s6-13]
+
+### Revue externe de l’Office fédéral suisse de l’environnement
+
+Si le projet retient la version 2.1 des exigences de qualité des données d’inventaire de l’Office fédéral de l’environnement (BAFU), vérifiez les données visées et le rapport technique, l’organisation de la revue externe indépendante, les règles de modélisation et le traitement des corrections. Dans le nom de ce document, DQR désigne les exigences de qualité des données. Il ne s’agit pas d’une note numérique de qualité.  [(29)](#note-29)
+
+La revue examine l’exhaustivité de la documentation, le respect des règles de modélisation, la plausibilité des quantités d’échange sélectionnées, la couverture suffisante des intrants et extrants et l’exactitude mathématique des calculs choisis. L’évaluateur peut recommander l’admission en l’état, l’admission après corrections mineures ou une nouvelle revue après révision majeure. Conservez séparément la recommandation et la décision d’admission de la base. En cas de recours à l’intelligence artificielle, ajoutez l’outil et sa version, l’usage, les contrôles qualité, l’effet sur chaque inventaire et les identifiants des données concernées.
+
+### Étapes minimales pour ajouter un référentiel cible
+
+| Étape | Vérifications | Preuves d’acceptation |
+| --- | --- | --- |
+| Fixer l’objet | Précisez l’organisme responsable, le type d’objet, l’usage, la zone, la période, l’édition, les dispositions transitoires et les textes de remplacement. | Le choix de l’édition est justifiable. |
+| Décomposer les exigences | Relevez chaque exigence dans le domaine d’application, le corps du texte, les annexes normatives, les références et les procédures du programme. Distinguez obligations, options et exceptions. | Chaque point renvoie à sa source et les omissions sont détectables. |
+| Vérifier les preuves communes | À l’aide de C01 à C12, comparez point par point les définitions, le périmètre, la précision, la validité et l’indépendance de la revue. | Indiquez les réutilisations, compléments de collecte, recalculs et nouvelles signatures. |
+| Tester les cas limites | Testez la satisfaction, le manquement explicite, l’insuffisance de preuves et le cas sans objet. Testez en particulier une version ou une entité erronée. | Une preuve insuffisante exclut une déclaration affirmative. |
+| Approuver l’utilisation | Faites contrôler les clauses par une personne familière du référentiel. Consignez les interprétations en suspens, la date d’application et la portée de l’approbation. | Les déclarations touchées restent identifiables après une mise à jour du référentiel. |
+
+En présence de certifications, programmes sectoriels ou textes réglementaires spécifiques, confirmez d’abord l’organisme désigné, les modèles de documents, les procédures d’échantillonnage et l’approbateur. Les pièces techniques peuvent fournir des preuves à ces procédures. L’approbation relève de l’organisateur.
+
+> Avant d’appliquer une autre méthode, vérifiez si elle modifie l’objet, les entrées, le modèle, l’entité émettrice ou le libellé externe. Ne reprenez la conclusion initiale qu’après vérification de toutes les conséquences.
+
+## Sources
+
+- <span id="note-3">3.</span> [Guide chinois sur les bases de facteurs](https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202512/W020251212360102941658.pdf#page=8) Points 2 à 7 et étapes 1 à 9 de l’annexe, en particulier l’étape 8.
+- <span id="note-4">4.</span> [GB/T 24044—2008](https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D772D3D3A7E05397BE0A0AB82A) Articles 4.1, 4.2.2, 4.2.3.6 à 4.2.3.8, 4.4.5, 5 et 6.
+- <span id="note-5">5.</span> [GB/T 24040—2008](https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7FF37D3A7E05397BE0A0AB82A) Article 7.
+- <span id="note-6">6.</span> [ISO 14044:2006](https://www.iso.org/standard/38498.html) Vérifier l’édition internationale utilisée et ses amendements.
+- <span id="note-7">7.</span> [ISO 14071:2024](https://www.iso.org/standard/86264.html) Domaine d’application et sujets des articles 4 et 5.
+- <span id="note-8">8.</span> [GB/T 48822—2026](https://std.samr.gov.cn/gb/search/gbDetailed?id=61B74BF6F3203800E06397BE0A0A8F4E) Publication le 30 novembre 2026. Voir la date d’entrée en vigueur au catalogue officiel.
+- <span id="note-9">9.</span> [GB/T 24067—2024](https://std.samr.gov.cn/gb/search/gbDetailedCNF?id=208E903AB60379F3E06397BE0A0AB2B9) Articles 6.3.4, 6.3.6, 6.4, 7 à 9 et annexe B.
+- <span id="note-10">10.</span> [ISO 14067:2018](https://www.iso.org/standard/71206.html) Domaine d’application et sommaire. Voir le paragraphe 6.3.5 sur la qualité des données dans l’édition internationale.
+- <span id="note-11">11.</span> [ISO 14026:2017](https://www.iso.org/standard/67401.html) Principes, exigences et lignes directrices sur la communication des informations d’empreinte.
+- <span id="note-12">12.</span> [TIDAS](https://tidas.tiangong.earth/) Vérifier les définitions des processus, des modèles et des objets référencés dans la version utilisée.
+- <span id="note-13">13.</span> [ILCD v1.1](https://eplca.jrc.ec.europa.eu/uploads/ILCD-Data-Network-Compliance-Entry-level-Version1.1-Jan2012.pdf#page=16) Section 4, tableau 7, p. 16 et 17.
+- <span id="note-14">14.</span> [TianGong LCA](/fr/docs/database/reading-a-dataset/#quality-records) Sept indicateurs qualitatifs et leurs valeurs, périmètre de la revue et références aux rapports.
+- <span id="note-15">15.</span> [Guide des données EF v2.0](https://eplca.jrc.ec.europa.eu/permalink/Guide_EF_DATA.pdf#page=25) Section 5.2.17, tableau 2 et note 25, p. 25 à 27 de l’édition imprimée.
+- <span id="note-16">16.</span> [Guide des données EF v2.0](https://eplca.jrc.ec.europa.eu/permalink/Guide_EF_DATA.pdf#page=38) Section 5.4.2, chapitres 7 et 8, tableaux 3 à 5 et note 37. Sous-processus auxiliaires, p. 28 et 29. Qualifications et rapport, p. 38 à 42.
+- <span id="note-17">17.</span> [Addendum EF 3.1](https://eplca.jrc.ec.europa.eu/permalink/EF_Data_Guide_EF3.1_addendum.pdf#page=4) Tableau 1, p. 4, et tableau des déclarations pour les sous-jeux de données auxiliaires, p. 5.
+- <span id="note-18">18.</span> [JRC142199](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC142199/JRC142199_01.pdf#page=7) Résumé, chapitre 1 et sections 2.1 à 2.3.
+- <span id="note-19">19.</span> [Commission européenne, données EF](https://green-forum.ec.europa.eu/green-business/environmental-footprint-methods/data-ef-methods_en) Sections 2 et 5 sur les versions des données et les exigences de développement.
+- <span id="note-20">20.</span> [JRC142199](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC142199/JRC142199_01.pdf#page=21) Tableaux 1 et 2, sections 2.3.4 et 2.3.5 et annexes 1 et 2.
+- <span id="note-21">21.</span> [JRC142199](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC142199/JRC142199_01.pdf#page=27) Sections 3.1 à 3.3, tableaux 3 et 4, p. 25 à 28 de l’édition imprimée.
+- <span id="note-22">22.</span> [JRC142199](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC142199/JRC142199_01.pdf#page=45) Annexes 3 et 4, p. 43 à 51 de l’édition imprimée.
+- <span id="note-23">23.</span> [JRC142199](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC142199/JRC142199_01.pdf#page=38) Section 2.3, tableau 5 de l’annexe 1, tableau 6 de l’annexe 2 et note 8.
+- <span id="note-24">24.</span> [JRC142199](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC142199/JRC142199_01.pdf#page=22) Sections 2.4 et 2.5 et figure 8, p. 20 à 24 de l’édition imprimée.
+- <span id="note-25">25.</span> [(EU) 2021/2279](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng) Annexe I, sections 4.6 et 8. Pour les organisations, voir aussi l’annexe III.
+- <span id="note-26">26.</span> [Guide transitoire EF](https://publications.europa.eu/resource/cellar/8fe38f0b-4829-11f1-8095-01aa75ed71a1.0001.01/DOC_1#page=6) Sections 2.1 et 2.2, p. 6 à 10.
+- <span id="note-27">27.</span> [PACT v3.0](https://docs.carbon-transparency.org/tr/methodology/3.0/pact-methodology-v3.0.pdf#page=65) Sections 4 et 5. Voir l’annexe F pour la révision 3.0.1.
+- <span id="note-28">28.</span> [Communiqué commun de PACT, Catena-X et TfS](https://www.carbon-transparency.org/news/pds-dqr-joint-statement) « For companies, this means », 10 décembre 2026.
+- <span id="note-29">29.</span> [BAFU v2.1](https://www.bafu.admin.ch/dam/en/sd-web/t4ePrWF0xz9r/BAFU20XY%20LCI%20Data%20Quality%20Requirements%20DQRv2.1%20.pdf#page=59) Sections 4.6.7, 9.4, 9.6 et 9.8.

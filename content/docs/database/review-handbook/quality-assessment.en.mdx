@@ -1,0 +1,109 @@
+---
+title: "Data quality assessment"
+description: "Assess inventory values, included datasets and model links separately. Explain overall quality, representativeness and gaps in coverage."
+---
+
+[Methodology contents](/en/docs/database/review-handbook/) · Chapter 4 · Discussion draft v0.1, 20 December 2026
+
+- [4.1　Subjects, dimensions and prerequisites](/en/docs/database/review-handbook/quality-assessment/#s4-1)
+- [4.2　How to substantiate a rating](/en/docs/database/review-handbook/quality-assessment/#s4-2)
+- [4.3　Overall judgement, coverage and reuse](/en/docs/database/review-handbook/quality-assessment/#s4-3)
+- [4.4　Quantify representativeness and quality objectives](/en/docs/database/review-handbook/quality-assessment/#s4-4)
+
+## Subjects, dimensions and prerequisites [#s4-1]
+
+**A quality assessment describes where the data are reliable, where they deviate and which uses they can still support. A conformity check determines whether specified requirements are met. The review conclusion draws on both kinds of information and records them separately.**
+
+Before calculating a rating, check that the subject is clearly defined, material items are covered, applicable methods are consistent and evidence is sufficient for a judgement. A material omission still allows assessment of independently verifiable values, provided the affected scope is clear. High ratings in other dimensions cannot offset the omission.
+
+**Table 3** Separate judgements at each level of the TianGong general assessment
+
+| Level | What to assess separately | How to report it |
+| --- | --- | --- |
+| Inventory values | Precision of measurements and estimates, coverage of time, geography, technology and operating conditions. | Record the status of each main data group, with individual differences and sources. |
+| Included datasets | Quality relative to the original claim, completeness, original review and scope of validity. | Retain original values, scales and versions. Assess updates and modifications separately. |
+| Data links | Fit between the selected provider and demand in function, technology, geography, time and stage, and the unlinked quantity. | Report suitability of the links and list exceptions. Check numerical conversions separately. |
+| Combination and extrapolation | Credible basis for sample composition, stratification, estimates of bias and weights. | Identify the population supported and any parts outside coverage. |
+| Results and use | Reproducibility, sensitivity to key assumptions and scope for use in decisions. | Values, errors or intervals, robustness and limitations. |
+
+### General profiles and rule-specific ratings
+
+This methodology expresses general conclusions as a quality profile that sets out judgements, evidence and limitations side by side for each dimension. When using an external method, calculate and retain its results separately according to that method. In particular, the ratings for inventory values, constituent datasets and links used in EU EF dataset development have specific subjects and rules. [(2)](#note-2)
+
+The general grades in this chapter and Annex A are a trial approach proposed by TianGong. Consistency of grading still needs validation with industry samples. These grades cannot replace scheme-specific scores unless the scheme recognises them.
+
+To assess [fitness for use](https://prism.tiangong.earth/en/docs/book/data-applicability/), first identify the intended use of the original rating. A plant’s meter readings may accurately represent its annual electricity use. To represent similar plants across the province, check sample coverage, the technology mix and output weights. The original assessment of metering precision may still apply. Provincial representativeness needs a new assessment.
+
+## How to substantiate a rating [#s4-2]
+
+### Define the required quality first
+
+Express the target conditions in the declaration as verifiable characteristics. For time, identify the target period and operating cycles to cover. For geography, specify the production location, procurement source or consumption market. For technology, specify the route, raw materials, equipment generation, operating conditions and delivery specifications. For precision, specify the acceptable uncertainty in key parameters and its basis.
+
+### Grade actual coverage and deviations
+
+Use Annex A to compare target and actual conditions. Determine whether grading is possible before judging the magnitude and consequences of deviations. For each item, record observations, direction of deviation, adjustments made, residual error and the reason for the rating. If reviewers disagree between adjacent grades, recheck the evidence that distinguishes the grades. Avoid averaging the reviewers’ ratings.
+
+**Table 4** TianGong general trial grades
+
+| General status | Suggested criteria | Implication for review |
+| --- | --- | --- |
+| Very good | Direct match to target conditions, complete key evidence, independent checks and no material deviations remaining. | Confirm the scope and period checked. |
+| Good | Minor differences with evidence that they leave the claim and intended use unchanged. | Record the differences and why they do not change the judgement. |
+| Fair | Substantial substitution or adjustment, verified to support the original claim and its stated conditions. | Check that restrictions can accompany the data. |
+| Poor | Known deviations preclude the original use. Only a narrower scope or exploratory use is supported. | Judge the original use separately. Avoid an unconditional recommendation. |
+| Very poor | Sufficient evidence of a serious conflict with the target that precludes the stated use. | Identify conflicts and parts that need rebuilding. |
+| Not assessed or unknown | Checks are pending or evidence is insufficient to assign a grade. Distinguish the reasons in internal records. | Explain any effect on the conclusion. Do not substitute the lowest assessed grade. |
+| Not applicable | The dimension has no assessable relationship to this subject and scope. | Document the basis and obtain confirmation from the person checking the assessment. |
+
+> When recording the seven qualitative TIDAS indicators in the [review record](/en/docs/database/reading-a-dataset/#quality-records), retain the subject, evidence and limitations for each. For EF 3.1, calculate numerical ratings separately under [Section 6.6](/en/docs/database/review-handbook/scheme-requirements/#s6-6). There is no grade-by-grade conversion from the five qualitative grades to EF scores.
+
+## Overall judgement, coverage and reuse [#s4-3]
+
+### Form an overall opinion from individual assessments
+
+Link key claims to the quality dimensions they depend on. Assess each dimension by group under Annex A and retain differences between groups. When an overall qualitative grade is needed, apply the trial convention in this report. For a given use, take the lowest supported grade affecting that use among critical items for which the necessary checks are complete. Identify the items that determine the grade. List noncritical weaknesses separately. An overall grade cannot substitute for a technical conclusion.
+
+If any critical item lacks evidence or remains unchecked, withhold the overall grade and retain the reason for the unknown status. Record confirmed material errors separately as unmet requirements. If a seemingly minor difference could change the judgement on use, give it higher review priority before deciding whether the overall grade still applies.
+
+### Specify the denominator for coverage
+
+Where a result can be broken down into non-overlapping contributions cᵢ, let S be the subset for which a given assessment is complete. Use equation (8) to report the assessment coverage of known contributions in that impact category. The numerator sums only the absolute contributions of assessed items. The denominator includes all known items. This diagnostic measure is specific to this methodology and cannot replace coverage measures required by other rules.
+
+**Equation (8)**　Coverage of known absolute contributions ＝ Σᵢ∈S |cᵢ| ÷ Σᵢ |cᵢ| × 100%
+
+List positive contributions, removals and credits, and identify gaps still outside the calculation. Record the measure as incalculable if the denominator is zero or the breakdown is unavailable. Adding the cumulative value of a parent node to those of its children causes double counting. Agree on a single level of mutually exclusive components or use direct contributions with duplicates removed.
+
+### Which assessments can carry over?
+
+Original evidence, processing records and verification findings on unchanged parts may carry over where permissions allow. Record the quality of included datasets for their original use separately from their suitability for the new model. Reassess the population when sample composition changes, the links when actual providers change and the relevant results when methods or characterization factors change.
+
+When specific rules prescribe a worst-case value, retain three facts. The original item was unassessed, a particular rule required substitution and a specified value was used in the calculation. A substituted value provides no empirical finding about the original data.
+
+### Limits on carrying quality findings forward
+
+If several industry models use the same raw material, its original source can be verified once. Trace the extent of its effects through each actual link. The number of references to the material cannot measure its contribution in a model.
+
+## Quantify representativeness and quality objectives [#s4-4]
+
+Start quantitative assessment by choosing a measure that describes the deviation. For each value, provide at least the definition, denominator, calculation scope, evidence, reason for selection and uncovered portion. The table gives possible general measures. Where a project has its own calculation method, record its results separately as prescribed.
+
+| Dimension | Reproducible measure | Additional context for judgement |
+| --- | --- | --- |
+| Time | Operating time supported by measurements in the target period divided by required operating time. Report the age of the data in years and seasonal shares separately. | Whether the target includes downtime and whether technology changed over the period. |
+| Geography | Share of total purchases of the same product with documented origin matching the target. Record supply by origin. | Differences in energy and raw materials within a region and actual shares of interregional supply. |
+| Technology | Report the target share, sample share and difference for each route. Equation (9) can describe the overall difference in composition. | Check operating conditions, raw materials and scale within strata. The same route can use different equipment. |
+| Precision | For repeated measurements under the same conditions, report sample size, mean, standard deviation and measuring range. Give the basis for measurement precision or calculation error. | Avoid the coefficient of variation when the sample mean is near zero or values have mixed signs. |
+| Completeness | Use the expected inventory to list covered items, proxies, exclusions and unchecked items. Report cumulative gaps for materials, energy and impact contributions. | Keep unknown items distinct from zeros. Quantity shares cannot indicate potential consequences on their own. |
+
+### Difference in technology mix
+
+Use the same mutually exclusive and exhaustive classification for two sets of shares. Let pⱼ and qⱼ be the proportions of category j in the sample and target respectively, each set summing to 1. Equation (9) gives the share that would need redistribution, ranging from 0 to 1.
+
+**Equation (9)**　Difference in composition ＝ ½ × Σ |pⱼ − qⱼ|
+
+Identical shares establish only that the observed categories have the same composition. If the target composition is unknown, some sample categories are unidentified or statistical boundaries differ, list the unidentified portions and defer comparison. This indicator sets no threshold for publication and cannot replace judgement of the actual production process.
+
+## Sources
+
+- <span id="note-2">2.</span> [JRC142199](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC142199/JRC142199_01.pdf#page=10) Sections 2.1, 2.2 and 2.3.4.
