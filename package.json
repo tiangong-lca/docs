@@ -25,7 +25,7 @@
     "lint": "pnpm exec markdownlint-cli2 '**/*.md' '**/*.mdx' '#node_modules' '#content/docs/.source'"
   },
   "dependencies": {
-    "@fumadocs/language": "0.2.21",
+    "@fumadocs/language": "0.2.22",
     "algoliasearch": "5.61.0",
     "fumadocs-core": "16.19.7",
     "fumadocs-mdx": "15.6.4",
