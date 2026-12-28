@@ -35,8 +35,8 @@ checkPaths:
   - edgeone.json
   - context7.json
   - .github/workflows/**
-lastReviewedAt: 2026-12-07
-lastReviewedCommit: 5ab0ca7a48f949fce76d6a6c72113543a33fc354
+lastReviewedAt: "2026-12-28"
+lastReviewedCommit: "ebedd404cc9ef2abacbc30ba0fc162ded6071e8b"
 lastReviewedNote: "Docs #288: reviewed Tier-3 fixes aligning toolGuideSections with all 19 logical guide pages (76 four-locale routes including foundry), tightening public-doc-inventory and check-links dot-locale handling, hardening check-screenshots/search-sync/editorial/UI-label scripts, and removing dead languageNames export and stale pnpm-workspace.yaml exclusions. Site architecture, routes, and four-locale contracts remain unchanged."
 related:
   - AGENTS.md

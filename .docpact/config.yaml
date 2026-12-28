@@ -1,7 +1,7 @@
 version: 1
 layout: repo
-lastReviewedAt: "2026-12-07"
-lastReviewedCommit: "5ab0ca7a48f949fce76d6a6c72113543a33fc354"
+lastReviewedAt: "2026-12-28"
+lastReviewedCommit: "ebedd404cc9ef2abacbc30ba0fc162ded6071e8b"
 reviewNote: "Docs #228: reviewed the nine-package cohort, scoped fixed RE2JS/KaTeX graph and real consumer contracts; existing Node/pnpm/TypeScript pins, strict policy, four-locale static/search/SEO and publication boundaries remain. Frozen install, parser comparison, consumer/toolchain, audit, lint and typecheck evidence is local; full build and hosted/deployment qualification remain separate."
 lastReviewedNote: "Docs #288: reviewed Tier-3 gate, screenshot security, Algolia sync, fence parser, and locale-parity fixes across .github/workflows/reconcile-docs.yml, lib/, scripts/, and pnpm-workspace.yaml. Existing ownership, routing, build, and publication governance rules remain unchanged."
 
