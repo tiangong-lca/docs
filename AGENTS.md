@@ -36,8 +36,8 @@ checkPaths:
   - context7.json
   - .github/workflows/**
   - .githooks/**
-lastReviewedAt: 2026-12-07
-lastReviewedCommit: 5ab0ca7a48f949fce76d6a6c72113543a33fc354
+lastReviewedAt: "2026-12-28"
+lastReviewedCommit: "ebedd404cc9ef2abacbc30ba0fc162ded6071e8b"
 lastReviewedNote: "Docs #288: resolved Tier-3 audit defects across reconciliation, inventory, screenshot, search-sync, editorial/UI-label, and link gates (fixed conflicting grep -FqiE sitemap blacklist matcher, added foundry to toolGuideSections.skills and deduplicated scripts/tool-guides.test.mjs with 76-page OAuth/inventory coverage, rejected empty/null previousAsset on localized replace and built declaredAssets strictly from validatedCaptures, added non-empty/4-locale guards and 30s fetch timeout in search-sync.mjs, tracked fence lengths in maskFrontmatterAndFences and deduplicated sync-ui-labels.mjs, reported missing locale variants and rejected unrecognized dot-locale suffixes in check-links.mjs and public-doc-inventory.mjs, and removed unused languageNames and stale pnpm-workspace.yaml release-age exclusions). Existing routing, content, build, and publication contracts remain unchanged."
 related:
   - .docpact/config.yaml
